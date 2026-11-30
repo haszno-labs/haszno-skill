@@ -58,8 +58,8 @@ Never print, log, or echo credentials.
 | Shop settings + shipping rules | ✅ | ✅ |
 | Search supplier catalogue (`haszno_catalog_search_catalogue`) | ✅ | ✅ |
 | Stage + push products to shop | ✅ | ✅ |
-| Automation rules (`haszno_catalog_list_rules`, `haszno_catalog_run_rule`) | ✅ | ✅ |
-| Pricing proposals (`haszno_catalog_list_proposals`; approval only in the UI — API keys get 403) | ✅ (list only) | ✅ |
+| Automation rules (`haszno_catalog_list_rules`, `haszno_catalog_run_rule`) | List; run only if discovery explicitly allows it for this token and the owner confirms | Check discovery before running |
+| List pricing proposals (`haszno_catalog_list_proposals`); owner decisions in the UI | ✅ (list only) | ✅ (list only in this workflow) |
 | Dynamic pricing strategy (`haszno_catalog_set_shop_pricing`, `haszno_catalog_reprice_shop`) | ✅ (confirm-risk) | ✅ |
 | Discover any endpoint (`haszno_api_list` / `haszno_api_describe` / `haszno_api_call`) | ✅ | ✅ |
 | List / submit proposals | ✅ (submit = write-scope) | ✅ |
@@ -194,9 +194,10 @@ Full workflow details and compact tool table: [`references/agent-api-discovery.m
    Attempting to read or modify another shop's data is not possible — 404 is returned
    for products/orders belonging to other shops (indistinguishable from "not found").
 
-4. **Never claim access the token does not have.** If the user asks to approve
-   proposals, run rules, or manage billing with a per-shop Bearer token, explain
-   clearly that those require the web UI or a legacy key. Do not attempt the call.
+4. **Never claim access the token does not have.** Proposal decisions are for the
+   owner in the UI. Before running a rule, verify explicit support for the current
+   credential in discovery. For billing or any denied operation, direct the owner
+   to the UI; do not retry using another credential.
 
 5. **Read-only by default.** Call read tools freely, without asking. For writes:
    show the user what will change, get explicit confirmation, then act.
@@ -294,21 +295,12 @@ HTTP:  GET https://haszno.com/api/v1/agent/orders
 CLI:   haszno orders list --json | jq '[.[] | select(.status=="error")]'
 ```
 
-### 4 — Review and approve price proposals (legacy key required)
+### 4 — Review pending price proposals for the owner
 
-Goal: review pending proposals and approve or reject them. Requires a legacy API key.
-
-```
-1. Check kill switch:   haszno_automation_get  →  automationPaused must be false
-2. List proposals:      haszno_proposals_list(status="pending")
-3. Show summary to user (count, avg delta, largest gain/loss)
-4. Wait for explicit user confirmation
-5. Approve:             haszno_proposals_approve(ids=[...], confirm=true)
-   OR reject:           haszno_proposals_reject(ids=[...], confirm=true)
-6. Save batchId from approve response — needed for rollback if something is wrong
-```
-
-**If you have only a per-shop Bearer token: skip to the web UI at haszno.com/app/javaslatok.**
+List pending proposals with a supported read tool and show the count, average
+change and largest increases/decreases. Only the owner approves or rejects
+proposals in the [web UI](https://haszno.com/app/javaslatok). Do not invoke
+approval or rejection tools with any credential.
 
 ### 5 — Pick products to add in a category (legacy key required)
 
