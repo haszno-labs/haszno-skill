@@ -63,7 +63,7 @@ Never print, log, or echo credentials.
 | Dynamic pricing strategy (`haszno_catalog_set_shop_pricing`, `haszno_catalog_reprice_shop`) | ✅ (confirm-risk) | ✅ |
 | Discover any endpoint (`haszno_api_list` / `haszno_api_describe` / `haszno_api_call`) | ✅ | ✅ |
 | List / submit proposals | ✅ (submit = write-scope) | ✅ |
-| **Approve / reject / rollback proposals (legacy path)** | ❌ 403 (human via web UI) | ✅ |
+| **Approve / reject / roll back price proposals** | Owner in the web UI | Owner in the web UI |
 | All `haszno_shop_*` marketplace tools | ✅ | ✅ |
 | Account stats / settings / automation rules (legacy) | ❌ | ✅ |
 | Legacy import list, feeds, catalog management | ❌ | ✅ |
@@ -207,7 +207,7 @@ Full workflow details and compact tool table: [`references/agent-api-discovery.m
    mark sold, send message/inquiry. Use `confirm: true` only after user says yes.
 
 7. **Check the automation kill switch before bulk pricing writes (legacy key).**
-   Before approving proposals or running rules: `haszno_automation_get` →
+   Before running rules or repricing: `haszno_automation_get` →
    `automationPaused` must be `false`. If `true`, report and stop.
 
 8. **Never pass negative prices.** All prices are positive whole forints (gross, integer).
@@ -229,8 +229,8 @@ Full workflow details and compact tool table: [`references/agent-api-discovery.m
     from THIS shop's own data plus publicly available market prices only. Never
     use or expose another reseller's prices, costs, or rules — even indirectly.
 
-13. **Flag suspect pricing batches.** Show the owner the batch ID and impact.
-    Never roll back automatically; follow the approval rule before any supported rollback.
+13. **Rollback is an owner decision.** Show the owner the batch ID and impact and
+    direct them to the web UI; do not call price-proposal rollback tools.
 
 14. **Demo environment is read-mostly.** Read-only GETs against the demo URL are
     fine for smoke tests. Never POST writes to the demo unless the user explicitly
