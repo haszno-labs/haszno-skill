@@ -1,9 +1,8 @@
 > A rövid [SKILL.md](../SKILL.md) biztonsági és eszközválasztási szabályai érvényesek ezekre a receptekre is.
 
-# Haszno agent skill
+# Haszno workflows and domain rules
 
-Haszno (haszno.com) is a Hungarian SaaS that automates dropshipping pricing. This skill
-teaches AI agents how to use `@haszno/mcp` and the `haszno` CLI safely.
+Detailed workflows for using `@haszno/mcp` and the `haszno` CLI.
 
 Detailed references live in `references/`:
 - [`references/authentication.md`](authentication.md) — all credential modes with reach table
