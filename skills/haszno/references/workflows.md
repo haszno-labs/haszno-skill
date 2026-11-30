@@ -119,7 +119,7 @@ Fall back to the `haszno` CLI when MCP is unavailable (Codex, Cursor, shell, cro
 | Interactive Claude Desktop / Claude Code conversation — MCP connected | **MCP** (`haszno_*` tools) |
 | Shell script, cron job, Codex agent, Cursor terminal | **CLI** (`haszno <domain> <cmd>`) |
 | Programmatic TypeScript / Node integration | **HTTP client** directly (vendored in CLI/MCP) |
-| Batch write (approve many proposals at once) | Either — both require `confirm: true` |
+| Decide on a batch of price proposals | Owner in the web UI; no agent tool |
 
 The MCP server exposes the same operations as the CLI; they share the same vendored
 HTTP client under the hood. Use whichever is natural for your surface.
@@ -229,8 +229,8 @@ Full workflow details and compact tool table: [`references/agent-api-discovery.m
     from THIS shop's own data plus publicly available market prices only. Never
     use or expose another reseller's prices, costs, or rules — even indirectly.
 
-13. **Rollback before escalating (legacy key).** If an approved proposal batch looks
-    wrong, call `haszno_proposals_rollback` with the `batchId` before anything else.
+13. **Flag suspect pricing batches.** Show the owner the batch ID and impact.
+    Never roll back automatically; follow the approval rule before any supported rollback.
 
 14. **Demo environment is read-mostly.** Read-only GETs against the demo URL are
     fine for smoke tests. Never POST writes to the demo unless the user explicitly
@@ -279,7 +279,7 @@ Goal: propose a new price for a product. The proposal is always PENDING — a hu
    → Tell the user: "Javaslat beküldve (#42). Jóváhagyáshoz: haszno.com/app/javaslatok"
 ```
 
-**Never call `haszno_proposals_approve` with a shop token — it returns 403.**
+**Never call `haszno_proposals_approve` as an agent. The owner decides in the web UI.**
 
 ### 3 — Review recent orders (per-shop Bearer token)
 
@@ -488,7 +488,7 @@ Contact details (phone, e-mail) become visible to the other party only after acc
 | `manager` | `haszno_daily_report`, `haszno_research_brief`, `haszno_list_actions` | `haszno_post_findings` (agent findings), `haszno_propose_action` (propose only — no confirm flag; never self-approve), `haszno_withdraw_action` (withdraw own proposal) |
 | `booking` | `haszno_booking_get_setup`, `haszno_booking_list_appointments` | `haszno_booking_apply_setup` _(confirm or dryRun)_, `haszno_booking_set_theme`, `haszno_booking_upsert_service`, `haszno_booking_delete_service` _(confirm)_, `haszno_booking_upsert_resource`, `haszno_booking_delete_resource` _(confirm)_, `haszno_booking_set_hours`, `haszno_booking_add_closure`, `haszno_booking_publish` _(confirm)_ |
 | `shop` | `haszno_shop_list_categories`, `haszno_shop_search_ads`, `haszno_shop_get_ad`, `haszno_shop_price_hint`, `haszno_shop_list_my_ads`, `haszno_shop_list_inquiries`, `haszno_shop_list_favorites`, `haszno_shop_list_reservations`, `haszno_shop_suggest_from_photos`, `haszno_shop_list_messages`, `haszno_shop_list_saved_searches`, `haszno_shop_get_draft` | `haszno_shop_upload_image`, `haszno_shop_create_ad`, `haszno_shop_update_ad`, `haszno_shop_set_ad_status`, `haszno_shop_mark_sold`, `haszno_shop_renew_ad`, `haszno_shop_send_inquiry`, `haszno_shop_reply_inquiry`, `haszno_shop_set_favorite`, `haszno_shop_reserve_ad`, `haszno_shop_respond_reservation`, `haszno_shop_cancel_reservation`, `haszno_shop_complete_reservation`, `haszno_shop_counter_offer`, `haszno_shop_accept_counter`, `haszno_shop_send_message`, `haszno_shop_review` _(confirm)_, `haszno_shop_save_search`, `haszno_shop_delete_saved_search`, `haszno_shop_watch_price`, `haszno_shop_import_from_url`, `haszno_shop_save_draft`, `haszno_shop_clear_draft`, `haszno_shop_remove_background` |
-| `proposals` | `list` _(any auth)_ | `propose` _(shop token write-scope)_; `approve`, `reject`, `rollback` _(legacy key only)_ |
+| `proposals` | `list` _(any auth)_ | `propose` _(shop token write-scope)_; owner-only approval/rejection |
 | `rules` | `list`, `list_templates`, `list_runs`, `automation_get` _(legacy key)_ | `create`, `update`, `delete`, `run`, `run_all`, `trigger`, `automation_set` _(legacy key)_ |
 | `orders` _(legacy)_ | `list` | `ship`, `receive` |
 | `orders` _(typed)_ | `haszno_list_orders`, `haszno_get_approval_threshold`, `haszno_list_returns`, `haszno_get_return`, `haszno_list_warranty_claims`, `haszno_get_warranty_claim`, `haszno_list_coupons`, `haszno_list_shop_connections`, `haszno_get_shipping_rules`, `haszno_get_shop_settings`, `haszno_get_notification_prefs` | `haszno_ship_order`, `haszno_set_approval_threshold`, `haszno_create_coupon`, `haszno_update_coupon`, `haszno_update_shop_settings`, `haszno_set_shipping_rules`, `haszno_update_notification_prefs`; `haszno_approve_order`, `haszno_reject_order`, `haszno_cancel_order`, `haszno_delete_coupon` _(confirm)_ |
