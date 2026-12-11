@@ -4,7 +4,7 @@ A merchant gépén futó ügynök a `haszno ads …` parancsokkal hoz létre, á
 kampányokat. A Google-token a gépen marad (`GOOGLE_ADS_TOKEN` vagy gcloud ADC), a Haszno API-ra soha nem megy,
 és nem kerül kiírásra. Minden parancs ismeri a `--json` kapcsolót — ügynökként mindig azt használd.
 
-Kell hozzá: `@haszno/cli` ≥ 0.11.0 (`haszno --version`; frissítés: `haszno update`).
+Kell hozzá: `@haszno/cli` ≥ 0.13.0 (`haszno --version`; frissítés: `haszno update`).
 
 ## Aranyszabályok — minden Google Ads művelet előtt
 
@@ -69,7 +69,16 @@ A skillek minden későbbi Claude-munkamenetet befolyásolnak: csak a felhaszná
 
 A marketingskills skilljei (`ads`, `ad-creative`, `copywriting`, …) munka előtt a `.agents/product-marketing.md`
 fájlt olvassák — benne van, mi a bolt, kinek ad el, mi a cél-ROAS és mit tehet az ügynök jóváhagyás nélkül.
-Ha nincs ilyen fájl, készítsd el **Haszno-adatokból**, és mutasd meg mentés előtt:
+
+Ha nincs ilyen fájl, a CLI elkészíti a bolt adataiból:
+
+```bash
+haszno ads context --monthly-budget <havi keret> --dry-run   # csak kiírja; mutasd meg a tulajdonosnak
+haszno ads context --monthly-budget <havi keret>             # jóváhagyás után menti (meglévőt csak --force-szal ír felül)
+```
+
+A havi keretet kérdezd meg, ne találd ki. A Target Audience / Differentiation / Goals részt a tulajdonossal töltsd ki.
+Kézzel, ugyanezen elvek szerint is összeállíthatod:
 
 1. Termékek és fedezet: `haszno products list --json` (vagy a `haszno_catalog_list_products` eszköz) →
    kategóriák, átlagos fedezet, legjobb árrésű termékek.
@@ -82,6 +91,16 @@ Ha nincs ilyen fájl, készítsd el **Haszno-adatokból**, és mutasd meg menté
 4. „Agent may”: olvasás, összehasonlítás, jelzés, terv, javaslat. „Agent may not (without approval)”: büdzsé-
    vagy ajánlatváltozás, indítás/leállítás, követés módosítása, hirdetés közzététele.
 5. Hagyd üresen a *Learnings* táblát; minden lezárt teszt után egy sor kerül bele (dátum, tanulság, bizonyíték).
+
+### Profit-ROAS vagy bevétel-ROAS — soha ne keverd
+
+| Konverzióérték | Nullszaldós ROAS | Cél | Honnan |
+|---|---|---|---|
+| **Rendelés haszna** („Haszno profit”, `conversions upload`) | **1,0×** | ≈ 1,3× | a Haszno a valódi nettó hasznot tölti fel |
+| **Bevétel** (pl. a webshop Google-címkéje) | 1 / fedezet (bruttó alapon × 1,27) | nullszaldós × 1,3 | a `context` fájl „Paid Ads” része |
+
+Mindig nézd meg, melyik konverzió az elsődleges a fiókban, és azzal a sorral számolj. Profit-konverziónál egy
+4× ROAS nagyon jó eredmény; bevétel-konverziónál ugyanez veszteséges is lehet.
 
 ## 4. Receptek
 
@@ -124,6 +143,34 @@ haszno ads budgets update <budgetId> --amount 8000 --dry-run --json   # budgetId
 # → mutasd meg a tervet; csak a felhasználó kifejezett „igen”-je után ugyanez --dry-run NÉLKÜL, --yes-szel
 ```
 
+**Profit alapú konverzió bekötése (egyszer, fiókonként)**
+
+```bash
+haszno ads conversions setup --dry-run --json     # mutasd meg; jóváhagyás után:
+haszno ads conversions setup --yes --json         # → a konverziós művelet azonosítója (<action>), jegyezd fel
+```
+
+Utána a kampány licitstratégiája célozhatja a profitot (tROAS ≈ 1,3×). Csak olyan bolttal működik, amelynek a
+rendelésein ott a Google-kattintásazonosító (a Haszno webshop marketing-hozzájárulás mellett, Medusa / Shopify /
+WooCommerce bolt a rendelés adataiból rögzíti).
+
+**Heti profit-áttekintés**
+
+Minden írásnál: előbb `--dry-run`, megmutatod, és csak a tulajdonos kifejezett „igen”-je után ugyanez `--yes`-szel.
+
+```bash
+haszno ads status --json
+haszno ads report --days 7 --json                                   # ROAS, CPA, „pazarló” jelölés
+haszno ads query "SELECT conversion_action.name, conversion_action.status FROM conversion_action" --json
+haszno ads sync-spend --days 7 --dry-run --json                     # költés → Hirdetési megtérülés oldal
+haszno ads conversions upload --action <action> --since <7 nappal ezelőtt> --dry-run --json
+haszno ads conversions adjust --action <action> --since <30 nappal ezelőtt> --dry-run --json   # visszaküldések, módosult haszon
+```
+
+A végén röviden, számokkal: költés, profit-ROAS a cél és a nullszaldó mellett, mit javasolsz (leállítás,
+átcsoportosítás, kizáró kulcsszó) és miért. Ha a `query` szerint nincs aktív konverziós művelet, a ROAS-t és a
+„pazarló” jelölést írd HIÁNYZIK-nak.
+
 **Egyedi lekérdezés**
 
 ```bash
@@ -137,6 +184,10 @@ A `cost_micros` a fiók pénznemének milliomod része (5 000 000 000 = 5000 Ft)
 | Jel | Teendő |
 |---|---|
 | exit 2 `confirmation_required` | Ne ismételd azonnal `--yes`-szel: futtasd ugyanezt `--dry-run`-nal, mutasd meg a tervet, és csak kifejezett jóváhagyás után `--yes`. |
+| exit 2 `budget_guard` | A napi keret a régi háromszorosa fölé vagy a havi keret / 30,4 fölé menne, vagy a keret megosztott. Mutasd meg a régi → új összeget; `--force-budget` csak akkor, ha a tulajdonos kifejezetten ezt az összeget kéri. |
+| `currency_mismatch` | A `sync-spend` csak forintos Google Ads fiókkal működik. |
+| `conversion_action_type` | Az azonos nevű konverziós művelet nem offline (UPLOAD_CLICKS) típusú: adj meg más `--name`-et a `conversions setup`-nak. |
+| upload / adjust: „kimaradt”, exit 1 | Rendelés hibás dátummal vagy értékkel, vagy a Haszno-napló írása nem sikerült: írd ki, melyik, és ne jelentsd sikeresnek. |
 | „Nincs Google hozzáférési token” | A felhasználó futtassa a gcloud bejelentkezést (1. pont). |
 | `CLOUD_PROJECT_NOT_APPROVED_FOR_PRODUCTION` | A GCP projekt nem kapott éles hozzáférést — teszt-fiókkal működik, élesnél Explorer szint kell. |
 | `USER_PERMISSION_DENIED` | Rossz ügyfél-ID, vagy MCC alatt hiányzik a `--login-customer`. |
