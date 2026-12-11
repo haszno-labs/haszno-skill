@@ -1,0 +1,126 @@
+# Google Ads a Haszno CLI-vel (`haszno ads`)
+
+A merchant gépén futó ügynök a `haszno ads …` parancsokkal hoz létre, állít be, indít és figyel Google Ads
+kampányokat. A Google-token a gépen marad (`GOOGLE_ADS_TOKEN` vagy gcloud ADC), a Haszno API-ra soha nem megy,
+és nem kerül kiírásra. Minden parancs ismeri a `--json` kapcsolót — ügynökként mindig azt használd.
+
+Kell hozzá: `@haszno/cli` ≥ 0.11.0 (`haszno --version`; frissítés: `haszno update`).
+
+## Aranyszabályok — minden Google Ads művelet előtt
+
+1. **Pénzt csak jóváhagyással.** Kampány létrehozása, indítása (`enable`), költségkeret módosítása, ajánlat- vagy
+   kulcsszóváltozás: előbb `--dry-run` (semmit nem küld) vagy `--validate-only` (a Google ellenőrzi, nem hoz létre),
+   mutasd meg a tervet — napi keret, kulcsszavak, címsorok, cél-URL —, és csak a felhasználó kifejezett „igen”-je
+   után futtasd `--yes`-szel. A jóváhagyás csak a megmutatott műveletre szól.
+2. **Új kampány szüneteltetve.** Ne használd a `--enable` kapcsolót létrehozáskor; az indítás külön lépés
+   (`haszno ads campaigns enable <id> --yes`) külön jóváhagyással.
+3. **`--yes` nélkül nem írsz.** TTY nélkül a CLI `--yes` hiányában exit 2-vel (`confirmation_required`) leáll —
+   ez nem hiba, hanem a jóváhagyás kérésének jele. Ne kerüld meg.
+4. **Bizonytalan írás után olvass, ne ismételj.** Időtúllépés vagy hálózati hiba után előbb
+   `haszno ads campaigns list --json`, és csak akkor próbáld újra, ha biztosan nem jött létre semmi
+   (különben dupla kampány és dupla költés lesz).
+5. **Árpadló és saját adatok.** A hirdetett termék ára soha nem megy a beszerzési ár + minimális haszon alá; ne
+   javasolj árcsökkentést a hirdetés kedvéért. Csak a saját bolt adatait és nyilvános piaci árakat használd.
+6. **Ne találj ki számokat.** Ha nincs konverziókövetés vagy hiányzik egy adat, írd ki, hogy HIÁNYZIK — ne becsülj
+   ROAS-t vagy CPA-t.
+
+## 1. Állapot és bekötés
+
+```bash
+haszno ads status --json          # ügyfél-ID, projekt, van-e token, telepített skillek
+```
+
+Ha nincs bekötve, add a felhasználónak (ezek böngészős bejelentkezést nyitnak — ne te futtasd helyette):
+
+```bash
+gcloud auth application-default login \
+  --scopes=https://www.googleapis.com/auth/adwords,https://www.googleapis.com/auth/cloud-platform \
+  --client-id-file=<desktop-oauth-kliens.json>
+haszno ads setup --customer 123-456-7890 --project <google-cloud-projekt>   # MCC alatt: --login-customer <id>
+```
+
+- A `--client-id-file` egy *saját* Desktop OAuth kliens a Google Cloud projektben; a gcloud alapkliense az
+  `adwords` jogot nem kapja meg. A projektben legyen bekapcsolva a Google Ads API, éles fiókhoz legalább
+  Explorer hozzáféréssel (különben `CLOUD_PROJECT_NOT_APPROVED_FOR_PRODUCTION`).
+- Ha a meglévő ADC más jogokat is használ (pl. Search Console: `webmasters`), azokat is sorold fel a
+  `--scopes`-ban, mert az új bejelentkezés felülírja az előzőt.
+
+## 2. Marketing-skillek
+
+```bash
+haszno ads skills list --json
+haszno ads skills install          # 11 skill → ~/.claude/skills, átnézett, rögzített commitból
+```
+
+| Feladat | Skill |
+|---|---|
+| Kampánystratégia, csatorna- és büdzsédöntés, „miért nőtt a CPA” | `ads` |
+| Címsorok, leírások, RSA-változatok | `ad-creative`, `copywriting` |
+| Konverziómérés beállítása, ellenőrzése | `conversion-tracking` |
+| Melyik csatorna hozza a vásárlást | `attribution`, `analytics` |
+| Céloldal javítása, A/B teszt | `cro`, `ab-testing` |
+| Google Ads API hibák, fiókdiagnózis | `google-ads-api-account-diagnostics`, `google-ads-api-quickstart` |
+
+## 3. Bolt-kontextus a marketing-skilleknek (`.agents/product-marketing.md`)
+
+A marketingskills skilljei (`ads`, `ad-creative`, `copywriting`, …) munka előtt a `.agents/product-marketing.md`
+fájlt olvassák — benne van, mi a bolt, kinek ad el, mi a cél-ROAS és mit tehet az ügynök jóváhagyás nélkül.
+Ha nincs ilyen fájl, készítsd el **Haszno-adatokból**, és mutasd meg mentés előtt:
+
+1. Termékek és fedezet: `haszno products list --json` (vagy a `haszno_catalog_list_products` eszköz) →
+   kategóriák, átlagos fedezet, legjobb árrésű termékek.
+2. **Nullszaldós ROAS = 1 / bruttó fedezet** (pl. 25% fedezet → 4,0). A „Paid Ads” szakaszba:
+   - *Target ROAS*: a nullszaldós érték × 1,3 (vagy amit a tulajdonos mond);
+   - *Hard floor*: a nullszaldós ROAS — ez alatt azonnal jelezni kell.
+3. Büdzsé: kérdezd meg a havi keretet; ne találd ki.
+4. „Agent may”: olvasás, összehasonlítás, jelzés, terv, javaslat. „Agent may not (without approval)”: büdzsé-
+   vagy ajánlatváltozás, indítás/leállítás, követés módosítása, hirdetés közzététele.
+5. Hagyd üresen a *Learnings* táblát; minden lezárt teszt után egy sor kerül bele (dátum, tanulság, bizonyíték).
+
+## 4. Receptek
+
+**Kampány a legjobb árrésű termékekből**
+
+```bash
+haszno ads campaigns create --from-products --top 10 --daily-budget 5000 --final-url https://<bolt> --dry-run --json
+# → mutasd meg: termékek, kulcsszavak, címsorok, napi keret; jóváhagyás után:
+haszno ads campaigns create --from-products --top 10 --daily-budget 5000 --final-url https://<bolt> --validate-only --json
+haszno ads campaigns create --from-products --top 10 --daily-budget 5000 --final-url https://<bolt> --yes --json   # PAUSED
+haszno ads campaigns enable <id> --yes      # külön jóváhagyással
+```
+
+Címsor ≤ 30, leírás ≤ 90 karakter, 3–15 címsor és 2–4 leírás; a CLI ezt helyben ellenőrzi (exit 2).
+
+**Heti átnézés — pazarló kampányok és kulcsszavak**
+
+```bash
+haszno ads report --days 30 --json              # költés, konverzió, ROAS, CPA; „pazarló” = költ, de 0 konverzió
+haszno ads keywords performance --days 30 --json
+```
+
+A ROAS-t vesd össze a kontextusfájl *Hard floor* értékével. Javaslat formája: mit állítanál le / mennyit
+csoportosítanál át, és miért (számokkal). Végrehajtás csak jóváhagyás után:
+
+```bash
+haszno ads keywords negative add <kampány> --keywords "ingyen,használt" --dry-run --json
+haszno ads campaigns pause <id> --yes
+haszno ads budgets update <budgetId> --amount 8000 --yes     # budgetId: campaigns list
+```
+
+**Egyedi lekérdezés**
+
+```bash
+haszno ads query "SELECT campaign.name, metrics.cost_micros, metrics.conversions FROM campaign WHERE segments.date DURING LAST_7_DAYS" --json
+```
+
+A `cost_micros` a fiók pénznemének milliomod része (5 000 000 000 = 5000 Ft).
+
+## Hibák
+
+| Jel | Teendő |
+|---|---|
+| exit 2 `confirmation_required` | Kérj jóváhagyást, utána `--yes`. |
+| „Nincs Google hozzáférési token” | A felhasználó futtassa a gcloud bejelentkezést (1. pont). |
+| `CLOUD_PROJECT_NOT_APPROVED_FOR_PRODUCTION` | A GCP projekt nem kapott éles hozzáférést — teszt-fiókkal működik, élesnél Explorer szint kell. |
+| `USER_PERMISSION_DENIED` | Rossz ügyfél-ID, vagy MCC alatt hiányzik a `--login-customer`. |
+| `DUPLICATE_CAMPAIGN_NAME` | Adj meg `--name`-et. |

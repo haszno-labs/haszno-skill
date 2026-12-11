@@ -1360,3 +1360,30 @@ haszno api ls orders --refresh
 ```
 
 **Never pass `--yes` automatically without prior user confirmation.**
+
+---
+
+## `haszno ads` — Google Ads a helyi gépről _(READ / WRITE — CLI ≥ 0.11.0)_
+
+A Google-token a gépen marad (`GOOGLE_ADS_TOKEN` vagy gcloud ADC); nem a Haszno API-n megy. Munkafolyamat és
+szabályok: [google-ads.md](google-ads.md). Minden írás `--yes`-t kér; TTY nélkül anélkül exit 2
+(`confirmation_required`). Írás előtt `--dry-run` (nem küld semmit) vagy `--validate-only` (Google ellenőrzi).
+
+| Parancs | Típus | Leírás |
+|---|---|---|
+| `haszno ads setup --customer <id> [--login-customer <id>] [--project <gcp>] [--no-check]` | write (helyi) | Konfig mentése (`~/.config/haszno/google-ads.json`, 0600) + elérhetőség-ellenőrzés |
+| `haszno ads status [--dir <path>]` | read | Ügyfél, projekt, van-e token (igen/nem), telepített skillek |
+| `haszno ads skills list` / `skills install [--only a,b] [--force] [--latest] [--dir <path>]` | write (helyi) | 11 marketing-skill a `~/.claude/skills`-be, rögzített commitból (`--latest` = HEAD) |
+| `haszno ads account` | read | Fiókadatok (pénznem, időzóna) |
+| `haszno ads query "<GAQL>"` | read | Tetszőleges GAQL |
+| `haszno ads campaigns list` | read | Kampányok + költségkeret-azonosító |
+| `haszno ads campaigns performance [--days 30]` | read | Költés, kattintás, konverzió |
+| `haszno ads campaigns create …` | write | Keresőhálózati kampány egy atomi kérésben, **alapból PAUSED**. `--name`, `--daily-budget`, `--final-url`, `--headline` ×3–15 (≤30), `--description` ×2–4 (≤90), `--keywords`, `--match phrase\|exact\|broad`, `--location 2348`, `--language 1024`, `--max-cpc`, `--from-products [--top 10] [--min-margin <pct>]`, `--validate-only`, `--dry-run`, `--yes` |
+| `haszno ads campaigns pause <id>` / `enable <id>` | write | Leállítás / indítás |
+| `haszno ads budgets update <budgetId> --amount <n>` | write | Napi keret |
+| `haszno ads keywords performance [--days 30] [--limit 50]` | read | Kulcsszó-teljesítmény |
+| `haszno ads keywords negative add <campaignId> --keywords "a,b" [--match phrase]` | write | Kizáró kulcsszavak |
+| `haszno ads report [--days 30]` | read | Kampányonként ROAS, CPA, „pazarló” jelölés |
+
+Csoportkapcsoló: `--customer <id>` (felülírja a konfigot és a `GOOGLE_ADS_CUSTOMER_ID`-t). Env: `GOOGLE_ADS_TOKEN`,
+`GOOGLE_CLOUD_PROJECT`, `GOOGLE_ADS_LOGIN_CUSTOMER_ID`, `GOOGLE_ADS_DEVELOPER_TOKEN` (opcionális).
