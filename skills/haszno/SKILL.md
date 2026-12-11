@@ -11,6 +11,11 @@ description: >
   Also covers Haszno Booking (időpontfoglaló): set up and manage appointment
   booking pages for businesses — services, resources, opening hours, closures,
   theme, and publishing.
+  Also covers Google Ads from the merchant's machine via the Haszno CLI
+  (`haszno ads`): connect the account, install marketing skills, build a
+  campaign from the best-margin products, review ROAS/CPA and wasteful
+  campaigns, pause, budget and negative keywords — always dry-run first and
+  only with the owner's approval.
   Use when the user mentions Haszno, dropshipping pricing, price proposals
   (árajánlat), automation rules (automatika), product margins, Árukereső feed,
   supplier catalogue, connecting a webshop (bekötés, WooCommerce, Shopify),
@@ -86,6 +91,17 @@ triggers:
   - import-url
   - remove-bg
   - háttér eltávolítás
+  - google ads
+  - adwords
+  - hirdetési kampány
+  - kampány indítása
+  - ppc
+  - roas
+  - cpa
+  - google ads kulcsszavak
+  - kizáró kulcsszó
+  - hirdetési költség
+  - haszno ads
 ---
 
 
@@ -103,5 +119,6 @@ triggers:
 - **Piactéri keresés / saját hirdetések / piszkozat publikálás nélkül:** [3 rövid recept](references/capability-quickstart.md).
 - **Foglalás / ellenajánlat / értékelés:** előbb olvasd el a [piactéri aranyszabályokat](references/workflows.md#golden-rules). A foglalás nem fizetés; az értékelés végleges.
 - **Árak, rendelések, beszállítók, foglalás, webshop és egyéb:** [munkafolyamatok](references/workflows.md), [részletes receptek](references/recipes.md).
+- **Google Ads (`haszno ads`):** kampány létrehozása, indítása, büdzsé, pazarló kampányok, marketing-skillek — előbb a [Google Ads aranyszabályok](references/google-ads.md). Pénzt költő lépés csak `--dry-run` előnézet és kifejezett jóváhagyás után.
 - **Belépés és hibák:** [hitelesítés](references/authentication.md), [hibakódok](references/error-codes.md).
 - Művelet előtt tisztázd, melyik bolt és demo/éles környezet a cél. Ne tételezd fel, hogy az eszköz elérhetősége azonos a végrehajtási jogosultsággal.

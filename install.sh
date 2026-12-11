@@ -404,6 +404,7 @@ print_summary() {
   log " CLI:    haszno --help"
   log " MCP:    haszno_* tools in Claude Code (ha regisztrálva)"
   log " Skill:  $CLAUDE_SKILL_DIR/haszno/SKILL.md"
+  log " Google Ads: haszno ads status  (marketing-skillek: haszno ads skills install)"
   log ""
   log " Konfiguráció:"
   log "   export HASZNO_API_URL=https://haszno.com"
