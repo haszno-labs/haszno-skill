@@ -89,9 +89,12 @@ Ha nincs ilyen fájl, készítsd el **Haszno-adatokból**, és mutasd meg menté
 
 ```bash
 haszno ads campaigns create --from-products --top 10 --daily-budget 5000 --final-url https://<bolt> --dry-run --json
-# → mutasd meg: termékek, kulcsszavak, címsorok, napi keret. A --from-products minden futásnál újraszámol, ezért
-#   a jóváhagyott tervet rögzítsd: a további futásoknál a dry-run kulcsszavait, címsorait és leírásait add át
-#   explicit kapcsolókkal, --from-products nélkül. Jóváhagyás után:
+# → A --from-products minden futásnál újraszámol, ezért a tervet rögzítsd: a dry-run MINDEN mezőjét (név,
+#   kulcsszavak, címsorok, leírások, --match, --max-cpc, --location, --language) add át explicit kapcsolókkal,
+#   --from-products nélkül, és ezt a rögzített parancsot mutasd meg dry-runnal jóváhagyásra:
+haszno ads campaigns create --name "<név>" --daily-budget 5000 --final-url https://<bolt> --keywords "<jóváhagyott>" \
+  --headline "<1>" --headline "<2>" --headline "<3>" --description "<1>" --description "<2>" --dry-run --json
+# Jóváhagyás után ugyanez a parancs, előbb --validate-only, majd --yes:
 haszno ads campaigns create --name "<név>" --daily-budget 5000 --final-url https://<bolt> --keywords "<jóváhagyott>" \
   --headline "<1>" --headline "<2>" --headline "<3>" --description "<1>" --description "<2>" --validate-only --json
 haszno ads campaigns create --name "<név>" --daily-budget 5000 --final-url https://<bolt> --keywords "<jóváhagyott>" \
@@ -99,7 +102,7 @@ haszno ads campaigns create --name "<név>" --daily-budget 5000 --final-url http
 # Indítás külön jóváhagyással:
 haszno ads campaigns list --json             # mutasd meg a létrejött (PAUSED) kampányt
 haszno ads campaigns enable <id> --dry-run --json
-haszno ads campaigns enable <id> --yes
+haszno ads campaigns enable <id> --yes --json
 ```
 
 Címsor ≤ 30, leírás ≤ 90 karakter, 3–15 címsor és 2–4 leírás; a CLI ezt helyben ellenőrzi (exit 2).
@@ -111,7 +114,7 @@ haszno ads report --days 30 --json              # költés, konverzió, ROAS, CP
 haszno ads keywords performance --days 30 --json
 ```
 
-A ROAS-t vesd össze a kontextusfájl *Hard floor* értékével. Ha nincs konverziókövetés (minden kampány 0 konverzió), a „pazarló” jelölés nem értelmezhető: írd ki, hogy HIÁNYZIK, és ne javasolj leállítást. Javaslat formája: mit állítanál le / mennyit
+A ROAS-t vesd össze a kontextusfájl *Hard floor* értékével. Ha nincs konverziókövetés (ellenőrizd: `haszno ads query "SELECT conversion_action.name, conversion_action.status FROM conversion_action" --json` — nincs ENABLED művelet), a „pazarló” jelölés nem értelmezhető: írd ki, hogy HIÁNYZIK, és ne javasolj leállítást. Javaslat formája: mit állítanál le / mennyit
 csoportosítanál át, és miért (számokkal). Végrehajtás csak jóváhagyás után:
 
 ```bash
@@ -133,7 +136,7 @@ A `cost_micros` a fiók pénznemének milliomod része (5 000 000 000 = 5000 Ft)
 
 | Jel | Teendő |
 |---|---|
-| exit 2 `confirmation_required` | Kérj jóváhagyást, utána `--yes`. |
+| exit 2 `confirmation_required` | Ne ismételd azonnal `--yes`-szel: futtasd ugyanezt `--dry-run`-nal, mutasd meg a tervet, és csak kifejezett jóváhagyás után `--yes`. |
 | „Nincs Google hozzáférési token” | A felhasználó futtassa a gcloud bejelentkezést (1. pont). |
 | `CLOUD_PROJECT_NOT_APPROVED_FOR_PRODUCTION` | A GCP projekt nem kapott éles hozzáférést — teszt-fiókkal működik, élesnél Explorer szint kell. |
 | `USER_PERMISSION_DENIED` | Rossz ügyfél-ID, vagy MCC alatt hiányzik a `--login-customer`. |
