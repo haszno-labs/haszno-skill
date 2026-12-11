@@ -83,7 +83,8 @@ Ha nincs ilyen fájl, készítsd el **Haszno-adatokból**, és mutasd meg menté
 
 ```bash
 haszno ads campaigns create --from-products --top 10 --daily-budget 5000 --final-url https://<bolt> --dry-run --json
-# → mutasd meg: termékek, kulcsszavak, címsorok, napi keret; jóváhagyás után:
+# → mutasd meg: termékek, kulcsszavak, címsorok, napi keret. A termékválasztás minden futásnál újraszámolódik:
+#   a --yes előtt ismételd meg a --dry-run-t, és ha a terv eltér, kérj új jóváhagyást. Jóváhagyás után:
 haszno ads campaigns create --from-products --top 10 --daily-budget 5000 --final-url https://<bolt> --validate-only --json
 haszno ads campaigns create --from-products --top 10 --daily-budget 5000 --final-url https://<bolt> --yes --json   # PAUSED
 haszno ads campaigns enable <id> --yes      # külön jóváhagyással
@@ -98,13 +99,14 @@ haszno ads report --days 30 --json              # költés, konverzió, ROAS, CP
 haszno ads keywords performance --days 30 --json
 ```
 
-A ROAS-t vesd össze a kontextusfájl *Hard floor* értékével. Javaslat formája: mit állítanál le / mennyit
+A ROAS-t vesd össze a kontextusfájl *Hard floor* értékével. Ha nincs konverziókövetés (minden kampány 0 konverzió), a „pazarló” jelölés nem értelmezhető: írd ki, hogy HIÁNYZIK, és ne javasolj leállítást. Javaslat formája: mit állítanál le / mennyit
 csoportosítanál át, és miért (számokkal). Végrehajtás csak jóváhagyás után:
 
 ```bash
 haszno ads keywords negative add <kampány> --keywords "ingyen,használt" --dry-run --json
-haszno ads campaigns pause <id> --yes
-haszno ads budgets update <budgetId> --amount 8000 --yes     # budgetId: campaigns list
+haszno ads campaigns pause <id> --dry-run --json
+haszno ads budgets update <budgetId> --amount 8000 --dry-run --json   # budgetId: campaigns list
+# → mutasd meg a tervet; csak a felhasználó kifejezett „igen”-je után ugyanez --yes-szel
 ```
 
 **Egyedi lekérdezés**
@@ -123,4 +125,4 @@ A `cost_micros` a fiók pénznemének milliomod része (5 000 000 000 = 5000 Ft)
 | „Nincs Google hozzáférési token” | A felhasználó futtassa a gcloud bejelentkezést (1. pont). |
 | `CLOUD_PROJECT_NOT_APPROVED_FOR_PRODUCTION` | A GCP projekt nem kapott éles hozzáférést — teszt-fiókkal működik, élesnél Explorer szint kell. |
 | `USER_PERMISSION_DENIED` | Rossz ügyfél-ID, vagy MCC alatt hiányzik a `--login-customer`. |
-| `DUPLICATE_CAMPAIGN_NAME` | Adj meg `--name`-et. |
+| `DUPLICATE_CAMPAIGN_NAME` | Lehet, hogy egy korábbi (pl. időtúllépéses) kérés már létrehozta: előbb `haszno ads campaigns list --json`; csak ha biztosan nincs ilyen kampány, adj meg új `--name`-et, új jóváhagyással. |

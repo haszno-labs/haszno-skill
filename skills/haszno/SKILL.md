@@ -98,7 +98,7 @@ triggers:
   - ppc
   - roas
   - cpa
-  - kulcsszavak
+  - google ads kulcsszavak
   - kizáró kulcsszó
   - hirdetési költség
   - haszno ads

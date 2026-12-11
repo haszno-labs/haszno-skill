@@ -1378,7 +1378,7 @@ szabályok: [google-ads.md](google-ads.md). Minden írás `--yes`-t kér; TTY n�
 | `haszno ads query "<GAQL>"` | read | Tetszőleges GAQL |
 | `haszno ads campaigns list` | read | Kampányok + költségkeret-azonosító |
 | `haszno ads campaigns performance [--days 30]` | read | Költés, kattintás, konverzió |
-| `haszno ads campaigns create …` | write | Keresőhálózati kampány egy atomi kérésben, **alapból PAUSED**. `--name`, `--daily-budget`, `--final-url`, `--headline` ×3–15 (≤30), `--description` ×2–4 (≤90), `--keywords`, `--match phrase\|exact\|broad`, `--location 2348`, `--language 1024`, `--max-cpc`, `--from-products [--top 10] [--min-margin <pct>]`, `--validate-only`, `--dry-run`, `--yes` |
+| `haszno ads campaigns create …` | write | Keresőhálózati kampány egy atomi kérésben, **alapból PAUSED**. `--name`, `--daily-budget`, `--final-url`, `--headline` ×3–15 (≤30), `--description` ×2–4 (≤90), `--keywords`, `--match phrase\|exact\|broad`, `--location 2348`, `--language 1024`, `--max-cpc`, `--from-products [--top 10] [--min-margin <pct>]`, `--validate-only`, `--dry-run`, `--yes`, `--enable` (azonnal élesít — ügynökként ne használd; az indítás külön `enable` lépés) |
 | `haszno ads campaigns pause <id>` / `enable <id>` | write | Leállítás / indítás |
 | `haszno ads budgets update <budgetId> --amount <n>` | write | Napi keret |
 | `haszno ads keywords performance [--days 30] [--limit 50]` | read | Kulcsszó-teljesítmény |
