@@ -78,7 +78,7 @@ haszno ads context --monthly-budget <havi keret>             # jóváhagyás ut�
 ```
 
 A havi keretet kérdezd meg, ne találd ki. A Target Audience / Differentiation / Goals részt a tulajdonossal töltsd ki.
-Kézzel, ugyanezen elvek szerint is összeállíthatod:
+Kézzel, ugyanezen elvek szerint is összeállíthatod — mentés előtt ezt is mutasd meg a tulajdonosnak:
 
 1. Termékek és fedezet: `haszno products list --json` (vagy a `haszno_catalog_list_products` eszköz) →
    kategóriák, átlagos fedezet, legjobb árrésű termékek.
@@ -97,7 +97,7 @@ Kézzel, ugyanezen elvek szerint is összeállíthatod:
 | Konverzióérték | Nullszaldós ROAS | Cél | Honnan |
 |---|---|---|---|
 | **Rendelés haszna** („Haszno profit”, `conversions upload`) | **1,0×** | ≈ 1,3× | a Haszno a valódi nettó hasznot tölti fel |
-| **Bevétel** (pl. a webshop Google-címkéje) | 1 / fedezet (bruttó alapon × 1,27) | nullszaldós × 1,3 | a `context` fájl „Paid Ads” része |
+| **Bevétel** (pl. a webshop Google-címkéje) | nettó bevételnél 1 / fedezet; bruttó (áfás) bevételnél 1,27 / fedezet | nullszaldós × 1,3 | a `context` fájl „Paid Ads” része |
 
 Mindig nézd meg, melyik konverzió az elsődleges a fiókban, és azzal a sorral számolj. Profit-konverziónál egy
 4× ROAS nagyon jó eredmény; bevétel-konverziónál ugyanez veszteséges is lehet.
