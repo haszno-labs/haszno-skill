@@ -1373,7 +1373,7 @@ szabályok: [google-ads.md](google-ads.md). Minden írás `--yes`-t kér; TTY n�
 |---|---|---|
 | `haszno ads setup --customer <id> [--login-customer <id>] [--project <gcp>] [--no-check]` | write (helyi) | Konfig mentése (`~/.config/haszno/google-ads.json`, 0600) + elérhetőség-ellenőrzés |
 | `haszno ads status [--dir <path>]` | read | Ügyfél, projekt, van-e token (igen/nem), telepített skillek |
-| `haszno ads skills list` / `skills install [--only a,b] [--force] [--latest] [--dir <path>]` | write (helyi) | 11 marketing-skill a `~/.claude/skills`-be, rögzített commitból (`--latest` = HEAD) |
+| `haszno ads skills list` / `skills install [--only a,b] [--force] [--latest] [--dir <path>]` | write (helyi) | 11 marketing-skill a `~/.claude/skills`-be, rögzített commitból (`--latest` = nem átnézett HEAD — ügynökként ne használd; telepítés csak a felhasználó jóváhagyásával) |
 | `haszno ads account` | read | Fiókadatok (pénznem, időzóna) |
 | `haszno ads query "<GAQL>"` | read | Tetszőleges GAQL |
 | `haszno ads campaigns list` | read | Kampányok + költségkeret-azonosító |

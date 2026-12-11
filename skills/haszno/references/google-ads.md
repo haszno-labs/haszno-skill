@@ -13,7 +13,8 @@ Kell hozzá: `@haszno/cli` ≥ 0.11.0 (`haszno --version`; frissítés: `haszno 
    mutasd meg a tervet — napi keret, kulcsszavak, címsorok, cél-URL —, és csak a felhasználó kifejezett „igen”-je
    után futtasd `--yes`-szel. A jóváhagyás csak a megmutatott műveletre szól.
 2. **Új kampány szüneteltetve.** Ne használd a `--enable` kapcsolót létrehozáskor; az indítás külön lépés
-   (`haszno ads campaigns enable <id> --yes`) külön jóváhagyással.
+   külön jóváhagyással: előbb mutasd meg a létrejött (PAUSED) kampányt (`campaigns list`) és futtasd
+   `haszno ads campaigns enable <id> --dry-run`, csak utána `--yes`-szel.
 3. **`--yes` nélkül nem írsz.** TTY nélkül a CLI `--yes` hiányában exit 2-vel (`confirmation_required`) leáll —
    ez nem hiba, hanem a jóváhagyás kérésének jele. Ne kerüld meg.
 4. **Bizonytalan írás után olvass, ne ismételj.** Időtúllépés vagy hálózati hiba után előbb
@@ -52,6 +53,9 @@ haszno ads skills list --json
 haszno ads skills install          # 11 skill → ~/.claude/skills, átnézett, rögzített commitból
 ```
 
+A skillek minden későbbi Claude-munkamenetet befolyásolnak: csak a felhasználó jóváhagyásával telepítsd, és
+`--latest` / `--force` nélkül (a `--latest` nem átnézett tartalmat hoz).
+
 | Feladat | Skill |
 |---|---|
 | Kampánystratégia, csatorna- és büdzsédöntés, „miért nőtt a CPA” | `ads` |
@@ -69,7 +73,9 @@ Ha nincs ilyen fájl, készítsd el **Haszno-adatokból**, és mutasd meg menté
 
 1. Termékek és fedezet: `haszno products list --json` (vagy a `haszno_catalog_list_products` eszköz) →
    kategóriák, átlagos fedezet, legjobb árrésű termékek.
-2. **Nullszaldós ROAS = 1 / bruttó fedezet** (pl. 25% fedezet → 4,0). A „Paid Ads” szakaszba:
+2. **Nullszaldós ROAS = 1 / fedezet** (pl. 25% fedezet → 4,0), a Google Ads konverzióértékével **azonos ÁFA-alapon**:
+   ha a Google Ads bruttó (27% ÁFÁ-s) bevételt mér, a nettó fedezetből számolt értéket szorozd 1,27-tel
+   (25% nettó fedezet → 4,0 × 1,27 ≈ 5,1). A „Paid Ads” szakaszba:
    - *Target ROAS*: a nullszaldós érték × 1,3 (vagy amit a tulajdonos mond);
    - *Hard floor*: a nullszaldós ROAS — ez alatt azonnal jelezni kell.
 3. Büdzsé: kérdezd meg a havi keretet; ne találd ki.
@@ -83,11 +89,17 @@ Ha nincs ilyen fájl, készítsd el **Haszno-adatokból**, és mutasd meg menté
 
 ```bash
 haszno ads campaigns create --from-products --top 10 --daily-budget 5000 --final-url https://<bolt> --dry-run --json
-# → mutasd meg: termékek, kulcsszavak, címsorok, napi keret. A termékválasztás minden futásnál újraszámolódik:
-#   a --yes előtt ismételd meg a --dry-run-t, és ha a terv eltér, kérj új jóváhagyást. Jóváhagyás után:
-haszno ads campaigns create --from-products --top 10 --daily-budget 5000 --final-url https://<bolt> --validate-only --json
-haszno ads campaigns create --from-products --top 10 --daily-budget 5000 --final-url https://<bolt> --yes --json   # PAUSED
-haszno ads campaigns enable <id> --yes      # külön jóváhagyással
+# → mutasd meg: termékek, kulcsszavak, címsorok, napi keret. A --from-products minden futásnál újraszámol, ezért
+#   a jóváhagyott tervet rögzítsd: a további futásoknál a dry-run kulcsszavait, címsorait és leírásait add át
+#   explicit kapcsolókkal, --from-products nélkül. Jóváhagyás után:
+haszno ads campaigns create --name "<név>" --daily-budget 5000 --final-url https://<bolt> --keywords "<jóváhagyott>" \
+  --headline "<1>" --headline "<2>" --headline "<3>" --description "<1>" --description "<2>" --validate-only --json
+haszno ads campaigns create --name "<név>" --daily-budget 5000 --final-url https://<bolt> --keywords "<jóváhagyott>" \
+  --headline "<1>" --headline "<2>" --headline "<3>" --description "<1>" --description "<2>" --yes --json   # PAUSED
+# Indítás külön jóváhagyással:
+haszno ads campaigns list --json             # mutasd meg a létrejött (PAUSED) kampányt
+haszno ads campaigns enable <id> --dry-run --json
+haszno ads campaigns enable <id> --yes
 ```
 
 Címsor ≤ 30, leírás ≤ 90 karakter, 3–15 címsor és 2–4 leírás; a CLI ezt helyben ellenőrzi (exit 2).
@@ -106,7 +118,7 @@ csoportosítanál át, és miért (számokkal). Végrehajtás csak jóváhagyás
 haszno ads keywords negative add <kampány> --keywords "ingyen,használt" --dry-run --json
 haszno ads campaigns pause <id> --dry-run --json
 haszno ads budgets update <budgetId> --amount 8000 --dry-run --json   # budgetId: campaigns list
-# → mutasd meg a tervet; csak a felhasználó kifejezett „igen”-je után ugyanez --yes-szel
+# → mutasd meg a tervet; csak a felhasználó kifejezett „igen”-je után ugyanez --dry-run NÉLKÜL, --yes-szel
 ```
 
 **Egyedi lekérdezés**
@@ -125,4 +137,4 @@ A `cost_micros` a fiók pénznemének milliomod része (5 000 000 000 = 5000 Ft)
 | „Nincs Google hozzáférési token” | A felhasználó futtassa a gcloud bejelentkezést (1. pont). |
 | `CLOUD_PROJECT_NOT_APPROVED_FOR_PRODUCTION` | A GCP projekt nem kapott éles hozzáférést — teszt-fiókkal működik, élesnél Explorer szint kell. |
 | `USER_PERMISSION_DENIED` | Rossz ügyfél-ID, vagy MCC alatt hiányzik a `--login-customer`. |
-| `DUPLICATE_CAMPAIGN_NAME` | Lehet, hogy egy korábbi (pl. időtúllépéses) kérés már létrehozta: előbb `haszno ads campaigns list --json`; csak ha biztosan nincs ilyen kampány, adj meg új `--name`-et, új jóváhagyással. |
+| `DUPLICATE_CAMPAIGN_NAME` | Lehet, hogy egy korábbi (pl. időtúllépéses) kérés már létrehozta: előbb `haszno ads campaigns list --json`. Ha az azonos nevű kampány ebből a kérésből jött létre, ne hozz létre újat; csak ha egy régebbi, független kampányé a név, adj meg új `--name`-et, új jóváhagyással. |
