@@ -189,7 +189,7 @@ or "mind a 80 boltot együtt árazzuk".
 
 | Operation | Risk | Rule |
 |---|---|---|
-| `haszno_catalog_approve_proposals` | `confirm` | Always ask human first |
+| `haszno_catalog_approve_proposals` | `confirm` | Owner only in the UI; never call as an agent |
 | `haszno_catalog_reprice_shop` | `confirm` | Always ask human first |
 | `haszno_catalog_set_shop_pricing` | `write` | Show config diff; confirm verbally |
 | `haszno_catalog_push_to_shop` | `confirm` | Show item list; confirm verbally |
@@ -264,7 +264,7 @@ can be shown when displaying a price as a discount. The API manages this automat
 | `haszno_catalog_delete_rule` | confirm | Delete a rule |
 | `haszno_catalog_run_rule` | confirm | Run a rule manually right now |
 | `haszno_catalog_list_proposals` | read | List pricing proposals |
-| `haszno_catalog_approve_proposals` | confirm | Bulk-approve proposals (API checks floor) |
+| `haszno_catalog_approve_proposals` | confirm | Owner only in the UI; never call as an agent |
 | `haszno_catalog_reject_proposals` | confirm | Reject proposals |
 | `haszno_catalog_get_shop_pricing` | read | Read per-shop dynamic pricing strategy |
 | `haszno_catalog_set_shop_pricing` | write | Create/update pricing strategy |

@@ -25,7 +25,7 @@ If the label is absent, assume _(legacy key)_ — unknown tools default to requi
 
 | What you can do | Tool(s) |
 |---|---|
-| Connectivity probe / identity | `haszno_ping`, `haszno_account_configure` |
+| Connectivity / authentication / identity | `haszno_ping`, `haszno_account_doctor`, `haszno_account_whoami` |
 | List own products + margins | `GET /api/v1/agent/products` (HTTP only; `haszno_products_*` = legacy key) |
 | Read last 20 orders | `GET /api/v1/agent/orders` (HTTP only; `haszno_orders_*` = legacy key) |
 | List pending proposals | `haszno_proposals_list` |
@@ -557,13 +557,22 @@ Rate-limited to 10 calls per hour. Requires authentication.
 
 ---
 
-## Utility (`haszno_ping`, `haszno_account_configure`) _(any auth)_
+## Utility and account checks
 
 ### `haszno_ping` _(read-only)_
 
-Connectivity probe. Returns `{ ok: true, shopId, shopName, tokenScope }` on success.
-Recommended as the first call to verify credentials and check the token's scope
-(`"read"` or `"write"`).
+Public health only. A successful ping does not verify credentials.
+
+### `haszno_account_doctor` _(read-only, when available)_
+
+Checks health, then authentication. Returns status and verified scope without
+account details. If health fails, authentication is skipped. Check local
+credentials on 401; stop on 403. Never ask for secrets in chat.
+
+### `haszno_account_whoami` _(read-only)_
+
+Use to identify the connected shop and scope, including on older servers
+without doctor. Do not paste raw account details into diagnostic reports.
 
 ---
 
@@ -831,7 +840,7 @@ approve it.
 
 ### `haszno_proposals_approve` _(write — legacy key only)_
 
-Approve price proposals (prices are changed immediately).
+Legacy reference only. Agents must never approve price proposals or promotions, even with confirmation.
 **Per-shop Bearer tokens return 403** — human approval required via the web UI.
 
 **Parameters:**
@@ -969,7 +978,7 @@ Rule execution log.
 
 Get the automation kill switch state.
 
-**Returns:** `{ automationPaused: boolean }`. Check this before any bulk write.
+**Returns:** `{ paused: boolean, autoApprove?: boolean }`. Stop bulk writes unless `paused` is explicitly false.
 
 ---
 
@@ -1894,7 +1903,7 @@ List pricing proposals by status.
 
 Bulk-approve pricing proposals. The API checks the price floor before approving.
 **With an API key the server returns 403 by design** (`rejectBearerOnApproval`): proposal approval
-is a human step in the UI. Use this tool only to explain that and point the owner to „Jóváhagyás”.
+is a human step in the UI. Do not call this tool; direct the owner to „Jóváhagyás”.
 
 **Parameters:** `ids` _(integer[])_, `confirm` _(boolean — must be `true`)_
 

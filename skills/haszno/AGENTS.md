@@ -38,6 +38,9 @@ npx -y github:haszno-labs/haszno-cli <command> [--json] [--api-url <url>] [--api
 Always pass `--json` in agent scripts. Human-readable output is for terminals only.
 
 ```bash
+# Local configuration diagnostics (MCP: haszno_account_doctor checks health and auth):
+haszno account doctor --json
+
 # Reachability only (does not verify credentials):
 haszno account ping --json
 
@@ -62,9 +65,9 @@ haszno proposals list --status pending --json | jq 'length'
 |---|---|
 | **Read first** | Always fetch the current state before proposing changes. |
 | **Show before writing** | Present a summary of what will change; wait for explicit user approval. |
-| **Check kill switch** | Before any bulk write: `haszno rules automation --json` → `automationPaused` must be `false`. |
+| **Check kill switch** | Before any bulk write: `haszno rules automation --json` → `paused` must be `false`. Stop if missing or unreadable. |
 | **Confirm flag** | Every write command prompts `[y/N]`. Never pipe `yes` to bypass this — the user must confirm. |
-| **Save batchId** | After `proposals approve`, note the returned `batchId` for rollback. |
+| **Owner only** | Never approve price proposals or promotions, even after chat confirmation. Send the owner to the Haszno UI. |
 | **No negative prices** | All prices are positive whole forints (gross). |
 | **Partner view is aggregated** | `haszno catalog view` returns aggregated stats. Do not infer or expose individual shop margins. |
 | **Demo is read-mostly** | Against the demo URL, only GETs are safe. Skip write commands unless the user explicitly confirms they want to test a write on demo data. |
@@ -86,22 +89,20 @@ ERRORS=$(haszno orders list --json | jq '[.[] | select(.status=="error")] | leng
 IMPACT=$(haszno account impact --days 7 --json)
 
 echo "Products: $(echo "$STATS" | jq '.products'), Losing: $(echo "$STATS" | jq '.losing')"
-echo "Automation: $(echo "$AUTO" | jq '.automationPaused')"
+echo "Automation: $(echo "$AUTO" | jq '.paused')"
 echo "Pending proposals: $PENDING"
 echo "Error orders: $ERRORS"
 echo "7d extra profit: $(echo "$IMPACT" | jq '.extraProfit') Ft (+$(echo "$IMPACT" | jq '.pctGain')%)"
 ```
 
-### Approve proposals (requires user confirmation via prompt)
+### Review proposals (owner decides in the web UI)
 
 ```bash
-# Preview:
-haszno proposals list --status pending --json \
-  | jq '{count: length, avgDelta: (map(.proposedPriceGross - .currentPriceGross) | add / length | floor)}'
-
-# Approve (CLI will prompt [y/N] — do not auto-confirm):
-haszno proposals approve
+haszno proposals list --status pending --json
 ```
+
+Summarize pending changes and direct the owner to https://haszno.com/app/javaslatok.
+Do not approve through the CLI, MCP, or a generic API call.
 
 ### Find and report loss-making products
 
@@ -146,10 +147,10 @@ Auth: `HASZNO_API_URL`, `HASZNO_API_KEY` env vars.
 
 **Safety rules (non-negotiable):**
 - Read-only by default. Fetch state before proposing any change.
-- Every write command (`approve`, `reject`, `rollback`, `run`, `list-cmd`, `apply-prices`,
+- Every permitted write command (`run`, `list-cmd`, `apply-prices`,
   `import-*`, `settings update`) requires explicit user confirmation — never auto-confirm.
-- Check `haszno rules automation --json` before bulk writes; stop if `automationPaused: true`.
-- Save `batchId` from approve operations for potential rollback.
+- Check `haszno rules automation --json` before bulk writes; stop unless `paused` is explicitly `false`.
+- Never approve price proposals or promotions. The owner decides in the web UI.
 - Partner catalogue (`haszno catalog view`) shows aggregated stats only.
 
 **Common read operations:**

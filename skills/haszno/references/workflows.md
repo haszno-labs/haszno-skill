@@ -208,7 +208,7 @@ Full workflow details and compact tool table: [`references/agent-api-discovery.m
 
 7. **Check the automation kill switch before bulk pricing writes (legacy key).**
    Before running rules or repricing: `haszno_automation_get` →
-   `automationPaused` must be `false`. If `true`, report and stop.
+   `paused` must be `false`. If true, missing or unreadable, report and stop.
 
 8. **Never pass negative prices.** All prices are positive whole forints (gross, integer).
    `proposedPriceGross` must be ≥ 1 (enforced by API; `floorGross` is typically higher).

@@ -20,7 +20,7 @@ Run this every morning to surface the most important issues quickly.
    → note: products, losing, overMarket, toFix, orders
 
 2. haszno_automation_get
-   → check automationPaused (should be false)
+   → check paused (must be false before any bulk write)
 
 3. haszno_proposals_list(status="pending")
    → count pending proposals; preview top 5 by price delta
@@ -71,6 +71,14 @@ Never auto-fix. Ask: "Apply recommended prices to these N products?"
 
 ### Step 3 — apply (if user approves)
 
+For direct edits only with an already authorized legacy connection, never
+to bypass a pending proposal. With a shop token stop this recipe here.
+Do not switch credentials or submit proposals instead. A separate proposal
+request needs a new preview and confirmation; only the owner approves in the UI.
+For authorized direct edits, check
+`haszno_automation_get` or `haszno rules automation --json` immediately before
+writing. Stop unless `paused` is explicitly false. Never go below `recommended.floorGross`.
+
 **MCP:**
 ```
 haszno_products_apply_prices(ids=[1, 2, 3], confirm=true)
@@ -88,14 +96,11 @@ Re-run `haszno_products_list` for the same ids and confirm margins improved.
 
 ---
 
-## Recipe 3: Review and batch-approve price proposals
+## Recipe 3: Review price proposals for the owner
 
-### Step 1 — check kill switch
+### Step 1 — list pending proposals
 
-**MCP:** `haszno_automation_get` — verify `automationPaused: false`.
-If `true`: report to user, do not proceed.
-
-### Step 2 — list pending proposals
+This review is read-only. It does not require automation to be running.
 
 **MCP:** `haszno_proposals_list(status="pending")`
 **CLI:** `haszno proposals list --status pending --json`
@@ -106,26 +111,16 @@ Compute and show:
 - Largest individual increase / decrease
 - Any proposal that would push margin below `minMarginPct`
 
-### Step 3 — user confirms
+### Step 2 — hand off to the owner
 
-Do NOT call approve until the user explicitly says yes.
-Recommended phrasing: "Approve all 12 proposals? The largest change is +580 Ft on 'Párásító deluxe'."
+Send the owner to https://haszno.com/app/javaslatok to decide. Never approve
+proposals or promotions as an agent, even after a chat confirmation. Do not
+switch credentials, call a generic write endpoint or apply the prices directly.
 
-### Step 4 — approve
+### Step 3 — verify on request
 
-**MCP:** `haszno_proposals_approve(confirm=true)` _(or pass specific `ids`)_
-**CLI:** `haszno proposals approve`
-
-Save the returned `batchId`.
-
-### Step 5 — save batchId for rollback
-
-Tell the user: "Approved. batchId: `abc-123`. Use `proposals rollback --batch abc-123` to undo."
-
-### Step 6 — rollback if needed
-
-**MCP:** `haszno_proposals_rollback(batchId="abc-123", confirm=true)`
-**CLI:** `haszno proposals rollback --batch abc-123`
+Read the proposal statuses again. Report only confirmed outcomes; an item
+disappearing from the pending list alone does not prove approval.
 
 ---
 
