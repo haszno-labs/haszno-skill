@@ -694,10 +694,8 @@ Bearer token (`haszno_` prefix).
 
 ### `haszno proposals approve [--ids <id,...>]` _(legacy key only)_
 
-Approve proposals. **Write — prompts for confirmation.**
-**Per-shop Bearer tokens return 403.** Use the web UI at haszno.com/app/javaslatok instead.
-Omit `--ids` to approve all pending proposals.
-The command prints the `batchId` — save it in case rollback is needed.
+Legacy reference only. Never approve price proposals or promotions as an agent,
+even after chat confirmation. Direct the owner to https://haszno.com/app/javaslatok.
 
 ---
 
@@ -774,19 +772,19 @@ Show rule execution log (default last 20 runs).
 
 ### `haszno rules automation`
 
-Show automation kill switch state (`automationPaused`).
+Show automation kill switch state (`paused`).
 
 ---
 
 ### `haszno rules automation pause`
 
-Pause automation (set `automationPaused = true`). **Write — prompts for confirmation.**
+Pause automation (set `paused = true`). **Write — prompts for confirmation.**
 
 ---
 
 ### `haszno rules automation resume`
 
-Resume automation (set `automationPaused = false`). **Write — prompts for confirmation.**
+Resume automation (set `paused = false`). **Write — prompts for confirmation.**
 
 ---
 
