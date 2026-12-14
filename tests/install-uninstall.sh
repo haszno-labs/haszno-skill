@@ -101,6 +101,9 @@ case "$1 $2" in
   'auth status') test "${HASZNO_TEST_GH_AUTH:-true}" = true ;;
   'repo clone')
     printf '%s\n' "$3" >> "$HASZNO_TEST_GH_CLONES"
+    if [ "${HASZNO_TEST_GH_SUCCEEDS:-false}" = true ]; then
+      exec git clone --quiet "$HASZNO_TEST_REPO_ROOT/${3##*/}.git" "$4"
+    fi
     mkdir -p "$4"
     printf 'incomplete checkout\n' > "$4/partial"
     if [ -n "${HASZNO_TEST_CLAIM_DEST:-}" ]; then
@@ -165,4 +168,50 @@ grep -Fq 'Cannot move checkout into place' "$tmp/race-log"
 grep -Fxq keep "$race_home/haszno-cli/personal"
 test ! -e "$race_home/haszno-cli/.haszno-installer-owned"
 test -z "$(compgen -G "$race_home/.*.clone.*")"
+
+# Fail attempts to clone via public HTTPS, without contacting GitHub.
+ln -s "$(command -v git)" "$tmp/bin/real-git"
+cat > "$tmp/bin/git" <<'EOF'
+#!/usr/bin/env bash
+if [ "${HASZNO_TEST_GIT_FAILS:-false}" = true ] && [ "$1" = clone ] &&
+  [[ "${3:-}" == https://github.com/haszno-labs/* ]]; then
+  printf '%s\n' "$3" >> "$HASZNO_TEST_GIT_CLONES"
+  mkdir -p "$4"
+  printf 'incomplete checkout\n' > "$4/partial"
+  exit 1
+fi
+exec "$(dirname "$0")/real-git" "$@"
+EOF
+chmod +x "$tmp/bin/git"
+export HASZNO_TEST_REPO_ROOT="$tmp/src" HASZNO_TEST_GIT_CLONES="$tmp/git-clones"
+
+# An authenticated gh clone installs directly without trying public Git.
+gh_home="$HOME/gh-install"
+: > "$HASZNO_TEST_GH_CLONES"
+HASZNO_HOME="$gh_home" CLAUDE_SKILL_DIR="$HOME/gh-skills" HASZNO_TEST_GH_SUCCEEDS=true HASZNO_TEST_GIT_FAILS=true bash "$installer" >/dev/null
+diff -u <(printf 'haszno-labs/haszno-%s\n' cli mcp skill) "$HASZNO_TEST_GH_CLONES"
+test ! -e "$HASZNO_TEST_GIT_CLONES"
+for repo in haszno-cli haszno-mcp haszno-skill; do
+  grep -Fxq git "$gh_home/$repo/.haszno-installer-owned"
+done
+test -z "$(compgen -G "$gh_home/.*.clone.*")"
+
+# If both transports fail after leaving files, the final checkout stays absent
+# and a retry into the same installation home starts from a clean state.
+retry_home="$HOME/retry-install"
+: > "$HASZNO_TEST_GH_CLONES"
+if HASZNO_HOME="$retry_home" HASZNO_TEST_GIT_FAILS=true bash "$installer" >"$tmp/retry-log" 2>&1; then
+  printf 'Installer unexpectedly succeeded after both clones failed.\n' >&2
+  exit 1
+fi
+grep -Fxq haszno-labs/haszno-cli "$HASZNO_TEST_GH_CLONES"
+grep -Fxq https://github.com/haszno-labs/haszno-cli.git "$HASZNO_TEST_GIT_CLONES"
+grep -Fq 'Klónozás sikertelen:' "$tmp/retry-log"
+test ! -e "$retry_home/haszno-cli"
+test -z "$(compgen -G "$retry_home/.*.clone.*")"
+HASZNO_HOME="$retry_home" CLAUDE_SKILL_DIR="$HOME/retry-skills" bash "$installer" >/dev/null
+for repo in haszno-cli haszno-mcp haszno-skill; do
+  grep -Fxq git "$retry_home/$repo/.haszno-installer-owned"
+done
+test -z "$(compgen -G "$retry_home/.*.clone.*")"
 printf 'Installer/uninstaller checks passed.\n'
