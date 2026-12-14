@@ -150,9 +150,11 @@ ensure_repo() {
   if command -v gh >/dev/null 2>&1; then
     if gh auth status >/dev/null 2>&1; then
       log "  Klónozás: gh repo clone ${GITHUB_ORG}/${repo} $dest"
-      gh repo clone "${GITHUB_ORG}/${repo}" "$dest" -- --quiet
-      printf '%s\n' git > "$dest/$OWNER_FILE"
-      return 0
+      if gh repo clone "${GITHUB_ORG}/${repo}" "$dest" -- --quiet; then
+        printf '%s\n' git > "$dest/$OWNER_FILE"
+        return 0
+      fi
+      warn "  A gh klónozás nem sikerült / gh clone failed. Fallback: git clone (HTTPS)."
     else
       warn "  gh telepítve, de nincs bejelentkezve. Fallback: git clone (HTTPS)."
     fi

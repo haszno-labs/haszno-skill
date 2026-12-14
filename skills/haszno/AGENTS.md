@@ -38,8 +38,11 @@ npx -y github:haszno-labs/haszno-cli <command> [--json] [--api-url <url>] [--api
 Always pass `--json` in agent scripts. Human-readable output is for terminals only.
 
 ```bash
-# Health check (verify credentials work):
-haszno account stats --json
+# Reachability only (does not verify credentials):
+haszno account ping --json
+
+# Verify the authenticated account (MCP equivalent: haszno_account_whoami):
+haszno account whoami --json
 
 # List loss-making products:
 haszno products list --all --json \

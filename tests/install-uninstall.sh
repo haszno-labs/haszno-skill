@@ -85,7 +85,7 @@ test "$(readlink "$HOME/.local/bin/haszno")" = "$tmp/other-cli"
 grep -Fq 'https://example.invalid/mcp' "$CLAUDE_CONFIG_DIR/.claude.json"
 rm -- "$HOME/.local/bin/haszno"
 
-# Exercise the default Git cloning path against local fixtures, without GitHub.
+# A signed-in gh that cannot clone must fall back to public Git (local fixtures).
 rm -- "$HASZNO_SRC_DIR/haszno-mcp/package-lock.json"
 for repo in haszno-cli haszno-mcp haszno-skill; do
   src="$HASZNO_SRC_DIR/$repo"
@@ -95,7 +95,14 @@ for repo in haszno-cli haszno-mcp haszno-skill; do
   git -C "$src" -c user.name=Test -c user.email=test@example.invalid commit -qm fixture
   ln -s "$src/.git" "$src.git"
 done
-printf '#!/usr/bin/env bash\nexit 1\n' > "$tmp/bin/gh"
+cat > "$tmp/bin/gh" <<'EOF'
+#!/usr/bin/env bash
+case "$1 $2" in
+  'auth status') exit 0 ;;
+  'repo clone') exit 1 ;;
+  *) exit 2 ;;
+esac
+EOF
 chmod +x "$tmp/bin/gh"
 git config --global "url.file://$HASZNO_SRC_DIR/.insteadOf" https://github.com/haszno-labs/
 export HASZNO_HOME="$HOME/git-install" CLAUDE_SKILL_DIR="$HOME/git-skills" HASZNO_TEST_FORCE_FALLBACK=true
