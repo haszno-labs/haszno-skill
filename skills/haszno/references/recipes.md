@@ -72,8 +72,10 @@ Never auto-fix. Ask: "Apply recommended prices to these N products?"
 ### Step 3 — apply (if user approves)
 
 For direct edits only with an already authorized legacy connection, never
-to bypass a pending proposal. For a shop token, propose instead and let
-the owner decide in the UI. Do not switch credentials. Check
+to bypass a pending proposal. With a shop token stop this recipe here.
+Do not switch credentials or submit proposals instead. A separate proposal
+request needs a new preview and confirmation; only the owner approves in the UI.
+For authorized direct edits, check
 `haszno_automation_get` or `haszno rules automation --json` immediately before
 writing. Stop unless `paused` is explicitly false. Never go below `recommended.floorGross`.
 

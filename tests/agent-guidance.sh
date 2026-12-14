@@ -15,13 +15,13 @@ for f in SKILL.md AGENTS.md references/tools.md; do
   grep -q 'haszno_account_whoami' "$f"
 done
 grep -q 'haszno.com/app/javaslatok' references/recipes.md
-if grep -n 'automationPaused' SKILL.md AGENTS.md references/{recipes,workflows,commands}.md; then
-  echo "Use paused from the automation endpoint, not the settings field" >&2
-  exit 1
-else
-  [[ $? == 1 ]] || exit 2
-fi
-# The settings example in tools.md legitimately contains automationPaused.
+# Scope assertions to automation, not settings (where automationPaused is valid).
+grep -F 'stop unless `paused` is explicitly `false`' AGENTS.md
+grep -F '`haszno_automation_get` eszközzel, hogy a `paused` értéke `false`' SKILL.md
+grep -F '`paused` must be `false`. If true, missing or unreadable, report and stop.' references/workflows.md
+sed -n '/^## Recipe 2:/,/^## Recipe 3:/p' references/recipes.md | grep -F 'Stop unless `paused` is explicitly false'
+review=$(sed -n '/^## Recipe 3:/,/^## Recipe 4:/p' references/recipes.md)
+[[ "$review" == *haszno_proposals_list* && "$review" != *haszno_automation_get* && "$review" != *'rules automation'* ]]
 sed -n '/^### `haszno_automation_get`/,/^---/p' references/tools.md | grep -F '{ paused: boolean'
 sed -n '/^### `haszno rules automation`/,/^---/p' references/commands.md | grep -F '`paused`'
 echo 'Agent guidance checks passed'
