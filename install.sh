@@ -144,27 +144,45 @@ ensure_repo() {
     return 0
   fi
 
-  mkdir -p "$(dirname "$dest")"
+  clone_repo "$repo" "$dest"
+}
+
+# Keep both clone attempts off the final path. A failed gh checkout can leave
+# a nonempty directory even when the public HTTPS repo is otherwise accessible.
+clone_repo() (
+  local repo="$1" dest="$2" stage checkout='' gh_checkout url
+  stage=$(mktemp -d "$HASZNO_HOME/.$repo.clone.XXXXXXXX") \
+    || err "Nem sikerült ideiglenes könyvtárat létrehozni / Cannot create staging directory: $HASZNO_HOME"
+  trap 'rm -rf -- "$stage"' EXIT
 
   # gh CLI preferált (privát repókhoz)
   if command -v gh >/dev/null 2>&1; then
     if gh auth status >/dev/null 2>&1; then
+      gh_checkout="$stage/gh/$repo"
+      mkdir "$stage/gh"
       log "  Klónozás: gh repo clone ${GITHUB_ORG}/${repo} $dest"
-      gh repo clone "${GITHUB_ORG}/${repo}" "$dest" -- --quiet
-      printf '%s\n' git > "$dest/$OWNER_FILE"
-      return 0
+      if gh repo clone "${GITHUB_ORG}/${repo}" "$gh_checkout" -- --quiet; then
+        checkout="$gh_checkout"
+      else
+        warn "  A gh klónozás nem sikerült / gh clone failed. Fallback: git clone (HTTPS)."
+      fi
     else
       warn "  gh telepítve, de nincs bejelentkezve. Fallback: git clone (HTTPS)."
     fi
   fi
 
-  # HTTPS fallback
-  local url="${GITHUB_BASE}/${repo}.git"
-  log "  Klónozás: git clone $url"
-  git clone --quiet "$url" "$dest" \
-    || err "Klónozás sikertelen: $url"
-  printf '%s\n' git > "$dest/$OWNER_FILE"
-}
+  if [ -z "$checkout" ]; then
+    checkout="$stage/$repo"
+    url="${GITHUB_BASE}/${repo}.git"
+    log "  Klónozás: git clone $url"
+    git clone --quiet "$url" "$checkout" || err "Klónozás sikertelen: $url"
+  fi
+
+  printf '%s\n' git > "$checkout/$OWNER_FILE"
+  # -n can succeed without moving when something has appeared at the target.
+  mv -n -- "$checkout" "$HASZNO_HOME/" && [ ! -e "$checkout" ] \
+    || err "A cél nem írható felül / Cannot move checkout into place: $dest"
+)
 
 # ---------------------------------------------------------------------------
 # Build: npm install + npm run build
