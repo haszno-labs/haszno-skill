@@ -1725,7 +1725,7 @@ Kell hozzá a `haszno` CLI 0.15.0 vagy újabb (`haszno --version`; frissítés: 
 
 ### Step 1 — Cégfiók létrehozása (ha még nincs)
 
-1. Kérdezd meg a cég adatait: név, cím, adószám (`12345678-1-42`), kapcsolattartó, bolt neve, e-mail. Jelszót **ne** kérj a chatben: a felhasználó a saját terminálján állítsa be a `HASZNO_SIGNUP_PASSWORD` változót.
+1. Először futtasd: `haszno account whoami --json`. Ha már van belépett fiók, ne hozz létre újat; kérdezd meg a felhasználót. Ha nincs fiók, kérdezd meg a cég adatait: név, cím, adószám (`12345678-1-42`), kapcsolattartó, bolt neve, e-mail. Jelszót **ne** kérj a chatben: a felhasználó a saját terminálján állítsa be a `HASZNO_SIGNUP_PASSWORD` változót.
 2. Mutasd meg az [ÁSZF-et](https://haszno.com/aszf) és az [adatkezelési tájékoztatót](https://haszno.com/adatkezeles), és kérd a felhasználó **kifejezett** beleegyezését. Enélkül ne add át az `--accept-terms` kapcsolót.
 3. Előnézet, majd létrehozás:
 
@@ -1736,7 +1736,7 @@ haszno signup --company --email info@pelda.hu --name "Kovács Anna" --shop-name 
 # a felhasználó jóváhagyása után ugyanez --dry-run nélkül
 ```
 
-Ha már van magánszemély-fiók: `haszno shop profile seller-type kereskedo --company-name … --company-address …`.
+Ha már van magánszemély-fiók: mutasd meg a tervezett módosítást, és csak a felhasználó kifejezett jóváhagyása után futtasd: `haszno shop profile seller-type kereskedo --company-name … --company-address …`.
 
 ### Step 2 — Ellenőrzés
 

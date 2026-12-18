@@ -205,7 +205,8 @@ Full workflow details and compact tool table: [`references/agent-api-discovery.m
 6. **Every write requires explicit confirmation.** Writes: post/edit/delete ad,
    reserve, complete reservation, counter-offer, review, propose a price change,
    mark sold, send message/inquiry, **accept the ÁSZF/adatkezelés on signup
-   (`haszno signup --accept-terms`)**, **publish a job ad (`haszno jobs post --yes`)**.
+   (`haszno signup --accept-terms`)**, **publish, edit, close or reopen a job ad
+   (`haszno jobs post|edit --yes`, `haszno jobs close|reopen`)**.
    Use `confirm: true` only after user says yes.
 
 7. **Check the automation kill switch before bulk pricing writes (legacy key).**
