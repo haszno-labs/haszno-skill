@@ -107,6 +107,11 @@ triggers:
   - post a job
   - cégfiók létrehozása
   - haszno jobs
+  - állást keresek
+  - állás keresése
+  - jelentkezés állásra
+  - apply for a job
+  - trust score
   - haszno signup
 ---
 
@@ -127,5 +132,6 @@ triggers:
 - **Árak, rendelések, beszállítók, foglalás, webshop és egyéb:** [munkafolyamatok](references/workflows.md), [részletes receptek](references/recipes.md).
 - **Google Ads (`haszno ads`):** kampány létrehozása, indítása, büdzsé, pazarló kampányok, marketing-skillek — előbb a [Google Ads aranyszabályok](references/google-ads.md). Pénzt költő lépés csak `--dry-run` előnézet és kifejezett jóváhagyás után.
 - **Cégfiók és álláshirdetés** (álláshirdetés feladása, post a job, cégfiók létrehozása): [Recipe 24](references/recipes.md#recipe-24-cégként-álláshirdetést-feladni-nulláról). Az ÁSZF/adatkezelés elfogadása (`--accept-terms`) és a közzététel is csak a felhasználó kifejezett jóváhagyása után mehet; előbb `--dry-run`.
+- **Állás keresése és jelentkezés** (hely, bér, Haszno Trust Score; jelentkezés a munkáltató oldalán): [Recipe 25](references/recipes.md#recipe-25-állás-keresése-és-jelentkezés-claude-code--codex--böngésző). Csak a felhasználó által kiválasztott állásra jelentkezz, a beküldés előtt mutasd meg a kitöltött űrlapot, tömeges jelentkezés tilos.
 - **Belépés és hibák:** [hitelesítés](references/authentication.md), [hibakódok](references/error-codes.md).
 - Művelet előtt tisztázd, melyik bolt és demo/éles környezet a cél. Ne tételezd fel, hogy az eszköz elérhetősége azonos a végrehajtási jogosultsággal.
