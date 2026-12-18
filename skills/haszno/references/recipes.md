@@ -1808,8 +1808,10 @@ csomagot és ne nyisd meg az űrlapot, mert az a felhasználó személyes adatai
 ### 2. Jelentkezés (bejelentkezett felhasználó, írási jogú token)
 
 1. A felhasználó kiválaszt egy állást. Tömeges vagy kéretlen jelentkezés tilos. Ha az állás nem a fenti keresésből jön
-   (ID vagy URL alapján), előbb `haszno_job_get`, és alkalmazd az 1. pont Trust-szabályát a csomag lekérése előtt.
-2. `haszno_job_apply_packet { "externalJobId": … }` → név (kereszt/vezeték), e-mail, telefon, címsor, készségek,
+   (ID vagy URL alapján), előbb `haszno_job_get`, és alkalmazd az 1. pont Trust-szabályát a csomag lekérése előtt. Ha a
+   `haszno_job_get` nem talál állást vagy nincs `trust` adat, állj meg: ne kérd le a csomagot, és kérdezd meg a felhasználót.
+2. Előbb nézd meg a `haszno_job_external_applications` listát: ha az állásra már van `bekuldve` vagy `kitoltve` rekord,
+   szólj és kérdezz, ne töltsd ki újra. Utána `haszno_job_apply_packet { "externalJobId": … }` → név (kereszt/vezeték), e-mail, telefon, címsor, készségek,
    mentett kísérőlevél, CV-adatok. Nincs profil (`no_profile`) → kérd el a felhasználótól az adatokat és a CV-t, és csak a kifejezett
    jóváhagyásával mentsd: `haszno_shop_job_profile_save` + `haszno_shop_job_cv_upload`. Adatot ne találj ki.
 3. CV fájlba: `haszno_shop_job_cv_get` (feltöltéshez a böngészőben). Ideiglenes helyre mentsd, és a jelentkezés végén
