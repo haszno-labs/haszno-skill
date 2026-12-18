@@ -70,6 +70,41 @@ Print the authenticated user: name, email, shopName.
 
 ---
 
+### `haszno signup [--company] --email <e-mail> [--password <jelszó>] --name <név> --shop-name <bolt neve> [company flags] --accept-terms [--no-login] [--dry-run] [--json]` _(write)_
+
+Create a personal (magánszemély) or company (kereskedő) account and log in — the token is stored like after `haszno login`.
+
+| Flag | Meaning |
+|---|---|
+| `--company` | Company (kereskedő) account; without it a personal account is created |
+| `--email`, `--name`, `--shop-name` | Required account data |
+| `--password` | Password; prefer the `HASZNO_SIGNUP_PASSWORD` env var so it does not land in shell history or the chat |
+| `--company-name`, `--company-address` | Company data (with `--company`) |
+| `--tax-number` | Adószám, format `12345678-1-42` |
+| `--tax-address` | Tax registration address, if different from `--company-address` |
+| `--accept-terms` | **Mandatory.** Accepts the ÁSZF and the adatkezelési tájékoztató |
+| `--no-login` | Create the account but do not store a token |
+| `--dry-run` | Validate and preview, create nothing |
+
+> **Confirmation gate:** `--accept-terms` is a legal consent. Show the user
+> [ÁSZF](https://haszno.com/aszf) and [adatkezelési tájékoztató](https://haszno.com/adatkezeles),
+> and pass the flag **only after their explicit "yes"** in this conversation. Never add it on your own.
+> Never ask for the password in chat — let the user set `HASZNO_SIGNUP_PASSWORD` in their own terminal.
+
+```bash
+# Preview first:
+HASZNO_SIGNUP_PASSWORD=… haszno signup --company --email info@pelda.hu \
+  --name "Kovács Anna" --shop-name "Példa Bolt" \
+  --company-name "Példa Kft." --company-address "1234 Budapest, Példa u. 1." \
+  --tax-number 12345678-1-42 --accept-terms --dry-run --json
+
+# Create (after the user accepted the terms):
+haszno signup --company … --accept-terms --json
+haszno account whoami --json    # verify the login
+```
+
+---
+
 ## `haszno shop` — Marketplace (free, no plans)
 
 > The Haszno Shop is free. Never mention plans or pricing for using it.
@@ -512,6 +547,64 @@ Register as a business/trader (kereskedő). `--company-name` and `--company-addr
 haszno shop profile seller-type kereskedo \
   --company-name "Példa Kft." --company-address "1234 Budapest, Példa u. 1."
 ```
+
+---
+
+## `haszno jobs` — Álláshirdetések cégként _(READ / WRITE)_
+
+> **Requires a company seller profile** (kereskedő). Otherwise run `haszno signup --company`
+> or `haszno shop profile seller-type kereskedo …`. Posting **publishes publicly** —
+> always `--dry-run` first, show the preview to the user, and only then re-run with `--yes`.
+
+### `haszno jobs fields [--json]` _(read)_
+
+List the accepted enum values. Run it before `post` instead of guessing.
+
+| Flag | Values |
+|---|---|
+| `--field` (szakterület) | `it`, `ertekesites`, `ugyfelszolgalat`, `adminisztracio`, `penzugy`, `marketing`, `vendeglatas`, `epitoipar`, `gyartas`, `logisztika`, `egeszsegugy`, `oktatas`, `mezogazdasag`, `szepsegipar`, `egyeb` |
+| `--employment` (foglalkoztatás) | `teljes`, `resz`, `diak`, `alkalmi`, `vallalkozo`, `gyakornok` |
+| `--workplace` (munkavégzés) | `helyszini`, `hibrid`, `tavmunka` |
+| `--experience` (tapasztalat) | `palyakezdo`, `1_3`, `3_5`, `5_plusz` |
+| `--salary-period` | `ora`, `nap`, `ho`, `projekt` |
+| `--salary-type` | `brutto`, `netto` |
+
+### `haszno jobs post ...` _(write — publishes; requires `--yes`)_
+
+```bash
+# Preview (nothing is published):
+haszno jobs post --title "Webshop ügyfélszolgálati munkatárs" \
+  --description "Rendelések és reklamációk kezelése, e-mailes ügyfélkapcsolat." \
+  --field ugyfelszolgalat --employment teljes --workplace hibrid --experience palyakezdo \
+  --salary 450000 --salary-period ho --salary-type brutto --headcount 2 \
+  --county Budapest --city Újbuda \
+  --contact-name "Kovács Anna" --contact-email "munka@pelda.hu" --dry-run --json
+
+# Publish — only after the user approved the preview:
+haszno jobs post … --yes --json
+```
+
+Required: `--title`, `--description` (min 30 chars), `--county`, `--city`, `--contact-name`, `--contact-email` (CLI 0.15.0+).
+Flags: `--title`, `--description`, `--field`, `--employment`, `--workplace`, `--experience`,
+`--salary <Ft>`, `--salary-period`, `--salary-type`, `--headcount <n>`, `--county`, `--city`,
+`--contact-name`, `--contact-email`, `--contact-phone`, `--show-phone` (publish the phone number —
+only if the user asks), `--image <file>`, `--dry-run`, `--yes`, `--json`. Do not invent salary,
+headcount or requirements — ask the user.
+
+### `haszno jobs list [--json]` _(read)_
+
+Own job ads with id, status and applicant count.
+
+### `haszno jobs edit <id> [same flags as post]` _(write — requires `--yes`)_
+
+Change an ad. Preview with `--dry-run` first.
+
+### `haszno jobs close <id>` / `haszno jobs reopen <id>` _(write)_
+
+Close an ad (no more applicants) or reopen it. Confirm with the user first.
+
+Applicants are handled with MCP tools, not the CLI: `haszno_shop_job_applicants_list`,
+`haszno_shop_job_applicant_update`, `haszno_shop_job_applicant_cv_download`.
 
 ---
 

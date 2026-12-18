@@ -70,6 +70,8 @@ haszno proposals list --status pending --json | jq 'length'
 | **Owner only** | Never approve price proposals or promotions, even after chat confirmation. Send the owner to the Haszno UI. |
 | **No negative prices** | All prices are positive whole forints (gross). |
 | **Partner view is aggregated** | `haszno catalog view` returns aggregated stats. Do not infer or expose individual shop margins. |
+| **Terms on signup** | `haszno signup --accept-terms` only after the user explicitly agreed to the ÁSZF and adatkezelési tájékoztató. Never ask for the password in chat (`HASZNO_SIGNUP_PASSWORD`). |
+| **Job ads are public** | `haszno jobs post --dry-run` first, show it, then `--yes` only after approval. |
 | **Demo is read-mostly** | Against the demo URL, only GETs are safe. Skip write commands unless the user explicitly confirms they want to test a write on demo data. |
 
 ---

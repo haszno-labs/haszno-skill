@@ -102,6 +102,12 @@ triggers:
   - kizáró kulcsszó
   - hirdetési költség
   - haszno ads
+  - álláshirdetés
+  - álláshirdetés feladása
+  - post a job
+  - cégfiók létrehozása
+  - haszno jobs
+  - haszno signup
 ---
 
 
@@ -120,5 +126,6 @@ triggers:
 - **Foglalás / ellenajánlat / értékelés:** előbb olvasd el a [piactéri aranyszabályokat](references/workflows.md#golden-rules). A foglalás nem fizetés; az értékelés végleges.
 - **Árak, rendelések, beszállítók, foglalás, webshop és egyéb:** [munkafolyamatok](references/workflows.md), [részletes receptek](references/recipes.md).
 - **Google Ads (`haszno ads`):** kampány létrehozása, indítása, büdzsé, pazarló kampányok, marketing-skillek — előbb a [Google Ads aranyszabályok](references/google-ads.md). Pénzt költő lépés csak `--dry-run` előnézet és kifejezett jóváhagyás után.
+- **Cégfiók és álláshirdetés** (álláshirdetés feladása, post a job, cégfiók létrehozása): [Recipe 24](references/recipes.md#recipe-24-cégként-álláshirdetést-feladni-nulláról). Az ÁSZF/adatkezelés elfogadása (`--accept-terms`) és a közzététel is csak a felhasználó kifejezett jóváhagyása után mehet; előbb `--dry-run`.
 - **Belépés és hibák:** [hitelesítés](references/authentication.md), [hibakódok](references/error-codes.md).
 - Művelet előtt tisztázd, melyik bolt és demo/éles környezet a cél. Ne tételezd fel, hogy az eszköz elérhetősége azonos a végrehajtási jogosultsággal.
