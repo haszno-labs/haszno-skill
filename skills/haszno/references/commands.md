@@ -92,8 +92,11 @@ Create a personal (magánszemély) or company (kereskedő) account and log in �
 > Never ask for the password in chat — let the user set `HASZNO_SIGNUP_PASSWORD` in their own terminal.
 
 ```bash
-# Preview first:
-HASZNO_SIGNUP_PASSWORD=… haszno signup --company --email info@pelda.hu \
+# The user sets the password in their own terminal (e.g. `read -s HASZNO_SIGNUP_PASSWORD; export HASZNO_SIGNUP_PASSWORD`),
+# never inline in the command and never via chat.
+# Preview — only after the user explicitly accepted the ÁSZF and adatkezelési tájékoztató
+# (--accept-terms is required even with --dry-run):
+haszno signup --company --email info@pelda.hu \
   --name "Kovács Anna" --shop-name "Példa Bolt" \
   --company-name "Példa Kft." --company-address "1234 Budapest, Példa u. 1." \
   --tax-number 12345678-1-42 --accept-terms --dry-run --json
