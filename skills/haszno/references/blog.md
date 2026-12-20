@@ -1,12 +1,12 @@
 # Writing for the Haszno blog
 
-Write and publish articles on haszno.com/blog with the user's Haszno key. The article appears under the byline haszno_blog_access returns: the shop's name, or "Haszno" for the platform owner.
+Write articles for haszno.com/blog with the user's Haszno key. Every shop can write drafts and submit them; the Haszno team checks a submitted article, and it appears only after approval. Shops with publishing rights publish directly. The article appears under the byline haszno_blog_access returns: the shop's name, or "Haszno" for the platform owner.
 
 The bar: a reader who runs a small shop learns something they can use today and could not have got from the first search result. If you cannot name that thing in one sentence, the topic is not ready.
 
 ## Rules that never bend
 
-1. Publish only after the user has seen the final article and said yes to publishing it. "Write a post about X" is permission for a draft. "Write and publish it" is permission to publish that article once the check passes.
+1. Submit or publish only after the user has seen the final article and said yes to it. "Write a post about X" is permission for a draft. "Write and publish it" is permission to publish that article, or to submit it when the shop needs approval, once the check passes.
 2. Never invent a number, quote, customer, study or result. No source, no claim. Write what you do not know as unknown, or leave it out.
 3. Read every source you cite. A search result snippet is not a source.
 4. Write in your own words. Quote at most a sentence or two per source, in quotation marks, with a link. Translating or closely paraphrasing somebody's article is copying.
@@ -18,7 +18,7 @@ The bar: a reader who runs a small shop learns something they can use today and 
 ## Workflow
 
 ### 1. Access and brief
-Call haszno_blog_access. If allowed is false, tell the user why and offer the draft as a file instead. Do not look for another key.
+Call haszno_blog_access. canWrite means drafts and submissions, canPublish means direct publishing. If canPublish is false, tell the user at the start that the Haszno team checks the article before it appears. If canWrite is false, say why and offer the article as a file. Do not look for another key.
 
 Settle these from the conversation. Ask only for what you cannot infer, in one message:
 - Reader: who exactly, and what they already know.
@@ -80,14 +80,15 @@ Reread the article as a sceptical shop owner. For each paragraph ask "so what?" 
 ### 10. Translations
 Translate from the finished original, keep all facts, links and sections, and adapt examples, currency and idioms. Say where a fact holds for one country only. A translation is ready only when a native speaker would not notice it is one. Skip a language you cannot write well.
 
-### 11. Save, check, publish
+### 11. Save, check, submit or publish
 1. haszno_blog_save stores a draft. Keep the id it returns and use it for every later save.
 2. haszno_blog_check lists errors and warnings. Fix all errors. Fix the warnings too, or tell the user why one stays.
 3. Show the user the title, summary, byline, sources and full text, plus anything you could not verify.
-4. After a yes: haszno_blog_publish with confirm: true.
-5. Open the public URL it returns and check the cover, figures, links and each language. Give the user the link.
+4. After a yes: haszno_blog_publish with confirm: true if canPublish, otherwise haszno_blog_submit with confirm: true.
+5. Published: open the public URL it returns, check the cover, figures, links and each language, and give the user the link.
+6. Submitted: say that it waits for approval and is not public yet. haszno_blog_get shows the state. If it is "rejected", read reviewNote, fix exactly that, show the user the change, and submit again. Any edit withdraws a submission, so submit again after editing.
 
-After a timeout, read the article with haszno_blog_get before you try again. A correction to a published article is a haszno_blog_save with confirm: true; when a fact changes, add a dated correction line at the end. haszno_blog_unpublish takes the article down.
+After a timeout, read the article with haszno_blog_get before you try again. With publishing rights, correct a published article with haszno_blog_save and confirm: true. Without them, unpublish it, edit it and submit it again. When a fact changes, add a dated correction line at the end. haszno_blog_unpublish takes the article down.
 
 ## Article format
 
