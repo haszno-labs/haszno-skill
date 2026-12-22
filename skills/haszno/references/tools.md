@@ -1973,3 +1973,42 @@ The write tools act at once, so show the user the change and get their yes first
 | `haszno_repo_add_commit` | write | `repoId`, `changeId`, `message`, `files` |
 | `haszno_repo_comment` | write | `repoId`, `changeId`, `body` |
 | `haszno_repo_skill` | read | none: the server's own guide |
+
+---
+
+## Workspace modules (`haszno_modules_*`)
+
+Local MCP server. Same rules as [`haszno modules`](commands.md#haszno-modules--workspace-modules). The write tools need the shop
+owner's write token.
+
+| Tool | Type | Parameters |
+|---|---|---|
+| `haszno_modules_manifest` | read | optional `moduleId`. Start here: state, pages, commands and tools of each module |
+| `haszno_modules_list_prices` | read | none |
+| `haszno_modules_list_my` | read | none |
+| `haszno_modules_enable` | write | `moduleId`. No `confirm` parameter: get the user's yes first. `on: false` with a link means payment is needed |
+| `haszno_modules_disable` | write | `moduleId`, `confirm: true` |
+| `haszno_modules_cancel` | write | `moduleId`, `confirm: true` |
+| `haszno_modules_resume` | write | `moduleId`, `confirm: true` |
+| `haszno_modules_activate` | write | `moduleId`, `confirm: true`. Older way; use `haszno_modules_enable` |
+
+---
+
+## Job seeker (`haszno_shop_job_*`)
+
+Local MCP server. Personal data and CV content must not go to other services or logs. Steps: [Recipe 25](recipes.md#recipe-25-állás-keresése-és-jelentkezés-claude-code--codex--böngésző).
+
+| Tool | Type | Parameters |
+|---|---|---|
+| `haszno_shop_job_profile_get` | read | none |
+| `haszno_shop_job_profile_sectors` | read | none |
+| `haszno_shop_job_profile_update` | write | only the fields to change; `skills` and `desiredSectors` replace their lists |
+| `haszno_shop_job_profile_delete` | write | none. **Permanent**, with the CV: only when the user explicitly asks |
+| `haszno_shop_job_matches` | read | optional `limit`: ads scored against the profile |
+| `haszno_shop_job_apply` | write | `adId`, optional `message`. Sends the CV and contact data to the advertiser |
+| `haszno_shop_job_my_applications` | read | none |
+| `haszno_shop_job_withdraw` | write | `id` of the application |
+
+Apply only to ads the user chose, one by one. Before each call show the ad, the message and the data that will be sent, and
+get a clear yes; a suspicious or `low` Trust Score ad needs a separate one. Report each application. At most 20 a day and once per ad. On
+`auto_apply_disabled` (403) stop: only the user can switch on "Automatikus jelentkezés ügynökkel" on the profile page.
