@@ -197,8 +197,8 @@ haszno_rules_create(
 )
 ```
 
-**CLI:** `haszno rules create --name "Margin guard <8%" --trigger market_update`
-(interactive prompts for conditions and actions, or `--template <key>`)
+**CLI:** creates rules from templates only: `haszno rules templates`, then
+`haszno rules create --template <key> --name "Margin guard <8%"` (preview), and add `--yes` after approval.
 
 ### Step 3 — verify
 
@@ -1372,7 +1372,7 @@ CLI:  haszno booking apply setup.json --yes
 ```
 MCP:  haszno_booking_set_theme(accent="#1a7a5e", background="soft", ...)
 CLI:  haszno booking theme set --accent "#1a7a5e" --background soft --font inter \
-        --headline "Foglaljon időpontot online" --button-label "Foglaljon most"
+        --headline "Foglaljon időpontot online" --button "Foglaljon most"
 ```
 
 ---
@@ -1419,7 +1419,7 @@ haszno booking apply setup.json --yes
 
 # Step 3: set theme (optional)
 haszno booking theme set --accent "#1a7a5e" --background soft \
-  --headline "Foglaljon időpontot online" --button-label "Foglaljon most"
+  --headline "Foglaljon időpontot online" --button "Foglaljon most"
 
 # Step 4: check status
 haszno booking status --json | jq '{published, checklist}'

@@ -660,14 +660,14 @@ Show current pricing rules.
 
 ---
 
-### `haszno account settings update --undercut <n> --margin <n> --vat <n>`
+### `haszno account settings update --undercut-pct <n> --min-margin-pct <n> --vat-pct <n>`
 
 Update pricing rules. **Write — prompts for confirmation.**
 
 **Flags:**
-- `--undercut <pct>` — undercutPct (0–50)
-- `--margin <pct>` — minMarginPct (0–90)
-- `--vat <pct>` — vatPct (0–50)
+- `--undercut-pct <pct>` — undercutPct (0–50)
+- `--min-margin-pct <pct>` — minMarginPct (0–90)
+- `--vat-pct <pct>` — vatPct (0–50)
 
 ---
 
@@ -810,9 +810,10 @@ List all rules with status, trigger, conditions, actions.
 
 ---
 
-### `haszno rules create --name <n> --trigger <t> [--template <key>]`
+### `haszno rules create --template <key> --name <n> [--disabled] [--yes]`
 
-Create a rule interactively or from a template. **Write — prompts for confirmation.**
+Create a rule from a template (keys: `haszno rules templates`). **Write — without `--yes` it only prints what it would create.**
+Custom conditions and actions need the MCP tool `haszno_rules_create`.
 
 ---
 
@@ -1224,11 +1225,11 @@ you pass are updated.
 | `--logo-url <url>` | `https://…` | Logo image URL (empty string to remove) |
 | `--cover-url <url>` | `https://…` | Hero cover image URL (empty string to remove) |
 | `--headline <text>` | max 80 chars | Headline shown on the booking page |
-| `--button-label <text>` | max 40 chars | CTA button label |
+| `--button <text>` | max 40 chars | CTA button label |
 
 ```bash
 haszno booking theme set --accent "#1a7a5e" --background soft --font inter \
-  --headline "Foglaljon időpontot online" --button-label "Foglaljon most"
+  --headline "Foglaljon időpontot online" --button "Foglaljon most"
 ```
 
 Prompts for confirmation unless `--yes` is passed.
