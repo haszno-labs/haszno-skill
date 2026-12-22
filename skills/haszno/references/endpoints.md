@@ -130,7 +130,7 @@ Submit a new agent-generated price proposal.
 **Response (201):** `{ id, status: "pending", createdAt }`
 
 **The proposal is always `status: "pending"`.** No agent credential can change it.
-A human must approve it at haszno.com/app/javaslatok.
+A human must approve it at haszno.com/app/jovahagyas.
 
 **Price floor rule:**
 - `floorGross = max(costNet × (1+VAT), costNet / (1-minMarginPct) × (1+VAT))`, rounded up to `…90 Ft`

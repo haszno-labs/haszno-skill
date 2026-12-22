@@ -125,7 +125,7 @@ echo "7d extra profit: $(echo "$IMPACT" | jq '.extraProfit') Ft (+$(echo "$IMPAC
 haszno proposals list --status pending --json
 ```
 
-Summarize pending changes and direct the owner to https://haszno.com/app/javaslatok.
+Summarize pending changes and direct the owner to https://haszno.com/app/jovahagyas.
 Do not approve through the CLI, MCP, or a generic API call.
 
 ### Find and report loss-making products

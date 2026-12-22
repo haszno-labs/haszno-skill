@@ -750,7 +750,7 @@ haszno proposals list --status pending --json \
 ### `haszno proposals propose --product-id <id> --price <gross> --reason <text> [--nonce <string>]` _(shop token write-scope, provisional — CLI source unverified)_
 
 Submit a new agent-generated price proposal. The proposal is always `status: "pending"` —
-a human must approve it at haszno.com/app/javaslatok. Requires a **write-scope** per-shop
+a human must approve it at haszno.com/app/jovahagyas. Requires a **write-scope** per-shop
 Bearer token (`haszno_` prefix).
 
 > **Provisional:** this CLI command is documented based on the API endpoint behaviour
@@ -778,7 +778,7 @@ Bearer token (`haszno_` prefix).
 ### `haszno proposals approve [--ids <id,...>]` _(legacy key only)_
 
 Legacy reference only. Never approve price proposals or promotions as an agent,
-even after chat confirmation. Direct the owner to https://haszno.com/app/javaslatok.
+even after chat confirmation. Direct the owner to https://haszno.com/app/jovahagyas.
 
 ---
 

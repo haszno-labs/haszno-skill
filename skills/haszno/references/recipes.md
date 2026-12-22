@@ -115,7 +115,7 @@ Compute and show:
 
 ### Step 2 — hand off to the owner
 
-Send the owner to https://haszno.com/app/javaslatok to decide. Never approve
+Send the owner to https://haszno.com/app/jovahagyas to decide. Never approve
 proposals or promotions as an agent, even after a chat confirmation. Do not
 switch credentials, call a generic write endpoint or apply the prices directly.
 
@@ -1674,7 +1674,7 @@ haszno_proposals_propose(
 (Forrás: `haszno-labs/haszno-mcp src/tools/proposals.ts:350`)
 
 Az ügynök soha nem hagyja jóvá saját javaslatát. Irányítsd a felhasználót:
-"Javaslat beküldve (#42). Jóváhagyáshoz: haszno.com/app/javaslatok"
+"Javaslat beküldve (#42). Jóváhagyáshoz: haszno.com/app/jovahagyas"
 
 #### 3. lépés — Termékoldal ellenőrzése ego-browserrel
 

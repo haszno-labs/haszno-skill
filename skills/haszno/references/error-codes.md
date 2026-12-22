@@ -49,7 +49,7 @@ string starting with `https://docs.haszno.com/`, and fetch it without credential
 | `error` (Hungarian) | Cause | Recovery |
 |---|---|---|
 | `"Ez a token csak olvasásra jogosít"` | write endpoint called with read-scope token | Reissue token with `write` scope in web app |
-| `"Az ügynök-token nem hagyhat jóvá árjavaslatokat."` | approve/reject/rollback called with any Bearer token | Use web UI at haszno.com/app/javaslatok or legacy key |
+| `"Az ügynök-token nem hagyhat jóvá árjavaslatokat."` | approve/reject/rollback called with any Bearer token | Use web UI at haszno.com/app/jovahagyas or legacy key |
 | `seller_type_required` (code) | partner syndication requires `kereskedo` seller type | Shop owner must set seller type in web app → Settings → Vállalkozói adatok |
 
 ---
@@ -68,7 +68,7 @@ Symptom: 403 on POST /api/v1/agent/proposals
 Symptom: 403 "Az ügynök-token nem hagyhat jóvá árjavaslatokat."
 → Calling approve/reject/rollback with a Bearer token (ANY Bearer token)
 → Not fixable with a different token; this endpoint requires a human session
-→ Direct user to: haszno.com/app/javaslatok
+→ Direct user to: haszno.com/app/jovahagyas
 
 Symptom: 401 from a session-only route (/api/v1/billing/*, /api/v1/import-list/*, etc.)
 → Bearer token falls through to the Basic-auth gate (no Basic set)

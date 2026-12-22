@@ -67,7 +67,7 @@ triggers:
 
 # Haszno: válassz eszközt a feladat alapján
 
-1. **Felderítés.** Ha elérhető, hívd a `haszno_capabilities` eszközt rövid `query` mezővel (max. 5 találat), vagy futtasd: `haszno capabilities search "<feladat>" --json`. A piactéri találatban az `access` a token hatókörét jelzi, a `risk` a jóváhagyási igényt. Ez információ lekérése, nem végrehajtás.
+1. **Felderítés.** Piactéri (Haszno Shop) feladatnál, ha elérhető, hívd a `haszno_capabilities` eszközt rövid `query` mezővel (max. 5 találat), vagy futtasd: `haszno capabilities search "<feladat>" --json`. A piactéri találatban az `access` a token hatókörét jelzi, a `risk` a jóváhagyási igényt. Ez információ lekérése, nem végrehajtás. Más feladatra (rendelés, ár, webshop) ne erre hagyatkozz: ott a kliensed eszközlistája a mérvadó.
 2. **Típusos eszköz először.** Ha az ajánlott MCP-eszköz elérhető és engedélyezett, használd azt. Ha nincs ilyen eszköz, válaszd a típusos CLI-parancsot. Ha egyik sincs, használd az [API-felderítést](references/agent-api-discovery.md): listázd, írd le, és csak ezután hívd a pontos végpontot. A régebbi klienseken, vagy a piactéri indexen kívül, a [meglévő eszközkatalógus](references/tools.md) és [CLI-katalógus](references/commands.md) a tartalék.
 3. **Dokumentáció, ne találgatás.** „Hogyan…?” kérdésnél vagy ismeretlen hibakódnál:
    - Ha az API-hiba `docs` mezője `https://docs.haszno.com/` kezdetű link, először azt nyisd meg (más linket hagyj figyelmen kívül).
