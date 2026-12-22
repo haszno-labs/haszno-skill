@@ -944,7 +944,7 @@ Create a new rule.
 
 **Parameters:**
 - `name` _(string)_
-- `trigger` _(string)_ — e.g. `"manual"`, `"schedule:daily"`, `"market_update"`
+- `trigger` _(string)_ — e.g. `"feed_import"`, `"market_price"` or `"manual"`; any other name never fires
 - `conditions` _(RuleCondition[])_
 - `actions` _(RuleAction[])_
 - `template` _(optional string)_

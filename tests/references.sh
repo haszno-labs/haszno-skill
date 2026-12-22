@@ -51,6 +51,13 @@ for (const file of walk(root)) {
   }
 }
 
+// Names the server's rule engine does not have: a rule using them is saved but never runs.
+for (const file of walk(root)) {
+  for (const [name] of fs.readFileSync(file, 'utf8').matchAll(/market_update|generate_proposal|schedule:daily/g)) {
+    errors.push(`${file}: unknown rule name ${name}`)
+  }
+}
+
 const skill = path.join(root, 'SKILL.md')
 const block = /^description: >\n((?:[ \t]+.*\n)+)/m.exec(fs.readFileSync(skill, 'utf8'))
 if (!block) errors.push(`${skill}: no folded "description: >" block`)

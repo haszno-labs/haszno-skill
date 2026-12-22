@@ -182,7 +182,8 @@ Goal: auto-generate proposals whenever a product's margin drops below 8%.
 **MCP:** `haszno_rules_list_templates`
 **CLI:** `haszno rules templates --json`
 
-Look for a template with `key` like `"margin_guard"` or `"low_margin"`.
+The closest template is `veszteseg_riasztas`: after a supplier feed import it alerts on loss-making products and
+proposes the floor price. For another limit, such as 8%, create the rule as below.
 
 ### Step 2 — create rule
 
@@ -190,9 +191,9 @@ Look for a template with `key` like `"margin_guard"` or `"low_margin"`.
 ```
 haszno_rules_create(
   name="Margin guard <8%",
-  trigger="market_update",
-  conditions=[{ field: "current.marginPct", op: "lt", value: 8 }],
-  actions=[{ type: "generate_proposal" }],
+  trigger="market_price",
+  conditions=[{ field: "marginPct", op: "lt", value: 8 }],
+  actions=[{ type: "propose_price", params: { strategy: "floor", maxChangePct: null } }],
   confirm=true
 )
 ```
@@ -250,13 +251,13 @@ haszno feeds import-supplier --supplier 42 --format csv --file /tmp/supplier42.c
 
 Report `created`, `updated`, `total` from the response.
 
-### Step 4 — trigger market-update rule (optional)
+### Step 4 — run the feed-import rules (optional)
 
 ```bash
-haszno rules trigger market_update
+haszno rules trigger feed_import
 ```
 
-This runs any rules subscribed to the `market_update` trigger, potentially generating
+This runs every enabled rule with the `feed_import` trigger, potentially generating
 new proposals for products whose costs changed.
 
 ---

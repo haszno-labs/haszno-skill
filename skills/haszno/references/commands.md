@@ -1222,8 +1222,8 @@ you pass are updated.
 | `--background <mode>` | `light` \| `soft` \| `dark` | Page background |
 | `--radius <mode>` | `sharp` \| `soft` \| `round` | Button/card corner radius |
 | `--font <family>` | `inter` \| `serif` \| `rounded` | Font family |
-| `--logo-url <url>` | `https://…` | Logo image URL (empty string to remove) |
-| `--cover-url <url>` | `https://…` | Hero cover image URL (empty string to remove) |
+| `--logo <url>` | `https://…` | Logo image URL (empty string to remove) |
+| `--cover <url>` | `https://…` | Hero cover image URL (empty string to remove) |
 | `--headline <text>` | max 80 chars | Headline shown on the booking page |
 | `--button <text>` | max 40 chars | CTA button label |
 
@@ -1232,7 +1232,7 @@ haszno booking theme set --accent "#1a7a5e" --background soft --font inter \
   --headline "Foglaljon időpontot online" --button "Foglaljon most"
 ```
 
-Prompts for confirmation unless `--yes` is passed.
+The command has no preview and no `--yes`: it changes the live booking page at once, so get the owner's approval first.
 
 ---
 
