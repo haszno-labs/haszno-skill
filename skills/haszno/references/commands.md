@@ -713,6 +713,28 @@ Omit `--ids` to apply to all products.
 
 ---
 
+### `haszno products price-plan` / `price-apply` / `price-status` — bulk pricing with a preview
+
+The way to apply recommended prices with a shop token (`apply-prices` needs a legacy key).
+
+```bash
+haszno products price-plan --ids 12,34        # or --supplier 3,7; not both. Changes nothing, prints an operationId
+haszno products price-apply <operationId> --yes   # applies exactly that preview, once
+haszno products price-status <operationId>    # the result, also after a timeout
+```
+
+Show the user the old and new prices from the preview and wait for a clear yes to that preview. After a timeout run
+`price-status`; do not apply again and do not make a new plan before you know the result.
+
+---
+
+### `haszno products show <id>` / `stats` / `impact [--days <n>]`
+
+Read-only: one product in detail, the totals of the product dashboard, and the estimated extra profit from the
+recommended prices (last 30 days by default). `impact` is an estimate: say so.
+
+---
+
 ### `haszno products describe <id>`
 
 Generate AI product description. **Write — prompts for confirmation.**
@@ -1489,3 +1511,68 @@ confirmation flag, so get the user's yes first. Steps: [Recipe 28](recipes.md#re
 | `haszno repo propose <repoId> --title <title> [--body <text>] [--branch <suffix>] [--base <branch>] [--draft] [--file <local[:repoPath]>]… [--delete <repoPath>]… [--from-git]` | write | Open a pull request |
 | `haszno repo commit <repoId> <changeId> --message <text> [--file <local[:repoPath]>]… [--delete <repoPath>]… [--from-git]` | write | Add a commit to an open change |
 | `haszno repo comment <repoId> <changeId> --body <text>` | write | Comment on the pull request |
+
+---
+
+## `haszno webshop` — edit the hosted webshop
+
+Everything except `publish` changes only the draft. Customers see it after `publish`. Steps:
+[Recipe 29](recipes.md#recipe-29-edit-and-publish-the-hosted-webshop).
+
+| Command | Type | Description |
+|---|---|---|
+| `haszno webshop list` | read | The account's webshops |
+| `haszno webshop pages` | read | Pages of the draft and the `draftVersion` |
+| `haszno webshop inspect [page] [--verbose]` | read | The whole draft, or one page with its widgets |
+| `haszno webshop widgets [--category <category>]` | read | Available widgets |
+| `haszno webshop widget <type>` | read | Settings and an example of one widget |
+| `haszno webshop guide [section]` | read | The site builder guide |
+| `haszno webshop validate` | read | Errors and warnings in the draft |
+| `haszno webshop preview [--page <page>]` | read | Preview link of the draft |
+| `haszno webshop batch --ops <json> --base-version <n> [--expect <json>] [--dry-run]` | write (draft) | Several page changes in one save |
+| `haszno webshop brand --base-version <n> [--primary <color>] [--secondary <color>] [--font <family>] [--display-font <family>] [--logo <url>] [--design <name>]` | write (draft) | Colours, fonts, logo, design |
+| `haszno webshop undo --base-version <n>` | write (draft) | Step the draft back one version |
+| `haszno webshop publish --yes` | write (**live**) | Make the draft live; refused without `--yes` |
+| `haszno webshop tool <name> [--args <json>]` | depends | Call any hosted `haszno_webshop_*` tool |
+| `haszno webshop studio` | write (draft) | Interactive terminal studio, for people |
+
+- `--slug <slug>` picks the webshop when the account has more than one.
+- JSON values can be given inline, as `@file.json`, or as `-` for standard input.
+- `batch`, `brand` and `undo` save at once, without a confirmation question.
+
+---
+
+## `haszno modules` — workspace modules
+
+| Command | Type | Description |
+|---|---|---|
+| `haszno modules list` | read | Public prices |
+| `haszno modules status` | read | The shop's modules: in the menu or not, subscription state |
+| `haszno modules show [moduleId]` | read | What a module adds, and the commands and tools that edit it |
+| `haszno modules on <moduleId>` | write | Switch a module on, **without a confirmation question**. A paid module without a trial returns a payment link |
+| `haszno modules off <moduleId> --yes` | write | Remove it from the menu; a paid period runs to its end |
+| `haszno modules cancel <moduleId> --yes` | write | Cancel the subscription at the end of the paid period |
+| `haszno modules resume <moduleId> --yes` | write | Undo a cancellation before the period ends |
+| `haszno modules enable <moduleId> --yes` | write | Older way to start a subscription; use `on` |
+
+Module IDs: `webshop`, `dropshipping_supplier`, `fitness`, `booking_salon`, `booking_clinic`, `booking_other`,
+`restaurant`, `taxi`, `courier`, `b2b`.
+
+- Before `on`, tell the user the price from `modules list` and get their yes. Only the shop owner's write token works.
+- When a payment link comes back, the module is **not** on yet. Give the link to the user; never open or pay it yourself.
+- Without `--yes`, `off`, `cancel` and `resume` change nothing.
+
+---
+
+## `haszno oneletrajz` — job-seeker profile (alias: `haszno jobseeker`)
+
+The profile at `https://haszno.com/shop/oneletrajzom`. The user creates it and consents to data sharing on that page.
+
+| Command | Type | Description |
+|---|---|---|
+| `haszno oneletrajz show` | read | The stored profile |
+| `haszno oneletrajz sectors` | read | Valid values for `--sectors` |
+| `haszno oneletrajz set [--name <name>] [--email <address>] [--phone <number>] [--headline <text>] [--about <text>] [--skills <list>] [--add-skills <list>] [--sectors <list>]` | write | Change only the given fields |
+
+`set` saves at once. `--skills` and `--sectors` replace the whole list; `--add-skills` keeps the existing skills. Write only
+facts the user gave you. Finding and applying for jobs: [Recipe 25](recipes.md#recipe-25-állás-keresése-és-jelentkezés-claude-code--codex--böngésző).
