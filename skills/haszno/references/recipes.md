@@ -175,7 +175,7 @@ For each product id the user approves:
 
 ## Recipe 5: Create a margin-guard automation rule
 
-Goal: auto-generate proposals whenever a product's margin drops below 8%.
+Goal: after each market-price refresh, propose a higher price for products whose margin is below 8%.
 
 ### Step 1 — browse templates
 
@@ -184,6 +184,10 @@ Goal: auto-generate proposals whenever a product's margin drops below 8%.
 
 The closest template is `veszteseg_riasztas`: after a supplier feed import it alerts on loss-making products and
 proposes the floor price. For another limit, such as 8%, create the rule as below.
+
+The floor price comes from the shop's own `minMarginPct`, not from the rule's limit. Read the account settings
+first and use this rule only when `minMarginPct` is at least the limit (here 8); with a lower setting the
+proposal could lower a price.
 
 ### Step 2 — create rule
 
@@ -208,7 +212,7 @@ haszno_rules_create(
 ### Step 4 — test-run (optional)
 
 **MCP:** `haszno_rules_run(id=<newRuleId>, confirm=true)`
-**CLI:** `haszno rules run <id>`
+**CLI:** `haszno rules run <id>` only prints a preview; add `--yes` after approval to run it.
 
 Then `haszno_proposals_list(status="pending")` to see what it generated.
 
@@ -254,10 +258,12 @@ Report `created`, `updated`, `total` from the response.
 ### Step 4 — run the feed-import rules (optional)
 
 ```bash
-haszno rules trigger feed_import
+haszno rules trigger feed_import         # preview only
+haszno rules trigger feed_import --yes   # after approval
 ```
 
-This runs every enabled rule with the `feed_import` trigger, potentially generating
+The import in Step 2 already ran these rules once, so use this only to run them again, for example after changing
+a rule. It runs every enabled rule with the `feed_import` trigger, potentially generating
 new proposals for products whose costs changed.
 
 ---
@@ -1418,7 +1424,7 @@ haszno booking apply setup.json --dry-run
 # Step 2: apply (after owner confirmation)
 haszno booking apply setup.json --yes
 
-# Step 3: set theme (optional)
+# Step 3: set theme (optional; changes the live page at once, get approval first)
 haszno booking theme set --accent "#1a7a5e" --background soft \
   --headline "Foglaljon időpontot online" --button "Foglaljon most"
 

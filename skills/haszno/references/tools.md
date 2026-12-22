@@ -944,7 +944,7 @@ Create a new rule.
 
 **Parameters:**
 - `name` _(string)_
-- `trigger` _(string)_ — e.g. `"feed_import"`, `"market_price"` or `"manual"`; any other name never fires
+- `trigger` _(string)_ — e.g. `"feed_import"`, `"market_price"` or `"manual"`; no event fires any other name
 - `conditions` _(RuleCondition[])_
 - `actions` _(RuleAction[])_
 - `template` _(optional string)_
@@ -999,7 +999,7 @@ Run all rules with a `"manual"` trigger.
 Fire a named event trigger (runs all rules subscribed to that trigger).
 
 **Parameters:**
-- `name` _(string)_
+- `trigger` _(string)_ — `"feed_import"`, `"market_price"` or `"manual"`
 - `confirm` _(boolean, must be `true`)_
 
 ---

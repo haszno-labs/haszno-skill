@@ -784,14 +784,14 @@ even after chat confirmation. Direct the owner to https://haszno.com/app/jovahag
 
 ### `haszno proposals reject --ids <id,...>` _(legacy key only)_
 
-Reject specific proposals. **Write — prompts for confirmation.**
+Reject specific proposals. **Write — without `--yes` it only prints a preview.**
 **Per-shop Bearer tokens return 403.**
 
 ---
 
 ### `haszno proposals rollback --batch <batchId>` _(legacy key only)_
 
-Roll back an approved batch (restore previous prices). **Write — prompts for confirmation.**
+Roll back an approved batch (restore previous prices). **Write — without `--yes` it only prints a preview.**
 **Per-shop Bearer tokens return 403.**
 
 ---
@@ -819,32 +819,32 @@ Custom conditions and actions need the MCP tool `haszno_rules_create`.
 
 ### `haszno rules update <id>`
 
-Update a rule interactively. **Write — prompts for confirmation.**
+Update a rule interactively. **Write — without `--yes` it only prints a preview.**
 
 ---
 
 ### `haszno rules delete <id>`
 
-Delete a rule permanently. **Write — prompts for confirmation.**
+Delete a rule permanently. **Write — without `--yes` it only prints a preview.**
 
 ---
 
 ### `haszno rules run <id>`
 
-Manually run a single rule. **Write — prompts for confirmation.**
+Manually run a single rule. **Write — without `--yes` it only prints a preview.**
 Prints `applied`, `skipped`, `errors`.
 
 ---
 
 ### `haszno rules run-all`
 
-Run all manual-trigger rules. **Write — prompts for confirmation.**
+Run all enabled rules. **Write — without `--yes` it only prints a preview.**
 
 ---
 
 ### `haszno rules trigger <name>`
 
-Fire a named event trigger. **Write — prompts for confirmation.**
+Fire a named event trigger. **Write — without `--yes` it only prints a preview.**
 
 ---
 
@@ -862,13 +862,13 @@ Show automation kill switch state (`paused`).
 
 ### `haszno rules automation pause`
 
-Pause automation (set `paused = true`). **Write — prompts for confirmation.**
+Pause automation (set `paused = true`). **Write — without `--yes` it only prints a preview.**
 
 ---
 
 ### `haszno rules automation resume`
 
-Resume automation (set `paused = false`). **Write — prompts for confirmation.**
+Resume automation (set `paused = false`). **Write — without `--yes` it only prints a preview.**
 
 ---
 
