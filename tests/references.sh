@@ -32,7 +32,8 @@ function anchors(file) {
   return new Set(prose(file).flatMap((line) => {
     const h = /^#{1,6}\s+(.*?)\s*$/.exec(line)
     if (!h) return []
-    const slug = h[1].replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').toLowerCase()
+    const slug = h[1].replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+      .replace(/(^|\s)_(.+?)_(?=\s|$)/g, '$1$2').toLowerCase()
       .replace(/[^\p{L}\p{M}\p{N}_ -]/gu, '').replace(/ /g, '-')
     const n = seen.get(slug) ?? 0
     seen.set(slug, n + 1)
