@@ -44,13 +44,15 @@ function cliCommands(entry, options) {
     const lines = run(name, '--help').split('\n');
     const start = lines.findIndex((line) => /^Commands:/.test(line));
     if (start < 0) throw new Error(`no "Commands:" block in "haszno ${name} --help"`);
+    const before = commands.length;
     for (const line of lines.slice(start + 1)) {
       if (!/^\s+\S/.test(line)) break;
       // Deeper indented lines are wrapped descriptions.
-      const sub = line.match(/^  ([a-z][a-z0-9|-]*)(?=\s|$)/)?.[1];
+      const sub = line.match(/^  ([a-z][A-Za-z0-9|-]*)(?=\s|$)/)?.[1];
       if (!sub) continue;
-      for (const group of names) commands.push(...sub.split('|').map((value) => `${group} ${value}`));
+      for (const group of names) commands.push(...sub.split('|').filter((value) => !/[A-Z]/.test(value)).map((value) => `${group} ${value}`));
     }
+    if (commands.length === before) throw new Error(`no subcommands found in "haszno ${name} --help"`);
   }
   return [...new Set(commands)].sort();
 }

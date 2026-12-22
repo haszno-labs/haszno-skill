@@ -3,7 +3,7 @@
 // Truth lives in scripts/truth.json (refresh it with scripts/update-truth.mjs).
 // Usage: node scripts/check-skill.mjs [repoRoot] [truth.json]
 // Exit 0: clean, 1: findings, 2: the checker could not run.
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, realpathSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -145,7 +145,7 @@ export function checkSkill(root, truth) {
   return findings;
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const scripts = dirname(fileURLToPath(import.meta.url));
   try {
     const root = resolve(process.argv[2] ?? join(scripts, '..'));
