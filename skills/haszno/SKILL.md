@@ -83,6 +83,7 @@ triggers:
 ## Gyakori feladatok
 
 - **Piactéri keresés / saját hirdetések / piszkozat publikálás nélkül:** [3 rövid recept](references/capability-quickstart.md).
+- **„Mi a teendő ma?” / „Most regisztráltam, hogyan kezdjem?”:** [napi rutin és első nap](references/routines.md), csak olvasó lépésekkel.
 - **Foglalás / ellenajánlat / értékelés:** előbb olvasd el a [piactéri aranyszabályokat](references/workflows.md#golden-rules). A foglalás nem fizetés; az értékelés végleges.
 - **Árak, rendelések, beszállítók, foglalás, webshop és egyéb:** [munkafolyamatok](references/workflows.md), [részletes receptek](references/recipes.md).
 - **Google Ads (`haszno ads`):** kampány létrehozása, indítása, büdzsé, pazarló kampányok, marketing-skillek — előbb a [Google Ads aranyszabályok](references/google-ads.md). Pénzt költő lépés csak `--dry-run` előnézet és kifejezett jóváhagyás után.
