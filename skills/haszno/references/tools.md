@@ -1958,7 +1958,7 @@ Trigger manual repricing for this shop. Runs the pricing engine immediately.
 
 Local MCP server (`@haszno/mcp` 0.8.0 or newer). They work on repositories the shop owner linked at
 `https://haszno.com/app/kod-repok`. Changes go only to `haszno/` branches as pull requests, and there is no merge tool.
-The write tools act at once, so show the user the change and get their yes first. Steps: [Recipe 28](recipes.md).
+The write tools act at once, so show the user the change and get their yes first. Steps: [Recipe 28](recipes.md#recipe-28-change-code-in-a-linked-github-repository).
 
 | Tool | Type | Parameters |
 |---|---|---|

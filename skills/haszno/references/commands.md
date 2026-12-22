@@ -1475,7 +1475,7 @@ Csoportkapcsoló: `--customer <id>` (felülírja a konfigot és a `GOOGLE_ADS_CU
 
 Reads repositories the shop owner linked at `https://haszno.com/app/kod-repok`, and opens pull requests from branches that
 start with `haszno/`. There is no merge command: a person merges on GitHub. The write commands run at once, without a
-confirmation flag, so get the user's yes first. Steps: [Recipe 28](recipes.md).
+confirmation flag, so get the user's yes first. Steps: [Recipe 28](recipes.md#recipe-28-change-code-in-a-linked-github-repository).
 
 | Command | Type | Description |
 |---|---|---|
