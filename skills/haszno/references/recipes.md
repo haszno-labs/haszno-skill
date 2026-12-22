@@ -1863,7 +1863,9 @@ beküldve / az oldal nem igazolta vissza — nézd meg és küldd be: <sourceUrl
    description and to the user. Then **show the user the diff, the title, the description and the target branch, and wait
    for a clear yes.**
    `propose`, `commit` and `comment` have no confirmation flag: they write to GitHub at once.
-3. Open the pull request. `--file <localFile[:repoPath]>` and `--delete <repoPath>` can be repeated:
+3. Open the pull request. `--file <localFile[:repoPath]>` and `--delete <repoPath>` can be repeated.
+   `--file` and the MCP `content` field send the whole file, so base your edit on the current version in the target branch
+   (`haszno repo cat <repoId> <path> --ref <branch>`):
 
    ```bash
    haszno repo propose 12 --title "Fix the shipping fee" --body "Free above 20 000 Ft." --file src/fees.ts
@@ -1871,11 +1873,13 @@ beküldve / az oldal nem igazolta vissza — nézd meg és küldd be: <sourceUrl
 
    In a local clone, `--from-git` sends every changed, deleted and new file compared to `HEAD`. First run `git fetch` and
    make sure `HEAD` equals the remote target branch: a stale clone can undo newer changes, and unpushed local commits are
-   left out. Then run `git status`.
+   left out. Then run `git status --untracked-files=all`: the plain
+   form hides the files inside a new folder.
    If it lists anything unrelated, a secret or a `.env` file, do not use `--from-git`: name each file with `--file` and
    `--delete` instead. Add `--draft` when the work is not ready for review.
-4. Check the result with `haszno repo change <repoId> <changeId>`. If a check fails, fix it with `haszno repo commit`
-   on the same change instead of opening a second pull request.
+4. Check the result with `haszno repo change <repoId> <changeId>`. If a check fails, read the current files on the pull
+   request branch, base the fix on them, show the user the new diff and wait for a yes. Then use `haszno repo commit` on the
+   same change instead of opening a second pull request.
 5. After a timeout or a network error, check before trying again, because the write may have succeeded: for `propose` in
    `haszno repo changes <repoId>`, for `commit` and `comment` in `haszno repo change <repoId> <changeId>`.
 
