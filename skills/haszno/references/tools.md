@@ -2009,5 +2009,6 @@ Local MCP server. Personal data and CV content must not go to other services or 
 | `haszno_shop_job_my_applications` | read | none |
 | `haszno_shop_job_withdraw` | write | `id` of the application |
 
-Apply only to ads the user chose, one by one, and report each application. At most 20 a day and once per ad. On
+Apply only to ads the user chose, one by one. Before each call show the ad, the message and the data that will be sent, and
+get a clear yes; a suspicious or `low` Trust Score ad needs a separate one. Report each application. At most 20 a day and once per ad. On
 `auto_apply_disabled` (403) stop: only the user can switch on "Automatikus jelentkezés ügynökkel" on the profile page.

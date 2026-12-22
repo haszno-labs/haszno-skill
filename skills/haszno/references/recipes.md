@@ -1921,7 +1921,8 @@ GitHub. Never send secrets or `.env` files.
 4. `haszno webshop validate`, then fix the errors.
 5. `haszno webshop preview --page <page>`: give the link to the user and wait for their opinion.
 6. Publish only after a separate, clear yes, because customers see it at once: `haszno webshop publish --yes`. It publishes
-   the whole draft, also changes made by others, so say what else is in it.
+   the whole draft, also changes made by others, so say what else is in it. Run `haszno webshop pages` right before it: if the
+   `draftVersion` is not the one the user saw in the preview, go back to step 4 and ask again.
 
 **To undo:** `haszno webshop undo --base-version <n>` steps the draft back one version. The live shop changes only after
 another `publish`.

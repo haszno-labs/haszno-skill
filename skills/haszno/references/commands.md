@@ -1516,7 +1516,8 @@ confirmation flag, so get the user's yes first. Steps: [Recipe 28](recipes.md#re
 
 ## `haszno webshop` — edit the hosted webshop
 
-Everything except `publish` changes only the draft. Customers see it after `publish`. Steps:
+Everything except `publish` changes only the draft, but `tool` can call any hosted tool, also one that publishes: it needs
+the same separate yes. Customers see the draft after `publish`. Steps:
 [Recipe 29](recipes.md#recipe-29-edit-and-publish-the-hosted-webshop).
 
 | Command | Type | Description |
