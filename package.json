@@ -22,6 +22,8 @@
     "LICENSE"
   ],
   "scripts": {
+    "check": "node scripts/check-skill.mjs",
+    "test": "node --test tests/check-skill.test.mjs",
     "validate": "bash -n install.sh && echo 'install.sh: syntax OK'",
     "shellcheck": "shellcheck install.sh || true"
   },

@@ -1,0 +1,158 @@
+#!/usr/bin/env node
+// Finds drift between the skill's Markdown and the real Haszno CLI / MCP server.
+// Truth lives in scripts/truth.json (refresh it with scripts/update-truth.mjs).
+// Usage: node scripts/check-skill.mjs [repoRoot] [truth.json]
+// Exit 0: clean, 1: findings, 2: the checker could not run.
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { dirname, join, relative, resolve, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+// haszno_* strings that are not tool names. Keep this list small.
+const NOT_TOOLS = new Set([
+  'haszno_session', // a cookie name
+]);
+// Token placeholders such as haszno_xxxx.
+const TOKEN_PLACEHOLDER = /^haszno_x+$/i;
+// Words that may follow "haszno" in a heading or a code comment without being a command.
+const NOT_COMMANDS = new Set([
+  'skill', // "haszno skill" is prose
+]);
+// Link targets that only illustrate Markdown syntax: ![caption](url).
+const PLACEHOLDER_LINKS = new Set(['url']);
+// Global CLI options that may precede the command; true means the option takes a value.
+const GLOBAL_OPTIONS = new Map([['--json', false], ['--api-url', true], ['--api-key', true]]);
+
+function markdownFiles(root) {
+  const walk = (dir) => !existsSync(dir) ? [] : readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) return walk(path);
+    return entry.name.endsWith('.md') ? [path] : [];
+  });
+  const readmes = readdirSync(root).filter((name) => /^README.*\.md$/.test(name)).map((name) => join(root, name));
+  return [...readmes, ...walk(join(root, 'skills'))].sort();
+}
+
+// Marks each line as fenced code or ordinary Markdown.
+function parseLines(text) {
+  let fence = null;
+  return text.split(/\r?\n/).map((line) => {
+    const marker = line.match(/^\s*(?:>\s*)*(`{3,}|~{3,})(.*)$/);
+    if (fence) {
+      if (marker && marker[1][0] === fence[0] && marker[1].length >= fence.length && !marker[2].trim()) {
+        fence = null;
+        return { line: '', code: true };
+      }
+      return { line, code: true };
+    }
+    if (marker && !(marker[1][0] === '`' && marker[2].includes('`'))) {
+      fence = marker[1];
+      return { line: '', code: true };
+    }
+    return { line, code: false };
+  });
+}
+
+const CODE_SPAN = /(?<!`)(`+)(?!`)(.+?)(?<!`)\1(?!`)/g;
+
+function unknownCommands(text, commands, groups) {
+  const unknown = [];
+  // "haszno" as a command word: not part of a path, package, domain or longer name.
+  for (const match of text.matchAll(/(?<![\p{L}\p{N}_./@~-])haszno(?=[ \t])/gu)) {
+    const words = text.slice(match.index + match[0].length).trim().split(/[ \t]+/);
+    while (GLOBAL_OPTIONS.has(words[0])) words.splice(0, GLOBAL_OPTIONS.get(words[0]) ? 2 : 1);
+    // Alternatives such as "list/revoke" or "list\|revoke"; trailing punctuation is dropped.
+    // Anything else (<cmd>, [--x], *, "…", accented prose) is a placeholder or text.
+    const alternatives = (word = '') => {
+      const parts = word.replace(/[`'")\].,:;!?]+$/, '').split(/\\?\||\//);
+      return parts.every((part) => /^[a-z][a-z0-9-]*$/.test(part)) ? parts : [];
+    };
+    for (const group of alternatives(words[0])) {
+      if (NOT_COMMANDS.has(group)) continue;
+      const subcommands = groups.get(group);
+      if (!subcommands) {
+        if (!commands.has(group)) unknown.push(`haszno ${group}`);
+        continue;
+      }
+      // A separator glued to the group ("haszno shop; ls") ends the command.
+      if (/[;,.:)]$/.test(words[0])) continue;
+      for (const sub of alternatives(words[1])) {
+        if (!subcommands.has(sub)) unknown.push(`haszno ${group} ${sub}`);
+      }
+    }
+  }
+  return unknown;
+}
+
+function missingLinks(line, file) {
+  const text = line.replace(CODE_SPAN, '');
+  const targets = [
+    ...text.matchAll(/\]\(\s*(<[^>]*>|[^()\s]*(?:\([^()\s]*\)[^()\s]*)*)(?:\s+(?:"[^"]*"|'[^']*'))?\s*\)/g),
+    ...text.matchAll(/^\s{0,3}\[[^\]^]+\]:\s+(<[^>]*>|\S+)/g),
+  ].map((match) => match[1].replace(/^<|>$/g, ''));
+  return targets.filter((target) => {
+    // External URLs, in-page anchors, site-absolute paths and placeholders are not checked.
+    if (/^([a-z][a-z0-9+.-]*:|#|\/)/i.test(target) || /[<>{}]/.test(target) || PLACEHOLDER_LINKS.has(target)) return false;
+    let path = target.replace(/[#?].*$/, '');
+    try { path = decodeURIComponent(path); } catch { /* keep the literal text */ }
+    return path !== '' && !existsSync(resolve(dirname(file), path));
+  });
+}
+
+export function checkSkill(root, truth) {
+  const commands = new Set(truth.cli.filter((entry) => !entry.includes(' ')));
+  const groups = new Map();
+  for (const entry of truth.cli) {
+    const [group, sub] = entry.split(' ');
+    if (sub) groups.set(group, (groups.get(group) ?? new Set()).add(sub));
+  }
+  const tools = new Set([...truth.localTools, ...truth.hostedOnlyTools]);
+  const findings = [];
+
+  for (const file of markdownFiles(root)) {
+    const name = relative(root, file).split(sep).join('/');
+    const recipes = new Map();
+    parseLines(readFileSync(file, 'utf8')).forEach(({ line, code }, index) => {
+      const report = (message) => findings.push({ file: name, line: index + 1, message });
+      const heading = !code && /^\s{0,3}#{1,6}\s/.test(line);
+
+      const commandTexts = code || heading
+        ? [line.replace(/`/g, ' ')]
+        : [...line.matchAll(CODE_SPAN)].map((match) => match[2]);
+      for (const text of commandTexts) {
+        for (const command of unknownCommands(text, commands, groups)) report(`unknown command: ${command}`);
+      }
+
+      // Tool names are checked everywhere. A trailing "_" is a prefix or wildcard
+      // (haszno_adm_, haszno_booking_*); "haszno__" is an MCP server namespace.
+      for (const [tool] of line.matchAll(/(?<![A-Za-z0-9])haszno_(?!_)[A-Za-z0-9_]+/g)) {
+        if (tool.endsWith('_') || tools.has(tool) || NOT_TOOLS.has(tool) || TOKEN_PLACEHOLDER.test(tool)) continue;
+        report(`unknown tool: ${tool}`);
+      }
+
+      if (code) return;
+      const recipe = name.endsWith('/recipes.md') && line.match(/^## Recipe (\d+)\b/);
+      if (recipe) {
+        const first = recipes.get(recipe[1]);
+        if (first) report(`duplicate Recipe ${recipe[1]} (first at line ${first})`);
+        else recipes.set(recipe[1], index + 1);
+      }
+      for (const target of missingLinks(line, file)) report(`broken link: ${target}`);
+    });
+  }
+  return findings;
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const scripts = dirname(fileURLToPath(import.meta.url));
+  try {
+    const root = resolve(process.argv[2] ?? join(scripts, '..'));
+    const truth = JSON.parse(readFileSync(process.argv[3] ?? join(scripts, 'truth.json'), 'utf8'));
+    const findings = checkSkill(root, truth);
+    for (const { file, line, message } of findings) console.log(`${file}:${line}: ${message}`);
+    console.log(findings.length ? `${findings.length} finding(s)` : 'Skill check passed');
+    process.exitCode = findings.length ? 1 : 0;
+  } catch (error) {
+    console.error(`check-skill: ${error.message}`);
+    process.exitCode = 2;
+  }
+}
