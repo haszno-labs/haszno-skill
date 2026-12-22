@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Regenerates the "cli", "localTools" and "versions" parts of scripts/truth.json
+// Regenerates the "cli", "cliOptions", "localTools" and "versions" parts of scripts/truth.json
 // from the installed npm packages:
 //
 //   npm install -g @haszno/cli @haszno/mcp && node scripts/update-truth.mjs
@@ -14,12 +14,13 @@
 //
 // HASZNO_CLI_DIR / HASZNO_MCP_DIR override the package directories.
 // Usage: node scripts/update-truth.mjs [truth.json]
-import { execFileSync, spawn } from 'node:child_process';
+import { execFile, execFileSync, spawn } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { createInterface } from 'node:readline';
 import { fileURLToPath } from 'node:url';
+import { promisify } from 'node:util';
 
 const TIMEOUT_MS = 30_000;
 const truthPath = resolve(process.argv[2] ?? join(dirname(fileURLToPath(import.meta.url)), 'truth.json'));
@@ -55,6 +56,24 @@ function cliCommands(entry, options) {
     if (commands.length === before) throw new Error(`no subcommands found in "haszno ${name} --help"`);
   }
   return [...new Set(commands)].sort();
+}
+
+// Long options of every command, from "haszno <command> --help"; a few at a time, each is a Node process.
+async function cliOptions(entry, commands, options) {
+  const found = {};
+  // The groups too: "haszno ads" has options that every ads command accepts.
+  const queue = [...new Set(commands.flatMap((command) => [command.split(' ')[0], command]))].filter((command) => !/(^| )help$/.test(command));
+  const worker = async () => {
+    for (let command = queue.shift(); command; command = queue.shift()) {
+      const { stdout } = await promisify(execFile)(process.execPath, [entry, ...command.split(' '), '--help'], options);
+      // A deeper group ("shop reservation counter") has its options one level down: not judged.
+      if (command.includes(' ') && /^Commands:/m.test(stdout)) continue;
+      const flags = [...stdout.matchAll(/^\s+(?:-\w, )?(--[a-z][a-z0-9-]*)/gm)].map((match) => match[1]);
+      found[command] = [...new Set(flags)].filter((flag) => flag !== '--help').sort();
+    }
+  };
+  await Promise.all([1, 2, 3].map(worker));
+  return Object.fromEntries(Object.entries(found).sort(([a], [b]) => (a < b ? -1 : 1)));
 }
 
 function mcpTools(entry, options) {
@@ -106,9 +125,11 @@ try {
     timeout: TIMEOUT_MS,
   };
   const previous = JSON.parse(readFileSync(truthPath, 'utf8'));
+  const commands = cliCommands(cli.entry, options);
   const truth = {
     versions: { cli: cli.version, mcp: mcp.version },
-    cli: cliCommands(cli.entry, options),
+    cli: commands,
+    cliOptions: await cliOptions(cli.entry, commands, options),
     localTools: await mcpTools(mcp.entry, { cwd: options.cwd, env: options.env }),
     hostedOnlyTools: previous.hostedOnlyTools,
   };

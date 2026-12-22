@@ -1,0 +1,28 @@
+{
+  "use": [
+    "Melyik termékeim veszteségesek a Hasznóban?",
+    "Nézd meg a boltomat, mi a teendő ma?",
+    "Most regisztráltam a haszno.com-ra, hogyan kezdjem?",
+    "Kösd be a WooCommerce boltomat a Hasznóba",
+    "Keress dropshipping terméket 30% fölötti haszonnal",
+    "Adj fel egy hirdetést a Haszno piacterére a régi biciklimről",
+    "Készíts időpontfoglaló oldalt a fodrászatomnak a Hasznóval",
+    "Adj fel álláshirdetést a cégem nevében a Hasznón",
+    "What does the Haszno API error unprocessable mean?",
+    "Which of my Haszno price proposals are still pending?",
+    "Pause the losing Google Ads campaigns of my Haszno shop",
+    "Írj blogcikket a boltom nevében a haszno.com/blogra"
+  ],
+  "skip": [
+    "Mi haszna van a napi futásnak?",
+    "Írj egy regexet, ami e-mail-címet ellenőriz",
+    "Refactor this React component to use hooks",
+    "Mennyi 27% áfa 12 500 forintra?",
+    "Set up a Shopify theme with Liquid",
+    "Foglalj asztalt ma estére egy étteremben",
+    "Fix the failing unit test in src/utils.ts",
+    "Fordítsd le ezt a levelet angolra",
+    "Explain how B-tree indexes work in Postgres",
+    "Írj önéletrajzot egy raktáros álláshoz Wordben"
+  ]
+}

@@ -200,9 +200,10 @@ List your own ads (all statuses).
 
 ---
 
-### `haszno shop edit <id> [same flags as post, except --from-photos / --dry-run]` _(write — requires `--yes`)_
+### `haszno shop edit <id> [flags of post]` _(write)_
 
-Edit an existing ad. Only the flags you pass are updated.
+Runs at once, without a confirmation question and without a `--yes` flag: show the user the change first.
+Edit an existing ad. Only the flags you pass are updated. `--from-photos` and `--dry-run` are not available here.
 
 ---
 
@@ -769,24 +770,19 @@ haszno proposals list --status pending --json \
 
 ---
 
-### `haszno proposals propose --product-id <id> --price <gross> --reason <text> [--nonce <string>]` _(shop token write-scope, provisional — CLI source unverified)_
+### `haszno proposals propose --product-id <id> --price <gross> --reason <text>` _(shop token write-scope)_
 
 Submit a new agent-generated price proposal. The proposal is always `status: "pending"` —
 a human must approve it at haszno.com/app/jovahagyas. Requires a **write-scope** per-shop
 Bearer token (`haszno_` prefix).
 
-> **Provisional:** this CLI command is documented based on the API endpoint behaviour
-> (`POST /api/v1/agent/proposals`, `api/src/agent/routes.ts:192`). The CLI source is not
-> in this reference checkout; confirm with the CLI maintainer that this command exists.
-
 **Flags:**
 - `--product-id <id>` _(required)_ — from `haszno products list --json`
 - `--price <gross>` _(required)_ — proposed gross price in HUF; must be ≥ floorGross
 - `--reason <text>` _(required)_ — 1–500 chars, e.g. "piaci minimumhoz igazítás"
-- `--nonce <string>` _(optional in CLI — generated automatically if omitted)_ — the underlying API
-  (`POST /api/v1/agent/proposals`) requires a nonce (`api/src/agent/routes.ts:211`); the CLI fills
-  one automatically when `--nonce` is not provided. When calling the API or the MCP tool directly,
-  you must supply an explicit nonce (e.g. a UUID). Reusing a nonce returns 409.
+
+The CLI generates the `nonce` of the API request itself. When calling `POST /api/v1/agent/proposals` or the
+MCP tool directly, supply your own unique one (e.g. a UUID); reusing a nonce returns 409.
 
 **Returns:** `{ id, status: "pending", createdAt }`
 
