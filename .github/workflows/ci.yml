@@ -22,8 +22,10 @@ jobs:
         run: node --test tests/check-skill.test.mjs
       - name: Skill matches the CLI and MCP server
         run: node scripts/check-skill.mjs
-      # Both scripts are offline: the installer test uses a temporary HOME and local stubs.
+      # These scripts are offline: the installer test uses a temporary HOME and local stubs.
       - name: Agent guidance
         run: bash tests/agent-guidance.sh
+      - name: Links, anchors and description length
+        run: bash tests/references.sh
       - name: Installer and uninstaller
         run: bash tests/install-uninstall.sh
