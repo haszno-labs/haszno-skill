@@ -139,7 +139,7 @@ Ask the user which supplier (or category) to browse.
 
 **MCP:** `haszno_catalog_supplier_products(supplier_id=<id>, limit=100)` (stdio only). Read every page: repeat with `page=2`,
 `page=3`, … up to `pages` in the answer.
-**CLI:** `haszno api get /network/suppliers/<id>/products --json`
+**CLI:** `haszno api get /network/suppliers/<id>/products --json` (returns all products at once)
 
 ### Step 3 — filter candidates
 
