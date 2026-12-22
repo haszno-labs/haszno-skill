@@ -116,7 +116,7 @@ Symptom: 409 "Duplikált nonce"
 ## Retry policy
 
 Current CLI and MCP clients retry 429 for every request, but network errors, timeouts and 5xx only for reads.
-A write that ends that way is reported as uncertain: read the state first. Releases up to CLI 0.15.0 and
+A write that ends that way is reported as uncertain: read the state first. Releases up to CLI 0.16.0 and
 MCP 0.8.0 could repeat such a write themselves, so check for duplicates there. For raw HTTP calls:
 - 429: wait `Retry-After` seconds, at least 60 if it is missing (auth limits use 15–60 min windows)
 - 5xx on a read: up to 3 retries with 1s, 2s, 4s back-off
