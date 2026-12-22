@@ -184,7 +184,7 @@ Full workflow details and compact tool table: [`references/agent-api-discovery.m
    `status: "pending"`. No credential lets an agent approve a proposal.
    `haszno_proposals_approve`, `haszno_proposals_reject`, and `haszno_proposals_rollback`
    return `403 "Az ügynök-token nem hagyhat jóvá árjavaslatokat."` for per-shop Bearer
-   tokens — permanently, by design. Direct the user to haszno.com/app/javaslatok.
+   tokens — permanently, by design. Direct the user to haszno.com/app/jovahagyas.
 
 2. **Price floor is absolute.** A proposal's `proposedPriceGross` must be ≥
    `recommended.floorGross` from `GET /api/v1/agent/products`. Submitting below the
@@ -279,7 +279,7 @@ Goal: propose a new price for a product. The proposal is always PENDING — a hu
          { productId: 42, proposedPriceGross: 4490, reason: "...", nonce: "..." }
 
 6. Response: { id, status: "pending", createdAt }
-   → Tell the user: "Javaslat beküldve (#42). Jóváhagyáshoz: haszno.com/app/javaslatok"
+   → Tell the user: "Javaslat beküldve (#42). Jóváhagyáshoz: haszno.com/app/jovahagyas"
 ```
 
 **Never call `haszno_proposals_approve` as an agent. The owner decides in the web UI.**
@@ -302,7 +302,7 @@ CLI:   haszno orders list --json | jq '[.[] | select(.status=="error")]'
 
 List pending proposals with a supported read tool and show the count, average
 change and largest increases/decreases. Only the owner approves or rejects
-proposals in the [web UI](https://haszno.com/app/javaslatok). Do not invoke
+proposals in the [web UI](https://haszno.com/app/jovahagyas). Do not invoke
 approval or rejection tools with any credential.
 
 ### 5 — Pick products to add in a category (legacy key required)
@@ -311,7 +311,7 @@ Goal: browse the partner catalogue and find products worth listing.
 
 ```
 1. List suppliers:        haszno_catalog_list_suppliers
-2. Get catalogue:         haszno_catalog_get_products(supplierId=<id>)
+2. Get catalogue:         haszno_catalog_supplier_products(supplier_id=<id>, limit=100), every page up to `pages`
    Filter by: stock > 0, potentialMargin.marginPct >= minMarginPct, category match
 3. Cross-check:           haszno_products_list(all=true) — skip already-listed SKUs
 4. Present shortlist to user

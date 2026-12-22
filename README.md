@@ -79,6 +79,12 @@ After installation the skill is automatically available at `~/.claude/skills/has
 Keywords such as `haszno`, `haszno.com`, `dropshipping`, `árajánlat`, `automatika`,
 `termékötlet` and similar automatically load it.
 
+For how-to questions and unknown error codes the skill reads the docs, starting from the page list at
+https://docs.haszno.com/llms.txt.
+
+Repo checks: `bash tests/agent-guidance.sh` and `bash tests/references.sh` (links, anchors,
+description length).
+
 ---
 
 ## Registering the MCP server in Claude Code
@@ -122,10 +128,8 @@ haszno shop post --title "Billy polc" --category butor --price 8000 \
 | Delete ad | `haszno shop delete <id>` | _(use `haszno_shop_set_ad_status`)_ |
 | Session token management | `haszno tokens list/revoke` / `haszno logout` | — |
 
-Keywords that load the Shop part of the skill: `hirdetés`, `foglalás`, `eladás`,
-`alku`, `ellenajánlat`, `értékelés`, `mentett keresés`, `árfigyelés`,
-`add fel`, `hirdesd meg`, `keress nekem`, `foglald le`, `sell this`, `post an ad`,
-`reserve this`, `import-url`, `post-bulk`.
+Mention Haszno with a shop request (`haszno shop`, `haszno hirdetés`, `haszno foglalás`,
+`add fel Hasznóra`) to load the skill; generic selling words alone are not triggers.
 
 See `skills/haszno/references/recipes.md` Recipes 9–21 for step-by-step workflows.
 

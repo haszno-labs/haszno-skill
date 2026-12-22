@@ -6,6 +6,8 @@ exposes three generic MCP tools (`haszno_api_list`, `haszno_api_describe`,
 agent discover and call any endpoint — including endpoints added after the last MCP
 release — without waiting for a new package.
 
+The three `haszno_api_*` tools exist only on the hosted MCP server; with the local stdio server use `haszno api …`.
+
 ---
 
 ## Decision tree — which tool to reach for
@@ -129,21 +131,21 @@ haszno api ls --tag catalog --risk read
 haszno api ls --json
 
 # Inspect one route
-haszno api describe GET /api/products
-haszno api describe POST /api/agent/proposals --json
+haszno api describe GET /products
+haszno api describe POST /agent/proposals --json
 
 # Call a read route
-haszno api get /api/agent/products
+haszno api get /agent/products
 
 # Call a write route (prompts for confirmation in a TTY)
-haszno api post /api/agent/proposals \
+haszno api post /agent/proposals \
   --data '{"productId":42,"proposedPriceGross":4490,"reason":"...","nonce":"..."}'
 
 # Skip the TTY prompt (pre-confirmed in a script)
-haszno api post /api/agent/proposals --data @proposal.json --yes
+haszno api post /agent/proposals --data @proposal.json --yes
 
 # Pass query params
-haszno api get /api/agent/proposals --query status=pending
+haszno api get /agent/proposals --query status=pending
 
 # Force a spec refresh (bypass 10-minute cache)
 haszno api ls --refresh

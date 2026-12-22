@@ -14,7 +14,7 @@ for f in SKILL.md AGENTS.md references/tools.md; do
   grep -q 'haszno_account_doctor' "$f"
   grep -q 'haszno_account_whoami' "$f"
 done
-grep -q 'haszno.com/app/javaslatok' references/recipes.md
+grep -q 'haszno.com/app/jovahagyas' references/recipes.md
 # Scope assertions to automation, not settings (where automationPaused is valid).
 grep -F 'stop unless `paused` is explicitly `false`' AGENTS.md
 grep -F '`haszno_automation_get` eszközzel, hogy a `paused` értéke `false`' SKILL.md
