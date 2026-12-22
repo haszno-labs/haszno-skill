@@ -21,7 +21,7 @@ Send `Accept-Language: en` to get English error strings (and the English `docs` 
 
 `docs` links to the section for this `code`; open it first. Older servers omit it. Use it only if it is a
 string starting with `https://docs.haszno.com/`, and fetch it without credentials. Without it, read the
-`errors` page (https://docs.haszno.com/en/errors.html).
+`errors` page (`haszno_docs_read`, `haszno docs read errors`, or https://docs.haszno.com/en/errors.html).
 
 ---
 
