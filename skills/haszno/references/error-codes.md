@@ -6,17 +6,22 @@
 
 ## Error envelope
 
-Every response with status ≥ 400 contains:
+API errors (status ≥ 400) use one JSON envelope:
 
 ```jsonc
 {
-  "error": "Hungarian error message",   // human-readable; "en" available via Accept-Language: en
-  "code": "machine_readable_code",
-  "requestId": "req_abc123"             // echoes X-Request-Id if sent; use for support
+  "error": "Hungarian error message",   // human-readable; may change, do not branch on it
+  "code": "not_found",                  // stable, same in every language
+  "requestId": "550e8400-e29b-41d4-a716-446655440000",   // same as X-Request-Id
+  "docs": "https://docs.haszno.com/en/errors.html#code-not-found"
 }
 ```
 
-Send `Accept-Language: en` to get English error strings.
+Send `Accept-Language: en` to get English error strings (and the English `docs` page).
+
+`docs` links to the section for this `code`; open it first. Older servers omit it. Use it only if it is a
+string starting with `https://docs.haszno.com/`, and fetch it without credentials. Without it, read the
+`errors` page (`haszno_docs_read`, `haszno docs read errors`, or https://docs.haszno.com/en/errors.html).
 
 ---
 
@@ -24,15 +29,18 @@ Send `Accept-Language: en` to get English error strings.
 
 | HTTP | `code` | Typical cause |
 |---|---|---|
-| 400 | `invalid_request` | Missing/malformed body field, wrong Content-Type, non-integer price |
-| 401 | `unauthenticated` | Missing, expired, or revoked token |
-| 403 | `forbidden` | Scope mismatch, `rejectBearerOnApproval`, `seller_type_required` |
-| 404 | `not_found` | Resource not found (or belongs to another shop — same response) |
-| 409 | `conflict` | Duplicate nonce on proposal submission |
-| 413 | `payload_too_large` | Body > 1 MB, or image > 700 KB via tool |
-| 422 | `unprocessable` | Business rule violation (below price floor, invalid enum value) |
-| 429 | `rate_limited` | Auth failure rate limit hit (20 failures/IP/15 min) |
-| 5xx | `internal_error` | Server-side error; retry with exponential back-off |
+| 400 | `invalid_request` | Missing or malformed field, wrong type or value |
+| 401 | `unauthenticated` | Missing, wrong, expired, or revoked credential |
+| 403 | `forbidden` | Not permitted: read-scope key on a write, person-only approval. An area-limited key answers `token_area_forbidden` |
+| 404 | `not_found` | Unknown path or ID (or it belongs to another shop) |
+| 404 | `unsupported_api_version` | Unknown version prefix (e.g. `/api/v2/…`); use `/api/v1/…` |
+| 409 | `conflict` | Current state does not allow it: reused `nonce`, draft saved by someone else, out of stock |
+| 413 | `payload_too_large` | Body > 1 MB (10 MB for `POST /api/feeds/import`); images via tools max 700 KB |
+| 422 | `unprocessable` | Business rule violation (e.g. price below the floor) |
+| 429 | `rate_limited` | Too many requests (per-path limits; auth attempts are limited too) |
+| 5xx | `internal_error` | Server or upstream failure |
+
+`405` (wrong method) and `423` (resource locked, retry after release) also occur.
 
 ---
 
@@ -107,11 +115,13 @@ Symptom: 409 "Duplikált nonce"
 
 ## Retry policy
 
-The CLI and MCP auto-retry with exponential back-off on 5xx and 429 responses.
-Agents implementing raw HTTP calls should do the same:
-- 429: wait at least 60s (rate-limit window is 15 min)
-- 5xx: 3 retries max with 2s, 4s, 8s back-off
-- 4xx (except 429): do not retry; fix the request
+Current CLI and MCP clients retry 429 for every request, but network errors, timeouts and 5xx only for reads.
+A write that ends that way is reported as uncertain: read the state first. Releases up to CLI 0.15.0 and
+MCP 0.8.0 could repeat such a write themselves, so check for duplicates there. For raw HTTP calls:
+- 429: wait `Retry-After` seconds, at least 60 if it is missing (auth limits use 15–60 min windows)
+- 5xx on a read: up to 3 retries with 1s, 2s, 4s back-off
+- 5xx or timeout on a write: check the current state first; never repeat blindly
+- other 4xx: do not retry unchanged; fix the request or the state
 
 ---
 

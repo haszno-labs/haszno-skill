@@ -6,6 +6,8 @@ exposes three generic MCP tools (`haszno_api_list`, `haszno_api_describe`,
 agent discover and call any endpoint — including endpoints added after the last MCP
 release — without waiting for a new package.
 
+The three `haszno_api_*` tools exist only on the hosted MCP server; with the local stdio server use `haszno api …`.
+
 ---
 
 ## Decision tree — which tool to reach for

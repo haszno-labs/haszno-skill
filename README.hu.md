@@ -78,6 +78,13 @@ Telepítés után a skill automatikusan elérhető a `~/.claude/skills/haszno/` 
 A `haszno`, `haszno.com`, `dropshipping`, `árajánlat`, `automatika`, `termékötlet`
 és hasonló kulcsszavak automatikusan betöltik.
 
+„Hogyan…?” kérdésnél és ismeretlen hibakódnál a skill a dokumentációt olvassa: a verziótól függően
+`haszno_docs_search` / `haszno_docs_read`, `haszno docs search|read` vagy
+https://docs.haszno.com/llms.txt.
+
+A repó ellenőrzései: `bash tests/agent-guidance.sh` és `bash tests/references.sh` (linkek, horgonyok,
+a leírás hossza).
+
 ---
 
 ## MCP regisztrálása Claude Code-ban
@@ -121,10 +128,8 @@ haszno shop post --title "Billy polc" --category butor --price 8000 \
 | Hirdetés törlése | `haszno shop delete <id>` | _(lásd `haszno_shop_set_ad_status`)_ |
 | Session-token kezelés | `haszno tokens list/revoke` / `haszno logout` | — |
 
-A skillt aktiváló kulcsszavak: `hirdetés`, `foglalás`, `eladás`, `alku`,
-`ellenajánlat`, `értékelés`, `mentett keresés`, `árfigyelés`, `add fel`,
-`hirdesd meg`, `keress nekem`, `foglald le`, `sell this`, `post an ad`,
-`reserve this`, `import-url`, `post-bulk`.
+A skill akkor töltődik be, ha a bolti kérésben szerepel a Haszno (`haszno shop`, `haszno hirdetés`,
+`haszno foglalás`, `add fel Hasznóra`); az általános eladási vagy foglalási szavak önmagukban nem indítják.
 
 A lépésenkénti munkafolyamatokért lásd `skills/haszno/references/recipes.md`
 9–21. receptjeit.

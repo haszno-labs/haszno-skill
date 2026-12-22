@@ -3,6 +3,8 @@
 Practical step-by-step recipes for common agent workflows.
 Each recipe lists the MCP tool sequence and the equivalent CLI one-liner.
 
+> **Hosztolt és helyi MCP:** nem minden eszköz van meg mindkettőn — lásd [melyik szerveren melyik eszköz](tools.md#which-server-has-which-tool).
+>
 > **Eszközválasztás:** Ha az MCP szerver csatlakoztatva van (`haszno_*` eszközök
 > elérhetők), mindig azt részesítsd előnyben. Ha nincs MCP, a `haszno` CLI-t
 > használd fallbackként.
@@ -129,14 +131,14 @@ disappearing from the pending list alone does not prove approval.
 ### Step 1 — list suppliers
 
 **MCP:** `haszno_catalog_list_suppliers`
-**CLI:** `haszno catalog suppliers --json`
+**CLI:** `haszno api get /api/network/suppliers --json`
 
 Ask the user which supplier (or category) to browse.
 
 ### Step 2 — fetch catalogue
 
-**MCP:** `haszno_catalog_get_products(supplierId=<id>)`
-**CLI:** `haszno catalog products <id> --json`
+**MCP:** `haszno_catalog_supplier_products(supplier_id=<id>)` (stdio only)
+**CLI:** `haszno api get /api/network/suppliers/<id>/products --json`
 
 ### Step 3 — filter candidates
 
@@ -147,7 +149,7 @@ Criteria (adjust per user preference):
 
 ```bash
 LISTED=$(haszno products list --all --json | jq -r '.[].sku' | sort)
-haszno catalog products 3 --json \
+haszno api get /api/network/suppliers/3/products --json \
   | jq --argjson min 10 '[.[] | select(.stock > 0 and .potentialMargin.marginPct >= $min)]' \
   | grep -vFf <(echo "$LISTED")   # remove already-listed SKUs
 ```
@@ -167,7 +169,7 @@ Ask: "List these N products?"
 
 For each product id the user approves:
 **MCP:** `haszno_products_set_listing(id=<id>, listed=true, confirm=true)`
-**CLI:** `haszno products list-cmd <id> --listed true`
+**CLI:** `haszno products listing <id> --on`
 
 ---
 
@@ -273,7 +275,7 @@ new proposals for products whose costs changed.
 
 ### Step 3 — enrich with catalogue data
 
-For top ideas, call `haszno_catalog_get_products(supplierId=<id>)` to confirm stock and
+For top ideas, call `haszno_catalog_supplier_products(supplier_id=<id>)` to confirm stock and
 exact wholesale price.
 
 ### Step 4 — cross-check market saturation
@@ -596,7 +598,7 @@ haszno ideas list --json \
   | jq 'sort_by(-.trendScore) | .[0:10] | .[] | {name,m:.recommended.marginPct,ts:.trendScore}'
 
 # Catalogue: potential margin > 15%, in stock
-haszno catalog products <id> --json \
+haszno api get /api/network/suppliers/<id>/products --json \
   | jq '[.[] | select(.stock > 0 and .potentialMargin.marginPct > 15) | {sku,name,m:.potentialMargin.marginPct}]'
 
 # Orders stuck in error
@@ -932,7 +934,7 @@ a Napi jelentés oldalra:
 
 > "A napi kutatás kész. 7 megállapítást rögzítettem (3 áremelkedés, 2 hír,
 >  2 lehetőség). 4 műveletet javasoltam jóváhagyásra.
->  Átnézheted és jóváhagyhatod őket itt: **[/app/napi-jelentes](/app/napi-jelentes)**"
+>  Átnézheted és jóváhagyhatod őket itt: **https://haszno.com/app/napi-jelentes**"
 
 Ha az autopilot aktiválva van, az automatikusan végrehajtott műveletek státusza
 már `vegrehajtva` lesz — ezeket is tüntesd fel:
