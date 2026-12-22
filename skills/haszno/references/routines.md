@@ -1,0 +1,35 @@
+# Napi rutin és első nap
+
+Mindkét menet csak olvas. Ami írás lenne, azt javaslatként írd le, és külön jóváhagyás után, külön lépésben végezd el. Ha egy eszköz hiányzik vagy 403-at ad, hagyd ki, és nevezd meg, mit nem láttál: hiányzó adatból ne legyen „minden rendben”.
+
+## Napi rutin
+
+Kérés, amire való: „nézd meg a boltomat”, „mi a teendő ma?”.
+
+| Sorrend | Kérdés | MCP | CLI |
+| --- | --- | --- | --- |
+| 1 | Jó boltban vagyok? | `haszno_account_whoami` | `haszno account whoami --json` |
+| 2 | Van elakadt vagy jóváhagyásra váró rendelés? | `haszno_orders_list`, hosztolt szerveren `haszno_list_orders` | `haszno orders list --json` |
+| 3 | Hány árjavaslat vár döntésre? | `haszno_proposals_list`, hosztolt szerveren `haszno_catalog_list_proposals` | `haszno proposals list --status pending --json` |
+| 4 | Fut az automatika? | `haszno_automation_get` | `haszno rules automation --json` |
+| 5 | Veszteséges termékek, hétheti hatás | `haszno_account_get_stats`, `haszno_account_get_impact` | `haszno account stats --json`, `haszno account impact --days 7 --json` |
+
+Az eredményt így add át, legfeljebb öt sorban, a legsürgősebbel kezdve:
+
+1. **Vevő vár rá:** elakadt vagy jóváhagyásra váró rendelés, darabszámmal és azonosítóval.
+2. **Pénzt visz:** veszteséges termékek száma és a legnagyobb veszteségű neve.
+3. **Döntés kell:** függő árjavaslatok; ezeket a tulajdonos a [Jóváhagyás oldalon](https://haszno.com/app/jovahagyas) hagyja jóvá, te nem.
+4. **Nem ellenőriztem:** ami kimaradt, és miért.
+
+Végül egyetlen kérdést tegyél fel: melyikkel folytassátok. Ha nincs teendő, ezt egy mondatban mondd ki.
+
+## Első nap
+
+Kérés, amire való: „most regisztráltam, hogyan kezdjem?”. Haladj sorban, és csak az első hiányzó lépésnél állj meg.
+
+1. **Belépés.** `haszno account doctor --json` vagy `haszno_account_doctor`. Hibánál: [hitelesítés](authentication.md). Tokent ne kérj a beszélgetésbe.
+2. **Bolt bekötve?** `haszno_connections_list` (hosztolt: `haszno_list_shop_connections`) vagy `haszno connections list --json`. Ha üres, a tulajdonos köti be a [Bolt bekötése](https://haszno.com/app/bolt-bekotes) oldalon; a bolt jelszavát vagy kulcsát ne kérd el.
+3. **Árazási alapok.** `haszno_account_get_settings` vagy `haszno account settings --json`: mutasd meg a legkisebb hasznot és az áfát, és kérdezd meg, jók-e. Módosítani csak jóváhagyás után szabad.
+4. **Első termékek.** `haszno catalogue search --q "<kifejezés>" --in-stock --json`: ajánlj legfeljebb öt terméket beszerzési árral, javasolt árral és készlettel. Importlistára csak a kiválasztottak kerüljenek.
+5. **Ellenőrzés kiküldés előtt.** `haszno import list --json`: mutasd meg, mi menne a boltba és milyen áron. A `haszno import push` külön jóváhagyást kér.
+6. **Mi legyen holnap?** Ajánld fel a fenti napi rutint. Automatikus szabályt vagy fizetős modult magadtól ne kapcsolj be.
