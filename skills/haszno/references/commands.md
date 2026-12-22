@@ -819,7 +819,7 @@ Custom conditions and actions need the MCP tool `haszno_rules_create`.
 
 ### `haszno rules update <id>`
 
-Update a rule interactively. **Write — without `--yes` it only prints a preview.**
+Update a rule with `--name`, `--trigger`, `--enable` or `--disable` (at least one). **Write — without `--yes` it only prints a preview.**
 
 ---
 
@@ -850,7 +850,7 @@ Fire a named event trigger. **Write — without `--yes` it only prints a preview
 
 ### `haszno rules runs [--limit <n>] [--json]`
 
-Show rule execution log (default last 20 runs).
+Show rule execution log (default last 50 runs).
 
 ---
 

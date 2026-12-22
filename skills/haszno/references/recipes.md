@@ -202,8 +202,9 @@ haszno_rules_create(
 )
 ```
 
-**CLI:** creates rules from templates only: `haszno rules templates`, then
-`haszno rules create --template <key> --name "Margin guard <8%"` (preview), and add `--yes` after approval.
+**CLI:** not possible; `haszno rules create` only copies a template, and no template has an 8% limit.
+
+If the shop approves proposals automatically, the new prices go live during the run. Tell the owner before you create the rule.
 
 ### Step 3 — verify
 

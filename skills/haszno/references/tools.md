@@ -944,7 +944,7 @@ Create a new rule.
 
 **Parameters:**
 - `name` _(string)_
-- `trigger` _(string)_ — e.g. `"feed_import"`, `"market_price"` or `"manual"`; no event fires any other name
+- `trigger` _(string)_ — e.g. `"feed_import"`, `"market_price"` or `"manual"`; the demand templates use `"watch"`; no event fires any other name
 - `conditions` _(RuleCondition[])_
 - `actions` _(RuleAction[])_
 - `template` _(optional string)_
@@ -987,7 +987,7 @@ Manually trigger a single rule.
 
 ### `haszno_rules_run_all` _(write — confirm required)_
 
-Run all rules with a `"manual"` trigger.
+Run all enabled rules, whatever their trigger. They can change listings and create price proposals.
 
 **Parameters:**
 - `confirm` _(boolean, must be `true`)_
