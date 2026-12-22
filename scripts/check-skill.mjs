@@ -36,7 +36,7 @@ function markdownFiles(root) {
 function parseLines(text) {
   let fence = null;
   return text.split(/\r?\n/).map((line) => {
-    const marker = line.match(/^\s*(?:>\s*)*(`{3,}|~{3,})(.*)$/);
+    const marker = line.match(/^\s*(?:>\s*|(?:[-*+]|\d+[.)])\s+)*(`{3,}|~{3,})(.*)$/);
     if (fence) {
       if (marker && marker[1][0] === fence[0] && marker[1].length >= fence.length && !marker[2].trim()) {
         fence = null;
@@ -59,7 +59,10 @@ function unknownCommands(text, commands, groups) {
   // "haszno" as a command word: not part of a path, package, domain or longer name.
   for (const match of text.matchAll(/(?<![\p{L}\p{N}_./@~-])haszno(?=[ \t])/gu)) {
     const words = text.slice(match.index + match[0].length).trim().split(/[ \t]+/);
-    while (GLOBAL_OPTIONS.has(words[0])) words.splice(0, GLOBAL_OPTIONS.get(words[0]) ? 2 : 1);
+    while (GLOBAL_OPTIONS.has(words[0]?.split('=')[0])) {
+      const separateValue = GLOBAL_OPTIONS.get(words[0].split('=')[0]) && !words[0].includes('=');
+      words.splice(0, separateValue ? 2 : 1);
+    }
     // Alternatives such as "list/revoke" or "list\|revoke"; trailing punctuation is dropped.
     // Anything else (<cmd>, [--x], *, "…", accented prose) is a placeholder or text.
     const alternatives = (word = '') => {
@@ -116,7 +119,7 @@ export function checkSkill(root, truth) {
       const heading = !code && /^\s{0,3}#{1,6}\s/.test(line);
 
       const commandTexts = code || heading
-        ? [line.replace(/`/g, ' ')]
+        ? [line.replace(/`/g, ';')] // a backtick ends the command, as a separator does
         : [...line.matchAll(CODE_SPAN)].map((match) => match[2]);
       for (const text of commandTexts) {
         for (const command of unknownCommands(text, commands, groups)) report(`unknown command: ${command}`);

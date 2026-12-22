@@ -49,6 +49,16 @@ test('unknown commands in spans, blocks and headings', (t) => {
   ]);
 });
 
+test('options with "=", and a fence that opens on a list item', (t) => {
+  assert.deepEqual(found(t, {
+    'skills/x/a.md': ['`haszno --api-url=https://example.invalid nope`', '1. ```bash', '   haszno nothing', '   ```', 'The haszno catalog is prose. [gone](nope.md)'],
+  }), [
+    'skills/x/a.md:1: unknown command: haszno nope',
+    'skills/x/a.md:3: unknown command: haszno nothing',
+    'skills/x/a.md:5: broken link: nope.md',
+  ]);
+});
+
 test('unknown tool names, also in prose', (t) => {
   assert.deepEqual(found(t, {
     'README.hu.md': ['Use haszno_catalog_get_products.', '`mcp__haszno__haszno_nope()`'],
@@ -94,6 +104,7 @@ test('a correct skill is clean', (t) => {
 const falsePositives = {
   'prose outside code': 'The haszno skill and haszno catalog are words here.',
   'the words "haszno skill" in a heading': '## The haszno skill',
+  'a group in a heading, followed by prose': '## `haszno shop` commands',
   'command placeholders': '`haszno <group> <cmd>` `haszno shop <cmd>` `haszno shop *` `haszno products …` `haszno [options]`',
   'accented prose in a comment': ['```', '# haszno állás', '```'],
   'other programs naming haszno': '`claude mcp add haszno --scope user -- node x` `cd ~/.config/haszno x` `npm i @haszno/cli x` `haszno.com x`',
