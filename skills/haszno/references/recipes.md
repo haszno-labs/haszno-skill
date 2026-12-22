@@ -3,6 +3,8 @@
 Practical step-by-step recipes for common agent workflows.
 Each recipe lists the MCP tool sequence and the equivalent CLI one-liner.
 
+> **Hosztolt és helyi MCP:** nem minden eszköz van meg mindkettőn — lásd [melyik szerveren melyik eszköz](tools.md#which-server-has-which-tool).
+>
 > **Eszközválasztás:** Ha az MCP szerver csatlakoztatva van (`haszno_*` eszközök
 > elérhetők), mindig azt részesítsd előnyben. Ha nincs MCP, a `haszno` CLI-t
 > használd fallbackként.
@@ -113,7 +115,7 @@ Compute and show:
 
 ### Step 2 — hand off to the owner
 
-Send the owner to https://haszno.com/app/javaslatok to decide. Never approve
+Send the owner to https://haszno.com/app/jovahagyas to decide. Never approve
 proposals or promotions as an agent, even after a chat confirmation. Do not
 switch credentials, call a generic write endpoint or apply the prices directly.
 
@@ -129,14 +131,14 @@ disappearing from the pending list alone does not prove approval.
 ### Step 1 — list suppliers
 
 **MCP:** `haszno_catalog_list_suppliers`
-**CLI:** `haszno catalog suppliers --json`
+**CLI:** `haszno api get /network/suppliers --json`
 
 Ask the user which supplier (or category) to browse.
 
 ### Step 2 — fetch catalogue
 
-**MCP:** `haszno_catalog_get_products(supplierId=<id>)`
-**CLI:** `haszno catalog products <id> --json`
+**MCP:** `haszno_catalog_supplier_products(supplier_id=<id>)` (stdio only)
+**CLI:** `haszno api get /network/suppliers/<id>/products --json`
 
 ### Step 3 — filter candidates
 
@@ -147,7 +149,7 @@ Criteria (adjust per user preference):
 
 ```bash
 LISTED=$(haszno products list --all --json | jq -r '.[].sku' | sort)
-haszno catalog products 3 --json \
+haszno api get /network/suppliers/3/products --json \
   | jq --argjson min 10 '[.[] | select(.stock > 0 and .potentialMargin.marginPct >= $min)]' \
   | grep -vFf <(echo "$LISTED")   # remove already-listed SKUs
 ```
@@ -167,20 +169,25 @@ Ask: "List these N products?"
 
 For each product id the user approves:
 **MCP:** `haszno_products_set_listing(id=<id>, listed=true, confirm=true)`
-**CLI:** `haszno products list-cmd <id> --listed true`
+**CLI:** `haszno products listing <id> --on`
 
 ---
 
 ## Recipe 5: Create a margin-guard automation rule
 
-Goal: auto-generate proposals whenever a product's margin drops below 8%.
+Goal: after each market-price refresh, propose a higher price for products whose margin is below 8%.
 
 ### Step 1 — browse templates
 
 **MCP:** `haszno_rules_list_templates`
 **CLI:** `haszno rules templates --json`
 
-Look for a template with `key` like `"margin_guard"` or `"low_margin"`.
+The closest template is `veszteseg_riasztas`: after a supplier feed import it alerts on loss-making products and
+proposes the floor price. For another limit, such as 8%, create the rule as below.
+
+The floor price comes from the shop's own `minMarginPct`, not from the rule's limit. Read the account settings
+first and use this rule only when `minMarginPct` is at least the limit (here 8); with a lower setting the
+proposal could lower a price.
 
 ### Step 2 — create rule
 
@@ -188,15 +195,16 @@ Look for a template with `key` like `"margin_guard"` or `"low_margin"`.
 ```
 haszno_rules_create(
   name="Margin guard <8%",
-  trigger="market_update",
-  conditions=[{ field: "current.marginPct", op: "lt", value: 8 }],
-  actions=[{ type: "generate_proposal" }],
+  trigger="market_price",
+  conditions=[{ field: "marginPct", op: "lt", value: 8 }],
+  actions=[{ type: "propose_price", params: { strategy: "floor", maxChangePct: null } }],
   confirm=true
 )
 ```
 
-**CLI:** `haszno rules create --name "Margin guard <8%" --trigger market_update`
-(interactive prompts for conditions and actions, or `--template <key>`)
+**CLI:** not possible; `haszno rules create` only copies a template, and no template has an 8% limit.
+
+If the shop approves proposals automatically, the new prices go live during the run. Tell the owner before you create the rule.
 
 ### Step 3 — verify
 
@@ -205,7 +213,7 @@ haszno_rules_create(
 ### Step 4 — test-run (optional)
 
 **MCP:** `haszno_rules_run(id=<newRuleId>, confirm=true)`
-**CLI:** `haszno rules run <id>`
+**CLI:** `haszno rules run <id>` only prints a preview; add `--yes` after approval to run it.
 
 Then `haszno_proposals_list(status="pending")` to see what it generated.
 
@@ -248,13 +256,15 @@ haszno feeds import-supplier --supplier 42 --format csv --file /tmp/supplier42.c
 
 Report `created`, `updated`, `total` from the response.
 
-### Step 4 — trigger market-update rule (optional)
+### Step 4 — run the feed-import rules (optional)
 
 ```bash
-haszno rules trigger market_update
+haszno rules trigger feed_import         # preview only
+haszno rules trigger feed_import --yes   # after approval
 ```
 
-This runs any rules subscribed to the `market_update` trigger, potentially generating
+The import in Step 2 already ran these rules once, so use this only to run them again, for example after changing
+a rule. It runs every enabled rule with the `feed_import` trigger, potentially generating
 new proposals for products whose costs changed.
 
 ---
@@ -273,7 +283,7 @@ new proposals for products whose costs changed.
 
 ### Step 3 — enrich with catalogue data
 
-For top ideas, call `haszno_catalog_get_products(supplierId=<id>)` to confirm stock and
+For top ideas, call `haszno_catalog_supplier_products(supplier_id=<id>)` to confirm stock and
 exact wholesale price.
 
 ### Step 4 — cross-check market saturation
@@ -596,7 +606,7 @@ haszno ideas list --json \
   | jq 'sort_by(-.trendScore) | .[0:10] | .[] | {name,m:.recommended.marginPct,ts:.trendScore}'
 
 # Catalogue: potential margin > 15%, in stock
-haszno catalog products <id> --json \
+haszno api get /network/suppliers/<id>/products --json \
   | jq '[.[] | select(.stock > 0 and .potentialMargin.marginPct > 15) | {sku,name,m:.potentialMargin.marginPct}]'
 
 # Orders stuck in error
@@ -932,7 +942,7 @@ a Napi jelentés oldalra:
 
 > "A napi kutatás kész. 7 megállapítást rögzítettem (3 áremelkedés, 2 hír,
 >  2 lehetőség). 4 műveletet javasoltam jóváhagyásra.
->  Átnézheted és jóváhagyhatod őket itt: **[/app/napi-jelentes](/app/napi-jelentes)**"
+>  Átnézheted és jóváhagyhatod őket itt: **https://haszno.com/app/napi-jelentes**"
 
 Ha az autopilot aktiválva van, az automatikusan végrehajtott műveletek státusza
 már `vegrehajtva` lesz — ezeket is tüntesd fel:
@@ -1370,7 +1380,7 @@ CLI:  haszno booking apply setup.json --yes
 ```
 MCP:  haszno_booking_set_theme(accent="#1a7a5e", background="soft", ...)
 CLI:  haszno booking theme set --accent "#1a7a5e" --background soft --font inter \
-        --headline "Foglaljon időpontot online" --button-label "Foglaljon most"
+        --headline "Foglaljon időpontot online" --button "Foglaljon most"
 ```
 
 ---
@@ -1415,9 +1425,9 @@ haszno booking apply setup.json --dry-run
 # Step 2: apply (after owner confirmation)
 haszno booking apply setup.json --yes
 
-# Step 3: set theme (optional)
+# Step 3: set theme (optional; changes the live page at once, get approval first)
 haszno booking theme set --accent "#1a7a5e" --background soft \
-  --headline "Foglaljon időpontot online" --button-label "Foglaljon most"
+  --headline "Foglaljon időpontot online" --button "Foglaljon most"
 
 # Step 4: check status
 haszno booking status --json | jq '{published, checklist}'
@@ -1672,7 +1682,7 @@ haszno_proposals_propose(
 (Forrás: `haszno-labs/haszno-mcp src/tools/proposals.ts:350`)
 
 Az ügynök soha nem hagyja jóvá saját javaslatát. Irányítsd a felhasználót:
-"Javaslat beküldve (#42). Jóváhagyáshoz: haszno.com/app/javaslatok"
+"Javaslat beküldve (#42). Jóváhagyáshoz: haszno.com/app/jovahagyas"
 
 #### 3. lépés — Termékoldal ellenőrzése ego-browserrel
 
