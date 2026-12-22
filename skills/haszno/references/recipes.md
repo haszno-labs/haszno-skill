@@ -137,8 +137,9 @@ Ask the user which supplier (or category) to browse.
 
 ### Step 2 — fetch catalogue
 
-**MCP:** `haszno_catalog_supplier_products(supplier_id=<id>)` (stdio only)
-**CLI:** `haszno api get /network/suppliers/<id>/products --json`
+**MCP:** `haszno_catalog_supplier_products(supplier_id=<id>, limit=100)` (stdio only). Read every page: repeat with `page=2`,
+`page=3`, … up to `pages` in the answer.
+**CLI:** `haszno api get /network/suppliers/<id>/products --json` (returns all products at once)
 
 ### Step 3 — filter candidates
 
@@ -283,7 +284,7 @@ new proposals for products whose costs changed.
 
 ### Step 3 — enrich with catalogue data
 
-For top ideas, call `haszno_catalog_supplier_products(supplier_id=<id>)` to confirm stock and
+For top ideas, call `haszno_catalog_supplier_products(supplier_id=<id>, search=<sku>)` to confirm stock and
 exact wholesale price.
 
 ### Step 4 — cross-check market saturation

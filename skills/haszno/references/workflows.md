@@ -311,7 +311,7 @@ Goal: browse the partner catalogue and find products worth listing.
 
 ```
 1. List suppliers:        haszno_catalog_list_suppliers
-2. Get catalogue:         haszno_catalog_supplier_products(supplier_id=<id>)
+2. Get catalogue:         haszno_catalog_supplier_products(supplier_id=<id>, limit=100), every page up to `pages`
    Filter by: stock > 0, potentialMargin.marginPct >= minMarginPct, category match
 3. Cross-check:           haszno_products_list(all=true) — skip already-listed SKUs
 4. Present shortlist to user

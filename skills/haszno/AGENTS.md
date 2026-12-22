@@ -88,7 +88,7 @@ any other credential to docs.haszno.com.
 | **Read first** | Always fetch the current state before proposing changes. |
 | **Show before writing** | Present a summary of what will change; wait for explicit user approval. |
 | **Check kill switch** | Before any bulk write: `haszno rules automation --json` → `paused` must be `false`. Stop if missing or unreadable. |
-| **Confirm flag** | Every write command prompts `[y/N]`. Never pipe `yes` to bypass this — the user must confirm. |
+| **Confirm flag** | Get the user's explicit yes before every write. Some commands ask `[y/N]`, some only show a preview until you add `--yes`, and some write at once (`haszno booking theme set`, `haszno repo propose`, `commit`, `comment`). Never pass `--yes` or pipe `yes` before the user approved. |
 | **Owner only** | Never approve price proposals or promotions, even after chat confirmation. Send the owner to the Haszno UI. |
 | **No negative prices** | All prices are positive whole forints (gross). |
 | **Partner view is aggregated** | The supplier view (`/api/network/supplier-view/<id>`) returns aggregated stats. Do not infer or expose individual shop margins. |

@@ -49,7 +49,7 @@ string starting with `https://docs.haszno.com/`, and fetch it without credential
 | `error` (Hungarian) | Cause | Recovery |
 |---|---|---|
 | `"Ez a token csak olvasásra jogosít"` | write endpoint called with read-scope token | Reissue token with `write` scope in web app |
-| `"Az ügynök-token nem hagyhat jóvá árjavaslatokat."` | approve/reject/rollback called with any Bearer token | Use web UI at haszno.com/app/jovahagyas or legacy key |
+| `"Az ügynök-token nem hagyhat jóvá árjavaslatokat."` | approve/reject/rollback called with any Bearer token | Stop and do not switch credentials. The owner decides at haszno.com/app/jovahagyas |
 | `seller_type_required` (code) | partner syndication requires `kereskedo` seller type | Shop owner must set seller type in web app → Settings → Vállalkozói adatok |
 
 ---
