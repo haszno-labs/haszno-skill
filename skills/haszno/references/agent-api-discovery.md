@@ -131,21 +131,21 @@ haszno api ls --tag catalog --risk read
 haszno api ls --json
 
 # Inspect one route
-haszno api describe GET /api/products
-haszno api describe POST /api/agent/proposals --json
+haszno api describe GET /products
+haszno api describe POST /agent/proposals --json
 
 # Call a read route
-haszno api get /api/agent/products
+haszno api get /agent/products
 
 # Call a write route (prompts for confirmation in a TTY)
-haszno api post /api/agent/proposals \
+haszno api post /agent/proposals \
   --data '{"productId":42,"proposedPriceGross":4490,"reason":"...","nonce":"..."}'
 
 # Skip the TTY prompt (pre-confirmed in a script)
-haszno api post /api/agent/proposals --data @proposal.json --yes
+haszno api post /agent/proposals --data @proposal.json --yes
 
 # Pass query params
-haszno api get /api/agent/proposals --query status=pending
+haszno api get /agent/proposals --query status=pending
 
 # Force a spec refresh (bypass 10-minute cache)
 haszno api ls --refresh

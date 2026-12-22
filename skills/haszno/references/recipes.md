@@ -131,14 +131,14 @@ disappearing from the pending list alone does not prove approval.
 ### Step 1 — list suppliers
 
 **MCP:** `haszno_catalog_list_suppliers`
-**CLI:** `haszno api get /api/network/suppliers --json`
+**CLI:** `haszno api get /network/suppliers --json`
 
 Ask the user which supplier (or category) to browse.
 
 ### Step 2 — fetch catalogue
 
 **MCP:** `haszno_catalog_supplier_products(supplier_id=<id>)` (stdio only)
-**CLI:** `haszno api get /api/network/suppliers/<id>/products --json`
+**CLI:** `haszno api get /network/suppliers/<id>/products --json`
 
 ### Step 3 — filter candidates
 
@@ -149,7 +149,7 @@ Criteria (adjust per user preference):
 
 ```bash
 LISTED=$(haszno products list --all --json | jq -r '.[].sku' | sort)
-haszno api get /api/network/suppliers/3/products --json \
+haszno api get /network/suppliers/3/products --json \
   | jq --argjson min 10 '[.[] | select(.stock > 0 and .potentialMargin.marginPct >= $min)]' \
   | grep -vFf <(echo "$LISTED")   # remove already-listed SKUs
 ```
@@ -598,7 +598,7 @@ haszno ideas list --json \
   | jq 'sort_by(-.trendScore) | .[0:10] | .[] | {name,m:.recommended.marginPct,ts:.trendScore}'
 
 # Catalogue: potential margin > 15%, in stock
-haszno api get /api/network/suppliers/<id>/products --json \
+haszno api get /network/suppliers/<id>/products --json \
   | jq '[.[] | select(.stock > 0 and .potentialMargin.marginPct > 15) | {sku,name,m:.potentialMargin.marginPct}]'
 
 # Orders stuck in error

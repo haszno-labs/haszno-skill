@@ -4,7 +4,7 @@ description: >
   Haszno (haszno.com) dropshipping and webshop platform through haszno_* MCP tools
   or the `haszno` CLI. Use when the user mentions Haszno, or asks in Hungarian or
   English about: dropshipping pricing and margins (árazás, veszteséges termékek),
-  price proposals (árajánlat), pricing automation rules (automatika), supplier or
+  price proposals (árajánlat, ügynök javaslat, jóváhagyás), pricing automation rules (automatika), supplier or
   partner catalogue (partnerkatalógus), product ideas, market research, daily
   report (napi jelentés), orders, connecting a webshop (bolt-bekötés, WooCommerce,
   Shopify), import list, Árukereső feed, partner invites; the Haszno Shop

@@ -129,7 +129,7 @@ haszno shop post --title "Billy polc" --category butor --price 8000 \
 | Session-token kezelés | `haszno tokens list/revoke` / `haszno logout` | — |
 
 A skill akkor töltődik be, ha a bolti kérésben szerepel a Haszno (`haszno shop`, `haszno hirdetés`,
-`haszno foglalás`, `add fel Hasznóra`); az általános eladási vagy foglalási szavak önmagukban nem indítják.
+`haszno foglalás`, `add fel Hasznóra`); az általános eladási szavak önmagukban nem indítják.
 
 A lépésenkénti munkafolyamatokért lásd `skills/haszno/references/recipes.md`
 9–21. receptjeit.

@@ -130,7 +130,7 @@ haszno shop post --title "Billy polc" --category butor --price 8000 \
 | Session token management | `haszno tokens list/revoke` / `haszno logout` | — |
 
 Mention Haszno with a shop request (`haszno shop`, `haszno hirdetés`, `haszno foglalás`,
-`add fel Hasznóra`) to load the skill; generic selling or booking words alone are not triggers.
+`add fel Hasznóra`) to load the skill; generic selling words alone are not triggers.
 
 See `skills/haszno/references/recipes.md` Recipes 9–21 for step-by-step workflows.
 

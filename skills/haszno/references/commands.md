@@ -726,10 +726,10 @@ The CLI has no `catalog` command. Search partner products with `haszno catalogue
 through the generic API client:
 
 ```bash
-haszno api get /api/network/suppliers --json
-haszno api get /api/network/suppliers/3/products --json \
+haszno api get /network/suppliers --json
+haszno api get /network/suppliers/3/products --json \
   | jq '[.[] | select(.potentialMargin.marginPct > 15) | {sku,name,marginPct:.potentialMargin.marginPct}]'
-haszno api get /api/network/supplier-view/3 --json   # aggregated only, no individual shop margins
+haszno api get /network/supplier-view/3 --json   # aggregated only, no individual shop margins
 ```
 
 ---
@@ -1410,8 +1410,8 @@ Output columns (table mode): `METHOD | RISK | PATH | SUMMARY`
 Full details for one route: path params, body/query schemas, risk level.
 
 ```bash
-haszno api describe GET /api/agent/products
-haszno api describe POST /api/agent/proposals --json
+haszno api describe GET /agent/products
+haszno api describe POST /agent/proposals --json
 ```
 
 ---
@@ -1434,21 +1434,17 @@ Execute a route. `METHOD` is case-insensitive (`get`, `GET`, etc.).
 
 ```bash
 # Read route — no prompt
-haszno api get /api/agent/products
+haszno api get /agent/products
 
 # Read with query param
-haszno api get /api/agent/proposals --query status=pending
+haszno api get /agent/proposals --query status=pending
 
 # Write route — TTY prompt
-haszno api post /api/agent/proposals \
+haszno api post /agent/proposals \
   --data '{"productId":42,"proposedPriceGross":4490,"reason":"Piaci min","nonce":"abc123"}'
 
-# Confirm-risk route — pre-confirmed in a script
-haszno api post /api/catalog/proposals/approve \
-  --data '{"ids":[1,2,3]}' --yes
-
 # Read from file
-haszno api post /api/agent/proposals --data @proposal.json
+haszno api post /agent/proposals --data @proposal.json
 
 # Force spec refresh
 haszno api ls orders --refresh
