@@ -560,7 +560,7 @@ Three common post-publishing tasks.
 
 ```
 MCP:  haszno_shop_update_ad(id=<id>, priceGross=<new_price>, confirm=true)
-CLI:  haszno shop edit <id> --price <new_price> --yes
+CLI:  haszno shop edit <id> --price <new_price>   # runs at once, no confirmation question
 ```
 
 ### Renew (bump to top)
