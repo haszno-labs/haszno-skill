@@ -199,7 +199,7 @@ The Haszno Shop is a free classified-ads marketplace. No plans or fees for using
 **One-time login** (run in a terminal; configures both CLI and MCP):
 
 ```bash
-haszno login    # prompts for e-mail + password; token saved to ~/.config/haszno
+haszno login    # the owner approves in the browser; token saved to ~/.config/haszno
 ```
 
 **Key safety rules for headless agents:**

@@ -1,7 +1,7 @@
 {
   "versions": {
-    "cli": "0.16.0",
-    "mcp": "0.8.0"
+    "cli": "0.18.0",
+    "mcp": "0.11.1"
   },
   "cli": [
     "account doctor",
@@ -212,6 +212,7 @@
     "supplier help",
     "supplier image",
     "supplier upload",
+    "tokens create",
     "tokens help",
     "tokens list",
     "tokens revoke",
@@ -240,6 +241,723 @@
     "webshop widgets",
     "whoami"
   ],
+  "cliOptions": {
+    "account": [],
+    "account doctor": [
+      "--deep",
+      "--redact",
+      "--require",
+      "--strict"
+    ],
+    "account impact": [
+      "--days"
+    ],
+    "account me": [],
+    "account ping": [],
+    "account stats": [],
+    "account suppliers": [],
+    "account version": [],
+    "account whoami": [],
+    "actions": [],
+    "actions list": [
+      "--limit",
+      "--status"
+    ],
+    "actions propose": [
+      "--network-product-id",
+      "--price",
+      "--product-id",
+      "--reason",
+      "--report-item",
+      "--type"
+    ],
+    "admin": [
+      "--yes"
+    ],
+    "admin activity": [
+      "--admin-token",
+      "--limit"
+    ],
+    "admin conversation": [
+      "--admin-token"
+    ],
+    "admin conversations": [
+      "--admin-token",
+      "--status"
+    ],
+    "admin errors": [
+      "--admin-token",
+      "--days",
+      "--section"
+    ],
+    "admin get": [
+      "--admin-token",
+      "--section"
+    ],
+    "admin insights": [
+      "--admin-token",
+      "--days",
+      "--section"
+    ],
+    "admin jobs": [
+      "--admin-token"
+    ],
+    "admin login": [
+      "--admin-token",
+      "--token"
+    ],
+    "admin logout": [],
+    "admin request": [
+      "--admin-token",
+      "--data",
+      "--yes"
+    ],
+    "admin summary": [
+      "--admin-token",
+      "--days"
+    ],
+    "admin team": [
+      "--admin-token"
+    ],
+    "admin tokens": [
+      "--admin-token"
+    ],
+    "admin visits": [
+      "--admin-token",
+      "--before",
+      "--days",
+      "--limit",
+      "--min",
+      "--q",
+      "--steps",
+      "--team",
+      "--who"
+    ],
+    "admin whoami": [
+      "--admin-token"
+    ],
+    "ads": [
+      "--customer"
+    ],
+    "ads account": [],
+    "ads context": [
+      "--dry-run",
+      "--force",
+      "--monthly-budget",
+      "--out",
+      "--vat-basis"
+    ],
+    "ads mcp": [],
+    "ads query": [],
+    "ads report": [
+      "--days"
+    ],
+    "ads setup": [
+      "--login-customer",
+      "--monthly-budget",
+      "--no-check",
+      "--project"
+    ],
+    "ads status": [
+      "--dir"
+    ],
+    "ads sync-spend": [
+      "--days",
+      "--dry-run",
+      "--yes"
+    ],
+    "api": [],
+    "api delete": [
+      "--data",
+      "--query",
+      "--yes"
+    ],
+    "api describe": [],
+    "api get": [
+      "--data",
+      "--query",
+      "--yes"
+    ],
+    "api ls": [
+      "--refresh",
+      "--risk",
+      "--tag"
+    ],
+    "api patch": [
+      "--data",
+      "--query",
+      "--yes"
+    ],
+    "api post": [
+      "--data",
+      "--query",
+      "--yes"
+    ],
+    "api put": [
+      "--data",
+      "--query",
+      "--yes"
+    ],
+    "blog": [],
+    "blog latest": [
+      "--limit",
+      "--period"
+    ],
+    "booking": [],
+    "booking apply": [
+      "--dry-run",
+      "--yes"
+    ],
+    "booking appointments": [
+      "--from",
+      "--to"
+    ],
+    "booking export": [],
+    "booking publish": [
+      "--yes"
+    ],
+    "booking status": [],
+    "booking unpublish": [
+      "--yes"
+    ],
+    "canvas": [
+      "--allow-origin",
+      "--open",
+      "--port"
+    ],
+    "capabilities": [],
+    "capabilities search": [
+      "--limit"
+    ],
+    "catalogue": [],
+    "catalogue search": [
+      "--cats",
+      "--country",
+      "--in-stock",
+      "--max-price",
+      "--min-margin",
+      "--min-price",
+      "--page",
+      "--page-size",
+      "--partner",
+      "--q",
+      "--sort"
+    ],
+    "configure": [
+      "--api-key",
+      "--api-url"
+    ],
+    "connections": [],
+    "connections list": [
+      "--status"
+    ],
+    "feeds": [],
+    "feeds import-market": [
+      "--file",
+      "--yes"
+    ],
+    "feeds import-supplier": [
+      "--file",
+      "--format",
+      "--supplier",
+      "--yes"
+    ],
+    "feeds urls": [
+      "--fetch"
+    ],
+    "ideas": [],
+    "ideas fill-keywords": [
+      "--yes"
+    ],
+    "ideas list": [
+      "--limit",
+      "--min-score",
+      "--supplier"
+    ],
+    "import": [],
+    "import add": [],
+    "import list": [
+      "--partner",
+      "--q",
+      "--status"
+    ],
+    "import push": [
+      "--ids",
+      "--target",
+      "--yes"
+    ],
+    "jobs": [],
+    "jobs close": [],
+    "jobs edit": [
+      "--city",
+      "--contact-email",
+      "--contact-name",
+      "--contact-phone",
+      "--county",
+      "--description",
+      "--employment",
+      "--experience",
+      "--field",
+      "--headcount",
+      "--salary",
+      "--salary-period",
+      "--salary-type",
+      "--show-phone",
+      "--title",
+      "--workplace"
+    ],
+    "jobs fields": [],
+    "jobs list": [],
+    "jobs post": [
+      "--city",
+      "--contact-email",
+      "--contact-name",
+      "--contact-phone",
+      "--county",
+      "--description",
+      "--dry-run",
+      "--employment",
+      "--experience",
+      "--field",
+      "--headcount",
+      "--image",
+      "--salary",
+      "--salary-period",
+      "--salary-type",
+      "--show-phone",
+      "--title",
+      "--workplace",
+      "--yes"
+    ],
+    "jobs reopen": [],
+    "jobseeker": [],
+    "jobseeker sectors": [],
+    "jobseeker set": [
+      "--about",
+      "--add-skills",
+      "--email",
+      "--headline",
+      "--name",
+      "--phone",
+      "--sectors",
+      "--skills"
+    ],
+    "jobseeker show": [],
+    "login": [
+      "--api-url",
+      "--label",
+      "--password",
+      "--read-only",
+      "--show-token"
+    ],
+    "logout": [],
+    "modules": [],
+    "modules cancel": [
+      "--yes"
+    ],
+    "modules enable": [
+      "--yes"
+    ],
+    "modules list": [],
+    "modules off": [
+      "--yes"
+    ],
+    "modules on": [],
+    "modules resume": [
+      "--yes"
+    ],
+    "modules show": [],
+    "modules status": [],
+    "oneletrajz": [],
+    "oneletrajz sectors": [],
+    "oneletrajz set": [
+      "--about",
+      "--add-skills",
+      "--email",
+      "--headline",
+      "--name",
+      "--phone",
+      "--sectors",
+      "--skills"
+    ],
+    "oneletrajz show": [],
+    "orders": [
+      "--yes"
+    ],
+    "orders demo": [
+      "--yes"
+    ],
+    "orders list": [
+      "--status"
+    ],
+    "orders ship": [
+      "--yes"
+    ],
+    "orders show": [],
+    "peers": [],
+    "peers accept": [
+      "--acceptor",
+      "--yes"
+    ],
+    "peers invite": [
+      "--expires",
+      "--supplier",
+      "--yes"
+    ],
+    "peers list": [],
+    "preview": [
+      "--host",
+      "--max-hours",
+      "--port"
+    ],
+    "products": [],
+    "products apply-prices": [
+      "--ids",
+      "--yes"
+    ],
+    "products describe": [
+      "--yes"
+    ],
+    "products impact": [
+      "--days"
+    ],
+    "products list": [
+      "--all",
+      "--cats",
+      "--losing",
+      "--over-market"
+    ],
+    "products listing": [
+      "--off",
+      "--on",
+      "--yes"
+    ],
+    "products price-apply": [
+      "--yes"
+    ],
+    "products price-plan": [
+      "--ids",
+      "--supplier"
+    ],
+    "products price-status": [],
+    "products show": [],
+    "products stats": [],
+    "products update": [
+      "--market-min",
+      "--market-shop",
+      "--price",
+      "--yes"
+    ],
+    "proposals": [
+      "--api-key"
+    ],
+    "proposals approve": [
+      "--ids",
+      "--yes"
+    ],
+    "proposals list": [
+      "--status"
+    ],
+    "proposals propose": [
+      "--price",
+      "--product-id",
+      "--reason"
+    ],
+    "proposals reject": [
+      "--ids",
+      "--yes"
+    ],
+    "proposals rollback": [
+      "--batch",
+      "--yes"
+    ],
+    "proposals show": [],
+    "repo": [],
+    "repo cat": [
+      "--ref"
+    ],
+    "repo change": [],
+    "repo changes": [],
+    "repo comment": [
+      "--body"
+    ],
+    "repo commit": [
+      "--delete",
+      "--file",
+      "--from-git",
+      "--message"
+    ],
+    "repo list": [],
+    "repo propose": [
+      "--base",
+      "--body",
+      "--branch",
+      "--delete",
+      "--draft",
+      "--file",
+      "--from-git",
+      "--title"
+    ],
+    "repo runs": [],
+    "repo search": [],
+    "repo tree": [
+      "--path",
+      "--ref"
+    ],
+    "report": [
+      "--day"
+    ],
+    "research": [],
+    "research brief": [],
+    "research post": [
+      "--day"
+    ],
+    "restaurant": [],
+    "restaurant site": [],
+    "rules": [],
+    "rules create": [
+      "--disabled",
+      "--name",
+      "--template",
+      "--yes"
+    ],
+    "rules delete": [
+      "--yes"
+    ],
+    "rules disable": [
+      "--yes"
+    ],
+    "rules enable": [
+      "--yes"
+    ],
+    "rules list": [
+      "--disabled",
+      "--enabled"
+    ],
+    "rules run": [
+      "--yes"
+    ],
+    "rules run-all": [
+      "--yes"
+    ],
+    "rules runs": [
+      "--limit"
+    ],
+    "rules templates": [],
+    "rules trigger": [
+      "--ids",
+      "--yes"
+    ],
+    "rules update": [
+      "--disable",
+      "--enable",
+      "--name",
+      "--trigger",
+      "--yes"
+    ],
+    "shop": [],
+    "shop activate": [],
+    "shop categories": [],
+    "shop delete": [],
+    "shop edit": [
+      "--attr",
+      "--city",
+      "--commission-pct",
+      "--condition",
+      "--contact-email",
+      "--contact-name",
+      "--contact-phone",
+      "--county",
+      "--description",
+      "--negotiable",
+      "--price",
+      "--resellable",
+      "--show-phone",
+      "--title"
+    ],
+    "shop favorite": [],
+    "shop favorites": [],
+    "shop import-url": [
+      "--post",
+      "--yes"
+    ],
+    "shop inquire": [
+      "--email",
+      "--message",
+      "--name",
+      "--phone"
+    ],
+    "shop inquiries": [],
+    "shop my": [],
+    "shop pause": [],
+    "shop post": [
+      "--attr",
+      "--category",
+      "--city",
+      "--commission-pct",
+      "--condition",
+      "--contact-email",
+      "--contact-name",
+      "--contact-phone",
+      "--county",
+      "--defects",
+      "--description",
+      "--dry-run",
+      "--from-photos",
+      "--image",
+      "--negotiable",
+      "--price",
+      "--remove-bg",
+      "--resellable",
+      "--show-phone",
+      "--subcategory",
+      "--title",
+      "--yes"
+    ],
+    "shop post-bulk": [
+      "--dry-run",
+      "--from-photos",
+      "--yes"
+    ],
+    "shop price-hint": [
+      "--category",
+      "--subcategory"
+    ],
+    "shop renew": [],
+    "shop reservations": [
+      "--as",
+      "--page",
+      "--status"
+    ],
+    "shop reserve": [
+      "--message",
+      "--offer",
+      "--phone",
+      "--yes"
+    ],
+    "shop search": [
+      "--category",
+      "--city",
+      "--county",
+      "--max-price",
+      "--min-price",
+      "--page",
+      "--sort",
+      "--subcategory"
+    ],
+    "shop show": [],
+    "shop sold": [
+      "--price"
+    ],
+    "shop unfavorite": [],
+    "shop unwatch": [],
+    "shop watch": [],
+    "signup": [
+      "--accept-terms",
+      "--api-url",
+      "--company",
+      "--company-address",
+      "--company-name",
+      "--dry-run",
+      "--email",
+      "--name",
+      "--no-login",
+      "--password",
+      "--shop-name",
+      "--tax-address",
+      "--tax-number"
+    ],
+    "supplier": [],
+    "supplier image": [
+      "--yes"
+    ],
+    "supplier upload": [
+      "--input",
+      "--target",
+      "--yes"
+    ],
+    "tokens": [],
+    "tokens create": [
+      "--api-url",
+      "--name",
+      "--write"
+    ],
+    "tokens list": [],
+    "tokens revoke": [],
+    "update": [],
+    "update disable": [],
+    "update enable": [],
+    "update status": [],
+    "vaszon": [
+      "--allow-origin",
+      "--open",
+      "--port"
+    ],
+    "video": [],
+    "video create": [
+      "--aspect",
+      "--duration",
+      "--image",
+      "--model",
+      "--product",
+      "--prompt",
+      "--title"
+    ],
+    "video list": [],
+    "webshop": [],
+    "webshop batch": [
+      "--base-version",
+      "--dry-run",
+      "--expect",
+      "--ops",
+      "--slug"
+    ],
+    "webshop brand": [
+      "--base-version",
+      "--design",
+      "--display-font",
+      "--font",
+      "--logo",
+      "--primary",
+      "--secondary",
+      "--slug"
+    ],
+    "webshop guide": [],
+    "webshop inspect": [
+      "--slug",
+      "--verbose"
+    ],
+    "webshop list": [],
+    "webshop pages": [
+      "--slug"
+    ],
+    "webshop preview": [
+      "--page",
+      "--slug"
+    ],
+    "webshop publish": [
+      "--slug",
+      "--yes"
+    ],
+    "webshop studio": [
+      "--slug"
+    ],
+    "webshop tool": [
+      "--args"
+    ],
+    "webshop undo": [
+      "--base-version",
+      "--slug"
+    ],
+    "webshop validate": [
+      "--slug"
+    ],
+    "webshop widget": [],
+    "webshop widgets": [
+      "--category"
+    ],
+    "whoami": []
+  },
   "localTools": [
     "haszno_account_configure",
     "haszno_account_doctor",
@@ -291,6 +1009,19 @@
     "haszno_job_report_application",
     "haszno_jobs_search",
     "haszno_list_actions",
+    "haszno_market_backlinks",
+    "haszno_market_competitors",
+    "haszno_market_domain_keywords",
+    "haszno_market_domain_overview",
+    "haszno_market_keyword_gap",
+    "haszno_market_keyword_metrics",
+    "haszno_market_keyword_results",
+    "haszno_market_keyword_trend",
+    "haszno_market_price_history",
+    "haszno_market_prices",
+    "haszno_market_related_keywords",
+    "haszno_market_shops_by_technology",
+    "haszno_market_site_audit",
     "haszno_modules_activate",
     "haszno_modules_cancel",
     "haszno_modules_disable",

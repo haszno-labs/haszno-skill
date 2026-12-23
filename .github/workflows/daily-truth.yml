@@ -1,0 +1,29 @@
+name: Daily CLI and MCP comparison
+
+# A new @haszno/cli or @haszno/mcp release can rename a command or tool the skill mentions.
+# This run fails (GitHub e-mails the maintainer) only when the skill names something that no longer exists.
+on:
+  schedule:
+    - cron: '20 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install -g @haszno/cli@latest @haszno/mcp@latest
+      - run: node scripts/update-truth.mjs
+      - name: Skill matches the published versions
+        run: node scripts/check-skill.mjs
+      - name: Report outdated truth.json
+        run: |
+          git diff --quiet -- scripts/truth.json ||
+            echo "::warning::scripts/truth.json is older than the published CLI or MCP. Run node scripts/update-truth.mjs and commit it."

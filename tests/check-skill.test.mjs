@@ -9,6 +9,7 @@ import { checkSkill } from '../scripts/check-skill.mjs';
 
 const truth = {
   cli: ['login', 'signup', 'report', 'products list', 'shop search', 'tokens list', 'tokens revoke'],
+  cliOptions: { login: [], 'products list': ['--all', '--q'] },
   localTools: ['haszno_list_orders'],
   hostedOnlyTools: ['haszno_account_whoami'],
 };
@@ -132,4 +133,21 @@ test('exit status is 1 on findings and 0 when clean', (t) => {
   const bad = run('`haszno nope`');
   assert.equal(bad.status, 1);
   assert.match(bad.stdout, /^README\.md:1: unknown command: haszno nope$/m);
+});
+
+test('unknown options, also after a line continuation', (t) => {
+  assert.deepEqual(found(t, {
+    'skills/x/a.md': [
+      'Run `haszno products list --all --json` or `haszno products list --limit 5`.',
+      '```bash',
+      'haszno products list --q "--not-an-option" | jq --raw-output .',
+      'haszno --json products list \\',
+      '  --all --margin 3',
+      'haszno shop search --anything # options unknown: not judged',
+      '```',
+    ],
+  }), [
+    'skills/x/a.md:1: unknown option: haszno products list --limit',
+    'skills/x/a.md:4: unknown option: haszno products list --margin',
+  ]);
 });

@@ -46,14 +46,12 @@ Config dir: `~/.config/haszno` (falls back to `~/.config/arfutar` if present).
 
 ### `haszno login`
 
-Interactive login: prompts for e-mail and password, issues a write-scope token saved
-to `~/.config/haszno/config.json`. Run once; both CLI and MCP then share this key automatically.
+Prints a link and a short code, waits up to 20 minutes while the owner approves in the browser, then saves the key to
+`~/.config/haszno/config.json`. Run once; both CLI and MCP then share this key automatically. `--read-only` asks for a
+read key; `--password` signs in with e-mail and password instead (scripts). CLI 0.18.0+.
 
 ```bash
 haszno login
-# → Email: you@example.com
-# → Password: ••••••••••
-# → Logged in as Kovács Anna (kovács bolt). Token saved.
 ```
 
 ---
@@ -200,9 +198,10 @@ List your own ads (all statuses).
 
 ---
 
-### `haszno shop edit <id> [same flags as post, except --from-photos / --dry-run]` _(write — requires `--yes`)_
+### `haszno shop edit <id> [flags of post]` _(write)_
 
-Edit an existing ad. Only the flags you pass are updated.
+Runs at once, without a confirmation question and without a `--yes` flag: show the user the change first.
+Edit an existing ad. Only the flags you pass are updated. `--from-photos` and `--dry-run` are not available here.
 
 ---
 
@@ -713,6 +712,28 @@ Omit `--ids` to apply to all products.
 
 ---
 
+### `haszno products price-plan` / `price-apply` / `price-status` — bulk pricing with a preview
+
+The way to apply recommended prices with a shop token (`apply-prices` needs a legacy key).
+
+```bash
+haszno products price-plan --ids 12,34        # or --supplier 3,7; not both. Changes nothing, prints an operationId
+haszno products price-apply <operationId> --yes   # applies exactly that preview, once
+haszno products price-status <operationId>    # the result, also after a timeout
+```
+
+Show the user the old and new prices from the preview and wait for a clear yes to that preview. After a timeout run
+`price-status`; do not apply again and do not make a new plan before you know the result.
+
+---
+
+### `haszno products show <id>` / `stats` / `impact [--days <n>]`
+
+Read-only: one product in detail, the totals of the product dashboard, and the estimated extra profit from the
+recommended prices (last 30 days by default). `impact` is an estimate: say so.
+
+---
+
 ### `haszno products describe <id>`
 
 Generate AI product description. **Write — prompts for confirmation.**
@@ -747,24 +768,19 @@ haszno proposals list --status pending --json \
 
 ---
 
-### `haszno proposals propose --product-id <id> --price <gross> --reason <text> [--nonce <string>]` _(shop token write-scope, provisional — CLI source unverified)_
+### `haszno proposals propose --product-id <id> --price <gross> --reason <text>` _(shop token write-scope)_
 
 Submit a new agent-generated price proposal. The proposal is always `status: "pending"` —
 a human must approve it at haszno.com/app/jovahagyas. Requires a **write-scope** per-shop
 Bearer token (`haszno_` prefix).
 
-> **Provisional:** this CLI command is documented based on the API endpoint behaviour
-> (`POST /api/v1/agent/proposals`, `api/src/agent/routes.ts:192`). The CLI source is not
-> in this reference checkout; confirm with the CLI maintainer that this command exists.
-
 **Flags:**
 - `--product-id <id>` _(required)_ — from `haszno products list --json`
 - `--price <gross>` _(required)_ — proposed gross price in HUF; must be ≥ floorGross
 - `--reason <text>` _(required)_ — 1–500 chars, e.g. "piaci minimumhoz igazítás"
-- `--nonce <string>` _(optional in CLI — generated automatically if omitted)_ — the underlying API
-  (`POST /api/v1/agent/proposals`) requires a nonce (`api/src/agent/routes.ts:211`); the CLI fills
-  one automatically when `--nonce` is not provided. When calling the API or the MCP tool directly,
-  you must supply an explicit nonce (e.g. a UUID). Reusing a nonce returns 409.
+
+The CLI generates the `nonce` of the API request itself. When calling `POST /api/v1/agent/proposals` or the
+MCP tool directly, supply your own unique one (e.g. a UUID); reusing a nonce returns 409.
 
 **Returns:** `{ id, status: "pending", createdAt }`
 
@@ -1503,3 +1519,69 @@ confirmation flag, so get the user's yes first. Steps: [Recipe 28](recipes.md#re
 | `haszno repo propose <repoId> --title <title> [--body <text>] [--branch <suffix>] [--base <branch>] [--draft] [--file <local[:repoPath]>]… [--delete <repoPath>]… [--from-git]` | write | Open a pull request |
 | `haszno repo commit <repoId> <changeId> --message <text> [--file <local[:repoPath]>]… [--delete <repoPath>]… [--from-git]` | write | Add a commit to an open change |
 | `haszno repo comment <repoId> <changeId> --body <text>` | write | Comment on the pull request |
+
+---
+
+## `haszno webshop` — edit the hosted webshop
+
+Everything except `publish` changes only the draft, but `tool` can call any hosted tool, also one that publishes: it needs
+the same separate yes. Customers see the draft after `publish`. Steps:
+[Recipe 29](recipes.md#recipe-29-edit-and-publish-the-hosted-webshop).
+
+| Command | Type | Description |
+|---|---|---|
+| `haszno webshop list` | read | The account's webshops |
+| `haszno webshop pages` | read | Pages of the draft and the `draftVersion` |
+| `haszno webshop inspect [page] [--verbose]` | read | The whole draft, or one page with its widgets |
+| `haszno webshop widgets [--category <category>]` | read | Available widgets |
+| `haszno webshop widget <type>` | read | Settings and an example of one widget |
+| `haszno webshop guide [section]` | read | The site builder guide |
+| `haszno webshop validate` | read | Errors and warnings in the draft |
+| `haszno webshop preview [--page <page>]` | read | Preview link of the draft |
+| `haszno webshop batch --ops <json> --base-version <n> [--expect <json>] [--dry-run]` | write (draft) | Several page changes in one save |
+| `haszno webshop brand --base-version <n> [--primary <color>] [--secondary <color>] [--font <family>] [--display-font <family>] [--logo <url>] [--design <name>]` | write (draft) | Colours, fonts, logo, design |
+| `haszno webshop undo --base-version <n>` | write (draft) | Step the draft back one version |
+| `haszno webshop publish --yes` | write (**live**) | Make the draft live; refused without `--yes` |
+| `haszno webshop tool <name> [--args <json>]` | depends | Call any hosted `haszno_webshop_*` tool |
+| `haszno webshop studio` | write (draft) | Interactive terminal studio, for people |
+
+- `--slug <slug>` picks the webshop when the account has more than one.
+- JSON values can be given inline, as `@file.json`, or as `-` for standard input.
+- `batch`, `brand` and `undo` save at once, without a confirmation question.
+
+---
+
+## `haszno modules` — workspace modules
+
+| Command | Type | Description |
+|---|---|---|
+| `haszno modules list` | read | Public prices |
+| `haszno modules status` | read | The shop's modules: in the menu or not, subscription state |
+| `haszno modules show [moduleId]` | read | What a module adds, and the commands and tools that edit it |
+| `haszno modules on <moduleId>` | write | Switch a module on, **without a confirmation question**. A paid module without a trial returns a payment link |
+| `haszno modules off <moduleId> --yes` | write | Remove it from the menu; a paid period runs to its end |
+| `haszno modules cancel <moduleId> --yes` | write | Cancel the subscription at the end of the paid period |
+| `haszno modules resume <moduleId> --yes` | write | Undo a cancellation before the period ends |
+| `haszno modules enable <moduleId> --yes` | write | Older way to start a subscription; use `on` |
+
+Module IDs: `webshop`, `dropshipping_supplier`, `fitness`, `booking_salon`, `booking_clinic`, `booking_other`,
+`restaurant`, `taxi`, `courier`, `b2b`.
+
+- Before `on`, tell the user the price from `modules list` and get their yes. Only the shop owner's write token works.
+- When a payment link comes back, the module is **not** on yet. Give the link to the user; never open or pay it yourself.
+- Without `--yes`, `off`, `cancel` and `resume` change nothing.
+
+---
+
+## `haszno oneletrajz` — job-seeker profile (alias: `haszno jobseeker`)
+
+The profile at `https://haszno.com/shop/oneletrajzom`. The user creates it and consents to data sharing on that page.
+
+| Command | Type | Description |
+|---|---|---|
+| `haszno oneletrajz show` | read | The stored profile |
+| `haszno oneletrajz sectors` | read | Valid values for `--sectors` |
+| `haszno oneletrajz set [--name <name>] [--email <address>] [--phone <number>] [--headline <text>] [--about <text>] [--skills <list>] [--add-skills <list>] [--sectors <list>]` | write | Change only the given fields |
+
+`set` saves at once. `--skills` and `--sectors` replace the whole list; `--add-skills` keeps the existing skills. Write only
+facts the user gave you. Finding and applying for jobs: [Recipe 25](recipes.md#recipe-25-állás-keresése-és-jelentkezés-claude-code--codex--böngésző).

@@ -86,6 +86,28 @@ function unknownCommands(text, commands, groups) {
   return unknown;
 }
 
+// Options that the named command does not have. `text` is one command line, continuation lines included.
+function unknownOptions(text, cliOptions, groups) {
+  const unknown = [];
+  for (const match of text.matchAll(/(?<![\p{L}\p{N}_./@~-])haszno(?=[ \t])/gu)) {
+    // Quoted values may hold anything; the command ends at a separator, a comment or the next command.
+    const command = text.slice(match.index + match[0].length)
+      .replace(/"(?:\\.|[^"\\])*"|'[^']*'/g, '""').split(/[;&#)→]|\s\|+\s|(?<=\s)haszno\s/u)[0];
+    const words = command.trim().split(/\s+/);
+    while (GLOBAL_OPTIONS.has(words[0]?.split('=')[0])) {
+      words.splice(0, GLOBAL_OPTIONS.get(words[0].split('=')[0]) && !words[0].includes('=') ? 2 : 1);
+    }
+    const name = groups.has(words[0]) ? `${words[0]} ${words[1]}` : words[0];
+    if (!cliOptions?.[name]) continue;
+    const options = [...cliOptions[name], ...(cliOptions[words[0]] ?? [])];
+    for (const [option] of command.matchAll(/(?<![\p{L}\p{N}_./-])--[a-z][a-z0-9-]*/gu)) {
+      if (options.includes(option) || GLOBAL_OPTIONS.has(option) || option === '--help') continue;
+      unknown.push(`haszno ${name} ${option}`);
+    }
+  }
+  return unknown;
+}
+
 function missingLinks(line, file) {
   const text = line.replace(CODE_SPAN, '');
   const targets = [
@@ -114,7 +136,8 @@ export function checkSkill(root, truth) {
   for (const file of markdownFiles(root)) {
     const name = relative(root, file).split(sep).join('/');
     const recipes = new Map();
-    parseLines(readFileSync(file, 'utf8')).forEach(({ line, code }, index) => {
+    const lines = parseLines(readFileSync(file, 'utf8'));
+    lines.forEach(({ line, code }, index) => {
       const report = (message) => findings.push({ file: name, line: index + 1, message });
       const heading = !code && /^\s{0,3}#{1,6}\s/.test(line);
 
@@ -123,6 +146,11 @@ export function checkSkill(root, truth) {
         : [...line.matchAll(CODE_SPAN)].map((match) => match[2]);
       for (const text of commandTexts) {
         for (const command of unknownCommands(text, commands, groups)) report(`unknown command: ${command}`);
+        let full = text;
+        for (let next = index + 1; code && /\\\s*$/.test(full) && lines[next]?.code; next++) {
+          full = `${full.replace(/\\\s*$/, ' ')}${lines[next].line}`;
+        }
+        for (const option of unknownOptions(full, truth.cliOptions, groups)) report(`unknown option: ${option}`);
       }
 
       // Tool names are checked everywhere. A trailing "_" is a prefix or wildcard

@@ -36,12 +36,14 @@ function update(t, apiHelp) {
 }
 
 test('reads aliases, wrapped descriptions and every page of tools', (t) => {
-  const help = 'Usage: haszno api\n\nCommands:\n  ls [query]      List\n                  wrapped text\n  get|GET <path>  Read\n\nExamples:\n  nope';
+  const help = 'Usage: haszno api\n\nOptions:\n  -a, --all  All\n  --q <text>  Search\n  -h, --help  Help\n\nCommands:\n  ls [query]      List\n                  wrapped text\n  get|GET <path>  Read\n\nExamples:\n  nope';
   const { status, after } = update(t, help);
   assert.equal(status, 0);
   assert.deepEqual(JSON.parse(after), {
     versions: { cli: '1.2.3', mcp: '4.5.6' },
     cli: ['api get', 'api ls', 'canvas', 'draw', 'login', 'raw get', 'raw ls'],
+    // "api" prints the same help for its subcommands: a page with a "Commands:" block is not judged below group level.
+    cliOptions: { api: ['--all', '--q'], canvas: ['--all', '--q'], draw: ['--all', '--q'], login: ['--all', '--q'], raw: ['--all', '--q'] },
     localTools: ['haszno_a', 'haszno_b'],
     hostedOnlyTools: ['haszno_hosted'],
   });
