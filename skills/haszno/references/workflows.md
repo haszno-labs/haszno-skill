@@ -416,7 +416,7 @@ There are no plans or paid tiers for using the Shop.
 ### One-time login
 
 ```bash
-haszno login          # prompts for e-mail + password, saves token to ~/.config/haszno
+haszno login          # the owner approves in the browser; saves token to ~/.config/haszno
 ```
 
 After that both CLI and MCP share the same token automatically — no further setup.

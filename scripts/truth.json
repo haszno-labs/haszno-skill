@@ -1,7 +1,7 @@
 {
   "versions": {
-    "cli": "0.16.0",
-    "mcp": "0.8.0"
+    "cli": "0.18.0",
+    "mcp": "0.11.1"
   },
   "cli": [
     "account doctor",
@@ -80,10 +80,6 @@
     "configure",
     "connections help",
     "connections list",
-    "docs help",
-    "docs list",
-    "docs read",
-    "docs search",
     "feeds help",
     "feeds import-market",
     "feeds import-supplier",
@@ -216,6 +212,7 @@
     "supplier help",
     "supplier image",
     "supplier upload",
+    "tokens create",
     "tokens help",
     "tokens list",
     "tokens revoke",
@@ -454,18 +451,6 @@
     "connections list": [
       "--status"
     ],
-    "docs": [],
-    "docs list": [
-      "--lang"
-    ],
-    "docs read": [
-      "--lang",
-      "--section"
-    ],
-    "docs search": [
-      "--lang",
-      "--limit"
-    ],
     "feeds": [],
     "feeds import-market": [
       "--file",
@@ -561,6 +546,8 @@
     "login": [
       "--api-url",
       "--label",
+      "--password",
+      "--read-only",
       "--show-token"
     ],
     "logout": [],
@@ -890,6 +877,11 @@
       "--yes"
     ],
     "tokens": [],
+    "tokens create": [
+      "--api-url",
+      "--name",
+      "--write"
+    ],
     "tokens list": [],
     "tokens revoke": [],
     "update": [],
@@ -1017,6 +1009,19 @@
     "haszno_job_report_application",
     "haszno_jobs_search",
     "haszno_list_actions",
+    "haszno_market_backlinks",
+    "haszno_market_competitors",
+    "haszno_market_domain_keywords",
+    "haszno_market_domain_overview",
+    "haszno_market_keyword_gap",
+    "haszno_market_keyword_metrics",
+    "haszno_market_keyword_results",
+    "haszno_market_keyword_trend",
+    "haszno_market_price_history",
+    "haszno_market_prices",
+    "haszno_market_related_keywords",
+    "haszno_market_shops_by_technology",
+    "haszno_market_site_audit",
     "haszno_modules_activate",
     "haszno_modules_cancel",
     "haszno_modules_disable",
