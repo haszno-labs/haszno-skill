@@ -8,9 +8,12 @@ see `SKILL.md` and `references/tools.md`.
 
 ## Environment setup
 
+Sign in with `haszno login`: the owner approves the key in the browser, and the CLI and MCP server read it from
+`~/.config/haszno`. Do not paste keys into commands or shell profiles. See [key safety](references/key-safety.md).
+
 ```bash
-export HASZNO_API_URL=https://haszno.com   # default
-export HASZNO_API_KEY=your-api-key                  # Bearer token
+haszno login               # --read-only when nothing has to change
+# CI only: the job's secret store sets HASZNO_API_TOKEN.
 # Legacy fallback (also accepted silently):
 # export ARFUTAR_API_URL=...  export ARFUTAR_API_KEY=...
 # Config dir: ~/.config/haszno  (falls back to ~/.config/arfutar if present)
@@ -18,7 +21,7 @@ export HASZNO_API_KEY=your-api-key                  # Bearer token
 export HASZNO_BASIC="user:pass"
 ```
 
-Never echo, log, or hard-code credentials. Read them from the environment only.
+Never echo, log, or hard-code credentials.
 
 ---
 
@@ -29,10 +32,10 @@ Never echo, log, or hard-code credentials. Read them from the environment only.
 curl -fsSL https://raw.githubusercontent.com/haszno-labs/haszno-skill/main/install.sh | bash
 
 # Or npm global install:
-npm install -g github:haszno-labs/haszno-cli
+npm install -g @haszno/cli@0.20.0
 
-# Or run without install (auto-fetches latest):
-npx -y github:haszno-labs/haszno-cli <command> [--json] [--api-url <url>] [--api-key <key>]
+# Or run without install, at a fixed version. The key comes from `haszno login` or HASZNO_API_KEY, never from the command line:
+npx -y @haszno/cli@0.20.0 <command> [--json] [--api-url <url>]
 ```
 
 Always pass `--json` in agent scripts. Human-readable output is for terminals only.

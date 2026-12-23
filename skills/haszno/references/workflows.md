@@ -29,12 +29,12 @@ Detailed references live in `references/`:
 | **Session cookie** | — | — | Human-only: approve/reject proposals, billing, team, GDPR |
 
 ```bash
-# Per-shop Bearer token (recommended for agents):
-export HASZNO_API_TOKEN=haszno_xxxxxxxxxxxxxxxxxxxx   # preferred new var
-# HASZNO_API_KEY also works; HASZNO_API_TOKEN takes precedence
+# Per-shop Bearer token (recommended for agents): approve it in the browser, nothing to copy.
+haszno login
+# CI only: the job's secret store sets HASZNO_API_TOKEN (takes precedence over HASZNO_API_KEY).
 
-# Legacy API key (self-hosted or full access):
-export HASZNO_API_KEY=your-legacy-key
+# Legacy API key (self-hosted or full access), read from a hidden prompt:
+haszno configure --api-key -
 
 # Demo HTTP Basic:
 export HASZNO_BASIC="demo:password"
