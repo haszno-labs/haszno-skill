@@ -24,7 +24,7 @@ The agent/MCP/CLI mode. Used for programmatic access to a single shop's data.
 **Token limits:**
 - Max 25 active tokens per shop
 - Default expiry: 90 days; max: 365 days; `null` = no expiry
-- A key is always approved by a signed-in person; an agent can ask for one but never approve it
+- An agent asks for a key and a signed-in person approves it. Never ask for, or use, the owner's password
 
 **Getting a key (person or agent):**
 
@@ -32,12 +32,18 @@ The agent/MCP/CLI mode. Used for programmatic access to a single shop's data.
 |---|---|
 | Sign this computer in | `haszno login` (`--read-only` for a read key) |
 | A separate key for another program | `haszno tokens create --name "<what it is for>"` (`--write` only when it must change data) |
-| Claude Code, everything set up | `curl -fsSL https://haszno.com/claude-install.sh \| bash` |
+| Claude Code, everything set up (write key, tools, skills and a background listener: ask the owner first) | `curl -fsSL https://haszno.com/claude-install.sh \| bash` |
 
 The command prints a link and a short code, then waits up to 20 minutes. As an agent: run it in the background, show
-the owner the link **and** the code, and let them approve in the browser. Never open or approve the page yourself.
-`tokens create` prints the key once on stdout: write it straight into the program's secret store, not into the chat.
-Without the CLI the owner can create a key in the web app (Fejlesztőknek → API-kulcsok).
+the owner the link **and** the code, and let them approve in the browser. The page may open by itself: never approve it yourself, not even in a signed-in browser.
+`tokens create` prints the link and code on stderr and the key once on stdout, so keep stdout out of your own context:
+
+```bash
+(umask 077; haszno tokens create --name "Nightly report" > ~/.config/nightly-report.key)
+```
+
+Do not read or print that file; point the program at it. Without the CLI the owner can create a key in the web app
+(account menu → API-kulcsok).
 
 **What per-shop Bearer tokens can reach:**
 
@@ -120,7 +126,10 @@ Any other credential (plain string, `x-api-key`) selects legacy/full-access mode
 
 ---
 
-## `haszno login` — CLI mint
+## `haszno login --password` — for scripts
+
+Plain `haszno login` uses the browser approval above. Only `--password`, or `HASZNO_EMAIL` and `HASZNO_PASSWORD` both
+set, uses this route:
 
 `POST /api/v1/auth/cli-login` — one step: verifies password, mints a write-scope Bearer token (90-day expiry).  
 Returns `{ token, scope: "write", user: { email, name, shopName } }`.  

@@ -46,14 +46,12 @@ Config dir: `~/.config/haszno` (falls back to `~/.config/arfutar` if present).
 
 ### `haszno login`
 
-Interactive login: prompts for e-mail and password, issues a write-scope token saved
-to `~/.config/haszno/config.json`. Run once; both CLI and MCP then share this key automatically.
+Prints a link and a short code, waits up to 20 minutes while the owner approves in the browser, then saves the key to
+`~/.config/haszno/config.json`. Run once; both CLI and MCP then share this key automatically. `--read-only` asks for a
+read key; `--password` signs in with e-mail and password instead (scripts). CLI 0.18.0+.
 
 ```bash
 haszno login
-# → Email: you@example.com
-# → Password: ••••••••••
-# → Logged in as Kovács Anna (kovács bolt). Token saved.
 ```
 
 ---
