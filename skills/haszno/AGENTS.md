@@ -299,8 +299,7 @@ Or set env-based `npx` variant in `claude_desktop_config.json` / `.claude/settin
       "command": "node",
       "args": ["~/.haszno/haszno-mcp/dist/index.js"],
       "env": {
-        "HASZNO_API_URL": "https://haszno.com",
-        "HASZNO_API_KEY": "your-api-key"
+        "HASZNO_API_URL": "https://haszno.com"
       }
     }
   }

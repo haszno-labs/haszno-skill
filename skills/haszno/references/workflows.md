@@ -76,8 +76,8 @@ Add with one command:
 claude mcp add haszno --scope user -- node ~/.haszno/haszno-mcp/dist/index.js
 ```
 
-Or the `npx` variant in a project's `.mcp.json`. Claude Code fills in the variable from your environment, so the key is
-never in the file:
+Or the `npx` variant in a project's `.mcp.json`. Sign in once with `haszno login`: the server uses that saved key, so none
+has to be in the file:
 
 ```json
 {
@@ -86,8 +86,7 @@ never in the file:
       "command": "npx",
       "args": ["-y", "@haszno/mcp@0.13.0"],
       "env": {
-        "HASZNO_API_URL": "https://haszno.com",
-        "HASZNO_API_KEY": "${HASZNO_API_KEY}"
+        "HASZNO_API_URL": "https://haszno.com"
       }
     }
   }
