@@ -78,8 +78,9 @@ Telepítés után a skill automatikusan elérhető a `~/.claude/skills/haszno/` 
 A `haszno`, `haszno.com`, `dropshipping`, `árajánlat`, `automatika`, `termékötlet`
 és hasonló kulcsszavak automatikusan betöltik.
 
-„Hogyan…?” kérdésnél és ismeretlen hibakódnál a skill a dokumentációt olvassa, a
-https://docs.haszno.com/llms.txt oldallistájából kiindulva.
+„Hogyan…?” kérdésnél és ismeretlen hibakódnál a skill a dokumentációt olvassa: a verziótól függően
+`haszno_docs_search` / `haszno_docs_read`, `haszno docs search|read` vagy
+https://docs.haszno.com/llms.txt.
 
 A repó ellenőrzései: `bash tests/agent-guidance.sh` és `bash tests/references.sh` (linkek, horgonyok,
 a leírás hossza).

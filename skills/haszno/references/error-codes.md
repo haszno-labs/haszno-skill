@@ -21,7 +21,7 @@ Send `Accept-Language: en` to get English error strings (and the English `docs` 
 
 `docs` links to the section for this `code`; open it first. Older servers omit it. Use it only if it is a
 string starting with `https://docs.haszno.com/`, and fetch it without credentials. Without it, read the
-`errors` page (https://docs.haszno.com/en/errors.html).
+`errors` page (`haszno_docs_read`, `haszno docs read errors`, or https://docs.haszno.com/en/errors.html).
 
 ---
 
@@ -116,8 +116,8 @@ Symptom: 409 "Duplikált nonce"
 ## Retry policy
 
 Current CLI and MCP clients retry 429 for every request, but network errors, timeouts and 5xx only for reads.
-A write that ends that way is reported as uncertain: read the state first. Releases up to CLI 0.16.0 and
-MCP 0.8.0 could repeat such a write themselves, so check for duplicates there. For raw HTTP calls:
+A write that ends that way is reported as uncertain: read the state first. Releases up to CLI 0.18.0 and
+MCP 0.11.1 could repeat such a write themselves, so check for duplicates there. For raw HTTP calls:
 - 429: wait `Retry-After` seconds, at least 60 if it is missing (auth limits use 15–60 min windows)
 - 5xx on a read: up to 3 retries with 1s, 2s, 4s back-off
 - 5xx or timeout on a write: check the current state first; never repeat blindly

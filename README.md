@@ -79,8 +79,9 @@ After installation the skill is automatically available at `~/.claude/skills/has
 Keywords such as `haszno`, `haszno.com`, `dropshipping`, `árajánlat`, `automatika`,
 `termékötlet` and similar automatically load it.
 
-For how-to questions and unknown error codes the skill reads the docs, starting from the page list at
-https://docs.haszno.com/llms.txt.
+For how-to questions and unknown error codes the skill reads the docs: `haszno_docs_search` /
+`haszno_docs_read`, `haszno docs search|read`, or https://docs.haszno.com/llms.txt, depending on what
+your version offers.
 
 Repo checks: `bash tests/agent-guidance.sh` and `bash tests/references.sh` (links, anchors,
 description length).
