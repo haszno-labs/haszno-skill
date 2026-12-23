@@ -12,6 +12,9 @@
 # Egysoros telepítés / one-liner:
 #   curl -fsSL https://raw.githubusercontent.com/haszno-labs/haszno-skill/main/install.sh | bash
 #
+# Rögzített kiadások települnek, nem a legfrissebb main. Felülírás / override (tag, ág vagy commit):
+#   HASZNO_CLI_REF=… HASZNO_MCP_REF=… HASZNO_SKILL_REF=…
+#
 # Lokális fejlesztési override:
 #   HASZNO_SRC_DIR=~/Documents/medusa-shops/haszno-labs bash install.sh
 
@@ -28,6 +31,10 @@ REPOS=(haszno-cli haszno-mcp haszno-skill)
 GITHUB_ORG="haszno-labs"
 GITHUB_BASE="https://github.com/${GITHUB_ORG}"
 OWNER_FILE=".haszno-installer-owned"
+# Pinned releases: change them together with a new release of this installer.
+HASZNO_CLI_REF="${HASZNO_CLI_REF:-v0.20.0}"
+HASZNO_MCP_REF="${HASZNO_MCP_REF:-441d2bd24e3eee40117ca2fbc8fe587c3b195eea}"   # @haszno/mcp 0.13.0
+HASZNO_SKILL_REF="${HASZNO_SKILL_REF:-v0.3.0}"
 DRY_RUN=false
 
 # ---------------------------------------------------------------------------
@@ -52,6 +59,32 @@ official_checkout() {
     "$GITHUB_BASE/$repo"|"git@github.com:$GITHUB_ORG/$repo"|"ssh://git@github.com/$GITHUB_ORG/$repo") return 0 ;;
     *) return 1 ;;
   esac
+}
+
+pinned_ref() {
+  case "$1" in
+    haszno-cli) printf '%s' "$HASZNO_CLI_REF" ;;
+    haszno-mcp) printf '%s' "$HASZNO_MCP_REF" ;;
+    haszno-skill) printf '%s' "$HASZNO_SKILL_REF" ;;
+  esac
+}
+
+# The commit of a tag, an origin branch or a commit id.
+resolve_ref() {
+  local dir="$1" ref="$2" candidate
+  for candidate in "refs/tags/$ref" "refs/remotes/origin/$ref" "$ref"; do
+    git -C "$dir" rev-parse --verify --quiet "$candidate^{commit}" && return 0
+  done
+  return 1
+}
+
+# Moves an existing checkout forward to the pinned release, never back.
+update_checkout() {
+  local dir="$1" repo="$2" commit
+  { git -C "$dir" fetch --quiet --tags origin &&
+    commit=$(resolve_ref "$dir" "$(pinned_ref "$repo")") &&
+    git -C "$dir" merge --ff-only --quiet "$commit"; } ||
+    warn "  A frissítés nem sikerült, folytatás a meglévő verzióval."
 }
 
 remove_owned() {
@@ -102,7 +135,7 @@ ensure_repo() {
   if [ -e "$dest" ] && ! owned_by_installer "$dest" git && ! owned_by_installer "$dest" copy; then
     if [ -z "$HASZNO_SRC_DIR" ] && official_checkout "$dest" "$repo"; then
       # Keep legacy installs updateable without claiming their files for uninstall.
-      git -C "$dest" pull --ff-only --quiet || warn "  git pull nem sikerült, folytatás a meglévő verzióval."
+      update_checkout "$dest" "$repo"
     else
       [ -d "$dest" ] || err "A telepítés célja nem könyvtár: $dest"
       warn "Meglévő könyvtár, nincs felülírás / Existing directory, not replaced: $dest"
@@ -139,8 +172,8 @@ ensure_repo() {
     err "A cél egy helyi másolat; Git-klónhoz használj másik HASZNO_HOME könyvtárat: $dest"
   fi
   if [ -d "$dest/.git" ] && [ ! -L "$dest/.git" ]; then
-    log "  Már megvan, frissítés (git pull)..."
-    git -C "$dest" pull --ff-only --quiet || warn "  git pull nem sikerült, folytatás a meglévő verzióval."
+    log "  Már megvan, frissítés: $(pinned_ref "$repo")"
+    update_checkout "$dest" "$repo"
     return 0
   fi
 
@@ -150,7 +183,7 @@ ensure_repo() {
 # Keep both clone attempts off the final path. A failed gh checkout can leave
 # a nonempty directory even when the public HTTPS repo is otherwise accessible.
 clone_repo() (
-  local repo="$1" dest="$2" stage checkout='' gh_checkout url
+  local repo="$1" dest="$2" stage checkout='' gh_checkout url ref commit
   stage=$(mktemp -d "$HASZNO_HOME/.$repo.clone.XXXXXXXX") \
     || err "Nem sikerült ideiglenes könyvtárat létrehozni / Cannot create staging directory: $HASZNO_HOME"
   trap 'rm -rf -- "$stage"' EXIT
@@ -177,6 +210,11 @@ clone_repo() (
     log "  Klónozás: git clone $url"
     git clone --quiet "$url" "$checkout" || err "Klónozás sikertelen: $url"
   fi
+
+  # Stay on the default branch (uninstall compares it with its upstream), at the pinned release.
+  ref=$(pinned_ref "$repo")
+  commit=$(resolve_ref "$checkout" "$ref") && git -C "$checkout" reset --quiet --keep "$commit" \
+    || err "A rögzített verzió nem található / Pinned version not found: $repo $ref"
 
   printf '%s\n' git > "$checkout/$OWNER_FILE"
   # -n can succeed without moving when something has appeared at the target.
@@ -424,9 +462,7 @@ print_summary() {
   log " Skill:  $CLAUDE_SKILL_DIR/haszno/SKILL.md"
   log " Google Ads: haszno ads status  (marketing-skillek: haszno ads skills install)"
   log ""
-  log " Konfiguráció:"
-  log "   export HASZNO_API_URL=https://haszno.com"
-  log "   export HASZNO_API_KEY=your-api-key"
+  log " Bejelentkezés: haszno login   (jóváhagyás a böngészőben)"
   log ""
   log " Eltávolítás: töltsd le a friss telepítőt, majd: bash haszno-install.sh --uninstall --dry-run"
   printf '\n'

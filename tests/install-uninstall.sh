@@ -90,7 +90,7 @@ rm -- "$HASZNO_SRC_DIR/haszno-mcp/package-lock.json"
 for repo in haszno-cli haszno-mcp haszno-skill; do
   src="$HASZNO_SRC_DIR/$repo"
   printf 'dist/\nnode_modules/\n.env\n' > "$src/.gitignore"
-  git -C "$src" init -q
+  git -C "$src" init -q -b main
   git -C "$src" add .
   git -C "$src" -c user.name=Test -c user.email=test@example.invalid commit -qm fixture
   ln -s "$src/.git" "$src.git"
@@ -119,6 +119,8 @@ chmod +x "$tmp/bin/gh"
 git config --global "url.file://$HASZNO_SRC_DIR/.insteadOf" https://github.com/haszno-labs/
 export HASZNO_HOME="$HOME/git-install" CLAUDE_SKILL_DIR="$HOME/git-skills" HASZNO_TEST_FORCE_FALLBACK=true
 export HASZNO_TEST_GH_CLONES="$tmp/gh-clones"
+# The fixtures have no release tags: follow their main branch.
+export HASZNO_CLI_REF=main HASZNO_MCP_REF=main HASZNO_SKILL_REF=main
 unset HASZNO_SRC_DIR
 bash "$installer" >/dev/null
 diff -u <(printf 'haszno-labs/haszno-%s\n' cli mcp skill) "$HASZNO_TEST_GH_CLONES"
@@ -214,4 +216,16 @@ for repo in haszno-cli haszno-mcp haszno-skill; do
   grep -Fxq git "$retry_home/$repo/.haszno-installer-owned"
 done
 test -z "$(compgen -G "$retry_home/.*.clone.*")"
+# A fresh install lands on the pinned release, not on the newest commit.
+git -C "$tmp/src/haszno-mcp" tag pinned 'HEAD~1'
+HASZNO_MCP_REF=pinned HASZNO_HOME="$HOME/pinned-install" CLAUDE_SKILL_DIR="$HOME/pinned-skills" bash "$installer" >/dev/null
+test "$(git -C "$HOME/pinned-install/haszno-mcp" rev-parse HEAD)" = "$(git -C "$tmp/src/haszno-mcp" rev-parse 'HEAD~1')"
+
+# A release that does not exist stops the install and leaves no checkout behind.
+if HASZNO_CLI_REF=v999.0.0 HASZNO_HOME="$HOME/missing-ref" bash "$installer" >"$tmp/ref-log" 2>&1; then
+  printf 'Installer unexpectedly installed a missing release.\n' >&2
+  exit 1
+fi
+grep -Fq 'Pinned version not found' "$tmp/ref-log"
+test ! -e "$HOME/missing-ref/haszno-cli"
 printf 'Installer/uninstaller checks passed.\n'

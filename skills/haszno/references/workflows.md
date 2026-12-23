@@ -29,12 +29,12 @@ Detailed references live in `references/`:
 | **Session cookie** | — | — | Human-only: approve/reject proposals, billing, team, GDPR |
 
 ```bash
-# Per-shop Bearer token (recommended for agents):
-export HASZNO_API_TOKEN=haszno_xxxxxxxxxxxxxxxxxxxx   # preferred new var
-# HASZNO_API_KEY also works; HASZNO_API_TOKEN takes precedence
+# Per-shop Bearer token (recommended for agents): approve it in the browser, nothing to copy.
+haszno login
+# CI only: the job's secret store sets HASZNO_API_TOKEN (takes precedence over HASZNO_API_KEY).
 
-# Legacy API key (self-hosted or full access):
-export HASZNO_API_KEY=your-legacy-key
+# Legacy API key (self-hosted or full access), read from a hidden prompt:
+haszno configure --api-key -
 
 # Demo HTTP Basic:
 export HASZNO_BASIC="demo:password"
@@ -76,17 +76,17 @@ Add with one command:
 claude mcp add haszno --scope user -- node ~/.haszno/haszno-mcp/dist/index.js
 ```
 
-Or set env-based `npx` variant in `claude_desktop_config.json` / `.claude/settings.json`:
+Or the `npx` variant in a project's `.mcp.json`. Sign in once with `haszno login`: the server uses that saved key, so none
+has to be in the file:
 
 ```json
 {
   "mcpServers": {
     "haszno": {
       "command": "npx",
-      "args": ["-y", "github:haszno-labs/haszno-mcp"],
+      "args": ["-y", "@haszno/mcp@0.13.0"],
       "env": {
-        "HASZNO_API_URL": "https://haszno.com",
-        "HASZNO_API_KEY": "your-api-key"
+        "HASZNO_API_URL": "https://haszno.com"
       }
     }
   }
@@ -98,7 +98,7 @@ Then use the `haszno_*` tools listed in `references/tools.md`.
 ### Via CLI (Codex / Cursor / shell)
 
 ```bash
-npm install -g github:haszno-labs/haszno-cli    # one-time global install
+npm install -g @haszno/cli@0.20.0    # one-time global install
 # OR run without install (after npm link in ~/.haszno/haszno-cli):
 haszno account stats --json
 haszno products list --all --json

@@ -61,10 +61,14 @@ Régi, jelöletlen `HASZNO_SRC_DIR` fejlesztői másolat frissítéséhez válas
 
 ## Konfiguráció
 
+Egyszer jelentkezz be; a kulcsot a böngészőben hagyod jóvá:
+
 ```bash
-export HASZNO_API_URL=https://haszno.com
-export HASZNO_API_KEY=your-api-key
+haszno login
 ```
+
+A telepítő rögzített kiadásokat telepít, nem a legfrissebb `main` ágat. A felülírás módja az `install.sh` elején olvasható.
+A kulcsok kezeléséről: [kulcsbiztonság](skills/haszno/references/key-safety.md).
 
 A régi `ARFUTAR_API_URL` / `ARFUTAR_API_KEY` env-változók és a `~/.config/arfutar`
 könyvtár is felolvasásra kerül csendesen, ha az `~/.config/haszno` még nem létezik —
@@ -97,7 +101,7 @@ Az `install.sh` ezt automatikusan elvégzi, ha a `claude` parancs elérhető.
 
 ---
 
-## Haszno Shop — ingyenes piactér (v0.3.0)
+## Haszno Shop — ingyenes piactér
 
 A Haszno Shop egy ingyenes apróhirdetési piactér. Nincs csomag, nincs díj.
 
@@ -110,7 +114,7 @@ haszno shop post --title "Billy polc" --category butor --price 8000 \
   --condition hasznalt --county Budapest --dry-run  # hirdetésvázlat előnézet
 ```
 
-**v0.3.0 — Új Shop-funkciók:**
+**Shop-funkciók:**
 
 | Funkció | CLI | MCP |
 |---|---|---|

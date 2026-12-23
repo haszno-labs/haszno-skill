@@ -62,10 +62,14 @@ choose a new `HASZNO_HOME`; the installer will not overwrite the old copy.
 
 ## Configuration
 
+Sign in once; you approve the key in the browser:
+
 ```bash
-export HASZNO_API_URL=https://haszno.com
-export HASZNO_API_KEY=your-api-key
+haszno login
 ```
+
+The installer installs pinned releases, not the newest `main`. See the top of `install.sh` to override them.
+How to handle keys: [key safety](skills/haszno/references/key-safety.md).
 
 The legacy `ARFUTAR_API_URL` / `ARFUTAR_API_KEY` env vars and the `~/.config/arfutar`
 directory are also read silently if `~/.config/haszno` does not yet exist —
@@ -98,7 +102,7 @@ claude mcp add haszno --scope user -- node ~/.haszno/haszno-mcp/dist/index.js
 
 ---
 
-## Haszno Shop — free marketplace (v0.3.0)
+## Haszno Shop — free marketplace
 
 The Haszno Shop is a free classified-ads marketplace. No plans, no fees.
 
@@ -111,7 +115,7 @@ haszno shop post --title "Billy polc" --category butor --price 8000 \
   --condition hasznalt --county Budapest --dry-run   # preview an ad
 ```
 
-**v0.3.0 — New Shop features:**
+**Shop features:**
 
 | Feature | CLI | MCP |
 |---|---|---|
