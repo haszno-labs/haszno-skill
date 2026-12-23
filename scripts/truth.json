@@ -1,7 +1,7 @@
 {
   "versions": {
-    "cli": "0.18.0",
-    "mcp": "0.11.1"
+    "cli": "0.19.0",
+    "mcp": "0.12.0"
   },
   "cli": [
     "account doctor",
@@ -77,9 +77,38 @@
     "capabilities search",
     "catalogue help",
     "catalogue search",
+    "completion",
     "configure",
     "connections help",
     "connections list",
+    "data ai-domain",
+    "data ai-shops",
+    "data audit",
+    "data backlinks",
+    "data company",
+    "data competitors",
+    "data domain",
+    "data domain-keywords",
+    "data first-place",
+    "data gap",
+    "data help",
+    "data history",
+    "data keyword",
+    "data places",
+    "data price-history",
+    "data prices",
+    "data related",
+    "data results",
+    "data seasonality",
+    "data seen-prices",
+    "data shops-by-technology",
+    "data trend",
+    "docs help",
+    "docs list",
+    "docs open",
+    "docs read",
+    "docs search",
+    "doctor",
     "feeds help",
     "feeds import-market",
     "feeds import-supplier",
@@ -92,6 +121,7 @@
     "import help",
     "import list",
     "import push",
+    "init",
     "jobs close",
     "jobs edit",
     "jobs fields",
@@ -123,6 +153,7 @@
     "orders list",
     "orders ship",
     "orders show",
+    "orders watch",
     "peers accept",
     "peers help",
     "peers invite",
@@ -245,9 +276,11 @@
     "account": [],
     "account doctor": [
       "--deep",
+      "--fix",
       "--redact",
       "--require",
-      "--strict"
+      "--strict",
+      "--yes"
     ],
     "account impact": [
       "--days"
@@ -443,6 +476,7 @@
       "--q",
       "--sort"
     ],
+    "completion": [],
     "configure": [
       "--api-key",
       "--api-url"
@@ -450,6 +484,99 @@
     "connections": [],
     "connections list": [
       "--status"
+    ],
+    "data": [],
+    "data ai-domain": [
+      "--country",
+      "--limit"
+    ],
+    "data ai-shops": [
+      "--country",
+      "--limit"
+    ],
+    "data audit": [
+      "--limit"
+    ],
+    "data backlinks": [
+      "--limit"
+    ],
+    "data company": [
+      "--country"
+    ],
+    "data competitors": [
+      "--country",
+      "--limit"
+    ],
+    "data domain": [],
+    "data domain-keywords": [
+      "--country",
+      "--limit"
+    ],
+    "data first-place": [
+      "--country",
+      "--days"
+    ],
+    "data gap": [
+      "--country",
+      "--limit"
+    ],
+    "data history": [
+      "--country",
+      "--days"
+    ],
+    "data keyword": [],
+    "data places": [
+      "--category",
+      "--city",
+      "--limit"
+    ],
+    "data price-history": [
+      "--days"
+    ],
+    "data prices": [],
+    "data related": [
+      "--country",
+      "--limit"
+    ],
+    "data results": [
+      "--country",
+      "--limit"
+    ],
+    "data seasonality": [],
+    "data seen-prices": [],
+    "data shops-by-technology": [
+      "--country",
+      "--limit",
+      "--offset"
+    ],
+    "data trend": [],
+    "docs": [],
+    "docs list": [
+      "--lang",
+      "--refresh"
+    ],
+    "docs open": [
+      "--lang",
+      "--print",
+      "--refresh"
+    ],
+    "docs read": [
+      "--lang",
+      "--refresh",
+      "--section"
+    ],
+    "docs search": [
+      "--lang",
+      "--limit",
+      "--refresh"
+    ],
+    "doctor": [
+      "--deep",
+      "--fix",
+      "--redact",
+      "--require",
+      "--strict",
+      "--yes"
     ],
     "feeds": [],
     "feeds import-market": [
@@ -484,6 +611,9 @@
     "import push": [
       "--ids",
       "--target",
+      "--yes"
+    ],
+    "init": [
       "--yes"
     ],
     "jobs": [],
@@ -594,6 +724,9 @@
       "--yes"
     ],
     "orders show": [],
+    "orders watch": [
+      "--interval"
+    ],
     "peers": [],
     "peers accept": [
       "--acceptor",
@@ -716,9 +849,15 @@
     "restaurant site": [],
     "rules": [],
     "rules create": [
+      "--action",
+      "--condition",
       "--disabled",
+      "--max-change-pct",
       "--name",
+      "--strategy",
       "--template",
+      "--text",
+      "--trigger",
       "--yes"
     ],
     "rules delete": [
@@ -992,6 +1131,8 @@
     "haszno_catalogue_search",
     "haszno_connections_list",
     "haszno_daily_report",
+    "haszno_docs_read",
+    "haszno_docs_search",
     "haszno_feeds_import_market",
     "haszno_feeds_import_supplier",
     "haszno_feeds_outbound_info",
@@ -1009,14 +1150,22 @@
     "haszno_job_report_application",
     "haszno_jobs_search",
     "haszno_list_actions",
+    "haszno_market_ai_domain_keywords",
+    "haszno_market_ai_shops",
     "haszno_market_backlinks",
+    "haszno_market_company_profile",
     "haszno_market_competitors",
     "haszno_market_domain_keywords",
     "haszno_market_domain_overview",
+    "haszno_market_first_place",
     "haszno_market_keyword_gap",
+    "haszno_market_keyword_history",
     "haszno_market_keyword_metrics",
     "haszno_market_keyword_results",
+    "haszno_market_keyword_seasonality",
     "haszno_market_keyword_trend",
+    "haszno_market_observed_prices",
+    "haszno_market_places",
     "haszno_market_price_history",
     "haszno_market_prices",
     "haszno_market_related_keywords",

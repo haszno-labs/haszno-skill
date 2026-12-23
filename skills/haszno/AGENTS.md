@@ -154,7 +154,7 @@ const losers = products.filter(p => p.current.marginPct < stats.minMarginPct)
 
 The client throws `HasznoApiError` on 4xx/5xx with a Hungarian message in `error.message`.
 429 is retried automatically; network errors, timeouts and 5xx only for reads. A write that fails that way is
-uncertain: check by reading before repeating it. CLI releases up to 0.16.0 may repeat writes themselves.
+uncertain: check by reading before repeating it. CLI releases up to 0.18.0 may repeat writes themselves.
 
 ---
 
