@@ -28,13 +28,13 @@ The agent/MCP/CLI mode. Used for programmatic access to a single shop's data.
 
 **Getting a key (person or agent):**
 
-| Need | Command (CLI 0.17.0+) |
+| Need | Command (CLI 0.18.0+) |
 |---|---|
 | Sign this computer in | `haszno login` (`--read-only` for a read key) |
 | A separate key for another program | `haszno tokens create --name "<what it is for>"` (`--write` only when it must change data) |
 | Claude Code, everything set up | `curl -fsSL https://haszno.com/claude-install.sh \| bash` |
 
-The command prints a link and a short code, then waits up to 10 minutes. As an agent: run it in the background, show
+The command prints a link and a short code, then waits up to 20 minutes. As an agent: run it in the background, show
 the owner the link **and** the code, and let them approve in the browser. Never open or approve the page yourself.
 `tokens create` prints the key once on stdout: write it straight into the program's secret store, not into the chat.
 Without the CLI the owner can create a key in the web app (Fejlesztőknek → API-kulcsok).
