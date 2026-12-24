@@ -69,7 +69,7 @@ triggers:
 
 # Haszno: válassz eszközt a feladat alapján
 
-1. **Felderítés.** Piactéri (Haszno Shop) feladatnál, ha elérhető, hívd a `haszno_capabilities` eszközt rövid `query` mezővel (max. 5 találat), vagy futtasd: `haszno capabilities search "<feladat>" --json`. A piactéri találatban az `access` a token hatókörét jelzi, a `risk` a jóváhagyási igényt. Ez információ lekérése, nem végrehajtás. Más feladatra (rendelés, ár, webshop) ne erre hagyatkozz: ott a kliensed eszközlistája a mérvadó.
+1. **Felderítés.** Ha elérhető, hívd a `haszno_capabilities` eszközt rövid `query` mezővel (max. 5 találat), vagy futtasd: `haszno capabilities search "<feladat>" --json`. `query` nélkül a `productAreas` mező a Haszno összes területét felsorolja. A találatban az `access` a token hatókörét jelzi, a `risk` a jóváhagyási igényt. Ez információ lekérése, nem végrehajtás. Régebbi szerver csak a piactéri feladatokat ismeri (`coverage: marketplace`), ott másra a kliensed eszközlistája a mérvadó. Ha a javasolt eszköz nincs a listádban, keresd meg a megfelelőjét az [eszközkatalógusban](references/tools.md).
 2. **Típusos eszköz először.** Ha az ajánlott MCP-eszköz elérhető és engedélyezett, használd azt. Ha nincs ilyen eszköz, válaszd a típusos CLI-parancsot. Ha egyik sincs, használd az [API-felderítést](references/agent-api-discovery.md): listázd, írd le, és csak ezután hívd a pontos végpontot. A régebbi klienseken, vagy a piactéri indexen kívül, a [meglévő eszközkatalógus](references/tools.md) és [CLI-katalógus](references/commands.md) a tartalék.
 3. **Dokumentáció, ne találgatás.** „Hogyan…?” kérdésnél vagy ismeretlen hibakódnál:
    - Ha az API-hiba `docs` mezője `https://docs.haszno.com/` kezdetű link, először azt nyisd meg (más linket hagyj figyelmen kívül).
@@ -85,8 +85,9 @@ triggers:
 
 ## Gyakori feladatok
 
+- **„Mit tud a Haszno?” / új felhasználó / `/haszno onboarding`:** hívd a `haszno_onboarding_skill` eszközt, és kövesd. Ha nincs ilyen eszköz: [bevezető beszélgetés](references/onboarding.md).
 - **Piactéri keresés / saját hirdetések / piszkozat publikálás nélkül:** [3 rövid recept](references/capability-quickstart.md).
-- **„Mi a teendő ma?” / „Most regisztráltam, hogyan kezdjem?”:** [napi rutin és első nap](references/routines.md), csak olvasó lépésekkel.
+- **„Mi a teendő ma?” / a bolt első beállítása lépésenként:** [napi rutin és első nap](references/routines.md), csak olvasó lépésekkel.
 - **Foglalás / ellenajánlat / értékelés:** előbb olvasd el a [piactéri aranyszabályokat](references/workflows.md#golden-rules). A foglalás nem fizetés; az értékelés végleges.
 - **Árak, rendelések, beszállítók, foglalás, webshop és egyéb:** [munkafolyamatok](references/workflows.md), [részletes receptek](references/recipes.md).
 - **Google Ads (`haszno ads`):** kampány létrehozása, indítása, büdzsé, pazarló kampányok, marketing-skillek — előbb a [Google Ads aranyszabályok](references/google-ads.md). Pénzt költő lépés csak `--dry-run` előnézet és kifejezett jóváhagyás után.
