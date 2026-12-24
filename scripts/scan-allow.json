@@ -1,0 +1,26 @@
+[
+  {
+    "rule": "pipe-to-shell",
+    "file": "skills/haszno/AGENTS.md",
+    "match": "curl -fsSL https://raw.githubusercontent.com/haszno-labs/haszno-skill/main/install.sh | bash",
+    "reason": "Our own installer from this repository. The Claude Code plugin is the way without it."
+  },
+  {
+    "rule": "pipe-to-shell",
+    "file": "skills/haszno/references/authentication.md",
+    "match": "curl -fsSL https://haszno.com/claude-install.sh \\| bash` |",
+    "reason": "Our own installer on our own domain, for people without the plugin."
+  },
+  {
+    "rule": "pipe-to-shell",
+    "file": "skills/haszno/references/commands.md",
+    "match": "curl -fsSL https://raw.githubusercontent.com/haszno-labs/haszno-skill/main/install.sh | bash",
+    "reason": "Our own installer from this repository. The Claude Code plugin is the way without it."
+  },
+  {
+    "rule": "pipe-to-shell",
+    "file": "install.sh",
+    "match": "curl -fsSL https://raw.githubusercontent.com/haszno-labs/haszno-skill/main/install.sh | bash",
+    "reason": "Our own installer from this repository. The Claude Code plugin is the way without it."
+  }
+]
