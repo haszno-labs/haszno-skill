@@ -18,6 +18,7 @@ grep -q 'haszno.com/app/jovahagyas' references/recipes.md
 # The pause state is `automationPaused` in the shop settings and `paused` in the automation answers.
 grep -F 'stop unless `paused` is explicitly `false`' AGENTS.md
 grep -F '`haszno_get_shop_settings` → `automationPaused`, ennek híján `haszno_automation_get` vagy `haszno rules automation --json` → `paused`. Az érték legyen pontosan `false`. Ha szünetel, hiányzik a mező vagy nem tudod ellenőrizni, állj meg' SKILL.md
+grep -F '`haszno_get_shop_settings` → `automationPaused` (hosted)' references/workflows.md
 grep -F 'It must be `false`. If true, missing or unreadable, report and stop.' references/workflows.md
 edits=$(sed -n '/^## Recipe 2:/,/^## Recipe 3:/p' references/recipes.md)
 [[ "$edits" == *'(`automationPaused`)'*'Stop unless the value is explicitly false'* ]]
