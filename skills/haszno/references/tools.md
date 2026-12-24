@@ -117,7 +117,7 @@ List ad categories and subcategories with their `key` values (required for creat
 - `make` _(string, optional)_ — the models of one car make (values of the `modell` attribute)
 
 **Returns:** without parameters `{ categories: [{ key, label, subcategories: [{ key, label }], requiredAttrs }], conditions, counties }`.
-With `category`: `{ category, conditions, carMakes? }`. Before posting an ad call it twice: first the overview, then the chosen category.
+With `category`: `{ category, conditions, carMakes?, carModels? }` (`carModels` only with `make`). Before posting an ad call it twice: first the overview, then the chosen category.
 
 ---
 
@@ -1801,7 +1801,7 @@ Delete a coupon permanently. Confirm-risk.
 
 Read pricing rules and shipping markets for this shop.
 
-**Returns:** `{ pricingRules, shippingMarkets }` and related fields.
+**Returns:** `{ pricingRules, shippingMarkets, automationPaused, … }`. Stop bulk price writes unless `automationPaused` is exactly `false`.
 
 ---
 
