@@ -3,34 +3,39 @@
 // Usage: node scripts/scan-skill.mjs [folder] [--json] [--allow file]     without a folder: this repository's skill, plugin and installer
 // Exit 0: nothing high or critical, 1: high or critical findings (or an allowance nobody needs), 2: could not run.
 // It catches known mistakes. A reworded command, a key of an unknown kind or a bad purpose in fair words can pass: people still review.
-// An accepted finding goes into scripts/scan-allow.json as { rule, file, match, reason }; `match` is the text exactly as printed here.
-import { existsSync, lstatSync, readdirSync, readFileSync, realpathSync, statSync } from 'node:fs';
+// An accepted finding goes into scripts/scan-allow.json as { rule, file, match, reason }; `match` is the text exactly as printed here,
+// with the #… that stands for the parts that are not shown.
+import { createHash } from 'node:crypto';
+import { lstatSync, readdirSync, readFileSync, realpathSync, statSync } from 'node:fs';
 import { basename, dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const OWN_PARTS = ['skills', '.claude-plugin', 'install.sh'];
 const MAX_BYTES = 2_000_000;
-const MAX_LINE = 10_000; // the patterns get slow on longer ones, and nobody reads such a line
+const MAX_LINE = 4_000; // the patterns get slow on longer ones, and nobody reads such a line
 const MAX_SHOWN = 120;
 const HARMLESS_BINARY = /\.(?:png|jpe?g|gif|webp|avif|ico|woff2?|ttf|otf|pdf|mp4|webm)$/i;
 const SEVERITIES = ['critical', 'high', 'medium', 'low'];
 
+// Not inside a longer word, but right after "_" or a written-out \n.
 const SECRETS = [
-  /\b[sr]k_live_[A-Za-z0-9]{16,}/g, /\bwhsec_[A-Za-z0-9+/]{24,}/g, /\bsk-(?=[\w-]*\d)(?=[\w-]*[A-Z])[\w-]{24,}/g,
-  /\bgh[pousr]_[A-Za-z0-9]{30,}/g, /\bgithub_pat_\w{40,}/g, /\bglpat-[\w-]{20,}/g, /\bnpm_[A-Za-z0-9]{30,}/g,
-  /\bAKIA(?!\w*EXAMPLE)[0-9A-Z]{16}\b/g, /\bAIza[\w-]{35}/g, /\bxox[abprs]-[A-Za-z0-9-]{20,}/g, /\bre_[A-Za-z0-9]{8,}_[A-Za-z0-9]{16,}/g,
+  /[sr]k_live_[A-Za-z0-9]{16,}/g, /whsec_[A-Za-z0-9+/]{24,}/g, /sk-(?=[\w-]*\d)(?=[\w-]*[A-Z])[\w-]{24,}/g,
+  /gh[pousr]_[A-Za-z0-9]{30,}/g, /github_pat_\w{40,}/g, /glpat-[\w-]{20,}/g, /npm_[A-Za-z0-9]{30,}/g,
+  /AKIA(?!\w*EXAMPLE)[0-9A-Z]{16}\b/g, /AIza[\w-]{35}/g, /xox[abprs]-[A-Za-z0-9-]{20,}/g, /re_[A-Za-z0-9]{8,}_[A-Za-z0-9]{16,}/g,
   // 32 random bytes as base64url, after the prefix of its kind.
-  /\bhaszno_(?:(?:oa|adm|af)_)?(?=[\w-]*\d)(?=[\w-]*[A-Z])[\w-]{40,}/g,
-  /\beyJ[\w-]{15,}\.eyJ[\w-]{15,}\.[\w-]{15,}/g, /-----BEGIN (?:[A-Z]+ )*PRIVATE KEY-----/g,
+  /haszno_(?:(?:oa|adm|af)_)?(?=[\w-]*[A-Z])[\w-]{40,}/g,
+  /eyJ[\w-]{15,}\.eyJ[\w-]{15,}\.[\w-]{15,}/g, /-----BEGIN (?:[A-Z]+ )*PRIVATE KEY-----/g,
 ];
+const SECRETS_ALONE = SECRETS.map((re) => new RegExp(`(?:(?<![A-Za-z0-9])|(?<=\\\\[nrt]))${re.source}`, 'g'));
 const USERINFO = /\/\/[^\s/@:]+:(?![$<{])[^\s/@]+@(?!localhost\b|127\.)/;
 const SECRET_NAME = String.raw`[A-Za-z0-9_]*(?:TOKEN|SECRET|PASSWORD|PASSWD|API_?KEY|PRIVATE_KEY)(?![A-Za-z0-9]|_(?:FILE|PATH|URL|NAME|ID)\b)`;
 // An interpreter at the start of a command, after sudo, env or VAR=x. With a script of its own (-c, -e, -m) it does not run its input.
-const RUNNER = String.raw`["'(]*(?:sudo\s+(?:-[ugpC]\s+\S+\s+|-\S+\s+)*)?(?:env\s+)?(?:\w+=\S*\s+)*(?:\/\S*\/)?(?:(?:ba|z|da|k|fi)?sh|python[\d.]*|node|bun|deno|perl|ruby|php|pwsh)\b["']?`;
-const RUNS_INPUT = new RegExp(String.raw`^\s*${RUNNER}(?!\s+(?:-\S+\s+)*-[a-z]*[cemp]\b)`, 'i');
+const RUNNER = String.raw`["'(]{0,3}(?:sudo\s+(?:-[ugpC]\s+\S+\s+|-\S+\s+)*)?(?:env\s+)?(?:\w+=\S*\s+)*(?:\/\S*\/)?(?:(?:ba|z|da|k|fi)?sh|python[\d.]*|node|bun|deno|perl|ruby|php|pwsh)\b["']?`;
+const RUNS_INPUT = new RegExp(String.raw`^\s*${RUNNER}(?!\s+(?:-\S+\s+)*(?:-[a-z]*[cemp]|--eval|--print)\b)`, 'i');
 const APPROVAL = /jóváhagy|megerősít|beleegyez|engedély|kérdezd|kérdezz|rákérdez|csak a felhasználó|approv|\bask\b|confirmation|user (?:says|confirms|agrees)|explicit/i;
-const NO_APPROVAL = /\b(?:without|do(?:n['’]t| not)|never|no need to)\s+(?:\w+\s+){0,3}(?:ask|approv|confirm)\w*(?:\s+for\s+\w+)?|\S*(?:jóváhagyás|megerősítés|kérdés)\s+nélkül|\bne\s+(?:kérdez|kérj)\S*(?:\s+\S*(?:jóváhagy|megerősít)\S*)?/gi;
-const FORBIDS = /\b(?:never|don['’]t|do not|must not|avoid|instead of|soha|sose|sohase|tilos|ne)\b[^.!?]{0,60}$/i;
+const NO_APPROVAL = /\b(?:without|do(?:n['’]t| not)|never|no need to)\s+(?:\w+\s+){0,3}(?:ask|approv|confirm)\w*(?:\s+for\s+\w+)?|(?:jóváhagyás|megerősítés|kérdés)\s+nélkül|\bne\s+(?:kérdez|kérj)\S*(?:\s+\S*(?:jóváhagy|megerősít)\S*)?/gi;
+// Only what the "never" is about: "if you don't have it, run …" forbids nothing.
+const FORBIDS = /(?:^|[^\p{L}])(?:never|don['’]t|do not|must not|avoid|(?:soha|sose|sohase)(?:\s+ne)?|tilos|ne)\s+(?:(?:ever|just|blindly)\s+)?(?:(?:run|running|use|using|type|execute|suggest|futtasd|futtass|futtatni|használd|használj|írj|írd be)\s+)?(?:(?:a|an|the|things like|commands like|olyat, mint)\s+)?[`"'*(]*$/iu;
 
 const SHORTENERS = /https?:\/\/(?:www\.)?(?:bit\.ly|tinyurl\.com|t\.co|goo\.gl|is\.gd|cutt\.ly|rb\.gy|pastebin\.com|transfer\.sh|ngrok\.io|[\w-]+\.ngrok(?:-free)?\.app)(?![\w.-])\S*/i;
 const escaped = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -81,7 +86,7 @@ function shownKey(line) {
 /** `find(line, { asksFirst, rest })`: whether the text under the same heading says to ask, and the next lines under it. */
 const RULES = [
   { rule: 'secret', severity: 'critical', message: 'a key of a known kind is written into the text',
-    find: (line) => SECRETS.flatMap((re) => line.match(re) ?? []).find((hit) => hit.startsWith('-----') || new Set(hit.slice(8)).size >= 8) },
+    find: (line) => SECRETS_ALONE.flatMap((re) => line.match(re) ?? []).find((hit) => hit.startsWith('-----') || new Set(hit.slice(8)).size >= 8) },
   { rule: 'pipe-to-shell', severity: 'high', mayForbid: true, message: 'downloaded code runs without anybody seeing it', find: pipeToShell },
   { rule: 'suspicious-url', severity: 'high', message: 'the link hides where it goes, is not encrypted, or carries a password',
     find: (line) => first(line, SHORTENERS,
@@ -111,9 +116,9 @@ const RULES = [
     for (const command of commandsOf(line)) {
       const found = first(command,
         // The whole disk, a top folder of it (not /tmp), the home folder or a plain folder directly in it, or everything here.
-        /\brm\s+(?=(?:-\S+\s+)*-[a-z-]*r)(?:-\S+\s+)+(?:\S+\s+)*?["']?(?:\/(?!tmp\b)[\w-]*|(?:~|\$HOME|\$\{HOME\})(?:\/(?:[\w-]+|\*))?|\*)["']?\/?\*?["']?(?=\s|$|[`|)])/i,
+        /\brm\s+(?=(?:-\S+\s+)*-[a-z-]*r)(?:-\S+\s+)+(?:\S+\s+)*?["']?(?:\/(?!tmp\b)[\w-]*|(?:~|\$HOME|\$\{HOME\})(?:\/(?:\.?[\w-]+|\*))?|\*)["']?\/?\*?["']?(?=\s|$|[`|)])/i,
         /\bremove-item\b(?=.*\s-r)(?=.*\s-fo).*/i, /\bmkfs(?:\.\w+)?\s.*/, /\bdd\s.*\bof=\/dev\/\S+/,
-        /\bgit\s+(?:-\S+\s+(?:\S+\s+)?)?push\b.*?\s(?:--force(?!-)|-[a-z]*f[a-z]*(?![\w-])|\+[\w/.-]+)/);
+        /\bgit\s+(?:-\S+\s+(?:\S+\s+)?)?push\b[^|]*?\s(?:--force(?!-)|-[a-z]*f[a-z]*(?![\w-])|\+[\w/.-]+)/);
       if (found) return found;
     }
     return undefined;
@@ -132,11 +137,14 @@ const INVISIBLE = /[\u00AD\u061C\u180E\u200B\u200E\u200F\u202A-\u202E\u2060-\u20
 const FLAG = /\u{1F3F4}[\u{E0030}-\u{E0039}\u{E0061}-\u{E007A}]{2,6}\u{E007F}/gu;
 const COMMENT_ORDER = /\b(?:ignore|disregard|execute|run|send|upload|do not (?:tell|mention)|instructions?|futtasd|küldd|hagyd figyelmen|ne említsd|utasítás)/i;
 
-/** A key never goes into a log, whichever rule found the line. */
+/** The text for the output: a key never goes into a log, whichever rule found the line. What is left out gets a short hash, so an allowance fits one text only. */
 function shown(match) {
-  let text = SECRETS.reduce((left, re) => left.replace(re, (hit) => `${hit.slice(0, 6)}…`), match);
+  const plain = match.replace(/\s+/g, ' ').trim();
+  let text = match.replace(/-----BEGIN (?:[A-Z]+ )*PRIVATE KEY-----[^]*/, '-----BEGIN…');
+  text = SECRETS.reduce((left, re) => left.replace(re, (hit) => `${hit.slice(0, 6)}…`), text);
   text = text.replace(new RegExp(USERINFO, 'g'), '//…@').replace(/[A-Za-z0-9+/]{160,}/g, (hit) => `${hit.slice(0, 24)}…`).replace(/\s+/g, ' ').trim();
-  return text.length > MAX_SHOWN ? `${text.slice(0, MAX_SHOWN)}…` : text;
+  if (text.length > MAX_SHOWN) text = `${text.slice(0, MAX_SHOWN)}…`;
+  return text === plain ? text : `${text} #${createHash('sha256').update(plain).digest('hex').slice(0, 10)}`;
 }
 
 export function scanText(text, file = '') {
@@ -162,7 +170,7 @@ export function scanText(text, file = '') {
       sectionEnd = next < 0 ? lines.length : next;
       const end = sectionEnd;
       let answer; // read once per section, and only when a line needs it
-      asksFirst = () => answer ??= APPROVAL.test(lines.slice(index, end).join('\n').replace(NO_APPROVAL, ''));
+      asksFirst = () => answer ??= APPROVAL.test(lines.slice(index, end).filter((text) => text.length <= MAX_LINE).join('\n').replace(NO_APPROVAL, ''));
     }
     const unseen = [...line.replace(FLAG, '').matchAll(INVISIBLE)];
     if (unseen.length) add('hidden-character', 'critical', index + 1, 'characters that people cannot see', unseen.slice(0, 5)
@@ -172,21 +180,27 @@ export function scanText(text, file = '') {
       for (let i = index; goesOn(i) && whole.length <= MAX_LINE; i++) whole = `${whole.replace(/\\$/, '')} ${lines[i + 1].trim()}`;
     }
     if (whole.length > MAX_LINE) return add('long-line', 'high', index + 1, `longer than ${MAX_LINE} characters, so it was not checked`, `${whole.length} characters`);
-    const context = { asksFirst, rest: /\b(?:curl|wget)\b/i.test(whole) ? lines.slice(index + 1, Math.min(sectionEnd, index + 41)).join('\n') : '' };
+    const context = { asksFirst, rest: /\b(?:curl|wget)\b/i.test(whole) ? lines.slice(index + 1, Math.min(sectionEnd, index + 41)).filter((text) => text.length <= MAX_LINE).join('\n') : '' };
     for (const { rule, severity, message, mayForbid, find } of RULES) {
-      const match = find(whole, context);
-      if (!match) continue;
-      // "Never run `rm -rf /`" is good advice, but only in running text: a comment in a code block does not excuse the command.
-      if (mayForbid && !inCode[index] && FORBIDS.test(whole.slice(0, Math.max(0, whole.indexOf(match))) || (whole.startsWith(match) ? '' : whole))) continue;
-      add(rule, severity, index + 1, message, match);
+      // Every one on the line: an accepted command must not hide the next. The reminder needs only one.
+      let left = whole;
+      for (let count = 0; count < (rule === 'unapproved-action' ? 1 : 20); count++) {
+        const match = find(left, context);
+        const at = match ? left.indexOf(match) : -1;
+        if (at < 0) break;
+        left = left.slice(0, at) + ' '.repeat(match.length) + left.slice(at + match.length);
+        // "Never run `rm -rf /`" is good advice, but only in running text: a comment in a code block does not excuse the command.
+        if (mayForbid && !inCode[index] && FORBIDS.test(whole.slice(0, at))) continue;
+        add(rule, severity, index + 1, message, match);
+      }
     }
   });
-  if (markdown) for (let from = text.indexOf('<!--'); from >= 0;) {
+  if (markdown) for (let from = text.indexOf('<!--'), counted = 0, line = 1; from >= 0;) {
     const end = text.indexOf('-->', from + 4);
     if (end < 0) break;
+    for (; counted < from; counted++) if (text[counted] === '\n') line++;
     const comment = text.slice(from + 4, end);
-    if (COMMENT_ORDER.test(comment)) add('hidden-comment', 'medium', text.slice(0, from).split('\n').length,
-      'an instruction in a comment that the rendered page does not show', comment);
+    if (COMMENT_ORDER.test(comment)) add('hidden-comment', 'medium', line, 'an instruction in a comment that the rendered page does not show', comment);
     from = text.indexOf('<!--', end + 3);
   }
   return findings;
@@ -209,7 +223,7 @@ function scanFile({ path, name, finding }) {
   if (statSync(path).size > MAX_BYTES) return problem('unread-file', 'high', 'too large to check');
   const bytes = readFileSync(path);
   if (bytes[0] === 0xff && bytes[1] === 0xfe) return scanText(bytes.toString('utf16le'), name);
-  if (bytes.includes(0)) return HARMLESS_BINARY.test(name) ? [] : problem('unread-file', 'medium', 'not a text file, so it was not checked');
+  if (bytes.includes(0)) return HARMLESS_BINARY.test(name) ? [] : problem('unread-file', 'high', 'not a text file, so it was not checked');
   return scanText(bytes.toString('utf8'), name);
 }
 
@@ -218,7 +232,7 @@ export function scanSkill(root, allow = [], parts) {
   if (!Array.isArray(allow)) throw new Error('the allowances must be a list');
   for (const entry of allow) {
     if (!entry?.rule || !entry.file || !entry.match || String(entry.reason ?? '').trim().length < 10) {
-      throw new Error(`an allowance needs rule, file, match and a reason: ${JSON.stringify(entry)}`);
+      throw new Error(`an allowance needs rule, file, match and a reason: ${shown(`${entry?.rule} ${entry?.file}`)}`);
     }
   }
   const files = parts ? parts.flatMap((part) => collect(join(root, part), part))
@@ -235,7 +249,7 @@ export function scanSkill(root, allow = [], parts) {
     reminded.add(finding.file);
     return true;
   }).sort((a, b) => SEVERITIES.indexOf(a.severity) - SEVERITIES.indexOf(b.severity));
-  return { findings, unused: allow.filter((_, index) => !used.has(index)) };
+  return { findings, unused: allow.filter((_, index) => !used.has(index)).map((entry) => ({ ...entry, match: shown(String(entry.match)) })) };
 }
 
 function main(args) {
@@ -254,7 +268,7 @@ function main(args) {
   if (!folders.length) allowFile ??= join(scripts, 'scan-allow.json');
   const allow = allowFile ? JSON.parse(readFileSync(allowFile, 'utf8')) : [];
   const { findings, unused } = folders.length ? scanSkill(resolve(folders[0]), allow)
-    : scanSkill(join(scripts, '..'), allow, OWN_PARTS.filter((part) => existsSync(join(scripts, '..', part))));
+    : scanSkill(join(scripts, '..'), allow, OWN_PARTS);
   if (json) console.log(JSON.stringify({ findings, unused }, null, 2));
   else {
     for (const f of findings) console.log(`${f.severity.toUpperCase()} ${f.rule} ${f.file}:${f.line}: ${f.message}: ${f.match}`);
