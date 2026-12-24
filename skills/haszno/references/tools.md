@@ -13,7 +13,8 @@ absent; the agent must still get explicit user confirmation before calling them.
 
 The hosted server (`https://haszno.com/api/v1/mcp`) and the local stdio server (`@haszno/mcp`) expose
 different sets. Check the client's tool list; if a tool is missing, use the CLI. A missing tool never
-relaxes a safety rule: without `haszno_automation_get`, a bulk price write stops unless the CLI can read `paused`.
+relaxes a safety rule: a bulk price write needs `automationPaused: false` from `haszno_get_shop_settings` (hosted), or `paused: false`
+from `haszno_automation_get` (stdio) or `haszno rules automation --json` (CLI). If none can be read, stop.
 
 | Server | Tools |
 |---|---|
@@ -111,7 +112,12 @@ attributes, prices, or photos; (d) never put phone/email in ad text — use `con
 
 List ad categories and subcategories with their `key` values (required for creating ads).
 
-**Returns:** `{ categories: [{ key, name, subcategories: [{key, name, requiredAttrs}] }] }`
+**Parameters** _(stdio 0.14.0+; a server without them returns the whole list, about 95 kB)_:
+- `category` _(string, optional)_ — only this category, with the type, options and limits of every attribute
+- `make` _(string, optional)_ — the models of one car make (values of the `modell` attribute)
+
+**Returns:** without parameters `{ categories: [{ key, label, subcategories: [{ key, label }], requiredAttrs }], conditions, counties }`.
+With `category`: `{ category, conditions, carMakes?, carModels? }` (`carModels` only with `make`). Before posting an ad call it twice: first the overview, then the chosen category.
 
 ---
 
@@ -1188,13 +1194,13 @@ Each `CatalogueItem`: `id, name, imageUrl, partnerId, partnerName, partnerCountr
 List items in the import staging list.
 
 **Parameters:**
-- `status` _(`"varakozik" | "kuldve" | "kesz" | "hiba"`, optional)_ — filter by push status
+- `status` _(`"varakozik" | "feltoltve" | "elvetve"`, optional)_ — waiting, pushed to the shop, discarded
 - `partner` _(integer, optional)_ — filter by supplier id
 - `q` _(string, optional)_ — free-text search
 
 **Returns:** `{ items: ImportListItem[], total: number }`
 
-Each `ImportListItem`: `id, networkProductId, name, sku, partnerName, wholesaleNet, rrpGross, stock, pushStatus, targetConnectionId, targetExternalId, addedAt`
+Each `ImportListItem`: `id, addedAt, status, note, pushedProductId, networkProduct: { id, name, sku, supplierName, wholesaleNet, rrpGross, marginNet, marginPct, stock }`
 
 ---
 
@@ -1795,7 +1801,7 @@ Delete a coupon permanently. Confirm-risk.
 
 Read pricing rules and shipping markets for this shop.
 
-**Returns:** `{ pricingRules, shippingMarkets }` and related fields.
+**Returns:** `{ pricingRules, shippingMarkets, automationPaused, … }`. Stop bulk price writes unless `automationPaused` is exactly `false`.
 
 ---
 

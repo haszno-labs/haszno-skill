@@ -32,10 +32,10 @@ Never echo, log, or hard-code credentials.
 curl -fsSL https://raw.githubusercontent.com/haszno-labs/haszno-skill/main/install.sh | bash
 
 # Or npm global install:
-npm install -g @haszno/cli@0.20.0
+npm install -g @haszno/cli@0.21.0
 
 # Or run without install, at a fixed version. The key comes from `haszno login` or HASZNO_API_KEY, never from the command line:
-npx -y @haszno/cli@0.20.0 <command> [--json] [--api-url <url>]
+npx -y @haszno/cli@0.21.0 <command> [--json] [--api-url <url>]
 ```
 
 Always pass `--json` in agent scripts. Human-readable output is for terminals only.

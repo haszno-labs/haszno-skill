@@ -2,7 +2,7 @@
 
 Install / run:
 ```bash
-npm install -g @haszno/cli@0.20.0    # global install
+npm install -g @haszno/cli@0.21.0    # global install
 # OR install once via the shared installer:
 curl -fsSL https://raw.githubusercontent.com/haszno-labs/haszno-skill/main/install.sh | bash
 ```
@@ -64,7 +64,7 @@ Revoke the current CLI token and remove it from local config. **Write.**
 
 ### `haszno whoami`
 
-Print the authenticated user: name, email, shopName.
+Print the authenticated user: name, email, shopName. A key from `HASZNO_API_TOKEN` or `--api-key` is looked up on the server (CLI 0.21.0+).
 
 ---
 
@@ -115,7 +115,7 @@ haszno account whoami --json    # verify the login
 
 ### `haszno shop categories [--json]` _(read)_
 
-List the top-level and sub-categories available for ad posting.
+List the top-level and sub-categories available for ad posting; `[köt.: …]` names the required attributes (CLI 0.21.0+).
 
 ---
 
@@ -615,8 +615,7 @@ Applicants are handled with MCP tools, not the CLI: `haszno_shop_job_applicants_
 ### `haszno tokens list [--json]` _(read — session auth required)_
 
 List active API tokens for the current account.
-Requires session-based authentication (not a Bearer token) — only usable in
-environments with cookie/session support.
+Needs a signed-in browser session, so an API key gets an error: send the owner to the web UI.
 
 **Output fields:** `id, name, scope, createdAt, lastUsedAt, expiresAt`
 
@@ -655,7 +654,7 @@ Extra profit (30d): 45 200 Ft  |  Gain: +14.1%  |  Orders: 18 (15 auto-forwarded
 
 ### `haszno account settings [--json]`
 
-Show current pricing rules.
+Show current pricing rules and `automationPaused`. Works with an API key from CLI 0.21.0.
 
 ---
 
@@ -822,7 +821,8 @@ List built-in rule templates.
 
 ### `haszno rules list [--json]`
 
-List all rules with status, trigger, conditions, actions.
+List all rules with status, trigger, conditions, actions. Works with an API key from CLI 0.21.0; creating, changing and running
+rules does not.
 
 ---
 
@@ -947,7 +947,8 @@ Import competitor market prices from a CSV file. **Write — prompts for confirm
 
 ### `haszno catalogue search`
 
-Search the partner product catalogue.
+Search the partner product catalogue. Works with an API key from CLI 0.21.0. For agents add
+`--fields id,name,wholesaleNet,rrpGross,marginPct,stock,total`: the full answer also lists every filter.
 
 ```bash
 haszno catalogue search [--q <szöveg>] [--cats <keys>] [--partner <id>]
@@ -964,10 +965,11 @@ haszno catalogue search [--q <szöveg>] [--cats <keys>] [--partner <id>]
 
 ### `haszno import list`
 
-List items in the import staging list.
+List items in the import staging list. Works with an API key from CLI 0.21.0 (at most 100 items; a warning on stderr says when
+the list is cut).
 
 ```bash
-haszno import list [--status varakozik|kuldve|kesz|hiba] [--partner <id>] [--q <text>] [--json]
+haszno import list [--status varakozik|feltoltve|elvetve] [--partner <id>] [--q <text>] [--json]
 ```
 
 ---
@@ -1007,7 +1009,7 @@ haszno import push --ids 5,6,7 --target 1 --yes
 
 ### `haszno connections list`
 
-List connected webshop store connections.
+List connected webshop store connections. Works with an API key from CLI 0.21.0.
 
 ```bash
 haszno connections list [--status uj|domain_ok|kapcsolva|hiba] [--json]

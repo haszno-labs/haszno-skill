@@ -11,7 +11,7 @@ Kérés, amire való: „nézd meg a boltomat”, „mi a teendő ma?”.
 | 1 | Jó boltban vagyok? | `haszno_account_whoami` | `haszno account whoami --json` |
 | 2 | Van elakadt vagy jóváhagyásra váró rendelés? | `haszno_orders_list`, hosztolt szerveren `haszno_list_orders` | `haszno orders list --json` |
 | 3 | Hány árjavaslat vár döntésre? | `haszno_proposals_list`, hosztolt szerveren `haszno_catalog_list_proposals` | `haszno proposals list --status pending --json` |
-| 4 | Fut az automatika? | `haszno_automation_get` | `haszno rules automation --json` |
+| 4 | Fut az automatika? | `haszno_automation_get`, hosztolt szerveren `haszno_get_shop_settings` (`automationPaused`) | `haszno rules automation --json` |
 | 5 | Veszteséges termékek, hétheti hatás | `haszno_account_get_stats`, `haszno_account_get_impact` | `haszno account stats --json`, `haszno account impact --days 7 --json` |
 
 Az eredményt így add át, legfeljebb öt sorban, a legsürgősebbel kezdve:

@@ -1,7 +1,7 @@
 {
   "versions": {
-    "cli": "0.20.0",
-    "mcp": "0.13.0"
+    "cli": "0.21.0",
+    "mcp": "0.14.0"
   },
   "cli": [
     "account doctor",
