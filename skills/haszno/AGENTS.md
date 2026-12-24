@@ -188,9 +188,9 @@ Auth: `HASZNO_API_URL`, `HASZNO_API_KEY` env vars.
   haszno orders list --json
   haszno ideas list --json
 
-Full tool reference: skills/haszno/references/tools.md (MCP)
-                     skills/haszno/references/commands.md (CLI)
-Workflow recipes:    skills/haszno/references/recipes.md
+Full tool reference: skills/haszno/references/tools/ (MCP; contents: tools.md)
+                     skills/haszno/references/commands/ (CLI; contents: commands.md)
+Workflow recipes:    skills/haszno/references/recipes/ (contents: recipes.md)
 ```
 
 ---
@@ -306,4 +306,4 @@ Or set env-based `npx` variant in `claude_desktop_config.json` / `.claude/settin
 }
 ```
 
-After connecting, use the `haszno_*` tools. Full list: `references/tools.md`.
+After connecting, use the `haszno_*` tools. Full list: the files of `references/tools/` (contents: `references/tools.md`).

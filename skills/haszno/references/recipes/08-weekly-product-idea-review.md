@@ -22,6 +22,6 @@ and `saturation`. Prefer products with `saturation < 0.4` (less crowded market).
 
 ### Step 5 — present and list
 
-Same as Recipe 4, steps 5–6.
+Same as [Recipe 4](04-pick-new-products-to-list.md), steps 5–6.
 
 ---

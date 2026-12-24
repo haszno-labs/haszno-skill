@@ -42,7 +42,7 @@ Config dir: `~/.config/haszno` (falls back to `~/.config/arfutar` if present).
 
 ## Contents
 
-Open only the file you need.
+Open only the file you need. To find a command by name, search the folder `references/commands/`.
 
 - [`haszno login` / `logout` / `whoami` — CLI authentication _(READ / WRITE)_](commands/haszno-login-logout-whoami-cli.md) (3 KB)
 - [`haszno shop` — Marketplace (free, no plans)](commands/haszno-shop-marketplace.md) (13 KB)

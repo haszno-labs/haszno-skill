@@ -9,9 +9,16 @@ absent; the agent must still get explicit user confirmation before calling them.
 > only for endpoints not covered by a named tool. See the discovery workflow in
 > [`references/agent-api-discovery.md`](agent-api-discovery.md).
 
+Rules for every file below:
+
+- The hosted and the local server have different tools ([list](tools/which-server-has-which-tool.md)). A missing tool never
+  relaxes a safety rule: a bulk price write needs `automationPaused: false` from `haszno_get_shop_settings` (hosted), or
+  `paused: false` from `haszno_automation_get` (stdio) or `haszno rules automation --json` (CLI). If none can be read, stop.
+- A section title without a label such as _(shop token)_ needs a legacy key ([legend](tools/credential-scope-legend.md)).
+
 ## Contents
 
-Open only the file you need.
+Open only the file you need. To find a tool by name, search the folder `references/tools/`.
 
 - [Which server has which tool](tools/which-server-has-which-tool.md) (2 KB)
 - [Documentation (`haszno_docs_*`) _(hosted and stdio, no extra scope; stdio needs 0.12.0+)_](tools/docs.md) (1 KB)

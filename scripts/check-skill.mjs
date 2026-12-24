@@ -161,7 +161,7 @@ export function checkSkill(root, truth) {
       }
 
       if (code) return;
-      const recipe = name.includes('/references/recipes/') && line.match(/^## Recipe (\d+)\b/);
+      const recipe = /\/references\/recipes(\.md|\/)/.test(name) && line.match(/^## Recipe (\d+)\b/);
       if (recipe) {
         const first = recipes.get(recipe[1]);
         if (first) report(`duplicate Recipe ${recipe[1]} (first in ${first})`);
