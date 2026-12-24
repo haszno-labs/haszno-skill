@@ -14,7 +14,8 @@ Rules for every file below:
 - The hosted and the local server have different tools ([list](tools/which-server-has-which-tool.md)). A missing tool never
   relaxes a safety rule: a bulk price write needs `automationPaused: false` from `haszno_get_shop_settings` (hosted), or
   `paused: false` from `haszno_automation_get` (stdio) or `haszno rules automation --json` (CLI). If none can be read, stop.
-- A section title without a label such as _(shop token)_ needs a legacy key ([legend](tools/credential-scope-legend.md)).
+- If neither the section nor the [legend](tools/credential-scope-legend.md) says which credential a tool needs, assume a
+  legacy key.
 
 ## Contents
 
