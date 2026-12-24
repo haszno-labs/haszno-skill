@@ -56,6 +56,8 @@ name the source with every figure. A missing measurement is an error (stdio) or 
 |---|---|
 | `haszno_market_keyword_metrics` | `keyword` |
 | `haszno_market_domain_overview`, `haszno_market_domain_keywords`, `haszno_market_competitors` | `domain` |
+| `haszno_google_growth_skill` | none — guide to a better Google ranking; read it first |
+| `haszno_google_page_check` | `url`, `pageType?` (`product`, `category`, `home`, `other`) |
 | `haszno_market_keyword_gap` | `domain`, `competitor` |
 | `haszno_market_shops_by_technology` | `technology` |
 | `haszno_market_prices`, `haszno_market_price_history` | `ean` |

@@ -1068,6 +1068,15 @@ haszno blog latest [--period het|honap] [--limit <n>] [--json]
 
 ---
 
+## `haszno google` — Google ranking of the shop _(READ, CLI 0.24.0+)_
+
+```bash
+haszno google guide                                  # the guide to follow; read it before SEO work
+haszno google check <url> [--type product|category|home|other]   # title, canonical, h1, Product price, problems
+```
+
+The check reads the HTML before JavaScript runs; look at the loaded page in a browser too. 30 checks per shop per 10 minutes.
+
 ## `haszno data` — SEO and market data _(READ, uses Data API credits, CLI 0.19.0+)_
 
 Every command only reads. `haszno data --help` shows the credit cost of each. Main coverage is Hungary; the rankings come from Haszno's own
