@@ -71,8 +71,9 @@ test('unknown tool names, also in prose', (t) => {
 
 test('duplicate recipe numbers', (t) => {
   assert.deepEqual(found(t, {
-    'skills/x/references/recipes.md': ['## Recipe 1: a', '## Recipe 2: b', '```', '## Recipe 2: in code', '```', '## Recipe 1: c'],
-  }), ['skills/x/references/recipes.md:6: duplicate Recipe 1 (first at line 1)']);
+    'skills/x/references/recipes/01-a.md': ['## Recipe 1: a', '```', '## Recipe 2: in code', '```'],
+    'skills/x/references/recipes/02-b.md': ['## Recipe 2: b', '## Recipe 1: c'],
+  }), ['skills/x/references/recipes/02-b.md:2: duplicate Recipe 1 (first in skills/x/references/recipes/01-a.md:1)']);
 });
 
 test('relative links to missing files', (t) => {

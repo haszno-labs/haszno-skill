@@ -94,7 +94,7 @@ has to be in the file:
 }
 ```
 
-Then use the `haszno_*` tools listed in `references/tools.md`.
+Then use the `haszno_*` tools described in `references/tools/` (contents: `references/tools.md`).
 
 ### Via CLI (Codex / Cursor / shell)
 
@@ -399,7 +399,7 @@ Goal: post agent-side market findings and action proposals to the daily report.
   blocked for API tokens (403). Approval is for humans.
 - An `'ar'` action is refused (400) if the product has no known cost — do not retry.
 
-Full step-by-step: **[Recipe 22 in references/recipes.md](recipes.md)**
+Full step-by-step: **[Recipe 22](recipes/22-napi-piaci-kutatas.md)**
 
 ---
 
