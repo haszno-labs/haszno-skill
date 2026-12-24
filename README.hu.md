@@ -34,7 +34,8 @@ Nem kell semmit letölteni vagy kézzel futtatni: a bővítmény hozza a skillt 
 Utána futtasd a `/mcp` parancsot, válaszd a Haszno szerverét, és jelentkezz be a böngészőben. Ha több boltod van, ott
 választasz közülük. Hogy a Claude írhat-e is, azt a bolt tulajdonosa dönti el; mások csak olvasási jogot adhatnak.
 
-Később így frissítheted: `/plugin marketplace update haszno`, majd `/plugin update haszno@haszno`.
+Később terminálból frissítheted: `claude plugin marketplace update haszno && claude plugin update haszno@haszno`, utána kezdj új
+munkamenetet.
 
 Korábban a lenti szkripttel telepítettél? Távolítsd el, amit az telepített, különben a skill és az eszközök kétszer jelennek
 meg: lásd az eltávolításról szóló részt (ez a `haszno` parancsot is leveszi). Ha a parancsot megtartanád, csak a régi

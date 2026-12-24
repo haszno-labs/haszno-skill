@@ -35,7 +35,8 @@ Nothing to download or run by hand: the plugin brings the skill and the hosted M
 Then run `/mcp`, choose the Haszno server and sign in in the browser. If you have more than one shop, you pick one there. The
 shop's owner also decides whether Claude may write; everyone else gives read access.
 
-Update later with `/plugin marketplace update haszno` and `/plugin update haszno@haszno`.
+Update later in a terminal: `claude plugin marketplace update haszno && claude plugin update haszno@haszno`, then start a new
+session.
 
 Used the script below before? Remove what it installed, or you get the skill and the tools twice: see
 [Uninstall](#uninstall) (this also removes the `haszno` command). To keep the command, remove only the old MCP server
