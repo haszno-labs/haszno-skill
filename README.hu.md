@@ -31,9 +31,14 @@ Nem kell semmit letölteni vagy kézzel futtatni: a bővítmény hozza a skillt 
 /plugin install haszno@haszno
 ```
 
-Utána írd be, hogy `/mcp`, válaszd a **haszno** sort, és jelentkezz be a böngészőben. Ott választod ki a boltot, és azt is,
-hogy a Claude csak olvashat, vagy írhat is. Ha korábban kézzel vetted fel a Haszno MCP-szerverét, azt távolítsd el, hogy az
-eszközök ne szerepeljenek kétszer.
+Utána futtasd a `/mcp` parancsot, válaszd a Haszno szerverét, és jelentkezz be a böngészőben. Ha több boltod van, ott
+választasz közülük. Hogy a Claude írhat-e is, azt a bolt tulajdonosa dönti el; mások csak olvasási jogot adhatnak.
+
+Később így frissítheted: `/plugin marketplace update haszno`, majd `/plugin update haszno@haszno`.
+
+Korábban a lenti szkripttel telepítettél? Távolítsd el, amit az telepített, különben a skill és az eszközök kétszer jelennek
+meg: lásd az eltávolításról szóló részt (ez a `haszno` parancsot is leveszi). Ha a parancsot megtartanád, csak a régi
+MCP-szervert (`claude mcp remove haszno --scope user`) és a `~/.claude/skills/haszno` mappát töröld.
 
 Más ügynökhöz (Cursor, Codex, …) a skill önmagában: `npx skills add haszno-labs/haszno-skill`.
 
@@ -114,6 +119,8 @@ a leírás hossza).
 ---
 
 ## MCP regisztrálása Claude Code-ban
+
+Csak a szkriptes telepítéshez kell: a bővítmény hozza a saját szerverét.
 
 ```bash
 claude mcp add haszno --scope user -- node ~/.haszno/haszno-mcp/dist/index.js

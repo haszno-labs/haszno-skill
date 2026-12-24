@@ -72,7 +72,10 @@ Never print, log, or echo credentials.
 
 ### Via MCP (Claude Desktop / Claude Code)
 
-Add with one command:
+If the Haszno plugin is installed (its tools are listed as `plugin:haszno:haszno` in `/mcp`), nothing has to be added: sign in
+through `/mcp`. A second server would only list every tool twice.
+
+Otherwise add it with one command:
 ```bash
 claude mcp add haszno --scope user -- node ~/.haszno/haszno-mcp/dist/index.js
 ```

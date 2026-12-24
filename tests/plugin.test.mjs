@@ -4,8 +4,10 @@ import test from 'node:test';
 
 const read = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'));
 
-test('the plugin has the version of the package, so a release updates installed plugins', () => {
-  assert.equal(read('.claude-plugin/plugin.json').version, read('package.json').version);
+test('the plugin has no version, so every merged change reaches its users', () => {
+  // With a version, Claude Code keeps the cached copy until that text changes.
+  assert.equal(read('.claude-plugin/plugin.json').version, undefined);
+  assert.equal(read('.claude-plugin/marketplace.json').plugins[0].version, undefined);
 });
 
 test('the marketplace lists this repository as the haszno plugin', () => {
@@ -16,5 +18,5 @@ test('the marketplace lists this repository as the haszno plugin', () => {
 });
 
 test('the MCP server is the hosted one and carries no key', () => {
-  assert.deepEqual(read('.mcp.json').mcpServers, { haszno: { type: 'http', url: 'https://haszno.com/api/mcp' } });
+  assert.deepEqual(read('.claude-plugin/plugin.json').mcpServers, { haszno: { type: 'http', url: 'https://haszno.com/api/mcp' } });
 });

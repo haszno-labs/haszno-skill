@@ -283,7 +283,8 @@ Recipes 9–21.
 
 ## MCP server configuration
 
-For Claude Desktop / Claude Code (not Codex/Cursor):
+For Claude Desktop / Claude Code (not Codex/Cursor). Skip this when the Haszno plugin is installed: it brings the hosted
+server, and you sign in through `/mcp`.
 
 ```bash
 # One-line register (after install.sh):

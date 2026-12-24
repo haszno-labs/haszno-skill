@@ -16,7 +16,6 @@
   "license": "MIT",
   "files": [
     ".claude-plugin/",
-    ".mcp.json",
     "skills/",
     "install.sh",
     "README.md",

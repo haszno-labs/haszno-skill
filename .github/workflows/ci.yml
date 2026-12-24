@@ -25,7 +25,7 @@ jobs:
       - name: Claude plugin validates and installs
         run: |
           export CLAUDE_CONFIG_DIR="$RUNNER_TEMP/claude"
-          npm install --global --silent @anthropic-ai/claude-code
+          npm install --global --silent @anthropic-ai/claude-code@2.1.358
           claude plugin validate .
           claude plugin marketplace add "$PWD"
           claude plugin install haszno@haszno
