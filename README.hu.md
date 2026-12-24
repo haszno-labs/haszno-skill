@@ -2,6 +2,9 @@
 
 [English](README.md) | **Magyar**
 
+[![Haszno skill on skills.sh](https://skills.sh/b/haszno-labs/haszno-skill)](https://skills.sh/haszno-labs/haszno-skill)
+[![GitHub stars](https://img.shields.io/github/stars/haszno-labs/haszno-skill)](https://github.com/haszno-labs/haszno-skill)
+
 **Haszno Claude-skill és egységes telepítő** — a Haszno dropshipping-automatizációs SaaS
 ([haszno.com](https://haszno.com)) agent skillje Claude Code-hoz, plusz az `install.sh`
 szkript, amely a CLI-t, az MCP-t és ezt a skillt egyszerre telepíti.
