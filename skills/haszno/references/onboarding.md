@@ -33,7 +33,7 @@ Csak azt a hármat mutasd, amelyik a válaszokhoz illik: egy mondat, mit nyer ve
 - Most indul: legfeljebb öt termék a katalógusból a témájában, beszerzési árral és készlettel.
 - Szolgáltató: `haszno_booking_get_setup`, és nevezd meg a következő hiányzó lépést.
 - Beszállító: jelentkezni a [partner-regisztráció](https://haszno.com/partner-regisztracio) oldalon tud; a saját beszerzési árát más bolt nem látja.
-- Étterem: `haszno_restaurant_get_site`, és nevezd meg a következő hiányzó lépést.
+- Étterem: a modul első lépése a `haszno_modules_manifest` válaszából.
 - Állást keres: `haszno_shop_job_matches`; jelentkezést ne küldj.
 - Alkalmi eladó: írjatok meg egy hirdetést a beszélgetésben, közzététel nélkül.
 
