@@ -1331,6 +1331,7 @@
     "haszno_list_returns",
     "haszno_list_shop_connections",
     "haszno_list_warranty_claims",
+    "haszno_onboarding_skill",
     "haszno_reject_order",
     "haszno_set_approval_threshold",
     "haszno_set_shipping_rules",

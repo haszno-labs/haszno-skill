@@ -25,7 +25,7 @@ Végül egyetlen kérdést tegyél fel: melyikkel folytassátok. Ha nincs teend�
 
 ## Első nap
 
-Kérés, amire való: „most regisztráltam, hogyan kezdjem?”. Haladj sorban, és csak az első hiányzó lépésnél állj meg.
+Kérés, amire való: „állítsuk be a boltomat”. Ha még nem világos, mire kell neki a Haszno, kezdd a [bevezető beszélgetéssel](onboarding.md). Haladj sorban, és csak az első hiányzó lépésnél állj meg.
 
 1. **Belépés.** `haszno account doctor --json` vagy `haszno_account_doctor`. Hibánál: [hitelesítés](authentication.md). Tokent ne kérj a beszélgetésbe.
 2. **Bolt bekötve?** `haszno_connections_list` (hosztolt: `haszno_list_shop_connections`) vagy `haszno connections list --json`. Ha üres, a tulajdonos köti be a [Bolt bekötése](https://haszno.com/app/bolt-bekotes) oldalon; a bolt jelszavát vagy kulcsát ne kérd el.
