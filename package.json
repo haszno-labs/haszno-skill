@@ -24,6 +24,7 @@
   ],
   "scripts": {
     "check": "node scripts/check-skill.mjs",
+    "scan": "node scripts/scan-skill.mjs",
     "test": "node --test tests/*.test.mjs",
     "validate": "bash -n install.sh && echo 'install.sh: syntax OK'",
     "shellcheck": "shellcheck install.sh || true"

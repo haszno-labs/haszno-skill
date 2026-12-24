@@ -22,6 +22,8 @@ jobs:
         run: node --test tests/*.test.mjs
       - name: Skill matches the CLI and MCP server
         run: node scripts/check-skill.mjs
+      - name: Security scan of the skill
+        run: node scripts/scan-skill.mjs
       - name: Claude plugin validates and installs
         run: |
           export CLAUDE_CONFIG_DIR="$RUNNER_TEMP/claude"
