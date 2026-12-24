@@ -13,16 +13,42 @@ script that installs the CLI, the MCP server, and this skill in one step.
 
 ## What is this?
 
-This repo contains two things:
+This repo contains three things:
 
 1. **`skills/haszno/`** — a Claude Code skill that teaches AI agents how to use the Haszno
    tools (MCP and CLI) safely.
 2. **`install.sh`** — a single installer script that installs all Haszno packages
    (`haszno-cli`, `haszno-mcp`, this skill) in one step.
+3. **`.claude-plugin/`** — the Claude Code plugin: this skill and the hosted MCP server together.
 
 ---
 
-## Quick install
+## Install in Claude Code (recommended)
+
+Nothing to download or run by hand: the plugin brings the skill and the hosted MCP server.
+
+```
+/plugin marketplace add haszno-labs/haszno-skill
+/plugin install haszno@haszno
+```
+
+Then run `/mcp`, choose the Haszno server and sign in in the browser. If you have more than one shop, you pick one there. The
+shop's owner also decides whether Claude may write; everyone else gives read access.
+
+Update later in a terminal: `claude plugin marketplace update haszno && claude plugin update haszno@haszno`, then start a new
+session.
+
+Used the script below before? Remove what it installed, or you get the skill and the tools twice: see
+[Uninstall](#uninstall) (this also removes the `haszno` command). To keep the command, remove only the old MCP server
+(`claude mcp remove haszno --scope user`) and the folder `~/.claude/skills/haszno`.
+
+For other agents (Cursor, Codex, …) the skill alone: `npx skills add haszno-labs/haszno-skill`.
+
+---
+
+## Install everything with the script
+
+Use this when you also want the `haszno` command line tool.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/haszno-labs/haszno-skill/main/install.sh | bash
@@ -96,6 +122,8 @@ description length).
 ---
 
 ## Registering the MCP server in Claude Code
+
+Only for the script install: the plugin already brings its server.
 
 ```bash
 claude mcp add haszno --scope user -- node ~/.haszno/haszno-mcp/dist/index.js

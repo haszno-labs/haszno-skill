@@ -22,6 +22,14 @@ jobs:
         run: node --test tests/*.test.mjs
       - name: Skill matches the CLI and MCP server
         run: node scripts/check-skill.mjs
+      - name: Claude plugin validates and installs
+        run: |
+          export CLAUDE_CONFIG_DIR="$RUNNER_TEMP/claude"
+          npm install --global --silent @anthropic-ai/claude-code@2.1.358
+          claude plugin validate .
+          claude plugin marketplace add "$PWD"
+          claude plugin install haszno@haszno
+          claude plugin list | grep -F 'haszno@haszno'
       # These scripts are offline: the installer test uses a temporary HOME and local stubs.
       - name: Agent guidance
         run: bash tests/agent-guidance.sh

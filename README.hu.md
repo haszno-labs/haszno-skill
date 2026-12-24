@@ -22,7 +22,32 @@ Ez a repó két dolgot tartalmaz:
 
 ---
 
-## Gyors telepítés
+## Telepítés Claude Code-ba (ajánlott)
+
+Nem kell semmit letölteni vagy kézzel futtatni: a bővítmény hozza a skillt és a Haszno MCP-szerverét is.
+
+```
+/plugin marketplace add haszno-labs/haszno-skill
+/plugin install haszno@haszno
+```
+
+Utána futtasd a `/mcp` parancsot, válaszd a Haszno szerverét, és jelentkezz be a böngészőben. Ha több boltod van, ott
+választasz közülük. Hogy a Claude írhat-e is, azt a bolt tulajdonosa dönti el; mások csak olvasási jogot adhatnak.
+
+Később terminálból frissítheted: `claude plugin marketplace update haszno && claude plugin update haszno@haszno`, utána kezdj új
+munkamenetet.
+
+Korábban a lenti szkripttel telepítettél? Távolítsd el, amit az telepített, különben a skill és az eszközök kétszer jelennek
+meg: lásd az eltávolításról szóló részt (ez a `haszno` parancsot is leveszi). Ha a parancsot megtartanád, csak a régi
+MCP-szervert (`claude mcp remove haszno --scope user`) és a `~/.claude/skills/haszno` mappát töröld.
+
+Más ügynökhöz (Cursor, Codex, …) a skill önmagában: `npx skills add haszno-labs/haszno-skill`.
+
+---
+
+## Minden telepítése a szkripttel
+
+Akkor használd, ha a `haszno` parancssori eszköz is kell.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/haszno-labs/haszno-skill/main/install.sh | bash
@@ -95,6 +120,8 @@ a leírás hossza).
 ---
 
 ## MCP regisztrálása Claude Code-ban
+
+Csak a szkriptes telepítéshez kell: a bővítmény hozza a saját szerverét.
 
 ```bash
 claude mcp add haszno --scope user -- node ~/.haszno/haszno-mcp/dist/index.js

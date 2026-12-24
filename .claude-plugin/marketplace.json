@@ -1,0 +1,13 @@
+{
+  "name": "haszno",
+  "owner": { "name": "Haszno", "email": "support@haszno.com" },
+  "metadata": { "description": "The official Haszno plugin for Claude" },
+  "plugins": [
+    {
+      "name": "haszno",
+      "source": "./",
+      "description": "Work with your Haszno shop from Claude: products, prices, orders, market prices and SEO data for Hungary.",
+      "category": "productivity"
+    }
+  ]
+}
