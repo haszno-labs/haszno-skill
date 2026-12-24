@@ -1,0 +1,11 @@
+{
+  "name": "haszno",
+  "displayName": "Haszno",
+  "version": "0.4.0",
+  "description": "Work with your Haszno shop from Claude: products, prices, orders, market prices and SEO data for Hungary. The skill and the hosted MCP server in one install.",
+  "author": { "name": "Haszno", "url": "https://haszno.com" },
+  "homepage": "https://haszno.com/ai-agent",
+  "repository": "https://github.com/haszno-labs/haszno-skill",
+  "license": "MIT",
+  "keywords": ["haszno", "ecommerce", "dropshipping", "pricing", "seo", "hungary", "mcp"]
+}

@@ -22,7 +22,26 @@ Ez a repó két dolgot tartalmaz:
 
 ---
 
-## Gyors telepítés
+## Telepítés Claude Code-ba (ajánlott)
+
+Nem kell semmit letölteni vagy kézzel futtatni: a bővítmény hozza a skillt és a Haszno MCP-szerverét is.
+
+```
+/plugin marketplace add haszno-labs/haszno-skill
+/plugin install haszno@haszno
+```
+
+Utána írd be, hogy `/mcp`, válaszd a **haszno** sort, és jelentkezz be a böngészőben. Ott választod ki a boltot, és azt is,
+hogy a Claude csak olvashat, vagy írhat is. Ha korábban kézzel vetted fel a Haszno MCP-szerverét, azt távolítsd el, hogy az
+eszközök ne szerepeljenek kétszer.
+
+Más ügynökhöz (Cursor, Codex, …) a skill önmagában: `npx skills add haszno-labs/haszno-skill`.
+
+---
+
+## Minden telepítése a szkripttel
+
+Akkor használd, ha a `haszno` parancssori eszköz is kell.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/haszno-labs/haszno-skill/main/install.sh | bash

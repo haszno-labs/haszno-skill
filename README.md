@@ -22,7 +22,25 @@ This repo contains two things:
 
 ---
 
-## Quick install
+## Install in Claude Code (recommended)
+
+Nothing to download or run by hand: the plugin brings the skill and the hosted MCP server.
+
+```
+/plugin marketplace add haszno-labs/haszno-skill
+/plugin install haszno@haszno
+```
+
+Then run `/mcp`, choose **haszno** and sign in in the browser. There you pick the shop and whether Claude may only read or
+also write. If you added the Haszno MCP server by hand before, remove that one, so its tools are not listed twice.
+
+For other agents (Cursor, Codex, …) the skill alone: `npx skills add haszno-labs/haszno-skill`.
+
+---
+
+## Install everything with the script
+
+Use this when you also want the `haszno` command line tool.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/haszno-labs/haszno-skill/main/install.sh | bash
