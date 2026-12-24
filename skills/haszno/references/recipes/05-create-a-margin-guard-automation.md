@@ -1,0 +1,43 @@
+## Recipe 5: Create a margin-guard automation rule
+
+Goal: after each market-price refresh, propose a higher price for products whose margin is below 8%.
+
+### Step 1 — browse templates
+
+**MCP:** `haszno_rules_list_templates`
+**CLI:** `haszno rules templates --json`
+
+The closest template is `veszteseg_riasztas`: after a supplier feed import it alerts on loss-making products and
+proposes the floor price. For another limit, such as 8%, create the rule as below.
+
+The floor price comes from the shop's own `minMarginPct`, not from the rule's limit. Read the account settings
+first and use this rule only when `minMarginPct` is at least the limit (here 8); with a lower setting the
+proposal could lower a price.
+
+### Step 2 — create rule
+
+**MCP:**
+```
+haszno_rules_create(
+  name="Margin guard <8%",
+  trigger="market_price",
+  conditions=[{ field: "marginPct", op: "lt", value: 8 }],
+  actions=[{ type: "propose_price", params: { strategy: "floor", maxChangePct: null } }],
+  confirm=true
+)
+```
+
+**CLI:** not possible; `haszno rules create` only copies a template, and no template has an 8% limit.
+
+If the shop approves proposals automatically, the new prices go live during the run. Tell the owner before you create the rule.
+
+### Step 3 — verify
+
+**MCP:** `haszno_rules_list` — confirm the new rule appears with `enabled: true`.
+
+### Step 4 — test-run (optional)
+
+**MCP:** `haszno_rules_run(id=<newRuleId>, confirm=true)`
+**CLI:** `haszno rules run <id>` only prints a preview; add `--yes` after approval to run it.
+
+Then `haszno_proposals_list(status="pending")` to see what it generated.

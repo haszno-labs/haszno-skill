@@ -132,10 +132,10 @@ export function checkSkill(root, truth) {
   }
   const tools = new Set([...truth.localTools, ...truth.hostedOnlyTools]);
   const findings = [];
+  const recipes = new Map(); // recipe number → where it is, over every file of references/recipes
 
   for (const file of markdownFiles(root)) {
     const name = relative(root, file).split(sep).join('/');
-    const recipes = new Map();
     const lines = parseLines(readFileSync(file, 'utf8'));
     lines.forEach(({ line, code }, index) => {
       const report = (message) => findings.push({ file: name, line: index + 1, message });
@@ -161,11 +161,11 @@ export function checkSkill(root, truth) {
       }
 
       if (code) return;
-      const recipe = name.endsWith('/recipes.md') && line.match(/^## Recipe (\d+)\b/);
+      const recipe = name.includes('/references/recipes/') && line.match(/^## Recipe (\d+)\b/);
       if (recipe) {
         const first = recipes.get(recipe[1]);
-        if (first) report(`duplicate Recipe ${recipe[1]} (first at line ${first})`);
-        else recipes.set(recipe[1], index + 1);
+        if (first) report(`duplicate Recipe ${recipe[1]} (first in ${first})`);
+        else recipes.set(recipe[1], `${name}:${index + 1}`);
       }
       for (const target of missingLinks(line, file)) report(`broken link: ${target}`);
     });

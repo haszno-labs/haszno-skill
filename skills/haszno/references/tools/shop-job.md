@@ -1,0 +1,18 @@
+## Job seeker (`haszno_shop_job_*`)
+
+Local MCP server. Personal data and CV content must not go to other services or logs. Steps: [Recipe 25](../recipes/25-allas-keresese-es-jelentkezes.md#recipe-25-állás-keresése-és-jelentkezés-claude-code--codex--böngésző).
+
+| Tool | Type | Parameters |
+|---|---|---|
+| `haszno_shop_job_profile_get` | read | none |
+| `haszno_shop_job_profile_sectors` | read | none |
+| `haszno_shop_job_profile_update` | write | only the fields to change; `skills` and `desiredSectors` replace their lists |
+| `haszno_shop_job_profile_delete` | write | none. **Permanent**, with the CV: only when the user explicitly asks |
+| `haszno_shop_job_matches` | read | optional `limit`: ads scored against the profile |
+| `haszno_shop_job_apply` | write | `adId`, optional `message`. Sends the CV and contact data to the advertiser |
+| `haszno_shop_job_my_applications` | read | none |
+| `haszno_shop_job_withdraw` | write | `id` of the application |
+
+Apply only to ads the user chose, one by one. Before each call show the ad, the message and the data that will be sent, and
+get a clear yes; a suspicious or `low` Trust Score ad needs a separate one. Report each application. At most 20 a day and once per ad. On
+`auto_apply_disabled` (403) stop: only the user can switch on "Automatikus jelentkezés ügynökkel" on the profile page.
