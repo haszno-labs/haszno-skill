@@ -2,6 +2,9 @@
 
 **English** | [Magyar](README.hu.md)
 
+[![Haszno skill on skills.sh](https://skills.sh/b/haszno-labs/haszno-skill)](https://skills.sh/haszno-labs/haszno-skill)
+[![GitHub stars](https://img.shields.io/github/stars/haszno-labs/haszno-skill)](https://github.com/haszno-labs/haszno-skill)
+
 **Haszno Claude skill and unified installer** — the AI agent skill for the Haszno
 dropshipping automation SaaS ([haszno.com](https://haszno.com)), plus the `install.sh`
 script that installs the CLI, the MCP server, and this skill in one step.
