@@ -88,6 +88,7 @@ triggers:
 - **„Mit tud a Haszno?” / új felhasználó / `/haszno onboarding`:** hívd a `haszno_onboarding_skill` eszközt, és kövesd. Ha nincs ilyen eszköz: [bevezető beszélgetés](references/onboarding.md).
 - **Piactéri keresés / saját hirdetések / piszkozat publikálás nélkül:** [3 rövid recept](references/capability-quickstart.md).
 - **„Mi a teendő ma?” / a bolt első beállítása lépésenként:** [napi rutin és első nap](references/routines.md), csak olvasó lépésekkel.
+- **„Miért esett vissza az eladás?” / visszatérő vevők, visszáruk:** [Recipe 30](references/recipes/30-miert-esett-vissza-az-eladas.md), csak olvasó lépésekkel.
 - **Foglalás / ellenajánlat / értékelés:** előbb olvasd el a [piactéri aranyszabályokat](references/workflows.md#golden-rules). A foglalás nem fizetés; az értékelés végleges.
 - **Árak, rendelések, beszállítók, foglalás, webshop és egyéb:** [munkafolyamatok](references/workflows.md), [részletes receptek](references/recipes.md).
 - **Google Ads (`haszno ads`):** kampány létrehozása, indítása, büdzsé, pazarló kampányok, marketing-skillek — előbb a [Google Ads aranyszabályok](references/google-ads.md). Pénzt költő lépés csak `--dry-run` előnézet és kifejezett jóváhagyás után.
