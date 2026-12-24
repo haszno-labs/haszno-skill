@@ -65,8 +65,9 @@ Never print, log, or echo credentials.
 | List / submit proposals | ✅ (submit = write-scope) | ✅ |
 | **Approve / reject / roll back price proposals** | Owner in the web UI | Owner in the web UI |
 | All `haszno_shop_*` marketplace tools | ✅ | ✅ |
-| Account stats / settings / automation rules (legacy) | ❌ | ✅ |
-| Legacy import list, feeds, catalog management | ❌ | ✅ |
+| Read settings, rules, catalogue, import list, connections (CLI 0.21.0+ or the hosted tools) | ✅ | ✅ |
+| Account stats, rule and settings changes with the CLI or the stdio server | ❌ | ✅ |
+| Feeds; import list changes with the CLI or the stdio server | ❌ | ✅ |
 | Billing, team, GDPR | ❌ | ❌ (session cookie only) |
 
 ### Via MCP (Claude Desktop / Claude Code)
@@ -84,7 +85,7 @@ has to be in the file:
   "mcpServers": {
     "haszno": {
       "command": "npx",
-      "args": ["-y", "@haszno/mcp@0.13.0"],
+      "args": ["-y", "@haszno/mcp@0.14.0"],
       "env": {
         "HASZNO_API_URL": "https://haszno.com"
       }
@@ -98,7 +99,7 @@ Then use the `haszno_*` tools listed in `references/tools.md`.
 ### Via CLI (Codex / Cursor / shell)
 
 ```bash
-npm install -g @haszno/cli@0.20.0    # one-time global install
+npm install -g @haszno/cli@0.21.0    # one-time global install
 # OR run without install (after npm link in ~/.haszno/haszno-cli):
 haszno account stats --json
 haszno products list --all --json
@@ -209,9 +210,10 @@ Full workflow details and compact tool table: [`references/agent-api-discovery.m
    (`haszno jobs post|edit --yes`, `haszno jobs close|reopen`)**.
    Use `confirm: true` only after user says yes.
 
-7. **Check the automation kill switch before bulk pricing writes (legacy key).**
-   Before running rules or repricing: `haszno_automation_get` →
-   `paused` must be `false`. If true, missing or unreadable, report and stop.
+7. **Check the automation kill switch before bulk pricing writes.**
+   Before running rules or repricing: `haszno_get_shop_settings` → `automationPaused` (hosted), or
+   `haszno_automation_get` (stdio, legacy key), or `haszno rules automation --json` (CLI 0.21.0+, any key) → `paused`.
+   It must be `false`. If true, missing or unreadable, report and stop.
 
 8. **Never pass negative prices.** All prices are positive whole forints (gross, integer).
    `proposedPriceGross` must be ≥ 1 (enforced by API; `floorGross` is typically higher).

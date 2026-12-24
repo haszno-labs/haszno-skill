@@ -78,8 +78,8 @@ to bypass a pending proposal. With a shop token stop this recipe here.
 Do not switch credentials or submit proposals instead. A separate proposal
 request needs a new preview and confirmation; only the owner approves in the UI.
 For authorized direct edits, check
-`haszno_automation_get` or `haszno rules automation --json` immediately before
-writing. Stop unless `paused` is explicitly false. Never go below `recommended.floorGross`.
+`haszno_automation_get`, `haszno_get_shop_settings` (`automationPaused`) or `haszno rules automation --json` immediately before
+writing. Stop unless the value is explicitly false. Never go below `recommended.floorGross`.
 
 **MCP:**
 ```
