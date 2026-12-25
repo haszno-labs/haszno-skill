@@ -49,5 +49,18 @@
   {"request": "Az interjúkérdéseket írd át érthetőbbre", "skill": null},
   {"request": "How do I retry a failed Stripe webhook?", "skill": null},
   {"request": "Mennyi haszon marad 100 000 forintból 15% jutalék után?", "skill": null},
-  {"request": "Írj blogcikket a saját WordPress oldalamra a kutyámról", "skill": null}
+  {"request": "Írj blogcikket a saját WordPress oldalamra a kutyámról", "skill": null},
+  {"request": "Van valami sürgős teendőm a boltjaimmal?", "skill": "haszno"},
+  {"request": "Miért nincs rendelés a boltomban három napja?", "skill": "haszno"},
+  {"request": "Írd át egyszerre 40 termék leírását a Shopify boltomban", "skill": "haszno"},
+  {"request": "Vond vissza a tegnap tömegesen átírt termékszövegeket a boltomban", "skill": "haszno"},
+  {"request": "Make a purchase order draft for the products that are running out", "skill": "haszno"},
+  {"request": "Is this drop in my shop's sales just the season? Compare it with last year", "skill": "haszno"},
+  {"request": "Mennyi Haszno adat-kreditem maradt, és mennyibe kerül egy piaci ár lekérdezése?", "skill": "haszno-market-data"},
+  {"request": "Did the product texts we rewrote through Haszno bring more Google clicks?", "skill": "haszno-market-data"},
+  {"request": "Reject the pending Haszno price proposals", "skill": "haszno-pricing"},
+  {"request": "My script gets key_not_accepted_here from the Haszno API", "skill": "haszno-api"},
+  {"request": "Mi a teendőm ma a Trello táblám szerint?", "skill": null},
+  {"request": "Translate these 40 product names in my spreadsheet to German", "skill": null},
+  {"request": "Undo my last git commit", "skill": null}
 ]
