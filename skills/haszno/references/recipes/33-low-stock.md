@@ -22,5 +22,7 @@ For „mi fogy el?”, „mit rendeljek utána?”, "low stock", "what should I 
 4. Show at most ten rows: product, stock, days left, suggested quantity. `null` means unknown.
 
 **Purchase-order drafts** are a separate write; nothing is sent to the supplier. `haszno restock draft p12=40` shows a preview: ask
-the user first, then add `--yes`. Over MCP: `POST /api/restock/purchase-orders` with `haszno_api_call`. Both can wait for the
-owner's approval: give the `approvalUrl`, and do not send it again. Earlier orders: `haszno restock orders`.
+the user first, then add `--yes`. Over MCP: `POST /api/restock/purchase-orders` with `haszno_api_call` (a `write` route).
+Both create the draft at once, without a separate approval by the owner, so do not send it twice. Existing orders:
+`haszno restock orders`. Marking one ordered, received or cancelled (`POST /api/restock/purchase-orders/{id}/status`) is a
+`confirm` route: it waits for the owner at the `approvalUrl`.

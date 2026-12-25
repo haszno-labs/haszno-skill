@@ -16,6 +16,6 @@ haszno restock draft p12=40 p15 --yes    # only after the yes; nothing is sent t
 - The ids come from `haszno restock`. Without a quantity the suggested one is used.
 - With a token the connected shops' own sales are not included.
 - `"incomplete": true` in the JSON (`HIÁNYOS LISTA` in the text) means a cut list: never report it as the whole.
-- `approval_pending` (exit code 1): the draft waits for the owner at https://haszno.com/app/jovahagyas. Do not send it again.
+- `draft --yes` creates the drafts at once; no owner approval follows. After an unclear answer look at `haszno restock orders` before you run it again.
 
-Exit codes: 0 done or preview, 1 API error or waiting for approval, 2 bad value.
+Exit codes: 0 done or preview, 1 API error, 2 bad value.

@@ -5,6 +5,7 @@ For „hogy mennek a boltjaim?”, „miért esett vissza az eladás?”, "how i
 1. **All stores at once:** `haszno_stores_overview` with `period` (`7`, `30`, `90` or `365`), or `haszno stores --period 30 --json`.
    Per store: orders against the equal period before (`changePct`), the same dates a year earlier (`yearEarlier`), revenue,
    `lastDayWithOrders`, Google places and `attention` codes. At most 20 stores; name `omittedStores`.
+   A booking site has no revenue: do not write 0 Ft.
 2. **One store:** `haszno_get_store_stats` with `connectionId` and `period`, or `haszno stores show <id> --json`.
 3. **Why did it change?** `haszno_store_diagnose` with `connectionId` and `period` (`7` or `30`): the evidence in one answer.
    - `findings` are facts with their numbers. `mayMean` is only a possible cause: say „lehet, hogy”.

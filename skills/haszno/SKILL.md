@@ -50,7 +50,7 @@ Teljes szöveg: [biztonsági szabályok](references/safety.md). Mindig érvénye
 | Haszno-webshop szerkesztése; blogcikk | `haszno-webshop` skill, vagy [Recipe 29](references/recipes/29-edit-and-publish-the-hosted.md); [cikkírás](references/blog.md) |
 | Időpontfoglaló oldal | `haszno-booking` skill, vagy [Recipe 27](references/recipes/27-booking-oldal-beallitasa-uzleti-leirasbol.md) |
 | Piaci ár, versenytárs, kulcsszó, boltelemzés | `haszno-market-data` skill, vagy [piaci eszközök](references/tools/market.md), [Recipe 30](references/recipes/30-analyse-a-webshop.md) |
-| „Miért nem talál meg a Google?” | `haszno_google_growth_skill` vagy `haszno google guide`; [részletek](references/tools/google.md). Helyezést ne ígérj |
+| „Miért nem talál meg a Google?” | `/haszno:google` parancs, vagy `haszno_google_growth_skill`, ill. `haszno google guide`; [részletek](references/tools/google.md). Helyezést ne ígérj |
 | Piactér: hirdetés, foglalás, ellenajánlat, értékelés | [3 rövid recept](references/capability-quickstart.md), előtte az [aranyszabályok](references/workflows.md#golden-rules). A foglalás nem fizetés, az értékelés végleges |
 | Álláshirdetés cégként | [Recipe 24](references/recipes/24-cegkent-allashirdetest-feladni.md). Az ÁSZF elfogadása és a közzététel külön igen |
 | Állás keresése, jelentkezés | [Recipe 25](references/recipes/25-allas-keresese-es-jelentkezes.md). Csak a kiválasztott állásra; tömeges jelentkezés tilos |
