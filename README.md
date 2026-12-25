@@ -64,6 +64,24 @@ the `haszno` skill.
 
 ---
 
+## Use it in the claude.ai chat
+
+The chat has no command line, so there is a separate version of the skill without the commands. It is one file, made from the
+same pages:
+
+1. Build it (Node.js 20 or later and `zip`): `node scripts/build-chat.mjs`. The file is `dist/chat/haszno.zip`.
+2. In the Claude sidebar open Plugins ([claude.ai/plugins](https://claude.ai/plugins)), then Add → Upload plugin, and choose the
+   file. If you still see the Customize menu: Customize → Skills → “+” → Create skill → Upload a skill. Code execution has to be
+   switched on in Claude's settings.
+3. Connect your shop: [claude.ai/customize/connectors](https://claude.ai/customize/connectors) → Add → Add custom connector, with
+   the address `https://haszno.com/api/mcp`, then sign in. Pictures: [haszno.com/mcp](https://haszno.com/mcp).
+
+The uploaded skill does not update itself: build and upload it again after a new version. The build stops when a command would
+stay in the text. What is left out or worded differently is listed in `scripts/chat.json`; after changing a skill, read
+`node scripts/build-chat.mjs --dropped`.
+
+---
+
 ## Install everything with the script
 
 Use this when you also want the `haszno` command line tool.

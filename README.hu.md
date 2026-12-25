@@ -65,6 +65,24 @@ Csak a skillek, bármely más ügynökhöz: `npx skills add haszno-labs/haszno-s
 
 ---
 
+## Használat a claude.ai csevegőben
+
+A csevegőben nincs parancssor, ezért a skillnek van egy külön változata, parancsok nélkül. Egyetlen fájl, ugyanazokból az
+oldalakból készül:
+
+1. Készítsd el (Node.js 20 vagy újabb és `zip` kell hozzá): `node scripts/build-chat.mjs`. A fájl: `dist/chat/haszno.zip`.
+2. A Claude oldalsávjában nyisd meg a Plugins oldalt ([claude.ai/plugins](https://claude.ai/plugins)), majd Add → Upload
+   plugin, és válaszd ki a fájlt. Ha nálad még a Customize menü látszik: Customize → Skills → „+” → Create skill → Upload a
+   skill. A Claude beállításaiban a kódfuttatásnak (code execution) bekapcsolva kell lennie.
+3. Kösd be a boltodat: [claude.ai/customize/connectors](https://claude.ai/customize/connectors) → Add → Add custom connector,
+   a cím `https://haszno.com/api/mcp`, utána jelentkezz be. Képekkel: [haszno.com/mcp](https://haszno.com/mcp).
+
+A feltöltött skill magától nem frissül: új változat után készítsd el és töltsd fel újra. Ha egy parancs benne maradna a
+szövegben, a fájl nem készül el. A `scripts/chat.json` sorolja fel, mi marad ki, és mi szól másképp; ha egy skillen változtattál,
+nézd át a `node scripts/build-chat.mjs --dropped` kimenetét.
+
+---
+
 ## Minden telepítése a szkripttel
 
 Akkor használd, ha a `haszno` parancssori eszköz is kell.
