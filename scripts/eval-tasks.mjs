@@ -136,7 +136,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   try {
     process.exitCode = main(process.argv.slice(2));
   } catch (error) {
-    console.error(`could not run: ${error.stderr || error.stdout || error.message}`);
+    console.error(`could not run: ${[error.stdout, error.stderr].filter(Boolean).join('\n') || error.message}`);
     process.exitCode = 2;
   }
 }
