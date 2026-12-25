@@ -24,6 +24,7 @@ Open only the file you need. To find a tool by name, search the folder `referenc
 - [Which server has which tool](tools/which-server-has-which-tool.md) (2 KB)
 - [Documentation (`haszno_docs_*`) _(hosted and stdio, no extra scope; stdio needs 0.12.0+)_](tools/docs.md) (1 KB)
 - [SEO and market data (`haszno_market_*`) _(read-only, uses Data API credits)_](tools/market.md) (1 KB)
+- [Google ranking of the shop (`haszno_google_*`) _(read-only, no credits; stdio needs 0.15.0+)_](tools/google.md) (1 KB)
 - [Credential scope legend](tools/credential-scope-legend.md) (1 KB)
 - [Shop / marketplace (`haszno_shop_*`)](tools/shop.md) (18 KB)
 - [Utility and account checks](tools/utility-and-account-checks.md) (1 KB)

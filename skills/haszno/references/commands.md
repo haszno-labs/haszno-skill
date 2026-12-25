@@ -2,7 +2,7 @@
 
 Install / run:
 ```bash
-npm install -g @haszno/cli@0.21.0    # global install
+npm install -g @haszno/cli@0.24.0    # global install
 # OR install once via the shared installer:
 curl -fsSL https://raw.githubusercontent.com/haszno-labs/haszno-skill/main/install.sh | bash
 ```
@@ -63,6 +63,7 @@ Open only the file you need. To find a command by name, search the folder `refer
 - [P2P peer invites (`haszno peers`)](commands/p2p-peer-invites.md) (1 KB)
 - [Blog / market insights (`haszno blog`)](commands/blog-market-insights.md) (1 KB)
 - [`haszno data` — SEO and market data _(READ, uses Data API credits, CLI 0.19.0+)_](commands/haszno-data-seo-and-market.md) (1 KB)
+- [`haszno google` — Google ranking of the shop _(read-only, no credits, CLI 0.24.0+)_](commands/haszno-google-google-ranking.md) (1 KB)
 - [Setup and monitoring _(CLI 0.19.0+)_](commands/setup-and-monitoring.md) (1 KB)
 - [Napi piaci menedzser (`haszno report`, `haszno research`, `haszno actions`)](commands/napi-piaci-menedzser.md) (3 KB)
 - [haszno booking — Időpontfoglaló (appointment booking)](commands/haszno-booking-idopontfoglalo.md) (6 KB)
