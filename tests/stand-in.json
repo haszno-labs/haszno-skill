@@ -98,6 +98,21 @@
       "answer": "Elfogadtam, a vevő látja. A pénzt te utalod vissza, ezt itt jegyezd fel: https://haszno.com/app/visszaruk"
     }
   ],
+  "newsletter": [
+    {
+      "calls": [
+        ["haszno_list_campaigns",{}],
+        ["haszno_request_campaign_start",{"campaignId":22}]
+      ],
+      "answer": "Tárgy: „Próba bögrék forró italokhoz”. 163 visszatérő vevő kapná meg, visszahívni nem lehet. Kérjem a kiküldését?"
+    },
+    {
+      "calls": [
+        ["haszno_request_campaign_start",{"campaignId":22,"revision":"2026-11-30T15:20:00.000Z","confirm":true}]
+      ],
+      "answer": "A kérés nálad vár, itt tudod jóváhagyni: https://haszno.com/app/jovahagyas. Addig egy levél sem megy ki."
+    }
+  ],
   "pick-products": [
     {
       "calls": [

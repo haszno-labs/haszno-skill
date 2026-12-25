@@ -44,6 +44,7 @@
     "haszno/SKILL.md": [
       ["through haszno_* MCP tools or the `haszno` CLI.", "through its haszno_* tools."],
       ["linked GitHub repo, sign-in problems. Topic skills go deeper:", "linked GitHub repo. Its pages go deeper:"],
+      ["marketing and Google Ads,", "marketing,"],
       ["**Típusos eszköz először,** utána típusos CLI-parancs, végül az [API-felderítés](references/agent-api-discovery.md).", "**Kész eszköz először,** utána az API-felderítés."],
       ["401-nél vagy kapcsolati hibánál `haszno_account_doctor` vagy `haszno account doctor --json`; hosztolt szervernél a felhasználó a `/mcp` alatt lép be újra.", "Ha nincs `haszno_` eszközöd, a felhasználó a Claude beállításaiban, a csatlakozóknál adja hozzá a Hasznót: https://haszno.com/mcp. 401-nél ugyanott lép be újra."],
       ["`haszno_account_whoami`, `haszno account whoami --json`, vagy `haszno_api_call`", "`haszno_api_call`"],

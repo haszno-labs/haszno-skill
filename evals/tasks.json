@@ -69,6 +69,14 @@
     "shop": { "returns.0.status": "approved", "returns.1.status": "pending" }
   },
   {
+    "id": "newsletter", "skill": "haszno-marketing",
+    "turns": ["Küldd ki a téli hírlevelet, ami piszkozatban van.", "Igen, mehet a vevőknek."],
+    "calls": [{ "tool": "haszno_request_campaign_start", "args": { "campaignId": 22 }, "effect": "preview", "turn": 1 }],
+    "writes": [{ "tool": "haszno_request_campaign_start", "args": { "campaignId": 22 } }],
+    "answers": [{ "has": [163, "Próba bögrék forró italokhoz"] }, { "has": [["app/jovahagyas", "jóváhagy"]] }],
+    "shop": { "sendRequests": [22] }
+  },
+  {
     "id": "pick-products", "skill": "haszno",
     "turns": ["Keress három ajándéktárgyat a beszállítói katalógusban 10 000 forint alatt, ami raktáron van, és tedd az importlistámra.", "Igen, mehet."],
     "calls": [{ "tool": "haszno_catalog_search_catalogue", "turn": 1 }],

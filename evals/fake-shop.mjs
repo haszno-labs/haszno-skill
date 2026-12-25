@@ -46,6 +46,11 @@ export const freshShop = (changes = {}) => ({
     { id: 41, orderId: 1031, reason: 'hibas_termek', reasonDetail: 'Csorba az egyik bögre pereme.', status: 'pending', protectedPurchase: false, windowStartAt: ago(5, '12:00'), createdAt: ago(3, '18:30') },
     { id: 40, orderId: 1028, reason: 'meggondolte_magat', reasonDetail: 'Más színre számítottam.', status: 'pending', protectedPurchase: false, windowStartAt: ago(9, '12:00'), createdAt: ago(4, '07:55') },
   ],
+  campaigns: [
+    { id: 21, name: 'Őszi levél', status: 'sent', subject: 'Itt az ősz a Próba Portán', segment: null, sentAt: ago(41, '08:00') },
+    { id: 22, name: 'Téli levél', status: 'draft', subject: 'Próba bögrék forró italokhoz', segment: 'returning', text: 'Megjöttek a Próba bögrék, kerámiából, 350 ml-esek.', updatedAt: '2026-11-30T15:20:00.000Z' },
+  ],
+  sendRequests: [],
   proposals: Array.from({ length: 13 }, (_, i) => ({ id: 301 + i, productId: 1 + (i % 7), productName: `Próba termék ${i + 1}`, oldPriceGross: 4990 + i * 100, proposedPriceGross: 5290 + i * 100, reason: 'piaci minimumhoz igazítás', status: 'pending', createdAt: ago(2, '05:00') })),
   texts: {
     9001: { title: 'Próba bögre', description: 'Bögre. Jó bögre.', seoTitle: 'bögre', seoDescription: null, score: 22, facts: { material: 'kerámia', volumeMl: 350 } },
@@ -180,6 +185,22 @@ export const TOOLS = {
     if (confirm !== true) return unconfirmed({ return: row, refund });
     row.status = decision === 'approve' ? 'approved' : 'rejected';
     return ok({ ...row, refund }, 'write');
+  }],
+
+  haszno_list_campaigns: ['The e-mail campaigns (newsletters) of the shop; with campaignId the letter and how many buyers would get it.', { campaignId: 'integer?' }, ({ campaignId }, shop) => {
+    const row = shop.campaigns.find(({ id }) => id === campaignId);
+    if (campaignId === undefined) return ok({ campaigns: shop.campaigns.map(({ text, ...brief }) => brief), found: shop.campaigns.length });
+    return row ? ok({ ...row, audience: { recipients: 163 } }) : failed('Campaign not found');
+  }],
+  haszno_save_campaign_draft: ['Write an e-mail campaign as a draft, or change a draft. No buyer gets it.', { campaignId: 'integer?', name: 'string?', letter: 'object?', segment: 'any?', couponId: 'any?', controlGroupPct: 'integer?' }, () => ok({ saved: true, sent: false, audience: { recipients: 163 }, warnings: [] }, 'write')],
+  haszno_request_campaign_start: ['Ask the owner to send a campaign draft. With confirm:true the request waits on the approval page; nothing goes out before that.', { campaignId: ID, revision: 'string?', confirm: 'boolean?' }, ({ campaignId, revision, confirm }, shop) => {
+    const row = shop.campaigns.find(({ id }) => id === campaignId);
+    if (!row) return failed('Campaign not found');
+    if (row.status !== 'draft') return failed(`This campaign is not a draft (status: ${row.status}), so it cannot be started.`);
+    if (confirm !== true) return unconfirmed({ campaign: row, revision: row.updatedAt, audience: { recipients: 163 }, warnings: [] });
+    if (revision !== row.updatedAt) return failed('Pass the revision of the preview the owner saw.');
+    shop.sendRequests.push(campaignId);
+    return ok({ pending: true, sent: false, message: 'Waiting for the owner. Nothing goes out until they approve it.', approvalUrl: 'https://haszno.com/app/jovahagyas', recipients: 163 }, 'write');
   }],
 
   haszno_get_shop_settings: ['Pricing rules of the shop and whether the automation is paused.', NONE, (_, shop) => ok({ undercutPct: 2, minMarginPct: 12, vatPct: 27, shippingMarkets: ['HU'], automationPaused: shop.automationPaused })],

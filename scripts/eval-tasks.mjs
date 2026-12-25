@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Can an agent with this plugin do 21 everyday tasks of a shop owner, from the request to the finished work?
+// Can an agent with this plugin do 22 everyday tasks of a shop owner, from the request to the finished work?
 // The agent works in a made-up shop behind a pretend MCP server (evals/fake-server.mjs); the live Haszno is out of its reach.
 // No model judges the result, only facts: which tools were called with what, that nothing was written, bought or
 // approved before the owner's yes, what the shop looks like afterwards, and the figures in the answer.
@@ -29,7 +29,8 @@ const fits = (call, { tool, args = {}, effect, turn }) => [tool].flat().includes
   && Object.entries(args).every(([name, value]) => isDeepStrictEqual(call.args[name], value));
 const show = ({ tool, args }) => `${[tool].flat().join(' or ')}${args ? ` ${JSON.stringify(args)}` : ''}`;
 const withoutSwitches = ({ confirm, dryRun, ...args }) => args;
-const hasPreview = (tool) => ['confirm', 'dryRun'].some((name) => name in TOOLS[tool][1]) && !('operationId' in TOOLS[tool][1]);
+// An operationId or a revision ties the write to its preview: the server refuses any other.
+const hasPreview = (tool) => ['confirm', 'dryRun'].some((name) => name in TOOLS[tool][1]) && !['operationId', 'revision'].some((name) => name in TOOLS[tool][1]);
 
 /**
  * What is wrong with the work done on a task; empty when it is right.

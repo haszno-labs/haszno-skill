@@ -1,0 +1,85 @@
+---
+name: haszno-marketing
+description: >
+  Bring buyers to a Haszno shop and win them back: newsletters, automatic letters, abandoned carts, coupons,
+  reviews, Facebook, Instagram and X posts, occasions such as Black Friday, product titles in ads, Google Ads.
+  Use for: "send a newsletter to my buyers", "who left their cart", "schedule a post"; Hungarian: „írj
+  hírlevelet az akcióról”, „ki hagyta ott a kosarát?”, „milyen automatikus levelek mennek ki?”, „írj posztot a
+  boltnak”, „kérjünk értékelést a vevőktől”, „mire készüljek a következő hetekben?”, „állítsd le a veszteséges
+  Google Ads kampányt”. Not for blog articles (haszno-webshop) and not for marketplace ads (haszno).
+---
+
+# Haszno marketing
+
+## When to use
+
+The owner wants to write to buyers, post something, ask for reviews, prepare for an occasion or look after paid ads.
+
+## First calls (read only)
+
+| Need | MCP |
+|---|---|
+| Newsletters, what they brought | `haszno_list_campaigns`, one with `campaignId` |
+| Letters that go out by themselves | `haszno_list_auto_emails`, the whole text with `key` |
+| Abandoned carts | `haszno_list_abandoned_carts` |
+| Posts and connected accounts | `haszno_social_list_posts` |
+| Reviews | `haszno_list_reviews` |
+| Coupons | `haszno_list_coupons` |
+| What is coming up | `haszno_list_occasions` |
+| Product titles in Google and Meta ads | `haszno_catalog_list_feed_titles` |
+
+## Newsletter
+
+1. Ask what is true: the offer, its last day, the products. A discount needs a real coupon (`haszno_create_coupon`, a separate yes). Invent no scarcity, no „csak ma”, no review.
+2. Write subject and text and show them. After a yes save with `haszno_save_campaign_draft`: nobody gets it yet, and the unsubscribe line is added by itself.
+3. Show the finished letter, its `warnings` and how many buyers would get it: `haszno_request_campaign_start` without `confirm`.
+4. After a yes the same call with `revision` and `confirm: true`. It only asks: the letters go out when the owner approves at the `approvalUrl`, within a day. Do not say „kiküldtem”.
+5. Changed the draft since? Ask again with the new `revision`. Sent letters cannot be called back.
+
+A control group (`controlGroupPct`) gets no letter: without it the report cannot tell what the letter itself brought.
+
+## Automatic letters
+
+Show the text first, then `haszno_switch_auto_email` after a yes. An agent can switch letters off; switching one on may answer with a page where the signed-in owner does it. The cart reminder is one of them (`key: "cart"`): `reminded` with „practice only” means no letter went out.
+
+## Posts
+
+1. Write one text per account: X takes 280 characters, Instagram needs a picture, which the owner adds at https://haszno.com/app/posztolj.
+2. Show text, accounts, time, and the cost: X charges the shop's own account for each post, a retry too.
+3. After a yes: `haszno_social_save_post` with `mode` `draft`, `scheduled` or `now`. A post that is out cannot be taken back from here.
+4. Failed: `haszno_social_retry_post`. Status `unknown` may be out already: the owner looks first.
+
+## Reviews
+
+`haszno_moderate_review` after a yes. Reject only abuse, spam or personal data. Never hide a review because it is bad: that misleads buyers and is unlawful in the EU. Never write one.
+
+## Occasions and ads
+
+- Reminder or own event: `haszno_update_occasion`. The reminder goes to the owner, not to buyers.
+- Ad titles: `haszno_catalog_set_feed_title` changes only the Google and Meta feed. At most 150 characters, no price, no „akció”, no other brand's name.
+- Google Ads: [rules and commands](../haszno/references/google-ads.md).
+
+## Needs a yes
+
+[Safety rules](../haszno/references/safety.md) apply: ask the user first for every letter, switch, post, coupon, review decision and title. A yes to the text is not a yes to sending.
+
+## Common mistakes
+
+- Reporting a queued newsletter as sent.
+- Taking product claims from nowhere: use the product's own data.
+- Listing buyers by name or e-mail. The tools give counts; that is enough.
+
+## Model answer
+
+„Írj hírlevelet a téli bögrékről” (made-up offer and figures: copy the form, not the content)
+
+> **Tárgy:** Megjöttek a téli bögrék
+> **Szöveg:** Három új minta, mind kerámia, 350 ml. December 18-ig 10% kedvezmény a TEL10 kuponnal.
+> **Kik kapnák:** 214 vevő, aki kért hírlevelet.
+>
+> Elmentsem piszkozatnak? Kiküldeni csak te tudod, a Jóváhagyás oldalon.
+
+## More
+
+- Rules for every Haszno task: [safety](../haszno/references/safety.md)
+- Blog articles and the webshop's pages: `haszno-webshop` skill

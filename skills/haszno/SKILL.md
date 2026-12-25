@@ -4,14 +4,14 @@ description: >
   Run a business on Haszno (haszno.com, Hungarian webshop and dropshipping platform)
   through haszno_* MCP tools or the `haszno` CLI. Start here for any Haszno task, and for
   everyday shop questions even when Haszno is not named: „hogy mennek a boltjaim?”, „miért
-  esett vissza az eladás?”, „mi a teendő ma?”, „mely rendelések késnek?”, „mi fogy el, mit
-  rendeljek?”, „javítsd a termékleírásokat”, „veszteséges termékek”; "how are my shops
-  doing", "late orders", "low stock", "rewrite my product descriptions". Also: supplier
+  esett vissza az eladás?”, „mi a teendő ma?”, „mi fogy el, mit rendeljek?”, „javítsd a
+  termékleírásokat”, „veszteséges termékek”; "how are my shops doing", "low stock",
+  "rewrite my product descriptions". Also: supplier
   catalogue and import list (partnerkatalógus, dropshipping termék), daily report, Haszno
   marketplace ads and reservations (hirdetés, foglalás, alku), job ads and job search on
-  Haszno (álláshirdetés, állást keresek), Google Ads of a Haszno shop, modules, linked
-  GitHub repo, sign-in problems. Topic skills go deeper: pricing, webshop editing and blog,
-  booking page, connecting a store, market and SEO data, API code.
+  Haszno (álláshirdetés, állást keresek), modules, linked GitHub repo, sign-in problems.
+  Topic skills go deeper: pricing, orders and returns, marketing and Google Ads, webshop
+  editing and blog, booking page, connecting a store, market and SEO data, API code.
 ---
 
 # Haszno: válassz eszközt a feladat alapján
@@ -54,6 +54,7 @@ Teljes szöveg: [biztonsági szabályok](references/safety.md). Mindig érvénye
 | Piactér: hirdetés, foglalás, ellenajánlat, értékelés | [3 rövid recept](references/capability-quickstart.md), előtte az [aranyszabályok](references/workflows.md#golden-rules). A foglalás nem fizetés, az értékelés végleges |
 | Álláshirdetés cégként | [Recipe 24](references/recipes/24-cegkent-allashirdetest-feladni.md). Az ÁSZF elfogadása és a közzététel külön igen |
 | Állás keresése, jelentkezés | [Recipe 25](references/recipes/25-allas-keresese-es-jelentkezes.md). Csak a kiválasztott állásra; tömeges jelentkezés tilos |
+| Hírlevél, kosárelhagyás, poszt, értékelés, kupon | `haszno-marketing` skill |
 | Google Ads | [szabályok és parancsok](references/google-ads.md). Előbb `--dry-run` |
 | Modulok | [parancsok](references/commands/haszno-modules-workspace-modules.md). A bekapcsolás nem kérdez rá: előbb mondd meg az árat |
 | Kapcsolt GitHub-kódtár | [Recipe 28](references/recipes/28-change-code-in-a-linked.md). Az írás azonnal a GitHubra megy |
