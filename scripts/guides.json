@@ -1,0 +1,182 @@
+{
+  "guides": {
+    "haszno_blog_skill": {
+      "file": "api/src/mcp/skills/blog-skill.ts",
+      "name": "blogSkill",
+      "copy": "skills/haszno/references/blog.md",
+      "sha256": "6f6b7032f1c0b3958d6bad1199bfae9c5a01a07abb4e4c3e633ed5141af225c3"
+    },
+    "haszno_onboarding_skill": {
+      "file": "api/src/mcp/skills/onboarding-skill.ts",
+      "name": "onboardingSkill",
+      "pages": {
+        "skills/haszno/references/onboarding.md": [
+          "haszno_modules_manifest",
+          "haszno_list_shop_connections",
+          "haszno_catalog_list_products",
+          "haszno_booking_get_setup",
+          "haszno_shop_job_matches",
+          "https://haszno.com/app/bekotesek",
+          "https://haszno.com/partner-regisztracio",
+          [
+            "at most three questions",
+            "Legfeljebb három kérdés"
+          ],
+          [
+            "Pick the three areas that fit",
+            "Három illő terület"
+          ],
+          [
+            "up to five products",
+            "legfeljebb öt termék"
+          ]
+        ]
+      },
+      "sha256": "c8e2473c65a31261a2950e5f375697eca6623afd17868a944638b3887ad0094d"
+    },
+    "haszno_analysis_skill": {
+      "file": "api/src/mcp/skills/shop-analysis-skill.ts",
+      "name": "shopAnalysisSkill",
+      "pages": {
+        "skills/haszno/references/recipes/30-analyse-a-webshop.md": [
+          "haszno_analysis_site_check",
+          "haszno_analysis_start",
+          "haszno_analysis_market",
+          "every 10 seconds",
+          "feldolgozas",
+          "last 24 hours",
+          "at most 300",
+          "fewer than 5 products were read",
+          "summary.cheaperCount",
+          "summary.matchedCount",
+          "summary.withMarketData",
+          "pricierThanMarket",
+          "matchConfidence",
+          "ownSeenAt",
+          "https://haszno.com/boltelemzes/eredmeny/<shareToken>",
+          "Túl sok elemzési kérés"
+        ],
+        "skills/haszno-market-data/SKILL.md": [
+          "every 10 seconds",
+          "feldolgozas",
+          "kesz",
+          "hiba",
+          "Túl sok elemzési kérés"
+        ]
+      },
+      "sha256": "3d93caa70508aabf4cbb9f2420a92697713070d69fd219dc88f0d46e402c5723"
+    },
+    "haszno_google_growth_skill": {
+      "file": "api/src/mcp/skills/google-growth-skill.ts",
+      "name": "googleGrowthSkill",
+      "pages": {
+        "commands/google.md": [
+          "places 4–20",
+          "4 to 6 weeks",
+          "GET /api/search-console/status",
+          "haszno_google_page_check",
+          "haszno_google_text_results"
+        ],
+        "skills/haszno-market-data/SKILL.md": [
+          "places 4–20",
+          "haszno_stores_overview"
+        ],
+        "skills/haszno/references/recipes/32-improve-product-texts.md": [
+          "score-asc",
+          "sync.syncedAt",
+          "texts.notEditable",
+          "undoable",
+          "undoOf",
+          "120–160",
+          "haszno_store_apply_text_batch",
+          [
+            "SEO title (up to 60 characters)",
+            "SEO title up to 60 characters"
+          ],
+          [
+            "(at most 50)",
+            "up to 50 at once"
+          ],
+          [
+            "Medusa, WooCommerce or Shopify",
+            "WooCommerce, Medusa and Shopify"
+          ]
+        ]
+      },
+      "sha256": "586c849a904414fad5cc639f6ebd2790a1f4bcd39542d6208089afe2a301899c"
+    },
+    "haszno_merchant_tools_skill": {
+      "file": "api/src/mcp/skills/merchant-tools-skill.ts",
+      "name": "merchantToolsSkill",
+      "pages": {
+        "skills/haszno/SKILL.md": [
+          "https://haszno.com/app/jovahagyas",
+          "haszno_capabilities"
+        ],
+        "skills/haszno/references/recipes/33-low-stock.md": [
+          "https://haszno.com/app/utanrendeles",
+          [
+            "GET /api/restock",
+            "path: \"/api/restock\""
+          ]
+        ],
+        "skills/haszno/references/tools/which-server-has-which-tool.md": [
+          "haszno_api_describe",
+          "haszno_api_call_status",
+          [
+            "do not send it again",
+            "Do not send it again"
+          ]
+        ]
+      },
+      "sha256": "97a20bbf4effbe2ce419d5b64d2faec535c3b69e2ecd20f6237f3288d93742f9"
+    },
+    "haszno_site_builder_skill/workflow": {
+      "file": "api/src/mcp/skills/site-builder-skill.ts",
+      "name": "workflow",
+      "values": {
+        "MAX_PAGE_OPS": "api/src/webshop/widgets/pages.ts"
+      },
+      "pages": {
+        "skills/haszno/references/recipes/29-edit-and-publish-the-hosted.md": [
+          "Webshop → Ügynökök",
+          "draftVersion",
+          "haszno_webshop_page_batch",
+          "haszno_webshop_validate",
+          "haszno_webshop_undo",
+          "dryRun: true",
+          [
+            "öt percig érvényes jóváhagyó kódot",
+            "five-minute approval code"
+          ]
+        ],
+        "skills/haszno-webshop/SKILL.md": [
+          "Webshop → Ügynökök",
+          "draftVersion",
+          "haszno_webshop_page_batch",
+          "haszno_webshop_set_brand",
+          [
+            "öt percig érvényes jóváhagyó kódot",
+            "five-minute approval code"
+          ]
+        ],
+        "commands/webshop.md": [
+          "Webshop → Ügynökök",
+          "draftVersion",
+          [
+            "öt percig érvényes jóváhagyó kódot",
+            "five-minute approval code"
+          ]
+        ]
+      },
+      "sha256": "3961e2a51cdb462d9953ff3a127ecb7e17440021bcdd6a174a4b82de92759dc2"
+    }
+  },
+  "notRestated": {
+    "haszno_automation_skill": "No page of this repository covers running saved automations.",
+    "haszno_film_style_skill": "No page covers videos.",
+    "haszno_order_diagnostics_skill": "Recipes 6 and 34 only point to it.",
+    "haszno_repo_skill": "Recipe 28 is longer than the guide and covers the CLI too.",
+    "haszno_webshop_draft_task_skill": "Only for a task the owner starts in the browser."
+  }
+}
