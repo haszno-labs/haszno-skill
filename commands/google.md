@@ -15,6 +15,7 @@ Haszno must answer and be signed in. If not, point to `/haszno:setup` and stop.
 ## Plan
 
 Read the guide, pick the site and the searches worth the work, check a few pages, propose fixes, stop.
+For several sites or many pages, the `google-advisor` agent can do the reading.
 
 ## Steps
 

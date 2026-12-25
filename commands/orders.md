@@ -14,7 +14,7 @@ Haszno must answer and be signed in. If not, point to `/haszno:setup` and stop.
 
 ## Plan
 
-Read what waits, sort it by urgency, show it, then handle what the user picks. For a long list the `order-handler` agent
+Read what waits, sort it by urgency, show it, then handle what the user picks. For a long list the `order-advisor` agent
 can do the reading.
 
 ## Steps

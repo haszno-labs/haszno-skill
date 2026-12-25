@@ -20,7 +20,7 @@ Bővítmény, amellyel a kódoló ügynököd ismeri a Hasznót, ahogy a Vercel 
 | `haszno` skill | A teljes platform: hogy mennek a boltjaid, rendelések, készlet, termékszövegek, piactér. Egy oldalnyi biztonsági szabály és lépésenkénti receptek |
 | Skillek témánként | `haszno-api`, `haszno-pricing`, `haszno-market-data`, `haszno-webshop`, `haszno-connect-shop`, `haszno-booking`, `haszno-orders`, `haszno-marketing`, `haszno-restaurant-gym`, `haszno-supplier`: az ügynök csak azt tölti be, ami a feladathoz kell |
 | Parancsok | `/haszno:setup`, `/haszno:status`, `/haszno:prices`, `/haszno:google`, `/haszno:webshop`, `/haszno:orders`, `/haszno:texts`, `/haszno:restock` |
-| Szakértő ügynökök | `pricing-advisor` (árazás), `webshop-builder` (webshop), `integration-engineer` (fejlesztés a Haszno API-ra) |
+| Szakértő ügynökök | `pricing-advisor` (árazás), `order-advisor` (rendelések), `google-advisor` (Google), `webshop-builder` (webshop), `integration-engineer` (fejlesztés a Haszno API-ra) |
 | Indulás | Néhány sor tudnivaló, csak olyan mappában, amely használja a Hasznót |
 
 A bővítmény nem gyűjt használati adatot. Hogy melyik rész működik, az az eszközödtől függ; a skillek és az
