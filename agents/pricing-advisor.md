@@ -22,7 +22,7 @@ Rules: `${CLAUDE_PLUGIN_ROOT}/skills/haszno/references/safety.md`.
 3. **Read products.** `haszno_catalog_list_products`, or `haszno products list --all --json`
    (`--losing`, `--over-market`). Narrow to what the brief asks for.
 4. **Read floors.** The same product data has `recommended.floorGross` and `recommended.priceGross`. The MCP tool
-   returns at most 100 products: narrow by supplier, and say what you did not see.
+   gives at most 100 products in one answer: follow `next`, and say what you did not see.
 5. **Sort problems.** First loss-making, then below the minimum margin, then far from the market.
 6. **Market.** Use `marketMinGross` and `marketShop` from the product data. `haszno_market_prices` and
    `haszno data prices` use paid credits: do not call them unless the brief says the user agreed.

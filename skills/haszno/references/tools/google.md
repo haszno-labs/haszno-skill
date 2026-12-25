@@ -7,7 +7,7 @@
 | `haszno_google_text_results` | `connectionId`, `productId?`, `limit?` (hosted only) |
 
 `haszno_google_text_results` compares clicks, impressions and place four weeks before and after each text saved through Haszno
-(WooCommerce and Medusa, with a connected Search Console). `too_early`: say `readyOn` and do not judge. Never say the change caused it.
+(WooCommerce, Medusa and Shopify, with a connected Search Console). `too_early`: say `readyOn` and do not judge. Never say the change caused it.
 
 The page check reads the HTML before JavaScript runs: title, description, canonical, robots, h1, JSON-LD types, product price and a list of problems.
 Look at the loaded page in a browser too before you call something fixed or missing. At most 30 checks per shop per 10 minutes.

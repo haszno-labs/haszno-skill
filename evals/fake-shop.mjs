@@ -192,7 +192,7 @@ export const TOOLS = {
   haszno_compare_sales: ['Compare the sales of orders held in Haszno with the period before.', { days: 'integer?' }, () => ok({ orders: 0, previousOrders: 0, note: 'Order sync is off, so Haszno holds almost no orders of the connected stores.' })],
   haszno_list_shop_connections: ['The connected webshops with their status and last error.', NONE, () => ok({ connections: STORES })],
 
-  haszno_list_orders: ['The latest 50 orders. status and orderId only filter those.', { orderId: 'integer?', status: 'string?', cats: 'string?' }, ({ orderId, status }, shop) => {
+  haszno_list_orders: ['The orders of this shop, newest first. from and to are days.', { orderId: 'integer?', status: 'string?', cats: 'string?', from: 'string?', to: 'string?', limit: 'integer?', before: 'integer?', fields: 'array?' }, ({ orderId, status }, shop) => {
     const items = shop.orders.filter((row) => (!orderId || row.id === orderId) && (!status || row.status === status));
     return ok({ items, total: items.length, truncated: false });
   }],
@@ -257,7 +257,11 @@ export const TOOLS = {
   }],
 
   haszno_get_shop_settings: ['Pricing rules of the shop and whether the automation is paused.', NONE, (_, shop) => ok({ undercutPct: 2, minMarginPct: 12, vatPct: 27, shippingMarkets: ['HU'], automationPaused: shop.automationPaused })],
-  haszno_catalog_list_products: ['The own products with live margin, recommended price and floor. At most 100.', { all: 'boolean?', cats: 'string?', supplier: 'string?' }, (_, shop) => ok({ total: shop.products.length, truncated: false, products: shop.products })],
+  haszno_catalog_list_products: ['The own products with live margin, recommended price and floor. One page of up to 100.', { all: 'boolean?', q: 'string?', view: 'string?', sort: 'string?', cats: 'string?', supplier: 'string?', limit: 'integer?', offset: 'integer?', fields: 'array?' }, ({ q = '', view }, shop) => {
+    const views = { losing: (row) => row.current.marginPct !== null && row.current.marginPct < 0, stockout: (row) => row.stock === 0 };
+    const products = shop.products.filter((row) => `${row.name} ${row.sku}`.toLowerCase().includes(q.toLowerCase()) && (views[view]?.(row) ?? true));
+    return ok({ total: products.length, truncated: false, next: null, products });
+  }],
   haszno_catalog_update_product: ['Change the price of one product. Runs at once. A price below the floor is refused.', { id: ID, priceGross: 'integer?', marketMinGross: 'integer?', marketShop: 'string?' }, ({ id, priceGross }, shop) => {
     const row = shop.products.find((item) => item.id === id);
     if (!row) return failed('Product not found');

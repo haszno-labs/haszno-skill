@@ -15,6 +15,7 @@
           "haszno_list_shop_connections",
           "haszno_catalog_list_products",
           "haszno_booking_get_setup",
+          "haszno_restaurant_get_site",
           "haszno_shop_job_matches",
           "https://haszno.com/app/bekotesek",
           "https://haszno.com/partner-regisztracio",
@@ -32,7 +33,7 @@
           ]
         ]
       },
-      "sha256": "c8e2473c65a31261a2950e5f375697eca6623afd17868a944638b3887ad0094d"
+      "sha256": "07991b0a55b0eae65726177430f5dcce7f143dbde98bb54c16bd8e48a2465aa0"
     },
     "haszno_analysis_skill": {
       "file": "api/src/mcp/skills/shop-analysis-skill.ts",
@@ -74,6 +75,7 @@
           "places 4–20",
           "4 to 6 weeks",
           "GET /api/search-console/status",
+          "GET /api/search-console/rankings",
           "haszno_google_page_check",
           "haszno_google_text_results"
         ],
@@ -103,7 +105,7 @@
           ]
         ]
       },
-      "sha256": "586c849a904414fad5cc639f6ebd2790a1f4bcd39542d6208089afe2a301899c"
+      "sha256": "83b7331e924a26c8ff7dcc411309e3803f3600da4ddcaf81a5d1994c4c05bd4c"
     },
     "haszno_merchant_tools_skill": {
       "file": "api/src/mcp/skills/merchant-tools-skill.ts",
@@ -115,21 +117,22 @@
         ],
         "skills/haszno/references/recipes/33-low-stock.md": [
           "https://haszno.com/app/utanrendeles",
-          [
-            "GET /api/restock",
-            "path: \"/api/restock\""
-          ]
+          "haszno_list_restock",
+          "haszno_create_purchase_draft",
+          "haszno_list_supplier_orders"
         ],
         "skills/haszno/references/tools/which-server-has-which-tool.md": [
           "haszno_api_describe",
+          "haszno_api_read",
           "haszno_api_call_status",
+          "https://haszno.com/api/mcp?areas=webshop,site",
           [
             "do not send it again",
             "Do not send it again"
           ]
         ]
       },
-      "sha256": "97a20bbf4effbe2ce419d5b64d2faec535c3b69e2ecd20f6237f3288d93742f9"
+      "sha256": "a08142e764adc4d1caa9769c755a3b2eaaa8e24c5b84e28cd8bf0a726dd8cd9e"
     },
     "haszno_site_builder_skill/workflow": {
       "file": "api/src/mcp/skills/site-builder-skill.ts",

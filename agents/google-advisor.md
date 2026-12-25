@@ -20,7 +20,7 @@ Rules: `${CLAUDE_PLUGIN_ROOT}/skills/haszno/references/safety.md`. Which figure 
 2. **Sites.** `haszno_stores_overview`, or `haszno stores --json`. Work only on the sites the brief names; none named: the
    connected ones, at most three.
 3. **Clicks.** `haszno_api_read` with `path` `/api/search-console/status`. Connected: `/api/search-console/performance` with
-   `domain` and `days`. Not connected: that is the first fix, and clicks are „nincs adat”.
+   `domain` and `days`, and `/api/search-console/rankings` with `domain` for searches and pages. Not connected: that is the first fix, and clicks are „nincs adat”.
 4. **Choose searches** people use and the site could answer: places 4–20 first. At most five per site.
 5. **Check pages.** `haszno_google_page_check`, or `haszno google check <url>`: the page that should answer each search, the home
    page, one product. At most 30 checks in 10 minutes for the whole shop, so count them.

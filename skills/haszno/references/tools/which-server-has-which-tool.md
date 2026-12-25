@@ -27,6 +27,9 @@ finders. A tool that a skill names but your list lacks is not gone. Reach the sa
    is only queued for the owner after `confirm: true`: give the owner the `approvalUrl` and follow the `actionId` with
    `haszno_api_call_status`. Do not send it again.
 
+For larger work the owner can connect Haszno again with an address that lists more tools, for example
+`https://haszno.com/api/mcp?areas=orders,catalog` or `https://haszno.com/api/mcp?areas=webshop,site`.
+
 | Not in the core list | Route |
 |---|---|
 | `haszno_compare_sales` | `GET /api/orders/sales-comparison`, `query` `{ "days": "28" }` |

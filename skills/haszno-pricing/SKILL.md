@@ -24,9 +24,10 @@ The user asks about prices or margins of their own Haszno shop.
 | Rules | `haszno_catalog_list_rules` / `haszno_rules_list` | `haszno rules list --json` |
 | Automation paused? | `haszno_get_shop_settings` / `haszno_automation_get` | `haszno rules automation --json` |
 | One product | `haszno_catalog_get_market_offers`, `haszno_catalog_get_price_history` (hosted) | `haszno products show <id>` |
-| Price strategy of a connected store | `haszno_catalog_get_shop_pricing` with `shopConnectionId` (hosted) | |
+| „Mi lenne, ha 5%-kal olcsóbb lenne?” | `haszno_catalog_price_trial` (hosted); it saves nothing | |
+| Price strategy of a connected store | `haszno_catalog_get_shop_pricing` with `connectionId` (hosted) | |
 
-The hosted list returns at most 100 products: narrow by `supplier` and say what you did not see. Some local tools and commands need a legacy key.
+The hosted list holds at most 100 products in one answer: `view: "losing"` gives the loss-making ones (not those without a purchase cost), `next` the following page. Say what you did not see. Some local tools and commands need a legacy key.
 
 ## Steps
 
@@ -42,7 +43,7 @@ The hosted list returns at most 100 products: narrow by `supplier` and say what 
 
 Show the preview and ask the user first. Apply only after a yes.
 
-Hosted MCP: `haszno_catalog_preview_recommended_prices`, after a yes `haszno_catalog_apply_recommended_prices` with the `operationId`, after a timeout `haszno_catalog_get_recommended_price_status`. CLI:
+Hosted MCP: `haszno_catalog_preview_recommended_prices`, after a yes `haszno_catalog_apply_recommended_prices` with the `operationId`, after a timeout `haszno_catalog_get_recommended_price_status`. To put a batch back: `haszno_catalog_preview_price_undo`, show it, ask again, then apply its new `operationId`. CLI:
 
 ```bash
 haszno products price-plan --ids 12,34        # or --supplier 3,7; not both. Changes nothing

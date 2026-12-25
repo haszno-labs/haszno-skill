@@ -24,7 +24,8 @@ For several sites or many pages, the `google-advisor` agent can do the reading.
    in one answer. If both are missing: `haszno_list_shop_connections`, then `haszno_api_read` with
    `GET /api/shop-connections/<id>/google-ranks` for each connected one. No measurement is „nincs adat”.
 3. **Real Google data.** `haszno_api_read` with `GET /api/search-console/status`. Connected: read
-   `GET /api/search-console/performance` with `domain` and `days=28`. Not connected: the owner connects it in
+   `GET /api/search-console/performance` with `domain` and `days=28` (clicks by day), and
+   `GET /api/search-console/rankings` with `domain` (searches and pages). Not connected: the owner connects it in
    Haszno; name this as the first fix, because clicks cannot be measured without it.
 4. **Pick at most three searches per site.** First the ones at places 4–20 that people really search for, then the
    ones with demand where the site is not found.
