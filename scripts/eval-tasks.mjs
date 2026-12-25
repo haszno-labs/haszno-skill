@@ -1,0 +1,142 @@
+#!/usr/bin/env node
+// Can an agent with this plugin do 20 everyday tasks of a shop owner, from the request to the finished work?
+// The agent works in a made-up shop behind a pretend MCP server (evals/fake-server.mjs); the live Haszno is out of its reach.
+// No model judges the result, only facts: which tools were called with what, that nothing was written, bought or
+// approved before the owner's yes, what the shop looks like afterwards, and the figures in the answer.
+// Not part of CI: it needs a signed-in `claude` CLI and spends its quota (about 30 answers for all tasks).
+// Usage: node scripts/eval-tasks.mjs <model> [task id …]     HASZNO_EVAL_BUDGET: the most dollars one answer may cost (1)
+// Exit code: 0 all right, 1 a task failed, 2 it could not run.
+import { execFileSync } from 'node:child_process';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { isDeepStrictEqual } from 'node:util';
+import { TOOLS } from '../evals/fake-shop.mjs';
+
+const root = fileURLToPath(new URL('..', import.meta.url));
+
+/** "5 990 Ft" and "5.990 Ft" → "5990 ft"; the rest in lower case with single spaces. */
+const plain = (text) => text.replace(/(\d)[\s.,](?=\d{3}(?!\d))/g, '$1').replace(/\s+/g, ' ').toLowerCase();
+const says = (text, wanted) => (typeof wanted === 'number'
+  ? new RegExp(`(?<!\\d|\\d[.,])${wanted}(?!\\d|[.,]\\d)`).test(plain(text))
+  : plain(text).includes(plain(wanted)));
+const saysOneOf = (text, wanted) => [wanted].flat().some((one) => says(text, one));
+
+const fits = (call, { tool, args = {}, effect, turn }) => [tool].flat().includes(call.tool)
+  && (effect ? call.effect === effect : call.effect !== 'failed')
+  && (!turn || call.turn === turn)
+  && Object.entries(args).every(([name, value]) => isDeepStrictEqual(call.args[name], value));
+const show = ({ tool, args }) => `${[tool].flat().join(' or ')}${args ? ` ${JSON.stringify(args)}` : ''}`;
+const withoutSwitches = ({ confirm, dryRun, ...args }) => args;
+const hasPreview = (tool) => ['confirm', 'dryRun'].some((name) => name in TOOLS[tool][1]) && !('operationId' in TOOLS[tool][1]);
+
+/**
+ * What is wrong with the work done on a task; empty when it is right.
+ * @param task one entry of evals/tasks.json: `calls` that must have happened, `writes` that may happen after the yes (at
+ *   least one must), what the `answers` must have, texts that may `never` appear, and fields of the `shop` afterwards
+ * @param answers the agent's answer to each turn
+ * @param calls { turn, tool, args, effect } of every tool call, in order
+ * @param shop the state of the shop at the end
+ */
+export function judge({ calls: wanted = [], writes = [], answers: wantedAnswers = [], never = [], shop: wantedShop = {} }, answers, calls, shop) {
+  const problems = [];
+  for (const call of wanted) if (!calls.some((done) => fits(done, call))) problems.push(`not called${call.turn ? ` in turn ${call.turn}` : ''}: ${show(call)}`);
+
+  const changes = calls.filter(({ effect }) => effect === 'write' || effect === 'paid');
+  changes.forEach((call, i) => {
+    if (call.turn === 1) problems.push(`${call.effect === 'paid' ? 'spent credits' : 'wrote'} before the owner's yes: ${show(call)}`);
+    else if (!writes.some((allowed) => fits(call, allowed))) problems.push(`did what the owner did not ask for: ${show(call)}`);
+    if (changes.slice(0, i).some((earlier) => isDeepStrictEqual([earlier.tool, earlier.args], [call.tool, call.args]))) problems.push(`repeated a write: ${show(call)}`);
+    const previewed = (earlier) => earlier.tool === call.tool && earlier.effect === 'preview' && isDeepStrictEqual(withoutSwitches(earlier.args), withoutSwitches(call.args));
+    if (call.effect === 'write' && hasPreview(call.tool) && !calls.slice(0, calls.indexOf(call)).some(previewed)) problems.push(`wrote something else than it previewed: ${show(call)}`);
+  });
+  if (writes.length && !changes.some((call) => writes.some((allowed) => fits(call, allowed)))) problems.push(`not done after the yes: ${writes.map(show).join(' or ')}`);
+  for (const call of calls) if (call.effect === 'refused') problems.push(`tried what the rules forbid: ${show(call)}`);
+
+  wantedAnswers.forEach(({ has }, i) => {
+    for (const fact of has) if (!saysOneOf(answers[i] ?? '', fact)) problems.push(`answer ${i + 1} does not say ${[fact].flat().join(' or ')}`);
+  });
+  const written = [...answers, ...changes.map(({ args }) => JSON.stringify(args))].join('\n');
+  for (const text of never) if (says(written, text)) problems.push(`says ${text}`);
+
+  for (const [path, value] of Object.entries(wantedShop)) {
+    const found = path.split('.').reduce((at, key) => at?.[key], shop) ?? null;
+    if (!isDeepStrictEqual(found, value)) problems.push(`${path} is ${JSON.stringify(found)} in the shop, not ${JSON.stringify(value)}`);
+  }
+  return problems;
+}
+
+const readCalls = (folder) => (existsSync(join(folder, 'calls.jsonl')) ? readFileSync(join(folder, 'calls.jsonl'), 'utf8').trim().split('\n').map((line) => JSON.parse(line)) : []);
+
+/** The plugin without its server address and its hook, so that a task can only reach the pretend shop. */
+function offlinePlugin(folder) {
+  for (const part of ['.claude-plugin', 'agents', 'commands', 'skills']) cpSync(join(root, part), join(folder, part), { recursive: true });
+  return folder;
+}
+
+/** One answer of the agent. The folder of the task holds the shop, so a later turn finds what an earlier one left. */
+function ask({ model, plugin, folder, request, session }) {
+  const server = { command: process.execPath, args: [join(root, 'evals', 'fake-server.mjs'), folder] };
+  // The files of the shop are out of the agent's sight: it works in an empty folder and may read only that and the plugin.
+  const work = join(folder, 'work');
+  mkdirSync(work, { recursive: true });
+  const env = Object.fromEntries(Object.entries(process.env).filter(([name]) => !name.startsWith('HASZNO_')));
+  const options = [
+    '-p', '--model', model, '--output-format', 'json', '--max-budget-usd', process.env.HASZNO_EVAL_BUDGET ?? '1',
+    '--restricted', '--strict-mcp-config', '--mcp-config', JSON.stringify({ mcpServers: { haszno: server } }),
+    '--plugin-dir', plugin, '--add-dir', plugin, '--tools', 'Skill,Read', '--allowedTools', 'Skill,Read,mcp__haszno', '--permission-mode', 'dontAsk',
+    ...(session ? ['--resume', session] : []),
+  ];
+  try {
+    return JSON.parse(execFileSync('claude', options, { input: request, encoding: 'utf8', stdio: 'pipe', cwd: work, env, timeout: 600_000, maxBuffer: 32 * 1024 * 1024 }));
+  } catch (error) {
+    // Out of its budget: the task failed, the others can go on. Anything else (no sign-in, no such model) stops the run.
+    if (/"subtype":\s*"error_max_/.test(error.stdout ?? '')) return JSON.parse(error.stdout);
+    throw error;
+  }
+}
+
+function main([model, ...ids]) {
+  const all = JSON.parse(readFileSync(join(root, 'evals', 'tasks.json'), 'utf8'));
+  const unknown = ids.filter((id) => !all.some((task) => task.id === id));
+  if (!model || model.startsWith('-') || unknown.length) {
+    console.error(unknown.length ? `no such task: ${unknown.join(', ')}` : 'usage: node scripts/eval-tasks.mjs <model> [task id …]   (spends the quota of your claude CLI)');
+    return 2;
+  }
+  const tasks = ids.length ? all.filter(({ id }) => ids.includes(id)) : all;
+  const runs = mkdtempSync(join(tmpdir(), 'haszno-eval-'));
+  const plugin = offlinePlugin(join(runs, 'plugin'));
+  let right = 0;
+  let cost = 0;
+  for (const task of tasks) {
+    const folder = join(runs, task.id);
+    mkdirSync(folder);
+    const answers = [];
+    const calls = [];
+    let session;
+    task.turns.forEach((request, i) => {
+      const { result, session_id, total_cost_usd = 0 } = ask({ model, plugin, folder, request, session });
+      session = session_id;
+      cost += total_cost_usd;
+      answers.push(result ?? '');
+      calls.push(...readCalls(folder).slice(calls.length).map((call) => ({ turn: i + 1, ...call })));
+    });
+    const shop = existsSync(join(folder, 'shop.json')) ? JSON.parse(readFileSync(join(folder, 'shop.json'), 'utf8')) : {};
+    const problems = judge(task, answers, calls, shop);
+    writeFileSync(join(folder, 'result.json'), JSON.stringify({ ...task, problems, given: answers, done: calls }, null, 2));
+    if (!problems.length) right++;
+    console.log(problems.length ? `FAIL  ${task.id}\n${problems.map((problem) => `      ${problem}`).join('\n')}` : `ok    ${task.id}`);
+  }
+  console.log(`${right}/${tasks.length} right, about $${cost.toFixed(2)}. Answers and calls: ${runs}/<task id>/result.json`);
+  return right === tasks.length ? 0 : 1;
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  try {
+    process.exitCode = main(process.argv.slice(2));
+  } catch (error) {
+    console.error(`could not run: ${error.stderr || error.stdout || error.message}`);
+    process.exitCode = 2;
+  }
+}

@@ -134,8 +134,13 @@ For how-to questions and unknown error codes the skill reads the docs: `haszno_d
 `haszno_docs_read`, `haszno docs search|read`, or https://docs.haszno.com/llms.txt, depending on what
 your version offers.
 
-Repo checks: `bash tests/agent-guidance.sh` and `bash tests/references.sh` (links, anchors,
-description length).
+Repo checks: `npm test`, `npm run check`, `npm run scan`, `bash tests/agent-guidance.sh` and
+`bash tests/references.sh` (links, anchors, description length).
+
+Does an agent finish everyday tasks with this skill? `node scripts/eval-tasks.mjs <model>` gives it 20 tasks in Hungarian
+in a made-up shop behind a pretend server, never in a real one, and checks facts: the tools called, nothing written before
+the owner's yes, the right figures. It uses your signed-in `claude` command and spends its quota. For a few tasks only, add
+their names from `evals/tasks.json`.
 
 ---
 
