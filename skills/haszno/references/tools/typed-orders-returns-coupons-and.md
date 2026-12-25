@@ -25,8 +25,10 @@ Approving returns and refunds is not available to agents.
 
 | Tool | Parameters | Note |
 |---|---|---|
-| `haszno_stores_overview` | `period?` (`7`, `30`, `90`, `365`) | Every connected store in one answer. [Recipe 31](../recipes/31-how-are-my-shops-doing.md) |
+| `haszno_today` | none | At most 5 to-dos over every store, most urgent first. `calm: true` only when nothing waits and everything answered; `notChecked` is unknown, not empty |
+| `haszno_stores_overview` | `period?` (`7`, `30`, `90`, `365`) | Every connected store in one answer, with `yearEarlier`. [Recipe 31](../recipes/31-how-are-my-shops-doing.md) |
 | `haszno_get_store_stats` | `connectionId`, `period?` | One store: days, top products, Google places |
+| `haszno_store_diagnose` | `connectionId?`, `period?` (`7`, `30`) | Why one store changed: `findings` are facts, `mayMean` only a possible cause |
 | `haszno_compare_sales` | `days?` (1–180) | Two equal periods, from orders Haszno holds |
 | `haszno_get_daily_report` | `day?` (`YYYY-MM-DD`) | The newest report without `day` |
 

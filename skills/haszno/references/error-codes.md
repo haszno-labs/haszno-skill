@@ -68,7 +68,11 @@ Symptom: 403 "Az ügynök-token nem hagyhat jóvá árjavaslatokat."
 → Not fixable with a different token; this endpoint requires a human session
 → Direct user to: haszno.com/app/jovahagyas
 
-Symptom: 401 from one route while GET /api/v1/auth/me works
+Symptom: 401 with code `key_not_accepted_here`
+→ The key is fine, but this route takes no key directly
+→ Call it with the hosted MCP tool haszno_api_call, or use the CLI command made for it
+
+Symptom: 401 from one route while GET /api/v1/auth/me works, with another code
 → That route takes only a signed-in browser (key management, account export and deletion)
 → Not accessible to agents; the owner does it in the web UI
 

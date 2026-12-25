@@ -220,6 +220,7 @@ with `code: "seller_type_required"`.
 |---|---|
 | `POST /api/v1/proposals/approve`, `reject`, `rollback` | The owner decides in the web UI. 403 by design |
 | Creating and listing keys (`/api/v1/auth/tokens`), account export and deletion | Signed-in browser only |
+| Routes that answer 401 `key_not_accepted_here` | Not directly; the hosted tool `haszno_api_call` runs them with the same key |
 | Routes that `haszno api ls` does not list, or lists as `blocked` | Not for agents |
 
 Everything else depends on the key's scope and areas. Check with `haszno api describe <METHOD> <path>` instead of guessing.

@@ -6,7 +6,7 @@ description: >
   "new banner on my Haszno shop page", "undo the last webshop change", "Haszno blog post";
   Hungarian: „írd át a Haszno-webshopom főoldalát”, „új oldal a webshopomba a Hasznóban”,
   „tedd közzé a Haszno-webshopot”, „Haszno blogcikk”. Not for product texts of a connected
-  WooCommerce or Medusa store (main haszno skill), and not for Shopify themes.
+  WooCommerce, Medusa or Shopify store (main haszno skill), and not for Shopify themes.
 ---
 
 # Haszno webshop

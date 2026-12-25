@@ -40,7 +40,7 @@ Then use the `haszno_*` tools described in `references/tools/` (contents: `refer
 ### Via CLI (Codex / Cursor / shell)
 
 ```bash
-npm install -g @haszno/cli@0.24.0    # one-time global install
+npm install -g @haszno/cli@0.25.0    # one-time global install
 # OR run without install (after npm link in ~/.haszno/haszno-cli):
 haszno account stats --json
 haszno products list --all --json

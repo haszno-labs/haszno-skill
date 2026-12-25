@@ -3,10 +3,12 @@ name: haszno-market-data
 description: >
   Outside data through Haszno: public market prices by barcode, competitors, what a rival
   shop sells or changed, SEO keywords, domain data, analysis of a public webshop, Google page
-  check. Use for: "Haszno market price of this EAN", "who are my competitors, check with
-  Haszno", "Haszno keyword data", "why does Google not find my shop"; Hungarian: „mennyiért
-  adják mások?”, „versenytárs-elemzés a Hasznóval”, „milyen kulcsszavakra keresnek?”, „Haszno
-  boltelemzés”, „miért nem talál meg a Google?”. Not for changing the shop's own prices.
+  check, Google clicks before and after a text change, Data API credits. Use for: "Haszno
+  market price of this EAN", "who are my competitors, check with Haszno", "Haszno keyword
+  data", "why does Google not find my shop", "did the new texts bring Google clicks";
+  Hungarian: „mennyiért adják mások?”, „versenytárs-elemzés a Hasznóval”, „milyen
+  kulcsszavakra keresnek?”, „Haszno boltelemzés”, „miért nem talál meg a Google?”. Not for
+  changing the shop's own prices or texts.
 ---
 
 # Haszno market data
@@ -25,8 +27,9 @@ Research about the market, a domain or a public webshop with Haszno tools. Readi
 | Keyword | `haszno_market_keyword_metrics` | `haszno data keyword "<word>"` |
 | Domain and competitors | `haszno_market_domain_overview`, `haszno_market_competitors` | `haszno data domain <domain>`, `haszno data competitors <domain>` |
 | Keywords a competitor has | `haszno_market_keyword_gap` | `haszno data gap <domain> <competitor>` |
+| What our saved product texts brought in Google | `haszno_google_text_results` (hosted) | |
 | Check one page for Google | `haszno_google_page_check` | `haszno google check <url>` |
-| Used and remaining data (free) | `haszno_market_usage` (hosted) | `haszno data usage` |
+| Credits left, and the price of a call before you make it (free) | `haszno_market_usage` (hosted), with `tool` and `arguments` for one call | `haszno data usage` |
 
 The tool descriptions and `haszno data --help` show the credit cost. The two servers have different `haszno_market_*` tools, also for a competitor's products, changes and price gaps: [market tools](../haszno/references/tools/market.md). All commands: [data commands](../haszno/references/commands/haszno-data-seo-and-market.md).
 

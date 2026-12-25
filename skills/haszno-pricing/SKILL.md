@@ -59,7 +59,7 @@ Before any bulk price write check the automation switch. `automationPaused` (or 
 - Every proposal, price change, listing change, rule create, update or run, and pricing strategy change. Show old and new values first. A yes covers only what you showed.
 - Rule runs can change listings and create proposals. Treat them as writes.
 - `haszno_catalog_toggle_listing` with `listed: true` also sets the recommended price.
-- Never approve a price proposal, also after a yes in chat. The owner decides at https://haszno.com/app/jovahagyas.
+- You can neither approve nor reject a price proposal, also after a yes in chat. The owner decides at https://haszno.com/app/jovahagyas.
 - Never price below `recommended.floorGross`. After a refused price do not try a lower one.
 
 ## Common mistakes

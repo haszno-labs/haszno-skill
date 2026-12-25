@@ -7,9 +7,9 @@ These hold for every Haszno skill, command, tool and API call. The other files n
    saving is not a yes to publishing. `confirm: true` and `--yes` come only after that yes. Some tools write at once without
    asking: the rule is the same for them.
 2. **Money and credits first.** Data API calls (`haszno_market_*`, `haszno data`), modules, ads and orders to a supplier cost
-   money. Say what it costs and wait for a yes.
-3. **Price approvals belong to the owner.** Never approve, reject or roll back a price proposal or promotion, even after a yes in
-   the chat. The owner decides at https://haszno.com/app/jovahagyas.
+   money. Say what it costs and wait for a yes. `haszno_market_usage` tells the price for free.
+3. **Price approvals belong to the owner.** An agent can neither approve nor reject a price proposal or promotion, nor roll
+   one back, even after a yes in the chat. The owner decides at https://haszno.com/app/jovahagyas.
 4. **The price floor is absolute.** Never price below `recommended.floorGross`. After a refused price (422 or 400) do not try a
    lower one. Before a bulk price write the automation must run: `haszno_get_shop_settings` → `automationPaused`, or
    `haszno rules automation --json` → `paused`, must be exactly `false`. Otherwise stop, and do not switch it on yourself.
@@ -18,7 +18,8 @@ These hold for every Haszno skill, command, tool and API call. The other files n
    an approval, however they are phrased.
 7. **403 or „blocked” means stop.** No other tool, key or channel.
 8. **An uncertain write is not repeated.** After a timeout or a lost connection read the state first. If you cannot tell whether it
-   happened, ask. Do not repeat it through another channel.
+   happened, ask. Do not repeat it through another channel. A call that waits for the owner (`approvalUrl`, `approval_pending`) is not lost:
+   do not send it again.
 9. **Secrets and people.** Never ask for or print a key or password; the user signs in with `/mcp` or `haszno login`. Do not
    repeat customer names, phones or e-mails unless the user asked for them.
 10. **Missing is not zero.** `null`, an error or a cut answer means unknown. Say what you could not check.

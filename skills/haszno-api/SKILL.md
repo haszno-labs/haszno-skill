@@ -28,14 +28,14 @@ The full spec is `GET https://haszno.com/api/openapi.json`. Each operation has `
 |---|---|
 | `read` | Call it. |
 | `write` | Show the change, wait for a yes. |
-| `confirm` | Ask first. It moves money, publishes, sends e-mail or deletes. Hosted MCP: `confirm: true` only queues it for the shop owner and returns an `actionId`. It has not run: follow it with `haszno_api_call_status`, do not send it again. CLI: `--yes`. |
+| `confirm` | Ask first. It moves money, publishes, sends e-mail or deletes. Hosted MCP: `confirm: true` only queues it for the shop owner and returns an `actionId` and an `approvalUrl` for the owner. It has not run: follow it with `haszno_api_call_status`, do not send it again. CLI: `--yes`. |
 | `blocked` | Refuse. Do not work around it. |
 
 ## Keys and scopes
 
 - Base URL in code: `https://haszno.com/api/v1`. `haszno_api_call` takes the path without the version, as `haszno_api_list` shows it: `/api/products`. Header: `Authorization: Bearer haszno_…`.
 - Scope `read` allows reads. Writes need `write`. Use the smallest scope that works.
-- A key reaches only its own shop, and not every route: `haszno api ls` lists the open ones. Approval routes stay closed to keys.
+- A key reaches only its own shop. Not every route takes a key directly: 401 `key_not_accepted_here` means it works only through the hosted MCP tool `haszno_api_call`. Try a read before you build on a route. Approval routes stay closed to keys.
 - Sign in with `haszno login` (`--read-only` for reading) or `/mcp`.
 - A key for a program: the owner creates it on https://haszno.com/app/api-kulcsok, or `haszno tokens create --name "<purpose>"`. It prints the key once on stdout. Redirect it to a protected file and do not read that file.
 - In code, read the key from `HASZNO_API_TOKEN`. Never put it in chat, source, logs or a command.
@@ -53,7 +53,7 @@ Body: `error`, `code`, `requestId`, `docs`.
 
 | Status | Meaning for your code |
 |---|---|
-| 401 | Bad, expired or revoked key. Fix the key, then retry. |
+| 401 | Bad, expired or revoked key. `key_not_accepted_here`: the key is fine, see above. |
 | 403 | Not allowed. Stop. No other key, tool or channel. |
 | 409 | State conflict, for example a reused `nonce`. Read the state. |
 | 422 | Business rule, for example price below the floor. Do not send a lower value. |

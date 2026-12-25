@@ -6,7 +6,7 @@ Hosted server: `haszno_catalog_search_catalogue` (`partner`, `minMarginPct`, `in
 ### Step 1 — list suppliers
 
 **MCP:** `haszno_catalog_list_suppliers`
-**CLI:** `haszno api get /network/suppliers --json`
+**CLI:** `haszno api get /network/suppliers --json` (legacy key)
 
 Ask the user which supplier (or category) to browse.
 

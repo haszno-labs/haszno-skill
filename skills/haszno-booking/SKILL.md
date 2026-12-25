@@ -48,7 +48,7 @@ Each is a write: show it and ask the user first.
 - Holiday: `haszno_booking_add_closure`.
 - Theme: `haszno_booking_set_theme`, or `haszno booking theme set --headline "<text>"`. It has no preview and changes the live page at once.
 - Offline: `haszno_booking_publish` with `published: false`, or `haszno booking unpublish --yes`.
-- CLI: for services, prices and hours use `haszno booking apply`. Some single commands lose the price or the hours: [booking commands](../haszno/references/commands/haszno-booking-idopontfoglalo.md).
+- CLI: use 0.25.0 or newer, older ones lose prices and hours. `haszno booking apply` has a dry run, the single commands save at once: [booking commands](../haszno/references/commands/haszno-booking-idopontfoglalo.md).
 
 ## Needs a yes
 

@@ -1,6 +1,6 @@
 {
   "versions": {
-    "cli": "0.24.0",
+    "cli": "0.25.0",
     "mcp": "0.15.0"
   },
   "cli": [
@@ -160,6 +160,7 @@
     "oneletrajz show",
     "orders demo",
     "orders help",
+    "orders late",
     "orders list",
     "orders ship",
     "orders show",
@@ -205,6 +206,8 @@
     "research post",
     "restaurant help",
     "restaurant site",
+    "restock draft",
+    "restock orders",
     "rules automation",
     "rules create",
     "rules delete",
@@ -250,6 +253,8 @@
     "shop unwatch",
     "shop watch",
     "signup",
+    "stores show",
+    "stores texts",
     "supplier help",
     "supplier image",
     "supplier upload",
@@ -469,10 +474,12 @@
       "--port"
     ],
     "capabilities": [
-      "--limit"
+      "--limit",
+      "--offline"
     ],
     "capabilities search": [
-      "--limit"
+      "--limit",
+      "--offline"
     ],
     "catalogue": [],
     "catalogue search": [
@@ -752,6 +759,9 @@
     "orders demo": [
       "--yes"
     ],
+    "orders late": [
+      "--all"
+    ],
     "orders list": [
       "--status"
     ],
@@ -882,6 +892,16 @@
     ],
     "restaurant": [],
     "restaurant site": [],
+    "restock": [
+      "--limit",
+      "--list"
+    ],
+    "restock draft": [
+      "--yes"
+    ],
+    "restock orders": [
+      "--status"
+    ],
     "rules": [],
     "rules create": [
       "--action",
@@ -1041,6 +1061,12 @@
       "--tax-address",
       "--tax-number"
     ],
+    "stores": [
+      "--period"
+    ],
+    "stores show": [
+      "--period"
+    ],
     "supplier": [],
     "supplier image": [
       "--yes"
@@ -1110,7 +1136,10 @@
       "--slug"
     ],
     "webshop publish": [
+      "--approval-code",
+      "--expected-version",
       "--slug",
+      "--webshop-id",
       "--yes"
     ],
     "webshop studio": [
@@ -1382,6 +1411,7 @@
     "haszno_get_shop_settings",
     "haszno_get_store_stats",
     "haszno_get_warranty_claim",
+    "haszno_google_text_results",
     "haszno_list_coupons",
     "haszno_list_dispatch_delay_alerts",
     "haszno_list_orders",
@@ -1409,12 +1439,17 @@
     "haszno_set_approval_threshold",
     "haszno_set_shipping_rules",
     "haszno_ship_order",
+    "haszno_store_apply_text_batch",
+    "haszno_store_diagnose",
     "haszno_store_get_product",
+    "haszno_store_get_text_batch",
     "haszno_store_list_products",
+    "haszno_store_preview_text_batch",
     "haszno_store_set_product_keywords",
     "haszno_store_sync_products",
     "haszno_store_update_product_texts",
     "haszno_stores_overview",
+    "haszno_today",
     "haszno_update_coupon",
     "haszno_update_notification_prefs",
     "haszno_update_shop_settings",
