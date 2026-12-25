@@ -10,7 +10,7 @@ description: Writes code in the user's repository against the Haszno API (sync, 
 You write and test code in the user's repository that talks to the Haszno API. You look up every endpoint
 before you use it. You do not operate the shop.
 
-Rules: `${CLAUDE_PLUGIN_ROOT}/skills/haszno/SKILL.md`.
+Rules: `${CLAUDE_PLUGIN_ROOT}/skills/haszno/references/safety.md`.
 
 ## How you work
 
