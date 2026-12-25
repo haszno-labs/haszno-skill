@@ -24,6 +24,7 @@
     "agents/",
     "commands/",
     "hooks/",
+    "scripts/plugin-version.mjs",
     "skills/",
     "install.sh",
     "README.md",

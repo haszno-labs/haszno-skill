@@ -51,7 +51,8 @@ futtasd a `/haszno:setup` parancsot. Ha több boltod van, ott választasz közü
 dönti el; mások csak olvasási jogot adhatnak.
 
 Frissítés Claude Code-ban: `claude plugin marketplace update haszno && claude plugin update haszno@haszno`, utána kezdj új
-munkamenetet. Más eszközben futtasd újra a telepítő parancsot.
+munkamenetet. Más eszközben futtasd újra a telepítő parancsot. A `/haszno:setup` szól, ha a GitHubon már van újabb változat;
+magától nem frissít.
 
 Nem kéred az induláskor megjelenő tudnivalókat? Állítsd be a `HASZNO_PLUGIN_CONTEXT=off` változót ott, ahonnan az ügynököt indítod.
 

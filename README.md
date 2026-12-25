@@ -50,7 +50,8 @@ Then start a new session and sign in: in Claude Code run `/mcp` and choose the H
 more than one shop, you pick one there. The shop's owner also decides whether the agent may write; everyone else gives read access.
 
 Update in Claude Code: `claude plugin marketplace update haszno && claude plugin update haszno@haszno`, then start a new session.
-In other tools run the install command again.
+In other tools run the install command again. `/haszno:setup` tells you when your plugin is older than the newest version on
+GitHub; it never updates by itself.
 
 No session start text wanted? Set `HASZNO_PLUGIN_CONTEXT=off` where you start your agent.
 

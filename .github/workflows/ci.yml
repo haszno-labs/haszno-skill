@@ -29,7 +29,7 @@ jobs:
         run: node scripts/scan-skill.mjs
       - name: Security scan of the rest of the plugin
         run: |
-          for part in commands agents hooks .mcp.json .cursor-plugin .codex-plugin .kimi-plugin .plugin; do
+          for part in commands agents hooks scripts/plugin-version.mjs .mcp.json .cursor-plugin .codex-plugin .kimi-plugin .plugin; do
             node scripts/scan-skill.mjs "$part"
           done
       - name: Claude plugin validates and installs

@@ -32,6 +32,9 @@ Check the connection, identify the shop, list what is allowed, read one thing. N
 5. **First read-only step.** Is a webshop connected? `haszno_list_shop_connections`, or
    `haszno connections list --json`. If none, the owner connects it at https://haszno.com/app/bekotesek.
    Never ask for that shop's password or key.
+6. **Plugin up to date?** `node "${CLAUDE_PLUGIN_ROOT}/scripts/plugin-version.mjs"`. A line of output means an older plugin:
+   tell the user, with the update command: `claude plugin marketplace update haszno && claude plugin update haszno@haszno`,
+   then a new session. No output, or no Node.js: do not mention it. Never update it yourself.
 
 For a new user who asks what Haszno can do, use `haszno_onboarding_skill`.
 
@@ -43,7 +46,7 @@ For a new user who asks what Haszno can do, use `haszno_onboarding_skill`.
 
 ## Summary
 
-Short list: connection (MCP or CLI), shop, read or write sign-in, connected webshops.
+Short list: connection (MCP or CLI), shop, read or write sign-in, connected webshops, and an older plugin if step 6 found one.
 Missing values are „nincs adat”. Name what you could not check.
 
 ## Next steps
