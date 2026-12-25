@@ -43,13 +43,14 @@ headcount or requirements — ask the user.
 
 Own job ads with id, status and applicant count.
 
-### `haszno jobs edit <id> [same flags as post]` _(write — requires `--yes`)_
+### `haszno jobs edit <id> [flags]` _(write — runs at once)_
 
-Change an ad. Preview with `--dry-run` first.
+Change a live ad. There is no preview and no question: show the user the change and wait for a yes first.
+Takes the field flags of `post`; `--image`, `--dry-run` and `--yes` exist only on `post`.
 
-### `haszno jobs close <id>` / `haszno jobs reopen <id>` _(write)_
+### `haszno jobs close <id>` / `haszno jobs reopen <id>` _(write — runs at once)_
 
-Close an ad (no more applicants) or reopen it. Confirm with the user first.
+Close an ad (no more applicants) or reopen it. Neither asks back: confirm with the user first.
 
 Applicants are handled with MCP tools, not the CLI: `haszno_shop_job_applicants_list`,
 `haszno_shop_job_applicant_update`, `haszno_shop_job_applicant_cv_download`.

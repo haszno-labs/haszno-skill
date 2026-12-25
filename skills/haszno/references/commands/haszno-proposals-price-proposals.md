@@ -22,8 +22,8 @@ Bearer token (`haszno_` prefix).
 - `--price <gross>` _(required)_ — proposed gross price in HUF; must be ≥ floorGross
 - `--reason <text>` _(required)_ — 1–500 chars, e.g. "piaci minimumhoz igazítás"
 
-The CLI generates the `nonce` of the API request itself. When calling `POST /api/v1/agent/proposals` or the
-MCP tool directly, supply your own unique one (e.g. a UUID); reusing a nonce returns 409.
+The CLI and the MCP tool generate the `nonce` of the API request themselves. Only a direct `POST /api/v1/agent/proposals`
+needs your own unique one (e.g. a UUID); reusing a nonce returns 409.
 
 **Returns:** `{ id, status: "pending", createdAt }`
 

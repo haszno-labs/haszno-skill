@@ -1,9 +1,7 @@
 # Haszno — API Endpoints Accessible to Per-Shop Bearer Tokens
 
-> Generated from the capability map (`agent-capability-map.md`, source: Webu-PRO/arfutar origin/main).
-> Every endpoint here passes `isPublicPath` in `api/src/vercel.ts` and authenticates
-> via `validateBearerToken` or `requireAuth` (live DB lookup; revocation + expiry checked).
-> The `/api/v1/` prefix is canonical; `/api/` is equivalent but deprecated.
+> The `/api/v1/` prefix is canonical; `/api/` is equivalent but deprecated. This page describes the most used routes. The live list
+> is `haszno api ls` or `GET https://haszno.com/api/openapi.json`.
 
 ---
 
@@ -137,7 +135,7 @@ A human must approve it at haszno.com/app/jovahagyas.
 - Submitting below the floor → `422 "A javasolt ár … a minimális haszonhoz tartozó árszint alatt van."`
 
 **Nonce deduplication:**
-- Stored in a Postgres partial unique index; a second request with the same nonce → `409`
+- A second request with the same nonce → `409`
 - 409 is NOT a re-confirmation of the original — retrieve the original via `GET /api/v1/agent/proposals`
 
 **Error codes:**
@@ -159,41 +157,23 @@ A human must approve it at haszno.com/app/jovahagyas.
 
 Stateless Streamable HTTP MCP endpoint. Wraps agent routes and shop routes.
 
-**Auth:** Bearer token (same `validateBearerToken` as agent routes)  
+**Auth:** Bearer token (as for the agent routes)  
 **Content-Type:** `application/json`  
 **Max batch:** 10 JSON-RPC messages per HTTP request  
 **Body size limit:** 1 MB global; image uploads via tools ≤ 700 KB  
 **Server info:** `{ name: "haszno", version: "0.1.0" }`  
 **Public URL:** `https://haszno.com/api/v1/mcp`
 
-**Tool roster via this endpoint:**
-
-The endpoint calls `registerShopTools` from `@haszno/mcp/lib` (source: `api/src/mcp/routes.ts:144`).
-The `@haszno/mcp/lib` package is not present in this reference checkout, so the exact list of tool
-names registered cannot be verified here. The capability map (§3c) confirms that:
-
-- Tools that call agent routes (`/api/v1/agent/*`) enforce their scope rules via `api/src/agent/routes.ts` guards.
-- Tools that call shop routes (`/api/v1/shop/*`) enforce scope via `requireAuth`.
-- Tools that call routes blocked for per-shop tokens (approval, legacy-key-only paths) will return 403.
-
-**To discover the live tool roster**, issue a `tools/list` JSON-RPC call against the endpoint after authenticating:
+**Tools:** ask the server with a `tools/list` request; [which server has which tool](tools/which-server-has-which-tool.md).
 ```json
 { "jsonrpc": "2.0", "method": "tools/list", "id": 1 }
 ```
-
-> **Note (unverified):** the function name `registerShopTools` and the open question from the implementer
-> suggest the registered set may be `haszno_shop_*` only. Tool names like `haszno_proposals_list`,
-> `haszno_proposals_propose`, `haszno_ping`, and `haszno_account_configure` may or may not be registered —
-> confirm with the `@haszno/mcp/lib` maintainer or via `tools/list` before relying on them.
-
-Tools that require a legacy key will return 403 when called through this endpoint with a shop token.
 
 ---
 
 ## Marketplace (`/api/v1/shop/*`)
 
-The entire `/api/shop/` subtree passes `isPublicPath` unconditionally; inside each handler
-`requireAuth` accepts both Bearer tokens and session cookies. Scope rule applies: `read`
+These routes accept both Bearer tokens and session cookies. Scope rule applies: `read`
 tokens can call GET routes; `write` tokens can call all methods.
 
 **Seller gating (`kereskedo` required for some writes):**
@@ -236,15 +216,11 @@ with `code: "seller_type_required"`.
 
 ## What is NOT accessible to per-shop Bearer tokens
 
-| Endpoint group | Reason |
+| Routes | Why |
 |---|---|
-| `/api/v1/catalogue/products`, `/api/v1/import-list/*` | `isSessionAllowedPath` — outer gate rejects Bearer |
-| `/api/v1/billing/*`, `/api/v1/chat/*` | `isSessionAllowedPath` |
-| `/api/v1/team/*`, `/api/v1/reseller-pricing/*` | `isSessionAllowedPath` |
-| `/api/v1/webshop/*`, `/api/v1/connect/stores/*` | `isSessionAllowedPath` |
-| `/api/v1/launcher/jobs/*` | `isSessionAllowedPath` |
-| `POST /api/v1/proposals/approve|reject|rollback` | `rejectBearerOnApproval` middleware — permanent |
-| `/api/v1/rules/*`, `/api/v1/feeds/*` | HTTP Basic wall on self-hosted `x-api-key` guard |
-| Token management (`POST/GET/DELETE /api/v1/auth/tokens`) | Handlers call `getSessionOrThrow` only |
-| GDPR (`GET /api/v1/auth/me/export`, `DELETE /api/v1/auth/me`) | Session-only by design |
-| Peers, blog, connections, signals, trends, academy | HTTP Basic wall or no agent route registered |
+| `POST /api/v1/proposals/approve`, `reject`, `rollback` | The owner decides in the web UI. 403 by design |
+| Creating and listing keys (`/api/v1/auth/tokens`), account export and deletion | Signed-in browser only |
+| Routes that answer 401 `key_not_accepted_here` | Not directly; the hosted tool `haszno_api_call` runs them with the same key |
+| Routes that `haszno api ls` does not list, or lists as `blocked` | Not for agents |
+
+Everything else depends on the key's scope and areas. Check with `haszno api describe <METHOD> <path>` instead of guessing.

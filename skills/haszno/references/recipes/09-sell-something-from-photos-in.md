@@ -45,7 +45,7 @@ Goal: take one or more photos the user shares and post them as an ad on the Hasz
 # 1. Upload + suggest from photos:
 haszno shop post --image photo1.jpg --image photo2.jpg --from-photos --dry-run
 
-# 2. After user reviews and tweaks:
+# 2. Only after the user reviewed the draft and gave an explicit yes:
 haszno shop post --image photo1.jpg --image photo2.jpg \
   --title "Ikea Billy könyvespolc" --category butor --price 8000 \
   --condition hasznalt --county Budapest --city Óbuda \

@@ -2,6 +2,8 @@
 
 Run this every morning to surface the most important issues quickly.
 
+Hosted server: use the tools of the [daily routine](../routines.md). The list below is for the local server with a legacy key.
+
 ### MCP sequence
 
 ```

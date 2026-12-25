@@ -57,7 +57,8 @@ Időtúllépésnél ne ismételd meg: előbb `haszno jobs list --json`, hogy meg
 
 ```
 haszno_shop_job_applicants_list(adId=<id>)
-haszno_shop_job_applicant_update(...)         → állapot módosítása — előbb mutasd meg, mit írsz át
+haszno_shop_job_applicant_update(id=<id>, status=…, confirm=true)  → a jelentkező e-mailt kaphat: előbb mutasd meg, mit írsz át, és kérdezd meg a felhasználót;
+                                                 confirm nélkül a hosztolt szerver csak előnézetet ad (az employerNote egyedül nem igényli)
 haszno_shop_job_applicant_cv_download(...)    → önéletrajz; személyes adat, ne másold szabad szövegbe
 ```
 

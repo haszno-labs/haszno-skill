@@ -16,7 +16,19 @@ rules does not.
 ### `haszno rules create --template <key> --name <n> [--disabled] [--yes]`
 
 Create a rule from a template (keys: `haszno rules templates`). **Write — without `--yes` it only prints what it would create.**
-Custom conditions and actions need the MCP tool `haszno_rules_create`.
+
+### `haszno rules create --name <n> --trigger <t> --action <a> [--condition '<field> <op> <number>'] [--yes]`
+
+An own rule, instead of `--template`. `--condition` and `--action` can be repeated. **Write — without `--yes` only a preview.**
+
+- `--trigger`: `feed_import`, `market_price`, `manual`
+- `--condition` fields: `stock`, `marginPct`, `priceGross`, `costNet`, `marketMinGross`, `supplierId`, `recommendedChange`; operators:
+  `lt`, `lte`, `gt`, `gte`, `eq`, `neq`, `changed` (no number)
+- `--action`: `propose_price` (with `--strategy quote|floor`, `--max-change-pct <n>`), `unlist`, `list`, `notify` (with `--text`)
+
+```bash
+haszno rules create --name "Margin guard <8%" --trigger market_price --condition 'marginPct lt 8' --action propose_price --strategy floor
+```
 
 ---
 

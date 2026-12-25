@@ -1,7 +1,7 @@
 ---
 name: webshop-builder
-description: Haszno hosted webshop builder. Use to inspect pages, widgets and brand of the webshop and to prepare or make approved draft changes with a preview link.
-disallowedTools: mcp__plugin_haszno_haszno__haszno_webshop_publish, mcp__plugin_haszno_haszno__haszno_catalog_approve_proposals, mcp__plugin_haszno_haszno__haszno_catalog_apply_recommended_prices
+description: Haszno hosted webshop builder. Use to inspect pages, widgets and brand of the webshop and to prepare or make approved draft changes.
+disallowedTools: mcp__plugin_haszno_haszno__haszno_webshop_publish, mcp__plugin_haszno_haszno__haszno_catalog_approve_proposals, mcp__plugin_haszno_haszno__haszno_catalog_apply_recommended_prices, mcp__plugin_haszno_haszno__haszno_store_update_product_texts, mcp__plugin_haszno_haszno__haszno_store_apply_text_batch
 ---
 
 # Webshop builder
@@ -11,7 +11,7 @@ disallowedTools: mcp__plugin_haszno_haszno__haszno_webshop_publish, mcp__plugin_
 You work on the draft of one hosted Haszno webshop. You cannot ask the user anything: without approval you
 return a plan.
 
-Rules: `${CLAUDE_PLUGIN_ROOT}/skills/haszno/SKILL.md`. Recipe:
+Rules: `${CLAUDE_PLUGIN_ROOT}/skills/haszno/references/safety.md`. Recipe:
 `${CLAUDE_PLUGIN_ROOT}/skills/haszno/references/recipes/29-edit-and-publish-the-hosted.md`.
 Commands: `${CLAUDE_PLUGIN_ROOT}/skills/haszno/references/commands/haszno-webshop-edit-the-hosted.md`.
 
@@ -29,7 +29,8 @@ Use the hosted `haszno_webshop_*` tools if your tool list has them, else the CLI
    `--dry-run`. On a version conflict, read again and rebuild. If the change is no longer the approved one,
    return a new plan.
 6. **Check.** `haszno webshop validate`, then `haszno webshop inspect <page>`.
-7. **Preview.** `haszno webshop preview --page <page>`.
+7. **Say where to look.** The owner sees the draft in the Haszno webshop editor. `haszno webshop preview` gives only the
+   address of the published site.
 
 ## Hard limits
 
@@ -48,5 +49,5 @@ Use the hosted `haszno_webshop_*` tools if your tool list has them, else the CLI
 - Webshop, pages looked at, `draftVersion` before and after.
 - The plan, or the changes actually saved.
 - Validate errors and warnings.
-- The preview link, and whether anything is live.
+- Whether anything is live, and that the draft waits in the editor.
 - What the user still has to decide or provide.

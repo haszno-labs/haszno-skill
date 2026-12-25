@@ -32,9 +32,10 @@ GITHUB_ORG="haszno-labs"
 GITHUB_BASE="https://github.com/${GITHUB_ORG}"
 OWNER_FILE=".haszno-installer-owned"
 # Pinned releases: change them together with a new release of this installer.
-HASZNO_CLI_REF="${HASZNO_CLI_REF:-v0.21.0}"
-HASZNO_MCP_REF="${HASZNO_MCP_REF:-22e703ca9ee17451fd017822d95a110c52732dc4}"   # @haszno/mcp 0.14.0
-HASZNO_SKILL_REF="${HASZNO_SKILL_REF:-v0.4.0}"
+HASZNO_CLI_REF="${HASZNO_CLI_REF:-v0.25.0}"
+HASZNO_MCP_REF="${HASZNO_MCP_REF:-v0.15.0}"
+# No tag after v0.4.0 yet: a commit of main. Put the tag here once the next skill version is tagged.
+HASZNO_SKILL_REF="${HASZNO_SKILL_REF:-a8cb9acbdd1813b6a13066d8d7177c9cd48026af}"
 DRY_RUN=false
 
 # ---------------------------------------------------------------------------

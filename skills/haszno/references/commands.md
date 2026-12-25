@@ -2,7 +2,7 @@
 
 Install / run:
 ```bash
-npm install -g @haszno/cli@0.24.0    # global install
+npm install -g @haszno/cli@0.25.0    # global install
 # OR install once via the shared installer:
 curl -fsSL https://raw.githubusercontent.com/haszno-labs/haszno-skill/main/install.sh | bash
 ```
@@ -24,19 +24,12 @@ curl -fsSL https://raw.githubusercontent.com/haszno-labs/haszno-skill/main/insta
 
 **Token scope (which commands work with a per-shop Bearer token `haszno_…`):**
 
-> **Note:** the CLI source (`haszno-labs/haszno-cli`) is not in this reference checkout.
-> Rows marked ⚠️ are based on the API endpoint behaviour and are provisionally documented;
-> confirm with the CLI maintainer or by running the command before relying on them in production agents.
-
-| Command group | Per-shop token | Legacy key | Source |
-|---|---|---|---|
-| `haszno shop *` | ✅ | ✅ | API: `/api/v1/shop/*` passes `isPublicPath` |
-| `haszno proposals list` | ✅ | ✅ | API: `GET /api/v1/agent/proposals` |
-| `haszno proposals propose` | ⚠️ ✅ write-scope (provisional) | ✅ | API: `POST /api/v1/agent/proposals` exists; CLI command unverified |
-| `haszno proposals approve / reject / rollback` | ❌ 403 | ✅ | API: `rejectBearerOnApproval` middleware |
-| `haszno products list` | ⚠️ ✅ (provisional — via agent route) | ✅ | API: `GET /api/v1/agent/products` exists; CLI routing unverified |
-| `haszno orders list` | ⚠️ ✅ (provisional — via agent route, last 20) | ✅ | API: `GET /api/v1/agent/orders` exists; CLI routing unverified |
-| `haszno account / rules / catalogue / feeds` | ❌ | ✅ | API: blocked for Bearer tokens on haszno.com |
+| Command | Shop token |
+|---|---|
+| `stores`, `restock`, `orders late`, `shop`, `jobs`, `booking`, `webshop`, `repo`, `data`, `google`, `docs`, `api`, `modules` | ✅ |
+| `products list`, `show`, `price-plan`, `price-apply`, `price-status`; `orders list`; `proposals list`, `propose`; `account settings`, `rules list`, `rules automation`, `catalogue search`, `import list`, `connections list`, `blog` | ✅ |
+| `proposals approve`, `reject`, `rollback` | ❌ The owner decides in the web UI |
+| `account stats`, `impact`, `suppliers`, `settings update`; `products update`, `listing`, `apply-prices`, `describe`; other `rules` commands; `orders ship`; `import add`, `push`; `ideas`, `peers`, `feeds import-*` | ❌ Legacy key. With a shop token use the hosted MCP tools |
 
 Config dir: `~/.config/haszno` (falls back to `~/.config/arfutar` if present).
 
@@ -54,6 +47,8 @@ Open only the file you need. To find a command by name, search the folder `refer
 - [Network suppliers (no typed command)](commands/network-suppliers.md) (1 KB)
 - [`haszno proposals` — Price proposals](commands/haszno-proposals-price-proposals.md) (2 KB)
 - [`haszno rules` — Automation rules](commands/haszno-rules-automation-rules.md) (2 KB)
+- [`haszno stores` — all connected shops and their product texts _(CLI 0.25.0+)_](commands/haszno-stores-connected-shops.md) (2 KB)
+- [`haszno restock` — what runs out, what to order _(CLI 0.25.0+)_](commands/haszno-restock-low-stock.md) (2 KB)
 - [`haszno orders` — Orders](commands/haszno-orders-orders.md) (1 KB)
 - [`haszno ideas` — Product ideas](commands/haszno-ideas-product-ideas.md) (1 KB)
 - [`haszno feeds` — Import/export feeds](commands/haszno-feeds-import-export-feeds.md) (1 KB)
@@ -66,7 +61,7 @@ Open only the file you need. To find a command by name, search the folder `refer
 - [`haszno google` — Google ranking of the shop _(read-only, no credits, CLI 0.24.0+)_](commands/haszno-google-google-ranking.md) (1 KB)
 - [Setup and monitoring _(CLI 0.19.0+)_](commands/setup-and-monitoring.md) (1 KB)
 - [Napi piaci menedzser (`haszno report`, `haszno research`, `haszno actions`)](commands/napi-piaci-menedzser.md) (3 KB)
-- [haszno booking — Időpontfoglaló (appointment booking)](commands/haszno-booking-idopontfoglalo.md) (6 KB)
+- [haszno booking — Időpontfoglaló (appointment booking)](commands/haszno-booking-idopontfoglalo.md) (3 KB)
 - [`haszno docs` — Documentation _(read-only, no API key)_](commands/haszno-docs-documentation.md) (1 KB)
 - [`haszno api` — Generic API client _(any auth)_](commands/haszno-api-generic-api-client.md) (2 KB)
 - [`haszno ads` — Google Ads a helyi gépről _(READ / WRITE — CLI ≥ 0.13.0)_](commands/haszno-ads-google-ads-a.md) (4 KB)

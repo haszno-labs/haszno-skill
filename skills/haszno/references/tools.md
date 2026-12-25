@@ -1,15 +1,13 @@
 # Haszno MCP Tool Reference
 
 All tools are prefixed `haszno_`. Read-only tools can be called freely.
-Write tools that make significant or irreversible changes require `confirm: true` —
-those tools are marked explicitly below. For all other write tools the parameter is
-absent; the agent must still get explicit user confirmation before calling them.
+Many write tools need `confirm: true`, some write at once: ask the user first for both.
 
 > **Prefer a typed tool.** Use `haszno_api_list` / `haszno_api_describe` / `haszno_api_call`
 > only for endpoints not covered by a named tool. See the discovery workflow in
 > [`references/agent-api-discovery.md`](agent-api-discovery.md).
 
-Rules for every file below:
+Rules for every file below ([all safety rules](safety.md)):
 
 - The hosted and the local server have different tools ([list](tools/which-server-has-which-tool.md)). A missing tool never
   relaxes a safety rule: a bulk price write needs `automationPaused: false` from `haszno_get_shop_settings` (hosted), or
@@ -23,7 +21,7 @@ Open only the file you need. To find a tool by name, search the folder `referenc
 
 - [Which server has which tool](tools/which-server-has-which-tool.md) (2 KB)
 - [Documentation (`haszno_docs_*`) _(hosted and stdio, no extra scope; stdio needs 0.12.0+)_](tools/docs.md) (1 KB)
-- [SEO and market data (`haszno_market_*`) _(read-only, uses Data API credits)_](tools/market.md) (1 KB)
+- [SEO and market data (`haszno_market_*`) _(uses Data API credits)_](tools/market.md) (2 KB)
 - [Google ranking of the shop (`haszno_google_*`) _(read-only, no credits; stdio needs 0.15.0+)_](tools/google.md) (1 KB)
 - [Credential scope legend](tools/credential-scope-legend.md) (1 KB)
 - [Shop / marketplace (`haszno_shop_*`)](tools/shop.md) (18 KB)
@@ -42,9 +40,10 @@ Open only the file you need. To find a tool by name, search the folder `referenc
 - [P2P peer invites (`haszno_peers_*`) _(legacy key)_](tools/peers.md) (1 KB)
 - [Blog / market insights (`haszno_blog_latest`) _(legacy key)_](tools/blog-latest.md) (1 KB)
 - [Napi piaci menedzser (`haszno_daily_report`, `haszno_research_brief`, `haszno_post_findings`, `haszno_list_actions`, `haszno_propose_action`, `haszno_withdraw_action`)](tools/napi-piaci-menedzser.md) (5 KB)
-- [Booking (`haszno_booking_*`) _(shop token)_](tools/booking.md) (5 KB)
-- [Generic API tools _(shop token or legacy key)_](tools/generic-api-tools.md) (2 KB)
-- [Typed orders, returns, coupons, and shop settings _(shop token)_](tools/typed-orders-returns-coupons-and.md) (5 KB)
+- [Booking (`haszno_booking_*`) _(shop token)_](tools/booking.md) (2 KB)
+- [Products and texts of a connected store (`haszno_store_*`) _(hosted)_](tools/store-products.md) (2 KB)
+- [Generic API tools _(hosted, shop token)_](tools/generic-api-tools.md) (2 KB)
+- [Typed orders, returns, coupons, and shop settings _(shop token)_](tools/typed-orders-returns-coupons-and.md) (4 KB)
 - [Typed catalog tools — products, import-list, rules, proposals, pricing _(shop token)_](tools/typed-catalog-tools-products-import.md) (4 KB)
 - [Linked GitHub repositories (`haszno_repo_*`)](tools/repo.md) (1 KB)
 - [Workspace modules (`haszno_modules_*`)](tools/modules.md) (1 KB)

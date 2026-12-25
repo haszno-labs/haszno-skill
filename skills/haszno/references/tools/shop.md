@@ -172,7 +172,7 @@ To preview before posting, use `haszno shop post --dry-run` on the CLI instead o
 
 ---
 
-### `haszno_shop_update_ad` _(write — confirm required)_
+### `haszno_shop_update_ad` _(write)_
 
 Edit an existing ad. This tool fetches the current ad values, merges in only the fields
 you provide, then sends the full updated body. Pass only the fields you want to change.
@@ -185,7 +185,7 @@ Does not require `confirm` — always get explicit user confirmation before call
 
 ---
 
-### `haszno_shop_set_ad_status` _(write — confirm required)_
+### `haszno_shop_set_ad_status` _(write — runs at once, no `confirm`)_
 
 Pause, re-activate, or permanently delete an ad. Does not require `confirm` —
 always get explicit user confirmation before calling, especially for `"torolve"` (irreversible).
@@ -207,17 +207,17 @@ Mark an ad as sold.
 
 ---
 
-### `haszno_shop_renew_ad` _(write — confirm required)_
+### `haszno_shop_renew_ad` _(write — runs at once, no `confirm`)_
 
-Bump an ad to the top of search results. Does not require `confirm`.
+Bump an ad to the top of search results. Ask the user first.
 
 **Parameters:** `id` _(integer)_
 
 ---
 
-### `haszno_shop_send_inquiry` _(write — confirm required)_
+### `haszno_shop_send_inquiry` _(write — `confirm` on the hosted server)_
 
-Send a message to the seller of an ad. Does not require `confirm`.
+Send a message, with the user's name and e-mail address, to the seller of an ad.
 
 **Parameters:**
 - `adId` _(integer)_
@@ -225,6 +225,8 @@ Send a message to the seller of an ad. Does not require `confirm`.
 - `email` _(string)_ — your e-mail address
 - `phone` _(string, optional)_ — your phone number
 - `message` _(string, min 5, max 2000 chars)_
+- `confirm` _(boolean, hosted server)_ — without `true` a preview and nothing is sent; the local server sends at once, so ask
+  the user first on both
 
 ---
 
@@ -258,14 +260,16 @@ Errors: 409 if an open reservation already exists for this ad.
 
 ---
 
-### `haszno_shop_respond_reservation` _(write — confirm required)_
+### `haszno_shop_respond_reservation` _(write — `confirm` on the hosted server)_
 
-(Seller) Accept or decline a pending reservation. Does not require `confirm`.
+(Seller) Accept or decline a pending reservation.
 When accepting, the server automatically sets the hold deadline to 48 hours from now.
 
 **Parameters:**
 - `id` _(integer)_ — reservation id
 - `action` _(`"accept" | "decline"`)_
+- `confirm` _(boolean, hosted server)_ — without `true` a preview and nothing is sent; the local server sends at once, so ask
+  the user first on both
 
 **Returns:** `{ reservation: Reservation }`
 
@@ -273,9 +277,9 @@ Errors: 400 if status is not `"fuggoben"`; 409 on accept if another accepted res
 
 ---
 
-### `haszno_shop_cancel_reservation` _(write — confirm required)_
+### `haszno_shop_cancel_reservation` _(write — runs at once, no `confirm`)_
 
-(Buyer) Cancel your own reservation. Does not require `confirm`.
+(Buyer) Cancel your own reservation. Ask the user first.
 
 **Parameters:** `id` _(integer)_
 
@@ -299,7 +303,7 @@ Side effects: ad status → `"eladva"`; all other open reservations for the ad �
 
 ---
 
-### `haszno_shop_counter_offer` _(write, non-destructive)_
+### `haszno_shop_counter_offer` _(write — `confirm` on the hosted server)_
 
 (Seller) Send a counter-offer price on a pending (`"fuggoben"`) reservation.
 The buyer is notified by e-mail and can accept it with `haszno_shop_accept_counter`.
@@ -311,6 +315,8 @@ confirmation before calling. A counter-offer is immediately visible to the buyer
 **Parameters:**
 - `id` _(integer)_ — reservation ID
 - `priceGross` _(integer, min 1)_ — counter-offer price in HUF gross
+- `confirm` _(boolean, hosted server)_ — without `true` a preview and nothing is sent; the local server sends at once, so ask
+  the user first on both
 
 **Returns:** updated `Reservation` with `counterPriceGross` set.
 
@@ -318,7 +324,7 @@ Errors: 409 if the reservation is not `"fuggoben"` or does not belong to the aut
 
 ---
 
-### `haszno_shop_accept_counter` _(write, non-destructive)_
+### `haszno_shop_accept_counter` _(write — `confirm` on the hosted server)_
 
 (Buyer) Accept the seller's active counter-offer on a pending reservation.
 After acceptance: `offerPriceGross` is updated to the accepted counter price,
@@ -327,6 +333,8 @@ still needs to formally accept it.
 
 **Parameters:**
 - `id` _(integer)_ — reservation ID
+- `confirm` _(boolean, hosted server)_ — without `true` a preview and nothing is sent; the local server sends at once, so ask
+  the user first on both
 
 **Returns:** updated `Reservation` with `offerPriceGross` = previously accepted counter price.
 
@@ -348,7 +356,7 @@ Messages are ordered oldest-first (up to 500). Requires authentication.
 
 ---
 
-### `haszno_shop_send_message` _(write, non-destructive)_
+### `haszno_shop_send_message` _(write — `confirm` on the hosted server)_
 
 Send a free-text message on a reservation thread.
 Both the buyer and the seller of that reservation may send messages.
@@ -361,6 +369,8 @@ contactEmail) are the right channel for that.**
 **Parameters:**
 - `id` _(integer)_ — reservation ID
 - `body` _(string, 1–2000 chars)_ — message text
+- `confirm` _(boolean, hosted server)_ — without `true` a preview and nothing is sent; the local server sends at once, so ask
+  the user first on both
 
 Errors: 429 if rate limit exceeded (20 messages per hour). Requires authentication.
 
@@ -384,7 +394,7 @@ Errors: 409 if the reservation is not `"teljesitve"` or already reviewed by this
 
 ---
 
-### `haszno_shop_reply_inquiry` _(write, non-destructive)_
+### `haszno_shop_reply_inquiry` _(write — `confirm` on the hosted server)_
 
 (Seller) Reply to an inquiry a buyer sent on one of your ads.
 The inquirer is notified by e-mail. Each inquiry can have at most ONE reply.
@@ -395,6 +405,8 @@ on their behalf without asking.**
 **Parameters:**
 - `id` _(integer)_ — inquiry ID (from `haszno_shop_list_inquiries`)
 - `message` _(string, 1–2000 chars)_ — reply text
+- `confirm` _(boolean, hosted server)_ — without `true` a preview and nothing is sent; the local server sends at once, so ask
+  the user first on both
 
 Errors: 409 if the inquiry already has a reply.
 
@@ -466,7 +478,7 @@ Fetch an external product or classifieds listing page and extract its metadata
 (title, description, price, images) as a pre-filled ad draft.
 
 **This tool NEVER creates or posts an ad.** It only returns extracted data.
-You must still call `haszno_shop_create_ad` (with `confirm: true`) separately.
+To post, show the ad, ask the user, then call `haszno_shop_create_ad` (with `confirm: true`) separately.
 
 **Parameters:**
 - `url` _(string, URL, max 2048 chars)_ — public URL of the product page

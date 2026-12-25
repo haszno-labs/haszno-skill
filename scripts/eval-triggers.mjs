@@ -1,31 +1,35 @@
 #!/usr/bin/env node
-// Does the skill's description make an agent pick it for the right requests, and only for those?
-// Sends the description and the requests of evals/triggers.json to a model through the `claude` CLI, in one call.
-// Not part of CI: it needs a signed-in CLI and spends a little of its quota. Run it after changing the description.
+// Do the descriptions make an agent pick the right skill for each request, and none for the unrelated ones?
+// Sends the descriptions of all skills and the requests of evals/triggers.json to a model through the `claude` CLI, in one call.
+// Not part of CI: it needs a signed-in CLI and spends a little of its quota. Run it after changing a description.
 // Usage: node scripts/eval-triggers.mjs [model]
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
-const { use, skip } = JSON.parse(read('evals/triggers.json'));
-const description = read('skills/haszno/SKILL.md').match(/^description: >\n((?: {2}.*\n)+)/m)[1].replace(/\s+/g, ' ').trim();
+const skills = readdirSync(new URL('../skills', import.meta.url)).sort();
+const description = (skill) => read(`skills/${skill}/SKILL.md`).match(/^description: >\n((?: {2}.*\n)+)/m)[1].replace(/\s+/g, ' ').trim();
 // Alphabetical, so the order does not give the expected answer away.
-const requests = [...use, ...skip].sort();
+const cases = JSON.parse(read('evals/triggers.json')).sort((a, b) => (a.request < b.request ? -1 : 1));
 
-const prompt = `An agent may load this skill before it answers:
-haszno: ${description}
+const prompt = `An agent may load one of these skills before it answers:
 
-For each numbered request decide whether the agent should load the skill.
-Answer only with a JSON array of the numbers of the requests that should load it.
+${skills.map((skill) => `${skill}: ${description(skill)}`).join('\n\n')}
 
-${requests.map((request, i) => `${i + 1}. ${request}`).join('\n')}`;
+For each numbered request name the one skill the agent should load first, or null when none of them fits.
+Answer only with a JSON object from the number to the skill name or null, with every number.
 
-const answer = execFileSync('claude', ['-p', '--model', process.argv[2] ?? 'haiku', '--tools', ''], { input: prompt, encoding: 'utf8', cwd: tmpdir(), timeout: 120_000 });
-const picked = new Set(JSON.parse(answer.match(/\[[\d\s,]*\]/)[0]).map((n) => requests[n - 1]));
-const missed = use.filter((request) => !picked.has(request));
-const extra = skip.filter((request) => picked.has(request));
-for (const request of missed) console.log(`missed: ${request}`);
-for (const request of extra) console.log(`should not load: ${request}`);
-console.log(`${requests.length - missed.length - extra.length}/${requests.length} correct`);
-process.exitCode = missed.length || extra.length ? 1 : 0;
+${cases.map(({ request }, i) => `${i + 1}. ${request}`).join('\n')}`;
+
+const answer = execFileSync('claude', ['-p', '--model', process.argv[2] ?? 'haiku', '--tools', ''], { input: prompt, encoding: 'utf8', cwd: tmpdir(), timeout: 180_000 });
+const picked = JSON.parse(answer.match(/\{[^{}]*\}/)[0]);
+let wrong = 0;
+cases.forEach(({ request, skill }, i) => {
+  const got = picked[i + 1];
+  if (got === skill) return;
+  wrong++;
+  console.log(`expected ${skill ?? 'none'}, got ${got === undefined ? 'no answer' : got ?? 'none'}: ${request}`);
+});
+console.log(`${cases.length - wrong}/${cases.length} correct`);
+process.exitCode = wrong ? 1 : 0;

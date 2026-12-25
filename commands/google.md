@@ -19,8 +19,8 @@ Read the guide, pick the site and the searches worth the work, check a few pages
 ## Steps
 
 1. **Guide.** `haszno_google_growth_skill`, or `haszno google guide`. Follow it.
-2. **Sites.** `haszno_stores_overview`: sales and weekly measured Google places of every site in one answer.
-   If the tool is missing: `haszno_list_shop_connections`, then `haszno_api_call` with
+2. **Sites.** `haszno_stores_overview`, or `haszno stores --json`: sales and weekly measured Google places of every site
+   in one answer. If both are missing: `haszno_list_shop_connections`, then `haszno_api_call` with
    `GET /api/shop-connections/<id>/google-ranks` for each connected one. No measurement is „nincs adat”.
 3. **Real Google data.** `haszno_api_call` with `GET /api/search-console/status`. Connected: read
    `GET /api/search-console/performance` with `domain` and `days=28`. Not connected: the owner connects it in
@@ -47,5 +47,5 @@ Then what was not measured. Never promise a position.
 ## Next steps
 
 - Do the first fix (preview, then an explicit yes).
-- Measure again after 4 to 6 weeks, with the same source.
+- Measure again after 4 to 6 weeks, with the same source. Texts saved through Haszno: `haszno_google_text_results`.
 - Keyword or competitor data from `haszno_market_*` uses credits: ask first.

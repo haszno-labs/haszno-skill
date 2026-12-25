@@ -6,10 +6,11 @@ Local MCP server. Personal data and CV content must not go to other services or 
 |---|---|---|
 | `haszno_shop_job_profile_get` | read | none |
 | `haszno_shop_job_profile_sectors` | read | none |
+| `haszno_shop_job_profile_save` | write | The whole profile; the first save needs `consent: true`. Hosted: `autoApply: true` also needs `confirm: true`, and only when the user asks for it |
 | `haszno_shop_job_profile_update` | write | only the fields to change; `skills` and `desiredSectors` replace their lists |
 | `haszno_shop_job_profile_delete` | write | none. **Permanent**, with the CV: only when the user explicitly asks |
 | `haszno_shop_job_matches` | read | optional `limit`: ads scored against the profile |
-| `haszno_shop_job_apply` | write | `adId`, optional `message`. Sends the CV and contact data to the advertiser |
+| `haszno_shop_job_apply` | write | `adId`, optional `message`, `confirm: true` after the yes (hosted: without it only a preview). Sends the CV and contact data to the advertiser |
 | `haszno_shop_job_my_applications` | read | none |
 | `haszno_shop_job_withdraw` | write | `id` of the application |
 

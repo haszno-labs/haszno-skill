@@ -1,9 +1,7 @@
 ## Orders (`haszno_orders_*`) _(legacy key for most; see note)_
 
-> `GET /api/v1/agent/orders` works with per-shop Bearer tokens and returns the last 20
-> orders. The MCP `haszno_orders_*` tools call a different endpoint that requires a
-> legacy key. For shop-token read access, call the HTTP endpoint directly or use the
-> CLI's `haszno orders list` once that maps to the agent route.
+> Local server. With a shop token `haszno_orders_list` returns the last 20 orders; the writes need a legacy key. The hosted
+> `haszno_list_orders`, `haszno_get_order` and `haszno_ship_order` work with a shop token.
 
 ### `haszno_orders_list` _(read-only)_
 

@@ -6,6 +6,8 @@ Use when a supplier emails a new price/stock CSV.
 
 ### Step 2 — import
 
+It changes costs and stock and runs the feed rules: show the supplier, the file and the row count, and ask the user first.
+
 **CLI:**
 ```bash
 haszno feeds import-supplier --supplier 42 --format csv --file /tmp/supplier42.csv

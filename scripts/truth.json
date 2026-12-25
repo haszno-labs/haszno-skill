@@ -1,6 +1,6 @@
 {
   "versions": {
-    "cli": "0.24.0",
+    "cli": "0.25.0",
     "mcp": "0.15.0"
   },
   "cli": [
@@ -160,6 +160,7 @@
     "oneletrajz show",
     "orders demo",
     "orders help",
+    "orders late",
     "orders list",
     "orders ship",
     "orders show",
@@ -205,6 +206,8 @@
     "research post",
     "restaurant help",
     "restaurant site",
+    "restock draft",
+    "restock orders",
     "rules automation",
     "rules create",
     "rules delete",
@@ -250,6 +253,8 @@
     "shop unwatch",
     "shop watch",
     "signup",
+    "stores show",
+    "stores texts",
     "supplier help",
     "supplier image",
     "supplier upload",
@@ -469,10 +474,12 @@
       "--port"
     ],
     "capabilities": [
-      "--limit"
+      "--limit",
+      "--offline"
     ],
     "capabilities search": [
-      "--limit"
+      "--limit",
+      "--offline"
     ],
     "catalogue": [],
     "catalogue search": [
@@ -752,6 +759,9 @@
     "orders demo": [
       "--yes"
     ],
+    "orders late": [
+      "--all"
+    ],
     "orders list": [
       "--status"
     ],
@@ -882,6 +892,16 @@
     ],
     "restaurant": [],
     "restaurant site": [],
+    "restock": [
+      "--limit",
+      "--list"
+    ],
+    "restock draft": [
+      "--yes"
+    ],
+    "restock orders": [
+      "--status"
+    ],
     "rules": [],
     "rules create": [
       "--action",
@@ -1041,6 +1061,12 @@
       "--tax-address",
       "--tax-number"
     ],
+    "stores": [
+      "--period"
+    ],
+    "stores show": [
+      "--period"
+    ],
     "supplier": [],
     "supplier image": [
       "--yes"
@@ -1110,7 +1136,10 @@
       "--slug"
     ],
     "webshop publish": [
+      "--approval-code",
+      "--expected-version",
       "--slug",
+      "--webshop-id",
       "--yes"
     ],
     "webshop studio": [
@@ -1346,15 +1375,19 @@
     "haszno_catalog_apply_recommended_prices",
     "haszno_catalog_approve_proposals",
     "haszno_catalog_bulk_edit_products",
+    "haszno_catalog_create_product",
     "haszno_catalog_create_rule",
     "haszno_catalog_delete_rule",
     "haszno_catalog_discard_import_list",
+    "haszno_catalog_get_market_offers",
+    "haszno_catalog_get_price_history",
     "haszno_catalog_get_recommended_price_status",
     "haszno_catalog_get_shop_pricing",
     "haszno_catalog_list_import_list",
     "haszno_catalog_list_products",
     "haszno_catalog_list_proposals",
     "haszno_catalog_list_rules",
+    "haszno_catalog_list_supplier_counts",
     "haszno_catalog_preview_recommended_prices",
     "haszno_catalog_push_to_shop",
     "haszno_catalog_reject_proposals",
@@ -1365,30 +1398,74 @@
     "haszno_catalog_toggle_listing",
     "haszno_catalog_update_product",
     "haszno_catalog_update_rule",
+    "haszno_compare_sales",
     "haszno_create_coupon",
     "haszno_delete_coupon",
+    "haszno_forward_order",
     "haszno_get_approval_threshold",
     "haszno_get_daily_report",
     "haszno_get_notification_prefs",
+    "haszno_get_order",
     "haszno_get_return",
     "haszno_get_shipping_rules",
     "haszno_get_shop_settings",
     "haszno_get_store_stats",
     "haszno_get_warranty_claim",
+    "haszno_google_text_results",
     "haszno_list_coupons",
+    "haszno_list_dispatch_delay_alerts",
     "haszno_list_orders",
+    "haszno_list_pending_orders",
     "haszno_list_returns",
     "haszno_list_shop_connections",
     "haszno_list_warranty_claims",
+    "haszno_market_brand",
+    "haszno_market_changes",
+    "haszno_market_deal_check",
+    "haszno_market_domain_traffic",
+    "haszno_market_find_product",
+    "haszno_market_offers",
+    "haszno_market_offers_bulk",
+    "haszno_market_price_gaps",
+    "haszno_market_price_index",
+    "haszno_market_price_watch",
+    "haszno_market_shop_products",
+    "haszno_market_sold_out",
+    "haszno_market_usage",
     "haszno_onboarding_skill",
+    "haszno_order_diagnostics_skill",
     "haszno_reject_order",
+    "haszno_resolve_dispatch_delay_alert",
     "haszno_set_approval_threshold",
     "haszno_set_shipping_rules",
     "haszno_ship_order",
+    "haszno_store_apply_text_batch",
+    "haszno_store_diagnose",
+    "haszno_store_get_product",
+    "haszno_store_get_text_batch",
+    "haszno_store_list_products",
+    "haszno_store_preview_text_batch",
+    "haszno_store_set_product_keywords",
+    "haszno_store_sync_products",
+    "haszno_store_update_product_texts",
     "haszno_stores_overview",
+    "haszno_today",
     "haszno_update_coupon",
     "haszno_update_notification_prefs",
     "haszno_update_shop_settings",
-    "haszno_webshop_publish"
+    "haszno_webshop_blog_get",
+    "haszno_webshop_blog_list",
+    "haszno_webshop_blog_save",
+    "haszno_webshop_describe_widget",
+    "haszno_webshop_inspect_page",
+    "haszno_webshop_list",
+    "haszno_webshop_list_pages",
+    "haszno_webshop_list_widgets",
+    "haszno_webshop_page_batch",
+    "haszno_webshop_preview_url",
+    "haszno_webshop_publish",
+    "haszno_webshop_set_brand",
+    "haszno_webshop_undo",
+    "haszno_webshop_validate"
   ]
 }

@@ -1,150 +1,52 @@
 ## Recipe 27: Booking oldal beállítása üzleti leírásból
 
-**Goal:** an owner describes their business in plain language; the agent sets up
-a complete booking page — services, resources, opening hours, theme — and publishes
-it only after the owner explicitly approves.
-
-**Safety rules for this recipe:**
-- Never invent prices. If the owner does not mention a price, ask before continuing.
-- Never call `haszno_booking_publish` (or `haszno booking publish`) without an
-  explicit "yes" from the owner.
-- Always dry-run `haszno_booking_apply_setup` first.
-
----
+The owner describes the business in plain words; you set up the booking page and publish it only after a clear yes.
+Never invent a price: ask.
 
 ### Step 1 — Read the current state
 
-```
-MCP:  haszno_booking_get_setup
-CLI:  haszno booking status --json
-```
+`haszno_booking_get_setup`, or `haszno booking status --json` and `haszno booking export`. If the page is already published, say
+that a change is visible at once.
 
-Note `checklist`, `nextStep`, and whether the page is already published.
-If it is already published, tell the owner and ask whether to continue.
+### Step 2 — Draft the setup
 
----
-
-### Step 2 — Draft the setup JSON from the owner's description
-
-Based on what the owner told you, draft a setup object. For anything missing or
-unclear, ask before moving on.
-
-```jsonc
+```json
 {
-  "services": [
-    {
-      "name": "Fodrászat — rövid haj",
-      "durationMin": 45,
-      "priceGross": 4500,     // ask the owner if not stated
-      "description": "Mosás, vágás, szárítás"
-    }
-  ],
-  "resources": [
-    { "name": "Anna" },
-    { "name": "1-es szék" }
-  ],
+  "page": { "name": "Minta Szalon", "preset": "salon" },
+  "services": [{ "name": "Rövid haj", "durationMin": 45, "priceHuf": 4500, "bufferMin": 5, "description": "Mosás, vágás" }],
+  "resources": [{ "name": "Anna", "kind": "staff" }],
   "hours": [
-    { "day": 1, "open": "09:00", "close": "18:00" },
-    { "day": 2, "open": "09:00", "close": "18:00" },
-    { "day": 3, "open": "09:00", "close": "18:00" },
-    { "day": 4, "open": "09:00", "close": "18:00" },
-    { "day": 5, "open": "09:00", "close": "16:00" }
-    // Sunday (0) and Saturday (6) are omitted → closed
-  ],
-  "theme": {
-    "accent": "#1a7a5e",
-    "background": "soft",
-    "radius": "round",
-    "font": "inter",
-    "headline": "Foglaljon időpontot online",
-    "buttonLabel": "Foglaljon most"
-  }
+    { "weekday": 0, "opensMin": 540, "closesMin": 1080 },
+    { "weekday": 4, "opensMin": 540, "closesMin": 960 }
+  ]
 }
 ```
 
-Show the full draft to the owner and ask if the services, prices, hours and
-theme look right. Do not proceed until they confirm the draft.
+- `weekday`: 0 is **Monday**, 6 is Sunday. Times are minutes after midnight: 540 = 09:00, 1080 = 18:00.
+- A day without a row is closed, and `hours` replaces the whole week: send every open day.
+- `page.name` is needed when there is no page yet. `preset`: `salon`, `clinic` or `other`.
+- `kind`: `staff`, `asztal`, `room` or `equipment`.
 
----
+Show it in plain words (days and clock times, not minutes) and ask if it is right.
 
-### Step 3 — Dry-run apply
+### Step 3 — Dry run
 
-```
-MCP:  haszno_booking_apply_setup(setup=<draft>, dryRun=true)
-CLI:  haszno booking apply setup.json --dry-run
-```
+`haszno_booking_apply_setup` with these fields and `dryRun: true`, or `haszno booking apply setup.json --dry-run`.
+Show the returned `changes` and ask the user first before you apply.
 
-Show the returned `changes` list to the owner:
-> "A következő változásokat fogom elvégezni: …  Folytathatom?"
+### Step 4 — Apply after the yes
 
----
+Ask the user first. Then the same call with `confirm: true` instead of `dryRun`, or `haszno booking apply setup.json --yes`. Then read the setup again and
+compare prices and hours with the draft.
 
-### Step 4 — Apply for real
+### Step 5 — Look of the page (optional)
 
-```
-MCP:  haszno_booking_apply_setup(setup=<draft>, confirm=true)
-CLI:  haszno booking apply setup.json --yes
-```
+`haszno_booking_set_theme`, or `haszno booking theme set --accent "#1a7a5e" --headline "Foglaljon időpontot online"`. No preview:
+ask first.
 
----
+### Step 6 — Publish
 
-### Step 5 — Set theme (if theme was not part of the bulk apply)
-
-```
-MCP:  haszno_booking_set_theme(accent="#1a7a5e", background="soft", ...)
-CLI:  haszno booking theme set --accent "#1a7a5e" --background soft --font inter \
-        --headline "Foglaljon időpontot online" --button "Foglaljon most"
-```
-
----
-
-### Step 6 — Confirm before publishing
-
-Read the current checklist:
-
-```
-MCP:  haszno_booking_get_setup  → check checklist.services, .resources, .hours
-CLI:  haszno booking status --json
-```
-
-If any checklist item is `false`, report it and stop — the page cannot be published
-until all three are set up.
-
-Then show the owner the page slug and ask:
-> "A foglalási oldal elkészült. Közzétegyem? (haszno.com/book/<slug>)"
-
-**Wait for an explicit "yes" before calling publish.**
-
----
-
-### Step 7 — Publish
-
-```
-MCP:  haszno_booking_publish(published=true, confirm=true)
-CLI:  haszno booking publish
-```
-
-Report the live URL to the owner:
-> "Az időpontfoglaló oldal elérhető: haszno.com/book/<slug>"
-
----
-
-### CLI one-liner (dry-run → apply → publish, scripted)
-
-```bash
-# Step 1: dry-run
-haszno booking apply setup.json --dry-run
-
-# Step 2: apply (after owner confirmation)
-haszno booking apply setup.json --yes
-
-# Step 3: set theme (optional; changes the live page at once, get approval first)
-haszno booking theme set --accent "#1a7a5e" --background soft \
-  --headline "Foglaljon időpontot online" --button "Foglaljon most"
-
-# Step 4: check status
-haszno booking status --json | jq '{published, checklist}'
-
-# Step 5: publish (only after owner confirms)
-haszno booking publish
-```
+1. `checklist`: `hasPage`, `hasService`, `hasResource` and `hasHours` must be true. If one is not, stop and say which.
+2. Ask: „A foglalási oldal elkészült. Közzétegyem?” The yes to the draft was not a yes to this.
+3. `haszno_booking_publish` with `published: true` and `confirm: true`, or `haszno booking publish --yes`.
+4. Give the `publicUrl` from the answer. Do not build the address yourself.

@@ -57,6 +57,7 @@ Ask the user for any missing attributes before drafting.
 ### CLI equivalent
 
 ```bash
+# show the dry run, ask the user, and only then use --yes
 haszno shop post \
   --title "Toyota Corolla 2019 1.6 benzin — 85 000 km" \
   --category auto --price 3200000 --condition hasznalt \

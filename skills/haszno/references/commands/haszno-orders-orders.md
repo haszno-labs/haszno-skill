@@ -2,13 +2,20 @@
 
 ### `haszno orders list [--json]`
 
-List recent orders (last ~50). Fields: `id`, `externalId`, `status`,
+List recent orders (20 with a shop token, 50 with a legacy key). Fields: `id`, `externalId`, `status`,
 `customerName`, `totalGross`, `createdAt`, `items`.
 
 ```bash
 # Find stuck orders:
 haszno orders list --json | jq '[.[] | select(.status == "error")]'
 ```
+
+---
+
+### `haszno orders late [--all] [--json]` _(CLI 0.25.0+, shop token)_
+
+Forwarded orders the supplier did not dispatch in time; `--all` lists closed alerts too. Read only. Steps:
+[Recipe 34](../recipes/34-late-dispatches.md).
 
 ---
 

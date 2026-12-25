@@ -125,13 +125,14 @@ haszno peers invite --supplier 42 --expires 2026-12-31T23:59:00Z
 # Előnézet:
 haszno_peers_invite_accept(code="inv_abc123", acceptorId="partnerbolt", confirm=false)
 
-# Elfogadás:
+# Elfogadás, csak a partner jóváhagyása után:
 haszno_peers_invite_accept(code="inv_abc123", acceptorId="partnerbolt", confirm=true)
 → PeerLink: { id, supplierId: 42, partner: "partnerbolt", createdAt }
 ```
 
 **CLI:**
 ```bash
+# csak jóváhagyás után
 haszno peers accept inv_abc123 --acceptor partnerbolt --yes
 ```
 

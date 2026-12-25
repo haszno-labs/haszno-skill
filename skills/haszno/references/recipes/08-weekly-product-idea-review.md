@@ -7,6 +7,8 @@
 
 ### Step 2 — fill missing trend keywords (if many are null)
 
+This writes to the shop: ask the user first.
+
 **MCP:** `haszno_ideas_fill_keywords(confirm=true)` — batch AI call, may take 30–60s.
 **CLI:** `haszno ideas fill-keywords`
 

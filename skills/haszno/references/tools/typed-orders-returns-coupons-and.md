@@ -1,186 +1,58 @@
-## Typed orders, returns, coupons, and shop settings _(shop token)_
-
-These tools call the new orders/settings API layer. They work with a per-shop Bearer
-token (`haszno_` prefix) and do NOT require a legacy key.
-
-> Returns/warranty **write** operations (approve, refund) require `x-admin-token` and are
-> not exposed here — those are platform-admin actions.
-
----
-
-### `haszno_list_orders` _(read-only)_
-
-Browse recent orders. Returns up to 50, truncated.
-
-**Parameters:**
-- `status` _(string, optional)_ — `received | forwarded | shipped | error | cancelled | rejected | pending_approval`
-- `cats` _(string, optional)_ — comma-separated supplier category keys
-
-**Returns:** `{ orders, total, truncated }`
-Each order includes: `id, externalId, customerName, customerEmail, address, status,
-supplierOrderId, trackingNumber, totalGross, paymentMethod, codRisk, createdAt,
-forwardingStartedAt, items[{name, sku, qty, priceGross}]`.
-
----
-
-### `haszno_ship_order` _(write)_
-
-Mark an order as shipped. Idempotent.
-
-**Parameters:** `id` _(integer)_, `trackingNumber` _(string, optional)_
-
----
-
-### `haszno_approve_order` _(write — confirm required)_
-
-Approve a `pending_approval` order and forward it to the supplier.
-Triggers stock reservation and supplier notification. Confirm-risk.
-
-**Parameters:** `id` _(integer)_, `confirm` _(boolean — must be `true`)_
-
----
-
-### `haszno_reject_order` _(write — confirm required)_
-
-Reject a `pending_approval` order and notify the customer. Confirm-risk.
-
-**Parameters:** `id` _(integer)_, `reason` _(string, optional)_, `confirm` _(boolean — must be `true`)_
-
----
-
-### `haszno_cancel_order` _(write — confirm required)_
-
-Cancel an order. May e-mail the customer. Confirm-risk.
-
-**Parameters:** `id` _(integer)_, `reason` _(string, optional)_, `confirm` _(boolean — must be `true`)_
-
----
-
-### `haszno_get_approval_threshold` _(read-only)_
-
-Read the per-shop manual-approval threshold (orders above this amount are held as `pending_approval`).
-
-**Returns:** `{ thresholdGross: number | null }`
-
----
-
-### `haszno_set_approval_threshold` _(write)_
-
-Set or clear the manual-approval threshold.
-
-**Parameters:** `thresholdGross` _(number | null)_
-
----
-
-### `haszno_list_returns` _(read-only)_
-
-List return/withdrawal requests for this shop. Returns up to 50.
-
-**Returns:** `{ returns, total, truncated }`
-Each return: `id, orderId, type, status, reason, createdAt`.
-
----
-
-### `haszno_get_return` _(read-only)_
-
-Get a single return/withdrawal request.
-
-**Parameters:** `id` _(integer)_
-
----
-
-### `haszno_list_warranty_claims` _(read-only)_
-
-List warranty/guarantee claims for this shop. Returns up to 50.
-
-**Returns:** `{ claims, total, truncated }`
-
----
-
-### `haszno_get_warranty_claim` _(read-only)_
-
-Get a single warranty/guarantee claim.
-
-**Parameters:** `id` _(integer)_
-
----
-
-### `haszno_list_coupons` _(read-only)_
-
-List coupons for this shop.
-
-**Returns:** `{ coupons }` — each with `id, code, discountType, discountValue, active, usageLimit, usageCount, expiresAt`.
-
----
-
-### `haszno_create_coupon` _(write)_
-
-Create a new coupon.
-
-**Parameters:** `code`, `discountType` (`percent | fixed`), `discountValue`, `usageLimit?`, `expiresAt?`, `active?`
-
----
-
-### `haszno_update_coupon` _(write)_
-
-Update a coupon's `active`, `usageLimit`, or `expiresAt`.
-
-**Parameters:** `id` _(integer)_, then any subset of `active`, `usageLimit`, `expiresAt`.
-
----
-
-### `haszno_delete_coupon` _(write — confirm required)_
-
-Delete a coupon permanently. Confirm-risk.
-
-**Parameters:** `id` _(integer)_, `confirm` _(boolean — must be `true`)_
-
----
+## Typed orders, returns, coupons, and shop settings _(hosted, shop token)_
+
+The tool's own schema is the reference for every parameter; this page holds what is easy to get wrong. A write marked
+**confirm** returns a preview without `confirm: true`: show it, ask the user first, then repeat with `confirm: true`.
+Approving returns and refunds is not available to agents.
+
+### Orders
+
+| Tool | Parameters | Note |
+|---|---|---|
+| `haszno_list_orders` | `status?`, `orderId?`, `cats?` | The latest 50 only; the filters work on those 50 |
+| `haszno_get_order` | `orderId` | Any one order, with invoice, shipment and tracking |
+| `haszno_list_pending_orders` | none | Orders held by the approval threshold |
+| `haszno_approve_order` | `orderId` | **confirm.** Sends the order to the supplier: a purchase |
+| `haszno_reject_order` | `orderId` | **confirm.** The order is not fulfilled |
+| `haszno_forward_order` | `orderId` | **confirm.** Sends an order in `received` or `error` again: a purchase |
+| `haszno_cancel_order` | `orderId` | **confirm.** Restores stock, may e-mail the customer |
+| `haszno_ship_order` | `orderId` | **confirm.** Only from `forwarded`; cannot be undone; takes no tracking number |
+| `haszno_get_approval_threshold` | none | `manualApprovalThresholdGross`, `null` = off |
+| `haszno_set_approval_threshold` | `manualApprovalThresholdGross` | **confirm** for a higher number or `null`; lower runs at once |
+| `haszno_list_dispatch_delay_alerts` | `status?` (`open`, `resolved`, `all`) | [Recipe 34](../recipes/34-late-dispatches.md) |
+| `haszno_resolve_dispatch_delay_alert` | `alertId` | Runs at once; closes only the alert |
+
+### How the shops do
+
+| Tool | Parameters | Note |
+|---|---|---|
+| `haszno_today` | none | At most 5 to-dos over every store, most urgent first. `calm: true` only when nothing waits and everything answered; `notChecked` is unknown, not empty |
+| `haszno_stores_overview` | `period?` (`7`, `30`, `90`, `365`) | Every connected store in one answer, with `yearEarlier`. [Recipe 31](../recipes/31-how-are-my-shops-doing.md) |
+| `haszno_get_store_stats` | `connectionId`, `period?` | One store: days, top products, Google places |
+| `haszno_store_diagnose` | `connectionId?`, `period?` (`7`, `30`) | Why one store changed: `findings` are facts, `mayMean` only a possible cause |
+| `haszno_compare_sales` | `days?` (1–180) | Two equal periods, from orders Haszno holds |
+| `haszno_get_daily_report` | `day?` (`YYYY-MM-DD`) | The newest report without `day` |
+
+### Returns, warranty, coupons
+
+| Tool | Parameters | Note |
+|---|---|---|
+| `haszno_list_returns`, `haszno_get_return` | none / `id` | Read only |
+| `haszno_list_warranty_claims`, `haszno_get_warranty_claim` | `orderId?`, `status?` / `id` | Read only |
+| `haszno_list_coupons` | none | |
+| `haszno_create_coupon` | `code`, `type` (`percent`, `fixed`), `value`, `minBasketGross?`, `usageLimit?`, `expiresAt?` | **confirm** |
+| `haszno_update_coupon` | `id`, then `active?`, `usageLimit?`, `expiresAt?` | `active: false` alone runs at once, anything else is **confirm** |
+| `haszno_delete_coupon` | `id` | **confirm.** Permanent |
+
+### Settings
+
+| Tool | Parameters | Note |
+|---|---|---|
+| `haszno_list_shop_connections` | none | The `connectionId` of each store |
+| `haszno_update_shop_settings` | `undercutPct?`, `minMarginPct?`, `vatPct?`, `shippingMarkets?` | **confirm.** Reprices the whole shop |
+| `haszno_get_shipping_rules` | `connectionId` | |
+| `haszno_set_shipping_rules` | `connectionId`, `freeShippingThresholdFt?`, `weightBands?`, `carrierPrices?`, `defaultFeeFt?` | **confirm.** Replaces everything: a field you leave out is emptied |
+| `haszno_get_notification_prefs`, `haszno_update_notification_prefs` | none / the categories to change | **confirm** to switch a category off |
 
 ### `haszno_get_shop_settings` _(read-only)_
 
-Read pricing rules and shipping markets for this shop.
-
-**Returns:** `{ pricingRules, shippingMarkets, automationPaused, … }`. Stop bulk price writes unless `automationPaused` is exactly `false`.
-
----
-
-### `haszno_update_shop_settings` _(write)_
-
-Write pricing rules and/or shipping markets.
-
-**Parameters:** any subset of `pricingRules`, `shippingMarkets`.
-
----
-
-### `haszno_get_notification_prefs` _(read-only)_
-
-Read e-mail notification preferences.
-
----
-
-### `haszno_update_notification_prefs` _(write)_
-
-Update e-mail notification preferences.
-
----
-
-### `haszno_list_shop_connections` _(read-only)_
-
-List webshop connections for this shop. Used to discover IDs for shipping rules.
-
----
-
-### `haszno_get_shipping_rules` _(read-only)_
-
-Get shipping-fee rules for a specific shop connection.
-
-**Parameters:** `connectionId` _(integer)_
-
----
-
-### `haszno_set_shipping_rules` _(write)_
-
-Replace shipping-fee rules for a specific shop connection.
-
-**Parameters:** `connectionId` _(integer)_, `rules` _(array)_
+**Returns:** `undercutPct`, `minMarginPct`, `vatPct`, `shippingMarkets`, `automationPaused`. Stop bulk price writes unless `automationPaused` is exactly `false`.

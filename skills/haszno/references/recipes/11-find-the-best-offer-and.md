@@ -39,6 +39,7 @@ haszno shop search "iPhone 14 Pro" --max-price 250000 --json \
 
 haszno shop show 42
 
+# only after the user's explicit yes
 haszno shop reserve 42 --message "Délután 5 után tudok átmenni." --offer 220000 --yes
 ```
 
