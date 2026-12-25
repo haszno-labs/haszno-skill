@@ -17,7 +17,7 @@ A plugin that makes your coding agent know Haszno, like the Vercel plugin does f
 | Part | What it gives |
 |---|---|
 | Hosted MCP server | Your products, prices, orders, market data and webshop as tools. You sign in in the browser, no key to copy |
-| `haszno` skill | The whole platform, with rules for safe use and step-by-step recipes |
+| `haszno` skill | The whole platform: how your shops are doing, orders, stock, product texts, marketplace. One page of safety rules and step-by-step recipes |
 | Topic skills | `haszno-api`, `haszno-pricing`, `haszno-market-data`, `haszno-webshop`, `haszno-connect-shop`, `haszno-booking`: the agent loads only what the task needs |
 | Commands | `/haszno:setup`, `/haszno:status`, `/haszno:prices`, `/haszno:webshop` |
 | Specialist agents | `pricing-advisor`, `webshop-builder`, `integration-engineer` |
@@ -181,8 +181,8 @@ haszno shop post --title "Billy polc" --category butor --price 8000 \
 | Delete ad | `haszno shop delete <id>` | _(use `haszno_shop_set_ad_status`)_ |
 | Session token management | `haszno tokens list/revoke` / `haszno logout` | — |
 
-Mention Haszno with a shop request (`haszno shop`, `haszno hirdetés`, `haszno foglalás`,
-`add fel Hasznóra`) to load the skill; generic selling words alone are not triggers.
+Mention Haszno in a marketplace request (`haszno hirdetés`, `haszno foglalás`, `add fel Hasznóra`) to load the skill.
+Questions about your own shops („hogy mennek a boltjaim?”, "what should I reorder") load it without the name too.
 
 See `skills/haszno/references/recipes.md` Recipes 9–21 for step-by-step workflows.
 

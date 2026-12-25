@@ -17,7 +17,7 @@ Bővítmény, amellyel a kódoló ügynököd ismeri a Hasznót, ahogy a Vercel 
 | Rész | Mit ad |
 |---|---|
 | A Haszno MCP-szervere | A termékeid, áraid, rendeléseid, a piaci adatok és a webshopod eszközként. A böngészőben jelentkezel be, kulcsot nem kell másolnod |
-| `haszno` skill | A teljes platform, a biztonságos használat szabályaival és lépésenkénti receptekkel |
+| `haszno` skill | A teljes platform: hogy mennek a boltjaid, rendelések, készlet, termékszövegek, piactér. Egy oldalnyi biztonsági szabály és lépésenkénti receptek |
 | Skillek témánként | `haszno-api`, `haszno-pricing`, `haszno-market-data`, `haszno-webshop`, `haszno-connect-shop`, `haszno-booking`: az ügynök csak azt tölti be, ami a feladathoz kell |
 | Parancsok | `/haszno:setup`, `/haszno:status`, `/haszno:prices`, `/haszno:webshop` |
 | Szakértő ügynökök | `pricing-advisor` (árazás), `webshop-builder` (webshop), `integration-engineer` (fejlesztés a Haszno API-ra) |
@@ -181,8 +181,8 @@ haszno shop post --title "Billy polc" --category butor --price 8000 \
 | Hirdetés törlése | `haszno shop delete <id>` | _(lásd `haszno_shop_set_ad_status`)_ |
 | Session-token kezelés | `haszno tokens list/revoke` / `haszno logout` | — |
 
-A skill akkor töltődik be, ha a bolti kérésben szerepel a Haszno (`haszno shop`, `haszno hirdetés`,
-`haszno foglalás`, `add fel Hasznóra`); az általános eladási szavak önmagukban nem indítják.
+A piactéri kérésekben nevezd meg a Hasznót (`haszno hirdetés`, `haszno foglalás`, `add fel Hasznóra`), ettől töltődik be a
+skill. A saját boltjaidról szóló kérdésekhez („hogy mennek a boltjaim?”, „mit rendeljek utána?”) a név sem kell.
 
 A lépésenkénti munkafolyamatokért lásd `skills/haszno/references/recipes.md`
 9–21. receptjeit.
