@@ -42,4 +42,5 @@ Open only the file you need.
 - [Recipe 27: Booking oldal beállítása üzleti leírásból](recipes/27-booking-oldal-beallitasa-uzleti-leirasbol.md) (4 KB)
 - [Recipe 28: Change code in a linked GitHub repository](recipes/28-change-code-in-a-linked.md) (3 KB)
 - [Recipe 29: Edit and publish the hosted webshop](recipes/29-edit-and-publish-the-hosted.md) (2 KB)
+- [Recipe 30: Analyse a webshop (Boltelemzés)](recipes/30-analyse-a-webshop.md) (2 KB)
 - [Jq cheatsheet for CLI pipelines](recipes/jq-cheatsheet-for-cli-pipelines.md) (1 KB)

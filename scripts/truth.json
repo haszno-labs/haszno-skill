@@ -1284,6 +1284,11 @@
     "haszno_withdraw_action"
   ],
   "hostedOnlyTools": [
+    "haszno_analysis_get",
+    "haszno_analysis_market",
+    "haszno_analysis_site_check",
+    "haszno_analysis_skill",
+    "haszno_analysis_start",
     "haszno_api_call",
     "haszno_api_describe",
     "haszno_api_list",
