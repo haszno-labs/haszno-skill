@@ -11,7 +11,7 @@ description: >
   marketplace (hirdetés feladása, foglalás, ellenajánlat; post an ad, reserve an
   item); Haszno Booking (időpontfoglaló, appointment booking page); job ads and job
   search on Haszno (álláshirdetés, állást keresek); Google Ads for a Haszno shop
-  (`haszno ads`); Haszno blog articles (blogcikk); Haszno API errors and
+  (`haszno ads`); a shop's Google ranking (SEO, Google-helyezés); Haszno blog articles (blogcikk); Haszno API errors and
   documentation (hibakód, dokumentáció).
 triggers:
   - haszno
@@ -23,6 +23,7 @@ triggers:
   - partnerkatalógus
   - veszteséges termékek
   - margin check
+  - Google-helyezés
   - árukereső feed
   - termékötlet
   - dropshipping check
@@ -96,6 +97,7 @@ triggers:
 - **Blogcikk írása és publikálása** (haszno.com/blog, a saját bolt nevében): előbb olvasd el a [cikkírási útmutatót](references/blog.md), vagy hívd a `haszno_blog_skill` eszközt. Forrás nélkül nincs állítás, és beküldeni vagy közzétenni csak a kész cikk kifejezett jóváhagyása után szabad. Piszkozatot minden bolt beküldhet, az a Haszno csapat ellenőrzése után jelenik meg; közvetlenül csak az tehet közzé, akinek erre engedélye van.
 - **Webshop szerkesztése (`haszno webshop`):** oldalak, widgetek, márka, előnézet, közzététel: [Recipe 29](references/recipes/29-edit-and-publish-the-hosted.md#recipe-29-edit-and-publish-the-hosted-webshop). A közzétételhez külön jóváhagyás kell.
 - **Boltelemzés (`haszno_analysis_*`, csak a hosztolt MCP-n):** egy nyilvános webshop műszaki ellenőrzése, katalógusa és piaci árai: [Recipe 30](references/recipes/30-analyse-a-webshop.md#recipe-30-analyse-a-webshop-boltelemzés). Előbb hívd a `haszno_analysis_skill` eszközt; csak eszköz által visszaadott számot közölj.
+- **Jobb Google-helyezés, több látogató („miért nem talál meg a Google?”):** előbb hívd a `haszno_google_growth_skill` eszközt, vagy futtasd: `haszno google guide`, és kövesd. Egy oldal ellenőrzése: `haszno_google_page_check` vagy `haszno google check <url>`: [részletek](references/tools/google.md). Helyezést ne ígérj; a szövegeket módosítás előtt mutasd meg.
 - **Modulok be- és kikapcsolása (`haszno modules`):** [parancsok és szabályok](references/commands/haszno-modules-workspace-modules.md#haszno-modules--workspace-modules). Bekapcsolás előtt mondd meg az árat, és várd meg a jóváhagyást, mert a parancs nem kérdez rá; fizetési linket ne nyiss meg a felhasználó helyett.
 - **Tömeges árazás:** `haszno products price-plan` → jóváhagyás → `price-apply`: [részletek](references/commands/haszno-products-own-shop-products.md#haszno-products--own-shop-products).
 - **Kapcsolt GitHub-kódtár (`haszno repo`, `haszno_repo_*`):** kód olvasása, keresése, pull request nyitása: [Recipe 28](references/recipes/28-change-code-in-a-linked.md#recipe-28-change-code-in-a-linked-github-repository). Az írás megerősítő kérdés nélkül azonnal a GitHubra megy, ezért előbb mutasd meg a változást, és kérj jóváhagyást. Összefésülni csak ember tud, a GitHubon.

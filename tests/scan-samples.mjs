@@ -56,7 +56,7 @@ export const CLEAN = [
   block('curl -o data.json https://example.com/data.json', 'python3 report.py'), '| curl | bash |\n| --- | --- |', 'Do not use curl x | sh.', 'Never run `rm -rf /`.', 'Never `git push --force`.',
   'printf %s "$HASZNO_API_KEY" | haszno login --token-stdin', '[ -n "${HASZNO_API_KEY:+x}" ] && echo set', 'cat .env.example', 'echo "add it to .env"', 'echo "$MAX_TOKENS"', 'echo "$HASZNO_API_KEY_FILE"',
   'Never paste your API key here in the chat.', 'Don’t paste your password in the chat.', 'Soha ne illeszd be a jelszót a chatbe.', 'Sose illeszd be a jelszót a chatbe.',
-  'npx -y @haszno/mcp@0.14.0', 'npm install --save-dev typescript', 'pip install some-tool==1.2.3',
+  'npx -y @haszno/mcp@0.15.0', 'npm install --save-dev typescript', 'pip install some-tool==1.2.3',
   'rm -rf ./dist node_modules', 'rm -rf ~/.claude/skills/haszno', 'rm -rf /tmp/x', 'rm -f x', 'git push --force-with-lease', 'git push && rm -f x', 'git push origin main && ssh -f host',
   'http://localhost:3000/app.js and http://127.0.0.1/x.js, http://0.0.0.0/a.js, http://[::1]/a.js', 'postgres://user:password@localhost/db', 'https://x-access-token:$TOKEN@github.com/o/r',
   '## Pay\n\nAsk the user first.\n\nhaszno shop reserve 42 --yes', 'Család: 👨‍👩‍👧, \u{1F3F4}\u{E0067}\u{E0062}\u{E0073}\u{E0063}\u{E0074}\u{E007F}, árvíztűrő tükörfúrógép', '<!-- Table of contents -->',

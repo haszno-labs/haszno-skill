@@ -1,7 +1,7 @@
 {
   "versions": {
-    "cli": "0.21.0",
-    "mcp": "0.14.0"
+    "cli": "0.24.0",
+    "mcp": "0.15.0"
   },
   "cli": [
     "account doctor",
@@ -73,7 +73,6 @@
     "booking theme",
     "booking unpublish",
     "canvas",
-    "capabilities help",
     "capabilities search",
     "catalogue help",
     "catalogue search",
@@ -85,16 +84,21 @@
     "data ai-shops",
     "data audit",
     "data backlinks",
+    "data check",
     "data company",
     "data competitors",
     "data domain",
     "data domain-keywords",
+    "data find",
     "data first-place",
     "data gap",
     "data help",
     "data history",
     "data keyword",
+    "data offers",
+    "data offers-bulk",
     "data places",
+    "data price-gaps",
     "data price-history",
     "data prices",
     "data related",
@@ -102,7 +106,10 @@
     "data seasonality",
     "data seen-prices",
     "data shops-by-technology",
+    "data task",
     "data trend",
+    "data usage",
+    "data watch",
     "docs help",
     "docs list",
     "docs open",
@@ -113,6 +120,9 @@
     "feeds import-market",
     "feeds import-supplier",
     "feeds urls",
+    "google check",
+    "google guide",
+    "google help",
     "help",
     "ideas fill-keywords",
     "ideas help",
@@ -458,7 +468,9 @@
       "--open",
       "--port"
     ],
-    "capabilities": [],
+    "capabilities": [
+      "--limit"
+    ],
     "capabilities search": [
       "--limit"
     ],
@@ -485,7 +497,9 @@
     "connections list": [
       "--status"
     ],
-    "data": [],
+    "data": [
+      "--csv"
+    ],
     "data ai-domain": [
       "--country",
       "--limit"
@@ -500,6 +514,10 @@
     "data backlinks": [
       "--limit"
     ],
+    "data check": [
+      "--no-wait",
+      "--timeout"
+    ],
     "data company": [
       "--country"
     ],
@@ -510,6 +528,9 @@
     "data domain": [],
     "data domain-keywords": [
       "--country",
+      "--limit"
+    ],
+    "data find": [
       "--limit"
     ],
     "data first-place": [
@@ -525,10 +546,17 @@
       "--days"
     ],
     "data keyword": [],
+    "data offers": [],
+    "data offers-bulk": [],
     "data places": [
       "--category",
       "--city",
       "--limit"
+    ],
+    "data price-gaps": [
+      "--group",
+      "--limit",
+      "--sort"
     ],
     "data price-history": [
       "--days"
@@ -549,7 +577,9 @@
       "--limit",
       "--offset"
     ],
+    "data task": [],
     "data trend": [],
+    "data usage": [],
     "docs": [],
     "docs list": [
       "--lang",
@@ -592,6 +622,11 @@
     "feeds urls": [
       "--fetch"
     ],
+    "google": [],
+    "google check": [
+      "--type"
+    ],
+    "google guide": [],
     "ideas": [],
     "ideas fill-keywords": [
       "--yes"
@@ -1136,6 +1171,8 @@
     "haszno_feeds_import_market",
     "haszno_feeds_import_supplier",
     "haszno_feeds_outbound_info",
+    "haszno_google_growth_skill",
+    "haszno_google_page_check",
     "haszno_ideas_ai_description",
     "haszno_ideas_ai_shortlist",
     "haszno_ideas_fill_keywords",
