@@ -1,0 +1,60 @@
+---
+description: Find loss-making or badly priced products, compare them with the market and propose a price plan.
+argument-hint: "[query: product name, SKU, supplier or what to check]"
+---
+
+# /haszno:prices
+
+Query: `$ARGUMENTS` (empty means the whole shop). Reply in the user's language.
+This command ends with a plan. It writes nothing.
+
+## Preflight
+
+Haszno must be signed in and the shop known. If not, point to `/haszno:setup` and stop.
+
+## Plan
+
+Read own products, find problems, compare with public market prices, show a table, stop.
+For a large shop, the `pricing-advisor` agent can do the reading.
+
+## Steps
+
+1. **Read products.** `haszno_catalog_list_products`, or `haszno products list --all --json`.
+   CLI filters: `--losing`, `--over-market`. Apply the query to name, SKU or supplier.
+2. **Read floors.** `recommended.floorGross` comes with `GET /api/v1/agent/products`
+   (`haszno_api_call`, or `haszno api get /agent/products`). No floor for a product: propose no price for it.
+3. **Find problems.** Negative or low margin (compare with the shop's minimum in `haszno_get_shop_settings`,
+   or `haszno account settings --json`), price above the market, price below the recommended one.
+4. **Compare with the market.** Use `marketMinGross` and `marketShop` from the product data.
+   `haszno_market_prices` (by EAN) uses Data API credits: say so and ask before calling it.
+   Name the source. No market price is „nincs adat”.
+5. **Make the plan.** One row per product:
+
+   | Termék | SKU | Ár most | Árrés % | Piaci min. | floorGross | Javasolt ár | Miért |
+   |---|---|---|---|---|---|---|---|
+
+   The new price is never below `floorGross`. If the market is below the floor, say the shop cannot match it.
+6. **Stop.** Ask which rows to change. Do not apply, propose, update or unlist anything.
+
+More: `${CLAUDE_PLUGIN_ROOT}/skills/haszno/references/recipes/02-find-and-fix-loss-making.md`.
+
+## Verification
+
+- Every number is from the shop's own data or a public market price.
+- Every proposed price is at or above its floor.
+- A shortened list is reported as partial.
+
+## Summary
+
+Counts of checked and problem products, the table (worst first), and what was not checked.
+
+## Next steps
+
+Only after an explicit yes to the shown rows:
+
+- Check automation first (`automationPaused` or `paused` must be exactly `false`), else stop.
+- Bulk: `haszno products price-plan --ids <ids>` shows old and new prices and changes nothing.
+  After a yes to that preview: `haszno products price-apply <operationId> --yes`.
+  After a timeout: `haszno products price-status <operationId>`, never apply again blindly.
+- Or submit proposals: `haszno proposals propose`. The owner approves them at
+  https://haszno.com/app/jovahagyas. Never approve them yourself.

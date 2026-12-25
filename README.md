@@ -5,44 +5,60 @@
 [![Haszno skill on skills.sh](https://skills.sh/b/haszno-labs/haszno-skill)](https://skills.sh/haszno-labs/haszno-skill)
 [![GitHub stars](https://img.shields.io/github/stars/haszno-labs/haszno-skill)](https://github.com/haszno-labs/haszno-skill)
 
-**Haszno Claude skill and unified installer** — the AI agent skill for the Haszno
-dropshipping automation SaaS ([haszno.com](https://haszno.com)), plus the `install.sh`
-script that installs the CLI, the MCP server, and this skill in one step.
+**The Haszno plugin for coding agents**: skills, commands, specialist agents and the hosted MCP server for
+[haszno.com](https://haszno.com) in one install.
 
 ---
 
 ## What is this?
 
-This repo contains three things:
+A plugin that makes your coding agent know Haszno, like the Vercel plugin does for Vercel. It contains:
 
-1. **`skills/haszno/`** — a Claude Code skill that teaches AI agents how to use the Haszno
-   tools (MCP and CLI) safely.
-2. **`install.sh`** — a single installer script that installs all Haszno packages
-   (`haszno-cli`, `haszno-mcp`, this skill) in one step.
-3. **`.claude-plugin/`** — the Claude Code plugin: this skill and the hosted MCP server together.
+| Part | What it gives |
+|---|---|
+| Hosted MCP server | Your products, prices, orders, market data and webshop as tools. You sign in in the browser, no key to copy |
+| `haszno` skill | The whole platform, with rules for safe use and step-by-step recipes |
+| Topic skills | `haszno-api`, `haszno-pricing`, `haszno-market-data`, `haszno-webshop`, `haszno-connect-shop`, `haszno-booking`: the agent loads only what the task needs |
+| Commands | `/haszno:setup`, `/haszno:status`, `/haszno:prices`, `/haszno:webshop` |
+| Specialist agents | `pricing-advisor`, `webshop-builder`, `integration-engineer` |
+| Session start | A few lines of context, only in a folder that uses Haszno |
+
+The plugin collects no usage data. Which parts work depends on what your tool supports; the skills and the MCP server are
+the common part.
+
+`install.sh` is a separate way in: it installs the `haszno` command line tool, a local MCP server and the main skill.
 
 ---
 
-## Install in Claude Code (recommended)
+## Install the plugin
 
-Nothing to download or run by hand: the plugin brings the skill and the hosted MCP server.
+For Claude Code, Codex, Cursor, GitHub Copilot CLI, Kimi Code, Grok Build and VS Code, whichever the installer finds on your
+computer (needs Node.js 18 or later). We test it in Claude Code and Codex:
+
+```bash
+npx plugins add haszno-labs/haszno-skill
+```
+
+Or inside Claude Code, without Node.js for the installation:
 
 ```
 /plugin marketplace add haszno-labs/haszno-skill
 /plugin install haszno@haszno
 ```
 
-Then run `/mcp`, choose the Haszno server and sign in in the browser. If you have more than one shop, you pick one there. The
-shop's owner also decides whether Claude may write; everyone else gives read access.
+Then start a new session and sign in: in Claude Code run `/mcp` and choose the Haszno server, or run `/haszno:setup`. If you have
+more than one shop, you pick one there. The shop's owner also decides whether the agent may write; everyone else gives read access.
 
-Update later in a terminal: `claude plugin marketplace update haszno && claude plugin update haszno@haszno`, then start a new
-session.
+Update in Claude Code: `claude plugin marketplace update haszno && claude plugin update haszno@haszno`, then start a new session.
+In other tools run the install command again.
+
+No session start text wanted? Set `HASZNO_PLUGIN_CONTEXT=off` where you start your agent.
 
 Used the script below before? Remove what it installed, or you get the skill and the tools twice: see
 [Uninstall](#uninstall) (this also removes the `haszno` command). To keep the command, remove only the old MCP server
 (`claude mcp remove haszno --scope user`) and the folder `~/.claude/skills/haszno`.
 
-For other agents (Cursor, Codex, …) the skill alone: `npx skills add haszno-labs/haszno-skill`.
+Only the skills, for any other agent: `npx skills add haszno-labs/haszno-skill`.
 
 ---
 

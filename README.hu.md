@@ -5,43 +5,61 @@
 [![Haszno skill on skills.sh](https://skills.sh/b/haszno-labs/haszno-skill)](https://skills.sh/haszno-labs/haszno-skill)
 [![GitHub stars](https://img.shields.io/github/stars/haszno-labs/haszno-skill)](https://github.com/haszno-labs/haszno-skill)
 
-**Haszno Claude-skill és egységes telepítő** — a Haszno dropshipping-automatizációs SaaS
-([haszno.com](https://haszno.com)) agent skillje Claude Code-hoz, plusz az `install.sh`
-szkript, amely a CLI-t, az MCP-t és ezt a skillt egyszerre telepíti.
+**A Haszno bővítménye kódoló ügynökökhöz**: skillek, parancsok, szakértő ügynökök és a [haszno.com](https://haszno.com)
+MCP-szervere egyetlen telepítéssel.
 
 ---
 
 ## Mi ez?
 
-Ez a repó két dolgot tartalmaz:
+Bővítmény, amellyel a kódoló ügynököd ismeri a Hasznót, ahogy a Vercel bővítményével a Vercelt. Ez van benne:
 
-1. **`skills/haszno/`** — Claude Code skill, amely megtanítja az AI agentet a Haszno
-   eszközök (MCP és CLI) biztonságos használatára.
-2. **`install.sh`** — egyetlen telepítő szkript, amely az összes Haszno-csomagot
-   (`haszno-cli`, `haszno-mcp`, ezt a skillt) egy lépésben telepíti.
+| Rész | Mit ad |
+|---|---|
+| A Haszno MCP-szervere | A termékeid, áraid, rendeléseid, a piaci adatok és a webshopod eszközként. A böngészőben jelentkezel be, kulcsot nem kell másolnod |
+| `haszno` skill | A teljes platform, a biztonságos használat szabályaival és lépésenkénti receptekkel |
+| Skillek témánként | `haszno-api`, `haszno-pricing`, `haszno-market-data`, `haszno-webshop`, `haszno-connect-shop`, `haszno-booking`: az ügynök csak azt tölti be, ami a feladathoz kell |
+| Parancsok | `/haszno:setup`, `/haszno:status`, `/haszno:prices`, `/haszno:webshop` |
+| Szakértő ügynökök | `pricing-advisor` (árazás), `webshop-builder` (webshop), `integration-engineer` (fejlesztés a Haszno API-ra) |
+| Indulás | Néhány sor tudnivaló, csak olyan mappában, amely használja a Hasznót |
+
+A bővítmény nem gyűjt használati adatot. Hogy melyik rész működik, az az eszközödtől függ; a skillek és az
+MCP-szerver a közös rész.
+
+Az `install.sh` külön út: a `haszno` parancssori eszközt, egy helyi MCP-szervert és a fő skillt telepíti.
 
 ---
 
-## Telepítés Claude Code-ba (ajánlott)
+## A bővítmény telepítése
 
-Nem kell semmit letölteni vagy kézzel futtatni: a bővítmény hozza a skillt és a Haszno MCP-szerverét is.
+Claude Code, Codex, Cursor, GitHub Copilot CLI, Kimi Code, Grok Build és VS Code alá, amelyiket a telepítő megtalálja a
+gépeden (Node.js 18 vagy újabb kell hozzá). Mi a Claude Code-ban és a Codexben próbáljuk ki:
+
+```bash
+npx plugins add haszno-labs/haszno-skill
+```
+
+Vagy a Claude Code-on belül, ehhez a telepítéshez Node.js sem kell:
 
 ```
 /plugin marketplace add haszno-labs/haszno-skill
 /plugin install haszno@haszno
 ```
 
-Utána futtasd a `/mcp` parancsot, válaszd a Haszno szerverét, és jelentkezz be a böngészőben. Ha több boltod van, ott
-választasz közülük. Hogy a Claude írhat-e is, azt a bolt tulajdonosa dönti el; mások csak olvasási jogot adhatnak.
+Utána kezdj új munkamenetet, és jelentkezz be: a Claude Code-ban futtasd a `/mcp` parancsot, és válaszd a Haszno szerverét, vagy
+futtasd a `/haszno:setup` parancsot. Ha több boltod van, ott választasz közülük. Hogy az ügynök írhat-e is, azt a bolt tulajdonosa
+dönti el; mások csak olvasási jogot adhatnak.
 
-Később terminálból frissítheted: `claude plugin marketplace update haszno && claude plugin update haszno@haszno`, utána kezdj új
-munkamenetet.
+Frissítés Claude Code-ban: `claude plugin marketplace update haszno && claude plugin update haszno@haszno`, utána kezdj új
+munkamenetet. Más eszközben futtasd újra a telepítő parancsot.
+
+Nem kéred az induláskor megjelenő tudnivalókat? Állítsd be a `HASZNO_PLUGIN_CONTEXT=off` változót ott, ahonnan az ügynököt indítod.
 
 Korábban a lenti szkripttel telepítettél? Távolítsd el, amit az telepített, különben a skill és az eszközök kétszer jelennek
 meg: lásd az eltávolításról szóló részt (ez a `haszno` parancsot is leveszi). Ha a parancsot megtartanád, csak a régi
 MCP-szervert (`claude mcp remove haszno --scope user`) és a `~/.claude/skills/haszno` mappát töröld.
 
-Más ügynökhöz (Cursor, Codex, …) a skill önmagában: `npx skills add haszno-labs/haszno-skill`.
+Csak a skillek, bármely más ügynökhöz: `npx skills add haszno-labs/haszno-skill`.
 
 ---
 

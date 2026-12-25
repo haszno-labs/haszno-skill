@@ -29,7 +29,7 @@ function markdownFiles(root) {
     return entry.name.endsWith('.md') ? [path] : [];
   });
   const readmes = readdirSync(root).filter((name) => /^README.*\.md$/.test(name)).map((name) => join(root, name));
-  return [...readmes, ...walk(join(root, 'skills'))].sort();
+  return [...readmes, ...['skills', 'commands', 'agents'].flatMap((dir) => walk(join(root, dir)))].sort();
 }
 
 // Marks each line as fenced code or ordinary Markdown.
@@ -51,6 +51,11 @@ function parseLines(text) {
     return { line, code: false };
   });
 }
+
+// A tool named with its MCP server prefix, also the plugin's own: mcp__plugin_haszno_haszno__haszno_x.
+const MCP_PREFIX = /mcp__(?:plugin_haszno_)?haszno__/g;
+// The frontmatter line of a command or agent that lists what it may run: "allowed-tools: Bash(haszno status:*)".
+const TOOL_LIST = /^(?:allowed-tools|tools):|^\s*-\s*Bash\(/;
 
 const CODE_SPAN = /(?<!`)(`+)(?!`)(.+?)(?<!`)\1(?!`)/g;
 
@@ -144,6 +149,9 @@ export function checkSkill(root, truth) {
       const commandTexts = code || heading
         ? [line.replace(/`/g, ';')] // a backtick ends the command, as a separator does
         : [...line.matchAll(CODE_SPAN)].map((match) => match[2]);
+      if (!code && /^(commands|agents)\//.test(name) && TOOL_LIST.test(line)) {
+        commandTexts.push(...[...line.matchAll(/Bash\(([^)]*)\)/g)].map((match) => match[1].replace(/:?\*$/, '')));
+      }
       for (const text of commandTexts) {
         for (const command of unknownCommands(text, commands, groups)) report(`unknown command: ${command}`);
         let full = text;
@@ -155,7 +163,7 @@ export function checkSkill(root, truth) {
 
       // Tool names are checked everywhere. A trailing "_" is a prefix or wildcard
       // (haszno_adm_, haszno_booking_*); "haszno__" is an MCP server namespace.
-      for (const [tool] of line.matchAll(/(?<![A-Za-z0-9])haszno_(?!_)[A-Za-z0-9_]+/g)) {
+      for (const [tool] of line.replace(MCP_PREFIX, '').matchAll(/(?<![A-Za-z0-9])haszno_(?!_)[A-Za-z0-9_]+/g)) {
         if (tool.endsWith('_') || tools.has(tool) || NOT_TOOLS.has(tool) || TOKEN_PLACEHOLDER.test(tool)) continue;
         report(`unknown tool: ${tool}`);
       }
