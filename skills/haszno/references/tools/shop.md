@@ -172,7 +172,7 @@ To preview before posting, use `haszno shop post --dry-run` on the CLI instead o
 
 ---
 
-### `haszno_shop_update_ad` _(write — confirm required)_
+### `haszno_shop_update_ad` _(write)_
 
 Edit an existing ad. This tool fetches the current ad values, merges in only the fields
 you provide, then sends the full updated body. Pass only the fields you want to change.
@@ -327,6 +327,8 @@ still needs to formally accept it.
 
 **Parameters:**
 - `id` _(integer)_ — reservation ID
+- `confirm` _(boolean, hosted server)_ — without `true` a preview and nothing is sent; the local server sends at once, so ask
+  the user first on both
 
 **Returns:** updated `Reservation` with `offerPriceGross` = previously accepted counter price.
 
@@ -361,6 +363,8 @@ contactEmail) are the right channel for that.**
 **Parameters:**
 - `id` _(integer)_ — reservation ID
 - `body` _(string, 1–2000 chars)_ — message text
+- `confirm` _(boolean, hosted server)_ — without `true` a preview and nothing is sent; the local server sends at once, so ask
+  the user first on both
 
 Errors: 429 if rate limit exceeded (20 messages per hour). Requires authentication.
 
@@ -395,6 +399,8 @@ on their behalf without asking.**
 **Parameters:**
 - `id` _(integer)_ — inquiry ID (from `haszno_shop_list_inquiries`)
 - `message` _(string, 1–2000 chars)_ — reply text
+- `confirm` _(boolean, hosted server)_ — without `true` a preview and nothing is sent; the local server sends at once, so ask
+  the user first on both
 
 Errors: 409 if the inquiry already has a reply.
 

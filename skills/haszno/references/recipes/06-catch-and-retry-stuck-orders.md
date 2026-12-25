@@ -2,14 +2,19 @@
 
 ### Step 1 — find stuck orders
 
-**MCP:** `haszno_orders_list`
+**MCP:** `haszno_list_orders` with `status` `error` (hosted), `haszno_orders_list` (local)
 **CLI:** `haszno orders list --json | jq '[.[] | select(.status == "error")]'`
 
-### Step 2 — inspect events
+### Step 2 — find the reason
 
-Each `Order` has an `events` array with timestamped log entries. Show them to the user.
+Hosted: `haszno_order_diagnostics_skill`, then `haszno_get_order`. Show the events of the order to the user.
 
-### Step 3 — ship manually (if supplier confirmed shipment out-of-band)
+### Step 3 — only after the user's yes to that order
 
-**MCP:** `haszno_orders_ship(id=<id>, confirm=true)`
-**CLI:** `haszno orders ship <id>`
+Ask the user first, for each order by its number:
+
+- Send it to the supplier again: `haszno_forward_order` with `confirm: true` (hosted). It is a purchase.
+- The supplier already shipped it: `haszno_ship_order` with `confirm: true` (hosted, only from `forwarded`), or
+  `haszno orders ship <id>`. It cannot be undone.
+
+After a timeout read the order first. Orders that wait too long at the supplier: [Recipe 34](34-late-dispatches.md).

@@ -1,0 +1,25 @@
+## Recipe 33: What runs out soon, what to reorder
+
+For „mi fogy el?”, „mit rendeljek utána?”, "low stock", "what should I reorder". Read only. No typed tool:
+
+- **MCP:** `haszno_api_call` with `method: "GET"`, `path: "/api/restock"`
+- **CLI:** `haszno api get /restock --json`
+
+| Field | Meaning |
+|---|---|
+| `summary` | Counts: `toOrder`, `units`, `orderCostNet`, `soon`, `dontReorder`, `lowData`, `missingCost` |
+| `soon` | Runs out soon, most urgent first: `stock`, `daysLeft`, `incoming`, `leadTimeDays` |
+| `reorder` | Worth ordering: `suggestedQty`, `orderCostNet` |
+| `dontReorder` | Would not reach the shop's own minimum profit |
+| `lowData` | Too few sales for a suggestion |
+
+1. **Say what is covered.** An agent key sees only products listed in Haszno with the orders Haszno holds. The best sellers of a
+   connected store are not in the answer (`stores` is empty), and products a supplier ships are left out (`dropshipped`).
+   `stockConnected: false` means the stock is not a synced count. The full list is at https://haszno.com/app/utanrendeles.
+2. Connected WooCommerce or Medusa store: `haszno_store_list_products` shows `stock` for each product, without a forecast.
+3. A long answer can come back cut (`truncated`, a text `preview` that starts with the summary). Do not treat it as the whole list:
+   use the CLI or send the owner to the page.
+4. Show at most ten rows: product, stock, days left, suggested quantity. `null` means unknown.
+
+Purchase-order drafts are a separate write: look the route up with `haszno_api_describe` (`POST /api/restock/purchase-orders`),
+show the lines and ask the user first. Nothing is sent to the supplier.

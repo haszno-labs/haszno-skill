@@ -33,7 +33,7 @@ Aggregated reseller market view for a supplier (legal note: shows aggregated sta
 across all resellers; individual margins are not exposed).
 
 **Parameters:**
-- `supplierId` _(integer)_
+- `supplier_id` _(integer)_
 
 **Returns:** `SupplierView`:
 ```json

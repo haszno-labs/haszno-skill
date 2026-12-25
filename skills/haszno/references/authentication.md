@@ -1,9 +1,5 @@
 # Haszno — Authentication & Credential Modes
 
-> Source of truth: `api/src/auth/tokens.ts`, `api/src/vercel.ts`, `api/src/app.ts`.
-> Every claim below is verified against the capability map at
-> `/tmp/.../scratchpad/agent-capability-map.md` (generated from origin/main of Webu-PRO/arfutar).
-
 ---
 
 ## Four credential modes
@@ -23,7 +19,7 @@ The agent/MCP/CLI mode. Used for programmatic access to a single shop's data.
 
 **Token limits:**
 - Max 25 active tokens per shop
-- Default expiry: 90 days; max: 365 days; `null` = no expiry
+- Default expiry: 90 days; max: 365 days. Every new key expires
 - An agent asks for a key and a signed-in person approves it. Never ask for, or use, the owner's password
 
 **Getting a key (person or agent):**
@@ -45,25 +41,10 @@ the owner the link **and** the code, and let them approve in the browser. The pa
 Do not read or print that file; point the program at it. Without the CLI the owner can create a key in the web app
 (account menu → API-kulcsok).
 
-**What per-shop Bearer tokens can reach:**
+**What a shop token can reach:** its own shop's data on most routes, within its scope and, if the owner limited the key, its areas.
+Do not keep a list: `haszno_api_list` or `haszno api ls` shows the routes open to keys, `haszno_api_describe` their risk.
 
-| Route | Scope |
-|---|---|
-| `GET /api/v1/auth/me` | any |
-| `POST /api/v1/auth/tokens/revoke-current` | any |
-| `GET /api/v1/agent/products` | read |
-| `GET /api/v1/agent/orders` | read |
-| `GET /api/v1/agent/proposals` | read |
-| `POST /api/v1/agent/proposals` | write |
-| `POST /api/v1/mcp` (hosted MCP) | depends on tool |
-| `/api/v1/shop/*` (marketplace) | read/write per route |
-
-**What they CANNOT reach (403 or gate falls through):**
-- `/api/v1/catalogue/products`, `/api/v1/import-list/*` — `isSessionAllowedPath`, outer gate rejects
-- `/api/v1/billing/*`, `/api/v1/chat/*`, `/api/v1/team/*` — session-only
-- `POST /api/v1/proposals/approve|reject|rollback` — permanently blocked (`rejectBearerOnApproval` middleware)
-- `/api/v1/rules/*`, `/api/v1/feeds/*` — HTTP Basic wall (self-hosted `x-api-key` guard)
-- Order management beyond last-20 read — no agent route exists
+**What it cannot reach:** price-proposal decisions (403, by design), creating and listing keys, account export and deletion.
 
 **Rate limiting on auth failures:**
 - `/api/agent/*`: 20 failed Bearer attempts per IP per 15 min → 429
@@ -74,19 +55,17 @@ Do not read or print that file; point the program at it. Without the CLI the own
 ### Mode 2 — Self-hosted shared key (`x-api-key` header)
 
 For self-hosted Haszno instances. Set `HASZNO_API_KEY` (or legacy `ARFUTAR_API_KEY`) env var on the server.  
-Every endpoint is accessible (no `isSessionAllowedPath` gate on self-hosted).  
 Bearer tokens in `/api/agent/*` and `/api/mcp` are exempt from the `x-api-key` check.
 
 **Feed exception:** `GET /feed/*` also accepts `?api_key=<value>` query param (no other route does).
 
 ---
 
-### Mode 3 — HTTP Basic (`Authorization: Basic <base64(demo:password)>`)
+### Mode 3 — HTTP Basic (`Authorization: Basic …`)
 
 For the hosted demo dataset on `haszno.com`.  
-`username=demo`, `password` = `DEMO_PASSWORD` env var on the server.  
 Provides read/write access to a **shared synthetic demo dataset** — not live shop data.  
-The CLI/MCP reads this from `HASZNO_BASIC="demo:password"`.
+The CLI/MCP reads this from `HASZNO_BASIC="user:pass"`.
 
 Failure response:
 ```json
@@ -101,16 +80,11 @@ Failure response:
 Human-only. Created by `POST /api/v1/auth/login` or `POST /api/v1/auth/register`.
 
 **Required for:**
-- Approving / rejecting / rolling back proposals
-- Billing, team management
+- Approving / rejecting / rolling back price proposals
 - Creating / listing / revoking tokens
-- GDPR export / erasure
-- Webshop wizard, reseller-pricing, chat
-- Abandoned-cart token rotation
+- Account export and deletion
 
-> **Never attempt session-only routes from agent code.** These are behind `isSessionAllowedPath`
-> checks in the hosted Vercel entry — a Bearer token falls through to the Basic-auth gate
-> and receives 401 or 403.
+> **Never attempt session-only routes from agent code.** A shop token gets 401 or 403 there.
 
 ---
 
@@ -139,12 +113,12 @@ Rate-limited: 30 attempts/IP/15 min; 10 attempts/email/15 min.
 
 ## Credential reach summary
 
-| Credential | `/api/agent/*` | `/api/mcp` | `/api/shop/*` | `/api/auth/me` | Import-list | Billing | Rules/Feeds |
-|---|---|---|---|---|---|---|---|
-| Bearer `haszno_…` | ✅ scope-gated | ✅ scope-gated | ✅ scope-gated | ✅ | ❌ | ❌ | ❌ |
-| HTTP Basic (`demo:pw`) | ✅ (demo data) | ❌ | ✅ (demo data) | ✅ | ✅ (demo) | ✅ (demo) | ✅ |
-| `x-api-key` (self-hosted) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Session cookie | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Credential | Agent routes, hosted MCP | Marketplace | Other shop routes | Proposal decisions |
+|---|---|---|---|---|
+| Bearer `haszno_…` | ✅ by scope | ✅ by scope | ✅ where `haszno api ls` lists it | ❌ |
+| HTTP Basic (demo) | demo data, no MCP | demo data | demo data | ❌ do not use |
+| `x-api-key` (self-hosted) | ✅ | ✅ | ✅ | ❌ do not use |
+| Session cookie | ❌ | ✅ | ✅ | ✅ the owner |
 
 Bearer tokens are the **only way to get real per-shop data programmatically** on `haszno.com`.
 HTTP Basic provides the synthetic demo dataset, not live shop data.
@@ -161,7 +135,7 @@ HTTP Basic provides the synthetic demo dataset, not live shop data.
 | `401 demo` with `demo: true` | Missing HTTP Basic on haszno.com route | Set `HASZNO_BASIC` |
 | `403 seller_type_required` | Trying to syndicate a partner ad as `maganszemely` | Shop must be `kereskedo` type |
 | `429 rate_limited` | Too many failed auth attempts (20/15 min) | Wait 15 min; check token format |
-| `401` on `isSessionAllowedPath` route | Called session-only route with Bearer | Use web UI; this endpoint is not agent-accessible |
+| `401` on one route only | Called session-only route with Bearer | Use web UI; this endpoint is not agent-accessible |
 
 ---
 

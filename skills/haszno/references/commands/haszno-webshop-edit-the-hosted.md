@@ -13,7 +13,7 @@ it for that. The owner publishes in Haszno, under Webshop → Ügynökök; a yes
 | `haszno webshop widget <type>` | read | Settings and an example of one widget |
 | `haszno webshop guide [section]` | read | The site builder guide |
 | `haszno webshop validate` | read | Errors and warnings in the draft |
-| `haszno webshop preview [--page <page>]` | read | Preview link of the draft |
+| `haszno webshop preview [--page <page>]` | read | Address of the published site or page; the draft is not visible there |
 | `haszno webshop batch --ops <json> --base-version <n> [--expect <json>] [--dry-run]` | write (draft) | Several page changes in one save |
 | `haszno webshop brand --base-version <n> [--primary <color>] [--secondary <color>] [--font <family>] [--display-font <family>] [--logo <url>] [--design <name>]` | write (draft) | Colours, fonts, logo, design |
 | `haszno webshop undo --base-version <n>` | write (draft) | Step the draft back one version |

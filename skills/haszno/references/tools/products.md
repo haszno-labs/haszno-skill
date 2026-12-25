@@ -1,9 +1,7 @@
 ## Products (`haszno_products_*`) _(legacy key)_
 
-> `GET /api/v1/agent/products` (HTTP) works with per-shop Bearer tokens and returns
-> product margins and recommended prices. The MCP tools below call a different
-> endpoint that requires a legacy key. Use direct HTTP or the CLI `haszno products list`
-> command for shop-token access.
+> Local server. `haszno_products_list` works with a shop token too, without `costNet`. The other tools here need a legacy key:
+> with a shop token use the hosted `haszno_catalog_*` tools.
 
 ### `haszno_products_list` _(read-only)_
 
@@ -58,12 +56,11 @@ Apply recommended prices (from the pricing engine) to products.
 
 ---
 
-### `haszno_products_ai_description` _(write — confirm required)_
+### `haszno_products_ai_description` _(write)_
 
 Generate an AI product description.
 
 **Parameters:**
-- `id` _(integer)_ — product id
-- `confirm` _(boolean, must be `true`)_
+- `id` _(integer)_ — product id. There is no `confirm` parameter: ask the user first.
 
 **Returns:** `{ text: string }`

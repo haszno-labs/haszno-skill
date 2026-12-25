@@ -1,7 +1,5 @@
 # Haszno — Error Codes, Recovery, and Diagnosis
 
-> Source: `api/src/versioning.ts:133-168`, `api/src/agent/routes.ts`, capability map.
-
 ---
 
 ## Error envelope
@@ -70,9 +68,9 @@ Symptom: 403 "Az ügynök-token nem hagyhat jóvá árjavaslatokat."
 → Not fixable with a different token; this endpoint requires a human session
 → Direct user to: haszno.com/app/jovahagyas
 
-Symptom: 401 from a session-only route (/api/v1/billing/*, /api/v1/import-list/*, etc.)
-→ Bearer token falls through to the Basic-auth gate (no Basic set)
-→ These routes are not accessible to agents; use web UI
+Symptom: 401 from one route while GET /api/v1/auth/me works
+→ That route takes only a signed-in browser (key management, account export and deletion)
+→ Not accessible to agents; the owner does it in the web UI
 
 Symptom: 429 on /api/agent/* or /api/mcp
 → 20 failed Bearer auth attempts from this IP in the last 15 min

@@ -1,8 +1,7 @@
 ## Account & settings (`haszno_account_*`) _(legacy key)_
 
-> These tools call session-gated or legacy-key-only endpoints on haszno.com.
-> Per-shop Bearer tokens (`haszno_` prefix) **cannot** reach them — they return 403
-> or fall through to a Basic-auth gate. Use a legacy key or the web UI for these.
+> Local server only, and it refuses them with a shop token (`haszno_` prefix). With a shop token use the hosted
+> `haszno_get_shop_settings`, `haszno_update_shop_settings` and `haszno_stores_overview`.
 
 ### `haszno_account_get_stats` _(read-only — legacy key)_
 

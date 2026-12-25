@@ -24,19 +24,12 @@ curl -fsSL https://raw.githubusercontent.com/haszno-labs/haszno-skill/main/insta
 
 **Token scope (which commands work with a per-shop Bearer token `haszno_…`):**
 
-> **Note:** the CLI source (`haszno-labs/haszno-cli`) is not in this reference checkout.
-> Rows marked ⚠️ are based on the API endpoint behaviour and are provisionally documented;
-> confirm with the CLI maintainer or by running the command before relying on them in production agents.
-
-| Command group | Per-shop token | Legacy key | Source |
-|---|---|---|---|
-| `haszno shop *` | ✅ | ✅ | API: `/api/v1/shop/*` passes `isPublicPath` |
-| `haszno proposals list` | ✅ | ✅ | API: `GET /api/v1/agent/proposals` |
-| `haszno proposals propose` | ⚠️ ✅ write-scope (provisional) | ✅ | API: `POST /api/v1/agent/proposals` exists; CLI command unverified |
-| `haszno proposals approve / reject / rollback` | ❌ 403 | ✅ | API: `rejectBearerOnApproval` middleware |
-| `haszno products list` | ⚠️ ✅ (provisional — via agent route) | ✅ | API: `GET /api/v1/agent/products` exists; CLI routing unverified |
-| `haszno orders list` | ⚠️ ✅ (provisional — via agent route, last 20) | ✅ | API: `GET /api/v1/agent/orders` exists; CLI routing unverified |
-| `haszno account / rules / catalogue / feeds` | ❌ | ✅ | API: blocked for Bearer tokens on haszno.com |
+| Command | Shop token |
+|---|---|
+| `shop`, `jobs`, `booking`, `webshop`, `repo`, `data`, `google`, `docs`, `api`, `modules` | ✅ |
+| `products list`, `show`, `price-plan`, `price-apply`, `price-status`; `orders list`; `proposals list`, `propose`; `account settings`, `rules list`, `rules automation`, `catalogue search`, `import list`, `connections list`, `blog` | ✅ |
+| `proposals approve`, `reject`, `rollback` | ❌ The owner decides in the web UI |
+| `account stats`, `impact`, `suppliers`, `settings update`; `products update`, `listing`, `apply-prices`, `describe`; other `rules` commands; `orders ship`; `import add`, `push`; `ideas`, `peers`, `feeds import-*` | ❌ Legacy key. With a shop token use the hosted MCP tools |
 
 Config dir: `~/.config/haszno` (falls back to `~/.config/arfutar` if present).
 

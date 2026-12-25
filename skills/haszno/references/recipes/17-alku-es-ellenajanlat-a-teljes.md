@@ -58,7 +58,7 @@ Az összes többi manager végpont (`/approve`, `/reject`, `/undo`, autopilot PU
 kizárólag az emberi UI-ból hívható — API token (Bearer `haszno_…`) esetén 403.
 
 > **Fontos (Bearer-hitelesítés és Vercel):** a `/api/agent/*` végpontokra érkező Bearer-kérések
-> átjutnak a külső Basic-auth kapun (lásd `vercel.ts` `isPublicPath`). A kezelők validálják a
+> átjutnak a külső Basic-auth kapun. A kezelők validálják a
 > per-bolt tokent (élő DB-keresés; visszavont/lejárt → 401). A `/api/daily-reports/*` útvonalak
 > Bearer esetén is a Basic-auth mögött maradnak — ezek a webes UI útvonalai.
 

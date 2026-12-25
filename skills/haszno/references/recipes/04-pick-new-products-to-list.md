@@ -1,5 +1,8 @@
 ## Recipe 4: Pick new products to list from a supplier
 
+Hosted server: `haszno_catalog_search_catalogue` (`partner`, `minMarginPct`, `inStock`), after the user's choice
+`haszno_catalog_add_to_import_list`, then `haszno_catalog_push_to_shop`. The steps below are for the local server and the CLI.
+
 ### Step 1 — list suppliers
 
 **MCP:** `haszno_catalog_list_suppliers`
@@ -29,7 +32,7 @@ haszno api get /network/suppliers/3/products --json \
 
 ### Step 4 — enrich with market view (optional)
 
-**MCP:** `haszno_catalog_supplier_view(supplierId=<id>)`
+**MCP:** `haszno_catalog_supplier_view(supplier_id=<id>)`
 
 The `resellerCount` and `saturation` fields show how crowded a product is. Low saturation = less competition.
 
