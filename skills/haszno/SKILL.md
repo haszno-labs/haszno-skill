@@ -60,3 +60,12 @@ Teljes szöveg: [biztonsági szabályok](references/safety.md). Mindig érvénye
 | Program írása a Haszno API-ra | `haszno-api` skill, vagy [végpontok](references/endpoints.md) |
 
 Minden recept: [receptek](references/recipes.md). Több bolt esetén előbb tisztázd, melyik a cél.
+
+## Mintaválasz
+
+„Hogy mennek a boltjaim?” (kitalált bolt és számok, csak a formája minta)
+
+> **Minta Kuckó, utolsó 7 nap:** 42 rendelés, az előző 7 napban 61 volt (−31%). Bevétel: 512 000 Ft.
+> **Lehet, hogy ezért:** a „Minta takaró” öt napja elfogyott, az előző héten 14 darab ment el belőle.
+> **Nem tudtam megnézni:** a Google-kattintásokat, mert a Search Console nincs bekötve.
+> **Következő lépés:** kiszámoljam, mennyi takarót érdemes rendelni?

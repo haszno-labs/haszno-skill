@@ -69,6 +69,19 @@ Before any bulk price write check the automation switch. `automationPaused` (or 
 - Reporting `haszno products impact` as real profit. It is an estimate.
 - Promising a sales or ranking effect.
 
+## Model answer
+
+„Melyik termékem veszteséges?” (made-up shop and figures: copy the form, not the content)
+
+> 84 termékből 2 veszteséges:
+>
+> | Termék | Ár most | Árrés | Javasolt ár |
+> |---|---|---|---|
+> | Minta bögre | 2 490 Ft | −8% | 2 990 Ft |
+> | Minta tál | 5 900 Ft | −3% | 6 690 Ft |
+>
+> 3 terméknek nincs beszerzési ára, azokról nem tudom megmondani. Semmit nem módosítottam. Megmutassam a két új ár előnézetét?
+
 ## More
 
 - Rules for every Haszno task: [safety](../haszno/references/safety.md)

@@ -74,6 +74,14 @@ the findings. Other reading does not.
 - Promising a Google position.
 - Retrying in a loop on "Túl sok elemzési kérés". Wait and tell the user.
 
+## Model answer
+
+„Mennyiért adják mások a Minta kávéfőzőt?” (made-up product and figures: copy the form, not the content)
+
+> 6 boltban találtam meg, 24 900 és 31 500 Ft között, a középső ár 27 900 Ft. Nálad 29 900 Ft, tehát 2 000 Ft-tal drágább.
+> Forrás: a Haszno nyilvános árgyűjtése, március 2-i mérés.
+> Egy hetedik találat csak a neve alapján hasonló, azt nem számoltam bele. Megnézzem, mennyi az árrésed 27 900 Ft-on?
+
 ## More
 
 - Rules for every Haszno task: [safety](../haszno/references/safety.md)

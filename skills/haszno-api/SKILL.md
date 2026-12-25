@@ -80,6 +80,14 @@ your test script. Show the request first. Never write code that approves price p
 - Retry loops around POST, PATCH or DELETE.
 - Adding `--yes` to a script before the user agreed.
 
+## Model answer
+
+„429-et kapok, elromlott a kulcsom?” (made-up case: copy the form, not the content)
+
+> Nem, a kulcsod jó: túl sok kérést küldtél rövid idő alatt. A válaszban `Retry-After: 30` áll, tehát 30 másodperc múlva
+> küldd újra ugyanazt az olvasást. A programod ezt a fejlécet nézze, ne fix időt várjon.
+> Írásnál előbb olvasd vissza, megtörtént-e. A `requestId` értékét tedd el: azzal a Haszno vissza tudja keresni a kérést.
+
 ## More
 
 - Rules for every Haszno task: [safety](../haszno/references/safety.md)

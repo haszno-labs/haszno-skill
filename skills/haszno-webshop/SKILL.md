@@ -72,6 +72,16 @@ blog save, image upload, submit. `haszno webshop tool <name>` can call any hoste
 - Inventing a price, review or number for page text.
 - Putting a price below `recommended.floorGross` in page text or a widget.
 
+## Model answer
+
+„Írd át a főoldal címét!” (made-up shop: copy the form, not the content)
+
+> **Főoldal, nyitókép címe**
+> Most: „Üdvözöljük oldalunkon!”
+> Új: „Takarók és párnák a nappaliba”
+>
+> Elmentsem a vázlatba? A vevők ebből még semmit nem látnak. Közzétenni te tudod a Hasznóban, a Webshop → Ügynökök oldalon.
+
 ## More
 
 - Rules for every Haszno task: [safety](../haszno/references/safety.md)
