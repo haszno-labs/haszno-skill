@@ -1,7 +1,7 @@
 ## `haszno webshop` — edit the hosted webshop
 
-Everything except `publish` changes only the draft, but `tool` can call any hosted tool, also one that publishes: it needs
-the same separate yes. Customers see the draft after `publish`. Steps:
+Everything except `publish` changes only the draft, but `tool` can call any hosted tool, also one that publishes: never use
+it for that. The owner publishes in Haszno, under Webshop → Ügynökök; a yes in the chat is not enough. Steps:
 [Recipe 29](../recipes/29-edit-and-publish-the-hosted.md#recipe-29-edit-and-publish-the-hosted-webshop).
 
 | Command | Type | Description |
@@ -17,7 +17,7 @@ the same separate yes. Customers see the draft after `publish`. Steps:
 | `haszno webshop batch --ops <json> --base-version <n> [--expect <json>] [--dry-run]` | write (draft) | Several page changes in one save |
 | `haszno webshop brand --base-version <n> [--primary <color>] [--secondary <color>] [--font <family>] [--display-font <family>] [--logo <url>] [--design <name>]` | write (draft) | Colours, fonts, logo, design |
 | `haszno webshop undo --base-version <n>` | write (draft) | Step the draft back one version |
-| `haszno webshop publish --yes` | write (**live**) | Make the draft live; refused without `--yes` |
+| `haszno webshop publish --yes` | write (**live**) | Make the draft live. The server wants an approval code from the owner, which this command does not carry: the owner publishes in Haszno |
 | `haszno webshop tool <name> [--args <json>]` | depends | Call any hosted `haszno_webshop_*` tool |
 | `haszno webshop studio` | write (draft) | Interactive terminal studio, for people |
 

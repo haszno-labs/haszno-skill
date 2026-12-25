@@ -41,7 +41,7 @@ Which server has which tool:
 - Never price below `recommended.floorGross`. After a 422, do not retry with a lower price.
 - Only this shop's data and public market prices. No other reseller's prices, costs or rules.
 - With approval, before a price write: `automationPaused` (or `paused`) must be exactly `false`.
-  You cannot apply prices through MCP: return the `operationId` of a preview
+  Do not apply prices through MCP: return the `operationId` of a preview
   (`haszno_catalog_preview_recommended_prices`) and the main conversation applies it. The CLI way is
   `haszno products price-plan`, then `price-apply`; after a timeout `price-status`. Never apply twice.
 - After a 403, stop. No other tool, key or channel.
