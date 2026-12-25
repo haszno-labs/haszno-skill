@@ -59,7 +59,7 @@ for (const [name, files] of Object.entries(MARKERS)) {
     const text = output(t, files);
     assert.ok(text.trim().split('\n').length <= 12, text);
     for (const word of ['haszno-api', 'haszno-pricing', 'haszno-market-data', 'haszno-webshop', 'haszno-connect-shop', 'haszno-booking',
-      '/haszno:setup', '/haszno:status', '/haszno:prices', '/haszno:webshop', 'explicit yes', 'never approve']) assert.ok(text.includes(word), word);
+      '/haszno:setup', '/haszno:status', '/haszno:prices', '/haszno:google', '/haszno:webshop', 'explicit yes', 'never approve']) assert.ok(text.includes(word), word);
   });
 }
 

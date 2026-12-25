@@ -21,7 +21,9 @@ The hosted tool comes first; the second name is the CLI command. A local (stdio)
 `${CLAUDE_PLUGIN_ROOT}/skills/haszno/references/tools/which-server-has-which-tool.md`.
 
 1. **Account.** `haszno_api_call` with `GET /api/auth/me`, or `haszno account whoami --json`.
-2. **Connections.** `haszno_list_shop_connections`, or `haszno connections list --json`.
+2. **Connections and sales.** `haszno_stores_overview`: every store with its orders, the period before and `attention`
+   codes. If it is missing: `haszno_list_shop_connections`, or `haszno connections list --json`.
+   A drop can be season, a fault or missing data: name it, do not explain it without checking.
 3. **Waiting orders.** `haszno_list_orders`, or `haszno orders list --json`.
    Count orders that wait for approval or are in `error`. Note their ids.
 4. **Pending proposals.** `haszno_catalog_list_proposals` (pending), or
@@ -44,7 +46,7 @@ At most six lines, most urgent first:
 1. Shop name and sign-in scope.
 2. **Vevő vár rá:** waiting or failed orders, count and ids.
 3. **Döntés kell:** pending proposals. The owner decides at https://haszno.com/app/jovahagyas. You never approve.
-4. Connections and their state.
+4. Connections and their state; stores with `orders_halved_or_worse` by name, with both numbers.
 5. Automation: running, paused or „nincs adat”. Do not switch it.
 6. **Nem ellenőriztem:** what is missing and why.
 

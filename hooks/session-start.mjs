@@ -15,7 +15,7 @@ const HASZNO_COMMAND = /(?:^|[;&|(\n])\s*(?:\w+=\S*\s+)*(?:(?:npx|bunx|(?:npm|pn
 const NOTE = [
   'This folder uses Haszno (haszno.com, Hungarian webshop and dropshipping platform).',
   'Topic skills: haszno-api, haszno-pricing, haszno-market-data, haszno-webshop, haszno-connect-shop, haszno-booking.',
-  'Commands: /haszno:setup, /haszno:status, /haszno:prices, /haszno:webshop.',
+  'Commands: /haszno:setup, /haszno:status, /haszno:prices, /haszno:google, /haszno:webshop.',
   'Rule 1: show a preview and get the user\'s explicit yes before any write, publish, order, message or spending.',
   'Rule 2: never approve a price proposal. The shop owner decides in the Haszno web app.',
 ].join('\n');
