@@ -10,7 +10,7 @@ Először `haszno_today` (hosztolt szerver): legfeljebb öt teendő minden boltb
 
 | Sorrend | Kérdés | MCP | CLI |
 | --- | --- | --- | --- |
-| 1 | Jó boltban vagyok? | `haszno_account_whoami`, hosztolt szerveren `haszno_api_call` `GET /api/auth/me` | `haszno account whoami --json` |
+| 1 | Jó boltban vagyok? | `haszno_account_whoami`, hosztolt szerveren `haszno_api_read` `GET /api/auth/me` | `haszno account whoami --json` |
 | 2 | Van elakadt vagy jóváhagyásra váró rendelés? | `haszno_orders_list`, hosztolt szerveren `haszno_list_orders` | `haszno orders list --json` |
 | 3 | Hány árjavaslat vár döntésre? | `haszno_proposals_list`, hosztolt szerveren `haszno_catalog_list_proposals` | `haszno proposals list --status pending --json` |
 | 4 | Fut az automatika? | `haszno_automation_get`, hosztolt szerveren `haszno_get_shop_settings` (`automationPaused`) | `haszno rules automation --json` |

@@ -4,7 +4,7 @@ For „mely rendelések késnek?”, „nem adta fel a beszállító”, "late o
 unpaid parcels: `haszno-orders` skill.
 
 1. `haszno_list_dispatch_delay_alerts` (`status`: `open`, `resolved`, `all`), `haszno orders late --json` (CLI 0.25.0+,
-   `--all` for closed ones too), or in a chat connector `haszno_api_call` with `GET /api/orders/dispatch-delay/alerts`.
+   `--all` for closed ones too), or in a chat connector `haszno_api_read` with `GET /api/orders/dispatch-delay/alerts`.
    Each row: `orderId`, `externalId`, `supplierName`, `forwardedAt`, `deadlineHours`.
    An empty list means no alert, not that every parcel left: orders not yet forwarded are not here.
 2. Orders that never reached the supplier: `haszno_list_orders` with `status` `error`, and `haszno_list_pending_orders`.

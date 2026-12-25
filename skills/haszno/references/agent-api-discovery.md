@@ -1,12 +1,12 @@
 # Haszno API Discovery — Generic tools and OpenAPI registry
 
 The Haszno server publishes its entire live route table as an OpenAPI document and
-exposes three generic MCP tools (`haszno_api_list`, `haszno_api_describe`,
+exposes generic MCP tools (`haszno_api_list`, `haszno_api_describe`, `haszno_api_read`,
 `haszno_api_call`) plus a matching CLI sub-command (`haszno api …`). These let an
 agent discover and call any endpoint — including endpoints added after the last MCP
 release — without waiting for a new package.
 
-The three `haszno_api_*` tools exist only on the hosted MCP server; with the local stdio server use `haszno api …`.
+The `haszno_api_*` tools exist only on the hosted MCP server; with the local stdio server use `haszno api …`.
 
 ---
 
@@ -18,7 +18,8 @@ Does a typed MCP tool exist for this operation?
               haszno_list_orders, haszno_catalog_*, haszno_proposals_*, ...)
   NO  → 1. haszno_api_list  (discover: find the route)
          2. haszno_api_describe  (inspect: schema + risk level)
-         3. haszno_api_call  (execute: for write and confirm risk ask the user first, then confirm:true)
+         3. haszno_api_read  (read risk: runs without a question)
+            haszno_api_call  (everything else: for write and confirm risk ask the user first, then confirm:true)
 ```
 
 In a shell / Codex / Cursor session:
@@ -36,7 +37,7 @@ Every route in `GET https://haszno.com/api/openapi.json` carries a risk annotati
 
 | Level | Meaning | Agent rule |
 |---|---|---|
-| `read` | Safe GET / HEAD. No side-effects. | Call freely; no confirmation needed. |
+| `read` | Safe GET / HEAD. No side-effects. | Call freely with `haszno_api_read`; no confirmation needed. |
 | `write` | Modifies shop data (CRUD). Reversible by design. | Show the user what will change; get explicit confirmation; then call. |
 | `confirm` | High-impact: moves money, publishes, sends e-mail, or deletes irreversibly. | **Always ask the human first.** Pass `confirm: true` only after they say yes. On the hosted server this queues the call for the shop owner's approval and returns an `actionId` and an `approvalUrl` for the owner; it has not run yet, so follow it with `haszno_api_call_status` and do not send it again. Without `confirm: true`, `haszno_api_call` returns a dry-run description and stops. |
 | `blocked` | Admin, cron, webhook, or auth-bootstrap route. | Refuse immediately. Never attempt to work around this. `haszno_api_call` refuses blocked paths before making any network call. |

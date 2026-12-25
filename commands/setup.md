@@ -25,7 +25,7 @@ Check the connection, identify the shop, list what is allowed, read one thing. N
    `haszno login` prints a link and a code. Run it in the background, show both, and let the user approve.
    Never approve it yourself. Details: `${CLAUDE_PLUGIN_ROOT}/skills/haszno/references/authentication.md`.
 3. **Which shop?** `haszno account whoami --json`. With the hosted server only:
-   `haszno_api_call` with `GET /api/auth/me`. Show the shop name and `tokenScope` (`read` or `write`).
+   `haszno_api_read` with `GET /api/auth/me`. Show the shop name and `tokenScope` (`read` or `write`).
    Do not paste the raw account data. If it is the wrong shop, stop and let the user sign in again.
 4. **What may it do?** Call `haszno_capabilities` without `query` for the product areas. With a short `query`,
    `access` shows the token scope and `risk` shows what needs approval. This is information, not permission.

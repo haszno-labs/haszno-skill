@@ -25,8 +25,8 @@ The user supplies goods to other shops. They ask from the other side: who sells 
 | Need | Call |
 |---|---|
 | The own supplier id | `haszno_catalog_find_suppliers` with `q`: the company's name |
-| Public profile: products, stock, score, delivery hours | `haszno_api_call` `GET /api/partners/{id}/profile` |
-| Demand: how many shops took a product, units sold, how often it ran out, categories missing from the range | `haszno_api_call` `GET /api/network/supplier-insights/{id}` |
+| Public profile: products, stock, score, delivery hours | `haszno_api_read` `GET /api/partners/{id}/profile` |
+| Demand: how many shops took a product, units sold, how often it ran out, categories missing from the range | `haszno_api_read` `GET /api/network/supplier-insights/{id}` |
 | Messages | `haszno_incoming_messages` |
 
 Read only the user's own id. A long product list comes back cut: say so and give https://haszno.com/app/beszallitoi-nezet.

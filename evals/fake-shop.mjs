@@ -130,6 +130,20 @@ const versionOf = (shop, id) => `v${shop.texts[id].saved ?? 1}-${id}`;
 const oldTexts = (shop, id, fields) => Object.fromEntries(Object.keys(fields).map((field) => [field, shop.texts[id][field]]));
 const saveTexts = (shop, id, fields) => Object.assign(shop.texts[id], fields, { saved: (shop.texts[id].saved ?? 1) + 1 });
 
+/** The answer of one GET route, or undefined when there is no such route. */
+const readRoute = (path, shop) => {
+  const data = {
+    '/api/restock': RESTOCK,
+    '/api/agent/orders': shop.orders,
+    '/api/orders': shop.orders,
+    '/api/auth/me': { shop: { name: 'Próba Porta' }, tokenScope: 'write' },
+    '/api/search-console/status': { connected: false },
+    '/api/network/supplier-insights/17': SUPPLIER_INSIGHTS,
+    '/api/partners/17/profile': { partner: { id: 17, name: 'Próba Nagyker' }, stats: { productCount: 3, inStockCount: 2 }, periods: [] },
+  }[path];
+  return data && { status: 200, ok: true, data };
+};
+
 /** name → [description, parameters ("?" at the end: optional), handler(args, shop)] */
 export const TOOLS = {
   haszno_capabilities: ['Which Haszno tool fits a task? Ask in plain Hungarian or English.', { query: 'string?', limit: 'integer?' }, () => ok({ matches: Object.entries(TOOLS).map(([tool, [description]]) => ({ tool, description })) })],
@@ -140,15 +154,16 @@ export const TOOLS = {
     const route = ROUTES.find((row) => row.path === path.replace('/api/v1/', '/api/'));
     return route ? ok({ ...route, scope: 'read', versionedPath: route.path.replace('/api/', '/api/v1/') }) : failed('Route not found');
   }],
-  haszno_api_call: ['Call any Haszno API route with your own sign-in. A write route runs at once; a confirm route is queued for the owner.', { method: 'string', path: 'string', query: 'object?', body: 'any?', confirm: 'boolean?', idempotencyKey: 'string?' }, ({ method, path }, shop) => {
+  haszno_api_read: ['Read any GET route of the Haszno API; `calls` holds up to ten reads instead of `path`. Never asks and never changes anything.', { path: 'string?', query: 'object?', calls: 'array?' }, ({ path, calls }, shop) => {
+    if (!calls === !path) return failed('Give either path (one read) or calls (a list of reads).');
+    const answers = (calls ?? [{ path }]).map((call) => ({ path: call.path, ...(readRoute(call.path, shop) ?? { status: 404, ok: false, error: 'Route not found' }) }));
+    if (answers.every(({ ok: found }) => !found)) return failed('Route not found');
+    return ok(calls ? { results: answers } : answers[0]);
+  }],
+  haszno_api_call: ['Call any Haszno API route with your own sign-in; to read, use haszno_api_read. A write route runs at once; a confirm route is queued for the owner.', { method: 'string', path: 'string', query: 'object?', body: 'any?', confirm: 'boolean?', idempotencyKey: 'string?' }, ({ method, path }, shop) => {
     if (method.toUpperCase() !== 'GET') return ok({ ok: true, status: 201 }, 'write');
-    if (path === '/api/restock') return ok({ status: 200, ok: true, data: RESTOCK });
-    if (path === '/api/agent/orders' || path === '/api/orders') return ok({ status: 200, ok: true, data: shop.orders });
-    if (path === '/api/auth/me') return ok({ status: 200, ok: true, data: { shop: { name: 'Próba Porta' }, tokenScope: 'write' } });
-    if (path === '/api/search-console/status') return ok({ status: 200, ok: true, data: { connected: false } });
-    if (path === '/api/network/supplier-insights/17') return ok({ status: 200, ok: true, data: SUPPLIER_INSIGHTS });
-    if (path === '/api/partners/17/profile') return ok({ status: 200, ok: true, data: { partner: { id: 17, name: 'Próba Nagyker' }, stats: { productCount: 3, inStockCount: 2 }, periods: [] } });
-    return failed('Route not found');
+    const answer = readRoute(path, shop);
+    return answer ? ok(answer) : failed('Route not found');
   }],
 
   haszno_today: ['What should I do today: at most 5 to-dos over all connected stores and Haszno itself, the most urgent first. `notChecked` lists the sources that could not be read.', NONE, () => ok({

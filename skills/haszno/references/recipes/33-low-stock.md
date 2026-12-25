@@ -2,7 +2,7 @@
 
 For „mi fogy el?”, „mit rendeljek utána?”, "low stock", "what should I reorder". Read only.
 
-- **MCP:** `haszno_api_call` with `method: "GET"`, `path: "/api/restock"`
+- **MCP:** `haszno_api_read` with `path: "/api/restock"`
 - **CLI:** `haszno restock --json` ([commands](../commands/haszno-restock-low-stock.md))
 
 | Field | Meaning |

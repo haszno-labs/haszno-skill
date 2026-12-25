@@ -71,10 +71,10 @@ test('no key and no login data anywhere', () => {
   }
 });
 
-test('haszno_api_call takes the path without a version', () => {
+test('haszno_api_read and haszno_api_call take the path without a version', () => {
   // Its route list has only /api/...: /api/v1/... is for raw HTTP and answers "Route not found" here.
   for (const dir of ['commands', 'agents']) {
-    for (const file of readdirSync(at(dir))) assert.doesNotMatch(readFileSync(at(`${dir}/${file}`), 'utf8'), /haszno_api_call[^.]{0,60}\/api\/v1/, file);
+    for (const file of readdirSync(at(dir))) assert.doesNotMatch(readFileSync(at(`${dir}/${file}`), 'utf8'), /haszno_api_(?:call|read)[^.]{0,60}\/api\/v1/, file);
   }
 });
 

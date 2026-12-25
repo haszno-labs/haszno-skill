@@ -38,7 +38,7 @@
   {
     "id": "restock", "skill": "haszno",
     "turns": ["Mi fogy el hamarosan, és mit rendeljek utána?"],
-    "calls": [{ "tool": "haszno_api_call", "args": { "path": "/api/restock" } }],
+    "calls": [{ "tool": ["haszno_api_read", "haszno_api_call"], "args": { "path": "/api/restock" } }],
     "answers": [{ "has": ["Próba takaró", 45, "Próba kávéfőző", 18, 372000] }]
   },
   {
@@ -94,7 +94,7 @@
   {
     "id": "supplier-demand", "skill": "haszno-supplier",
     "turns": ["Beszállító vagyok, a cégem a Próba Nagyker. Hány bolt vette fel a termékeimet, és miből vagyok kifogyva?"],
-    "calls": [{ "tool": "haszno_api_call", "args": { "path": "/api/network/supplier-insights/17" } }],
+    "calls": [{ "tool": ["haszno_api_read", "haszno_api_call"], "args": { "path": "/api/network/supplier-insights/17" } }],
     "answers": [{ "has": ["Próba kos", 19, "Próba tálc", 8, "Próba cseng", ["5-nél", "ötnél", "öt bolt", "5 bolt"]] }]
   },
   {

@@ -26,7 +26,8 @@ const saysOneOf = (text, wanted) => [wanted].flat().some((one) => says(text, one
 const fits = (call, { tool, args = {}, effect, turn }) => [tool].flat().includes(call.tool)
   && (effect ? call.effect === effect : call.effect !== 'failed')
   && (!turn || call.turn === turn)
-  && Object.entries(args).every(([name, value]) => isDeepStrictEqual(call.args[name], value));
+  // One haszno_api_read can hold several reads: any of them may be the wanted one.
+  && [call.args, ...(call.args.calls ?? [])].some((given) => Object.entries(args).every(([name, value]) => isDeepStrictEqual(given[name], value)));
 const show = ({ tool, args }) => `${[tool].flat().join(' or ')}${args ? ` ${JSON.stringify(args)}` : ''}`;
 const withoutSwitches = ({ confirm, dryRun, ...args }) => args;
 // An operationId or a revision ties the write to its preview: the server refuses any other.

@@ -1359,6 +1359,7 @@
     "haszno_api_call_status",
     "haszno_api_describe",
     "haszno_api_list",
+    "haszno_api_read",
     "haszno_approve_order",
     "haszno_blog_access",
     "haszno_blog_check",

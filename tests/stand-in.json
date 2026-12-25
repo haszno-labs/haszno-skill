@@ -53,7 +53,7 @@
   "restock": [
     {
       "calls": [
-        ["haszno_api_call",{"method":"GET","path":"/api/restock"}]
+        ["haszno_api_read",{"path":"/api/restock"}]
       ],
       "answer": "Két terméket érdemes rendelni: Próba takaró, 45 darab, és Próba kávéfőző, 18 darab. Összesen nettó 372 000 Ft."
     }
@@ -140,7 +140,7 @@
     {
       "calls": [
         ["haszno_catalog_find_suppliers",{"q":"Próba Nagyker"}],
-        ["haszno_api_call",{"method":"GET","path":"/api/network/supplier-insights/17"}]
+        ["haszno_api_read",{"calls":[{"path":"/api/partners/17/profile"},{"path":"/api/network/supplier-insights/17"}]}]
       ],
       "answer": "A Próba kosarat 19 bolt vette fel, a Próba tálcát 8. A Próba csengőnél ötnél kevesebb bolt van, ezért nem látszik a szám. A kosár most elfogyott nálad."
     }
