@@ -3,7 +3,7 @@
 All tools are prefixed `haszno_`. Read-only tools can be called freely.
 Many write tools need `confirm: true`, some write at once: ask the user first for both.
 
-> **Prefer a typed tool.** Use `haszno_api_list` / `haszno_api_describe` / `haszno_api_call`
+> **Prefer a typed tool.** Use `haszno_api_list` / `haszno_api_describe` / `haszno_api_read` / `haszno_api_call`
 > only for endpoints not covered by a named tool. See the discovery workflow in
 > [`references/agent-api-discovery.md`](agent-api-discovery.md).
 

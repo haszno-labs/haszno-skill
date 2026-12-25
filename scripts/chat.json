@@ -1,0 +1,118 @@
+{
+  "leaveOut": [
+    "haszno/AGENTS.md",
+    "haszno/references/agent-api-discovery.md",
+    "haszno/references/authentication.md",
+    "haszno/references/capability-quickstart.md",
+    "haszno/references/commands.md",
+    "haszno/references/commands/",
+    "haszno/references/google-ads.md",
+    "haszno/references/key-safety.md",
+    "haszno/references/recipes/01-daily-dropshipping-health-check.md",
+    "haszno/references/recipes/02-find-and-fix-loss-making.md",
+    "haszno/references/recipes/04-pick-new-products-to-list.md",
+    "haszno/references/recipes/05-create-a-margin-guard-automation.md",
+    "haszno/references/recipes/07-import-a-fresh-supplier-feed.md",
+    "haszno/references/recipes/08-weekly-product-idea-review.md",
+    "haszno/references/recipes/16-tomeges-hirdetesfeladas-konyvtarbol-vagy-csv.md",
+    "haszno/references/recipes/21-biztonsagos-kijelentkezes.md",
+    "haszno/references/recipes/22-napi-piaci-kutatas.md",
+    "haszno/references/recipes/23-beta-webshop-admin-api-nelkul.md",
+    "haszno/references/recipes/24-cegkent-allashirdetest-feladni.md",
+    "haszno/references/recipes/26-huzd-be-a-baratod-beszallitod.md",
+    "haszno/references/recipes/28-change-code-in-a-linked.md",
+    "haszno/references/recipes/jq-cheatsheet-for-cli-pipelines.md",
+    "haszno/references/tools/account.md",
+    "haszno/references/tools/blog-latest.md",
+    "haszno/references/tools/catalog.md",
+    "haszno/references/tools/catalogue-search.md",
+    "haszno/references/tools/connections-list.md",
+    "haszno/references/tools/credential-scope-legend.md",
+    "haszno/references/tools/feeds.md",
+    "haszno/references/tools/ideas.md",
+    "haszno/references/tools/import-list.md",
+    "haszno/references/tools/napi-piaci-menedzser.md",
+    "haszno/references/tools/orders.md",
+    "haszno/references/tools/peers.md",
+    "haszno/references/tools/products.md",
+    "haszno/references/tools/proposals.md",
+    "haszno/references/tools/rules.md",
+    "haszno/references/tools/utility-and-account-checks.md",
+    "haszno/references/workflows.md"
+  ],
+  "change": {
+    "haszno/SKILL.md": [
+      ["through haszno_* MCP tools or the `haszno` CLI.", "through its haszno_* tools."],
+      ["linked GitHub repo, sign-in problems. Topic skills go deeper:", "linked GitHub repo. Its pages go deeper:"],
+      ["marketing and Google Ads,", "marketing,"],
+      ["**Típusos eszköz először,** utána típusos CLI-parancs, végül az [API-felderítés](references/agent-api-discovery.md).", "**Kész eszköz először,** utána az API-felderítés."],
+      ["401-nél vagy kapcsolati hibánál `haszno_account_doctor` vagy `haszno account doctor --json`; hosztolt szervernél a felhasználó a `/mcp` alatt lép be újra.", "Ha nincs `haszno_` eszközöd, a felhasználó a Claude beállításaiban, a csatlakozóknál adja hozzá a Hasznót: https://haszno.com/mcp. 401-nél ugyanott lép be újra."],
+      ["`haszno_account_whoami`, `haszno account whoami --json`, vagy `haszno_api_read`", "`haszno_api_read`"],
+      ["[Recipe 4](references/recipes/04-pick-new-products-to-list.md)", "`haszno_catalog_search_catalogue`, a választás után `haszno_catalog_add_to_import_list`"],
+      ["[3 rövid recept](references/capability-quickstart.md), előtte az [aranyszabályok](references/workflows.md#golden-rules).", "[Receptek](references/recipes.md), [eszközök](references/tools/shop.md)."],
+      ["[Recipe 24](references/recipes/24-cegkent-allashirdetest-feladni.md). Az ÁSZF", "Az út a `haszno_capabilities` találata. Az ÁSZF"],
+      ["[parancsok](references/commands/haszno-modules-workspace-modules.md).", "[Eszközök](references/tools/modules.md)."],
+      ["[Recipe 28](references/recipes/28-change-code-in-a-linked.md).", "[Eszközök](references/tools/repo.md)."]
+    ],
+    "haszno/references/safety.md": [
+      ["`confirm: true` and `--yes` come only after that yes.", "`confirm: true` comes only after that yes."],
+      ["(`haszno_market_*`, `haszno data`)", "(`haszno_market_*`)"],
+      ["`haszno_get_shop_settings` → `automationPaused`, or `haszno rules automation --json` → `paused`, must be", "`haszno_get_shop_settings` → `automationPaused` must be"],
+      ["the user signs in with `/mcp` or `haszno login`.", "the user signs in to the connector in the browser."],
+      ["Keys: [key safety](key-safety.md).", ""]
+    ],
+    "haszno/references/tools.md": [
+      ["- If neither the section nor the [legend](tools/credential-scope-legend.md) says which credential a tool needs, assume a legacy key.", ""]
+    ],
+    "haszno/references/tools/shop.md": [
+      ["To preview before posting, use `haszno shop post --dry-run` on the CLI instead of this tool.", ""]
+    ],
+    "haszno/references/error-codes.md": [
+      ["Call it with the hosted MCP tools haszno_api_read and haszno_api_call, or use the CLI command made for it", "Call it with the hosted MCP tools haszno_api_read and haszno_api_call"]
+    ],
+    "haszno/references/recipes.md": [
+      ["Each recipe lists the MCP tool sequence and the equivalent CLI one-liner.", ""]
+    ],
+    "haszno/references/recipes/29-edit-and-publish-the-hosted.md": [
+      ["`haszno webshop list`, then `haszno webshop pages`.", "`haszno_webshop_list`, then `haszno_webshop_list_pages`."],
+      ["ask which one and add `--slug <slug>` to every command.", "ask which one and send its `slug` with every call."],
+      ["`haszno webshop inspect <page>`. For a new widget read `haszno webshop widgets` and `haszno webshop widget <type>`;", "`haszno_webshop_inspect_page`. For a new widget read `haszno_webshop_list_widgets` and `haszno_webshop_describe_widget`;"],
+      ["Check the operations first, then save them:", "Check the operations first with `haszno_webshop_page_batch` and `dryRun: true`, then save them with the same call without it."],
+      ["as `--base-version`.", "as `baseVersion`."],
+      ["`haszno webshop validate`, then fix the errors.", "`haszno_webshop_validate`, then fix the errors."],
+      ["from `haszno webshop pages` and ask", "from `haszno_webshop_list_pages` and ask"],
+      ["`haszno webshop preview` gives the address of the published site: the draft is not visible there.", ""],
+      ["`haszno webshop undo --base-version <n>` steps", "`haszno_webshop_undo` steps"]
+    ],
+    "haszno/references/recipes/33-low-stock.md": [
+      ["(`\"truncated\": true`, or `\"incomplete\": true` on the command line)", "(`\"truncated\": true`)"]
+    ],
+    "haszno/references/routines.md": [
+      ["`haszno account doctor --json` vagy `haszno_account_doctor`. Hibánál: [hitelesítés](authentication.md).", "`haszno_api_read` `GET /api/auth/me`. Hibánál a felhasználó a Claude beállításaiban, a csatlakozóknál lép be újra."],
+      ["`haszno_account_get_settings` vagy `haszno account settings --json`:", "`haszno_get_shop_settings`:"],
+      ["`haszno catalogue search --q \"<kifejezés>\" --in-stock --json`:", "`haszno_catalog_search_catalogue` (`inStock: true`):"],
+      ["`haszno import list --json`:", "`haszno_catalog_list_import_list`:"],
+      ["A `haszno import push` külön jóváhagyást kér.", "A kiküldés külön jóváhagyást kér."]
+    ],
+    "haszno-api/SKILL.md": [
+      ["`haszno account whoami --json`", "`haszno_api_read` with `GET /api/auth/me`"],
+      ["It prints the key once on stdout. Redirect it to a protected file and do not read that file.", ""]
+    ],
+    "haszno-booking/SKILL.md": [
+      ["[modules](../haszno/references/commands/haszno-modules-workspace-modules.md)", "[modules](../haszno/references/tools/modules.md)"]
+    ],
+    "haszno-pricing/SKILL.md": [
+      ["hosted `haszno_catalog_create_rule`, or `haszno rules templates`, then `haszno rules create --template <key> --name <name>`.", "`haszno_catalog_create_rule`."],
+      ["Running `price-plan` again before `price-status` answered.", "Making a new price preview before `haszno_catalog_get_recommended_price_status` answered."],
+      ["- Calling `apply-prices` with a shop token. It needs a legacy key; use `price-plan`.", ""]
+    ],
+    "haszno-webshop/SKILL.md": [
+      ["Check, then save:", "Check with `haszno_webshop_page_batch` and `dryRun: true`, then save with the same call without it."],
+      ["`haszno webshop brand --base-version <n> --primary <color>`", "`haszno_webshop_set_brand`"],
+      ["`haszno webshop validate`, and fix the errors.", "`haszno_webshop_validate`, and fix the errors."],
+      ["Read `haszno webshop pages` again", "Read `haszno_webshop_list_pages` again"],
+      ["`haszno webshop undo --base-version <n>` steps", "`haszno_webshop_undo` steps"],
+      ["Read `haszno webshop widget <type>`.", "Read `haszno_webshop_describe_widget`."]
+    ]
+  }
+}

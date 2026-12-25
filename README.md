@@ -18,9 +18,9 @@ A plugin that makes your coding agent know Haszno, like the Vercel plugin does f
 |---|---|
 | Hosted MCP server | Your products, prices, orders, market data and webshop as tools. You sign in in the browser, no key to copy |
 | `haszno` skill | The whole platform: how your shops are doing, orders, stock, product texts, marketplace. One page of safety rules and step-by-step recipes |
-| Topic skills | `haszno-api`, `haszno-pricing`, `haszno-market-data`, `haszno-webshop`, `haszno-connect-shop`, `haszno-booking`: the agent loads only what the task needs |
-| Commands | `/haszno:setup`, `/haszno:status`, `/haszno:prices`, `/haszno:google`, `/haszno:webshop` |
-| Specialist agents | `pricing-advisor`, `webshop-builder`, `integration-engineer` |
+| Topic skills | `haszno-api`, `haszno-pricing`, `haszno-market-data`, `haszno-webshop`, `haszno-connect-shop`, `haszno-booking`, `haszno-orders`, `haszno-marketing`, `haszno-restaurant-gym`, `haszno-supplier`: the agent loads only what the task needs |
+| Commands | `/haszno:setup`, `/haszno:status`, `/haszno:prices`, `/haszno:google`, `/haszno:webshop`, `/haszno:orders`, `/haszno:texts`, `/haszno:restock` |
+| Specialist agents | `pricing-advisor`, `order-advisor`, `google-advisor`, `webshop-builder`, `integration-engineer` |
 | Session start | A few lines of context, only in a folder that uses Haszno |
 
 The plugin collects no usage data. Which parts work depends on what your tool supports; the skills and the MCP server are
@@ -50,7 +50,8 @@ Then start a new session and sign in: in Claude Code run `/mcp` and choose the H
 more than one shop, you pick one there. The shop's owner also decides whether the agent may write; everyone else gives read access.
 
 Update in Claude Code: `claude plugin marketplace update haszno && claude plugin update haszno@haszno`, then start a new session.
-In other tools run the install command again.
+In other tools run the install command again. `/haszno:setup` tells you when your plugin is older than the newest version on
+GitHub; it never updates by itself.
 
 No session start text wanted? Set `HASZNO_PLUGIN_CONTEXT=off` where you start your agent.
 
@@ -60,6 +61,24 @@ Used the script below before? Remove what it installed, or you get the skill and
 
 Only the skills, for any other agent: `npx skills add haszno-labs/haszno-skill`. Install all of them: the topic skills link to
 the `haszno` skill.
+
+---
+
+## Use it in the claude.ai chat
+
+The chat has no command line, so there is a separate version of the skill without the commands. It is one file, made from the
+same pages:
+
+1. Build it (Node.js 20 or later and `zip`): `node scripts/build-chat.mjs`. The file is `dist/chat/haszno.zip`.
+2. In the Claude sidebar open Plugins ([claude.ai/plugins](https://claude.ai/plugins)), then Add → Upload plugin, and choose the
+   file. If you still see the Customize menu: Customize → Skills → “+” → Create skill → Upload a skill. Code execution has to be
+   switched on in Claude's settings.
+3. Connect your shop: [claude.ai/customize/connectors](https://claude.ai/customize/connectors) → Add → Add custom connector, with
+   the address `https://haszno.com/api/mcp`, then sign in. Pictures: [haszno.com/mcp](https://haszno.com/mcp).
+
+The uploaded skill does not update itself: build and upload it again after a new version. The build stops when a command would
+stay in the text. What is left out or worded differently is listed in `scripts/chat.json`; after changing a skill, read
+`node scripts/build-chat.mjs --dropped`.
 
 ---
 
@@ -133,8 +152,13 @@ For how-to questions and unknown error codes the skill reads the docs: `haszno_d
 `haszno_docs_read`, `haszno docs search|read`, or https://docs.haszno.com/llms.txt, depending on what
 your version offers.
 
-Repo checks: `bash tests/agent-guidance.sh` and `bash tests/references.sh` (links, anchors,
-description length).
+Repo checks: `npm test`, `npm run check`, `npm run scan`, `bash tests/agent-guidance.sh` and
+`bash tests/references.sh` (links, anchors, description length).
+
+Does an agent finish everyday tasks with this skill? `node scripts/eval-tasks.mjs <model>` gives it 26 tasks in Hungarian
+in a made-up shop behind a pretend server, never in a real one, and checks facts: the tools called, nothing written before
+the owner's yes, the right figures. It uses your signed-in `claude` command and spends its quota. For a few tasks only, add
+their names from `evals/tasks.json`.
 
 ---
 

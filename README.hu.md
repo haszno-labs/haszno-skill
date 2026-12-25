@@ -18,9 +18,9 @@ Bővítmény, amellyel a kódoló ügynököd ismeri a Hasznót, ahogy a Vercel 
 |---|---|
 | A Haszno MCP-szervere | A termékeid, áraid, rendeléseid, a piaci adatok és a webshopod eszközként. A böngészőben jelentkezel be, kulcsot nem kell másolnod |
 | `haszno` skill | A teljes platform: hogy mennek a boltjaid, rendelések, készlet, termékszövegek, piactér. Egy oldalnyi biztonsági szabály és lépésenkénti receptek |
-| Skillek témánként | `haszno-api`, `haszno-pricing`, `haszno-market-data`, `haszno-webshop`, `haszno-connect-shop`, `haszno-booking`: az ügynök csak azt tölti be, ami a feladathoz kell |
-| Parancsok | `/haszno:setup`, `/haszno:status`, `/haszno:prices`, `/haszno:google`, `/haszno:webshop` |
-| Szakértő ügynökök | `pricing-advisor` (árazás), `webshop-builder` (webshop), `integration-engineer` (fejlesztés a Haszno API-ra) |
+| Skillek témánként | `haszno-api`, `haszno-pricing`, `haszno-market-data`, `haszno-webshop`, `haszno-connect-shop`, `haszno-booking`, `haszno-orders`, `haszno-marketing`, `haszno-restaurant-gym`, `haszno-supplier`: az ügynök csak azt tölti be, ami a feladathoz kell |
+| Parancsok | `/haszno:setup`, `/haszno:status`, `/haszno:prices`, `/haszno:google`, `/haszno:webshop`, `/haszno:orders`, `/haszno:texts`, `/haszno:restock` |
+| Szakértő ügynökök | `pricing-advisor` (árazás), `order-advisor` (rendelések), `google-advisor` (Google), `webshop-builder` (webshop), `integration-engineer` (fejlesztés a Haszno API-ra) |
 | Indulás | Néhány sor tudnivaló, csak olyan mappában, amely használja a Hasznót |
 
 A bővítmény nem gyűjt használati adatot. Hogy melyik rész működik, az az eszközödtől függ; a skillek és az
@@ -51,7 +51,8 @@ futtasd a `/haszno:setup` parancsot. Ha több boltod van, ott választasz közü
 dönti el; mások csak olvasási jogot adhatnak.
 
 Frissítés Claude Code-ban: `claude plugin marketplace update haszno && claude plugin update haszno@haszno`, utána kezdj új
-munkamenetet. Más eszközben futtasd újra a telepítő parancsot.
+munkamenetet. Más eszközben futtasd újra a telepítő parancsot. A `/haszno:setup` szól, ha a GitHubon már van újabb változat;
+magától nem frissít.
 
 Nem kéred az induláskor megjelenő tudnivalókat? Állítsd be a `HASZNO_PLUGIN_CONTEXT=off` változót ott, ahonnan az ügynököt indítod.
 
@@ -61,6 +62,24 @@ MCP-szervert (`claude mcp remove haszno --scope user`) és a `~/.claude/skills/h
 
 Csak a skillek, bármely más ügynökhöz: `npx skills add haszno-labs/haszno-skill`. Mindet telepítsd: a témánkénti skillek a
 `haszno` skillre hivatkoznak.
+
+---
+
+## Használat a claude.ai csevegőben
+
+A csevegőben nincs parancssor, ezért a skillnek van egy külön változata, parancsok nélkül. Egyetlen fájl, ugyanazokból az
+oldalakból készül:
+
+1. Készítsd el (Node.js 20 vagy újabb és `zip` kell hozzá): `node scripts/build-chat.mjs`. A fájl: `dist/chat/haszno.zip`.
+2. A Claude oldalsávjában nyisd meg a Plugins oldalt ([claude.ai/plugins](https://claude.ai/plugins)), majd Add → Upload
+   plugin, és válaszd ki a fájlt. Ha nálad még a Customize menü látszik: Customize → Skills → „+” → Create skill → Upload a
+   skill. A Claude beállításaiban a kódfuttatásnak (code execution) bekapcsolva kell lennie.
+3. Kösd be a boltodat: [claude.ai/customize/connectors](https://claude.ai/customize/connectors) → Add → Add custom connector,
+   a cím `https://haszno.com/api/mcp`, utána jelentkezz be. Képekkel: [haszno.com/mcp](https://haszno.com/mcp).
+
+A feltöltött skill magától nem frissül: új változat után készítsd el és töltsd fel újra. Ha egy parancs benne maradna a
+szövegben, a fájl nem készül el. A `scripts/chat.json` sorolja fel, mi marad ki, és mi szól másképp; ha egy skillen változtattál,
+nézd át a `node scripts/build-chat.mjs --dropped` kimenetét.
 
 ---
 
@@ -133,8 +152,13 @@ A `haszno`, `haszno.com`, `dropshipping`, `árajánlat`, `automatika`, `termék�
 `haszno_docs_search` / `haszno_docs_read`, `haszno docs search|read` vagy
 https://docs.haszno.com/llms.txt.
 
-A repó ellenőrzései: `bash tests/agent-guidance.sh` és `bash tests/references.sh` (linkek, horgonyok,
-a leírás hossza).
+A repó ellenőrzései: `npm test`, `npm run check`, `npm run scan`, `bash tests/agent-guidance.sh` és
+`bash tests/references.sh` (linkek, horgonyok, a leírás hossza).
+
+Végig tud vinni egy ügynök mindennapi feladatokat ezzel a skillel? A `node scripts/eval-tasks.mjs <modell>` 26 magyar
+feladatot ad neki egy kitalált boltban, színlelt szerveren, sosem valódi boltban, és tényeket ellenőriz: mit hívott meg, nem
+írt-e semmit a tulajdonos igenje előtt, és jók-e a számok. A bejelentkezett `claude` parancsodat használja, és annak a keretét
+fogyasztja. Ha csak néhány feladat kell, írd mögé a nevüket az `evals/tasks.json` fájlból.
 
 ---
 

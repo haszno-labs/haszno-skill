@@ -23,7 +23,7 @@ check: do not try it through another channel. Never turn missing data into 0 or 
 The hosted tool comes first; the second name is the CLI command. A local (stdio) server has its own names:
 `${CLAUDE_PLUGIN_ROOT}/skills/haszno/references/tools/which-server-has-which-tool.md`.
 
-1. **Account.** `haszno_api_call` with `GET /api/auth/me`, or `haszno account whoami --json`.
+1. **Account.** `haszno_api_read` with `GET /api/auth/me`, or `haszno account whoami --json`.
 2. **Connections and sales.** `haszno_stores_overview`, or `haszno stores --period 7 --json`: every store with its orders,
    the period before and `attention` codes. If both are missing: `haszno_list_shop_connections`, or `haszno connections list --json`.
    A drop can be season, a fault or missing data: name it, do not explain it without checking.
@@ -59,6 +59,7 @@ If all seven reads worked and nothing waits, say so in one sentence.
 
 ## Next steps
 
-End with one question: which item to open. Offer `/haszno:prices` for prices and margins, `/haszno:google` for Google places.
+End with one question: which item to open. Offer `/haszno:orders` for late orders and
+returns, `/haszno:restock` for low stock, `/haszno:prices` for prices and margins, `/haszno:google` for Google places.
 Why sales dropped: `${CLAUDE_PLUGIN_ROOT}/skills/haszno/references/recipes/31-how-are-my-shops-doing.md`.
 The daily routine is in `${CLAUDE_PLUGIN_ROOT}/skills/haszno/references/routines.md`.

@@ -71,10 +71,10 @@ test('no key and no login data anywhere', () => {
   }
 });
 
-test('haszno_api_call takes the path without a version', () => {
+test('haszno_api_read and haszno_api_call take the path without a version', () => {
   // Its route list has only /api/...: /api/v1/... is for raw HTTP and answers "Route not found" here.
   for (const dir of ['commands', 'agents']) {
-    for (const file of readdirSync(at(dir))) assert.doesNotMatch(readFileSync(at(`${dir}/${file}`), 'utf8'), /haszno_api_call[^.]{0,60}\/api\/v1/, file);
+    for (const file of readdirSync(at(dir))) assert.doesNotMatch(readFileSync(at(`${dir}/${file}`), 'utf8'), /haszno_api_(?:call|read)[^.]{0,60}\/api\/v1/, file);
   }
 });
 
@@ -83,4 +83,25 @@ test('one SessionStart hook runs the script, with a short timeout', () => {
     matcher: 'startup|resume|clear|compact',
     hooks: [{ type: 'command', command: 'command -v node >/dev/null 2>&1 || exit 0; node "${CLAUDE_PLUGIN_ROOT}/hooks/session-start.mjs"', timeout: 5 }],
   }] } });
+});
+
+test('both READMEs name every skill, command and specialist agent', () => {
+  const names = (dir) => readdirSync(at(dir)).map((name) => name.replace('.md', ''));
+  const parts = [...names('skills'), ...names('commands').map((name) => `/haszno:${name}`), ...names('agents')];
+  for (const readme of ['README.md', 'README.hu.md']) {
+    const text = readFileSync(at(readme), 'utf8');
+    assert.deepEqual(parts.filter((part) => !text.includes(`\`${part}\``)), [], readme);
+  }
+});
+
+test('no specialist agent can write to a buyer, buy, approve or publish', () => {
+  const never = ['api_call', 'catalog_approve_proposals', 'catalog_reject_proposals', 'catalog_apply_recommended_prices', 'approve_order', 'forward_order',
+    'decide_return', 'create_order_invoice', 'create_order_shipping_label', 'reply_to_conversation', 'request_campaign_start', 'switch_auto_email',
+    'social_save_post', 'social_retry_post', 'webshop_publish'];
+  for (const file of readdirSync(at('agents'))) {
+    const [, list] = readFileSync(at(`agents/${file}`), 'utf8').match(/^disallowedTools: (.*)$/m);
+    const blocked = list.split(', ');
+    assert.deepEqual(never.filter((tool) => !blocked.includes(`mcp__plugin_haszno_haszno__haszno_${tool}`)), [], file);
+    assert.equal(new Set(blocked).size, blocked.length, file);
+  }
 });

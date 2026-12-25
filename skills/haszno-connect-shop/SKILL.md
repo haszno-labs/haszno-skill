@@ -75,6 +75,15 @@ import list first.
 - Turning on order sync as part of connecting.
 - Editing the store admin in a browser without being asked.
 
+## Model answer
+
+„Nem működik a boltom kapcsolata.” (made-up shop: copy the form, not the content)
+
+> A Minta Kuckó (WooCommerce) kapcsolata tegnap óta hibás: a bolt nem fogadja el a kulcsot (401).
+> **Amit te tudsz megtenni:** a WooCommerce-ben a Settings → Advanced → REST API alatt készíts új kulcsot Read/Write joggal, és
+> illeszd be itt: https://haszno.com/app/bekotesek. Ide, a beszélgetésbe ne írd be.
+> Ha kész, szólj, és újra megnézem. Addig a bolt számai hiányoznak, nem nullák.
+
 ## More
 
 - Rules for every Haszno task: [safety](../haszno/references/safety.md)

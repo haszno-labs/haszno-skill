@@ -112,7 +112,7 @@ Goal: propose a new price for a product. The proposal is always PENDING — a hu
 
 ### 3 — Review recent orders (per-shop Bearer token)
 
-Hosted: `haszno_list_orders` (latest 50) and `haszno_get_order`.
+Hosted: `haszno_list_orders` (a period with `from` and `to`) and `haszno_get_order`.
 
 Goal: see the last 20 orders and check for errors.
 

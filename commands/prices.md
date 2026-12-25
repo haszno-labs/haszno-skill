@@ -21,8 +21,8 @@ For a large shop, the `pricing-advisor` agent can do the reading.
 
 1. **Read products.** `haszno_catalog_list_products`, or `haszno products list --all --json`.
    CLI filters: `--losing`, `--over-market`. Apply the query to name, SKU or supplier.
-2. **Read floors.** `recommended.floorGross` comes with the products in step 1 (the MCP tool returns at most 100:
-   narrow by supplier for more). No floor for a product: propose no price for it.
+2. **Read floors.** `recommended.floorGross` comes with the products in step 1 (the MCP tool gives at most 100
+   in one answer, `next` is the following page). No floor for a product: propose no price for it.
 3. **Find problems.** Negative or low margin (compare with the shop's minimum in `haszno_get_shop_settings`,
    or `haszno account settings --json`), price above the market, price below the recommended one.
 4. **Compare with the market.** Use `marketMinGross` and `marketShop` from the product data.

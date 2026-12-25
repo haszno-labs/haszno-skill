@@ -16,10 +16,10 @@ For „hogy mennek a boltjaim?”, „miért esett vissza az eladás?”, "how i
    |---|---|---|
    | Connection | `attention`: `not_connected`, `connection_error`, `sales_not_available` | The figures are missing, not zero. The owner repairs it at https://haszno.com/app/bekotesek |
    | A sudden stop | `orders_stopped`, `daily` of step 2 | Can be checkout, payment or a site fault. Ask the owner to place a test order |
-   | Season | `yearEarlier`, or `haszno_api_call` `GET /api/shop-connections/{id}/commerce` with `query` `{ "period": "30", "compare": "year-earlier" }` | The same drop a year ago points to season. `pending`: ask again in a few minutes. `no-data` is not zero |
+   | Season | `yearEarlier`, or `haszno_api_read` `GET /api/shop-connections/{id}/commerce` with `query` `{ "period": "30", "compare": "year-earlier" }` | The same drop a year ago points to season. `pending`: ask again in a few minutes. `no-data` is not zero |
    | Which products | `haszno_compare_sales` with `days` | Counts only orders Haszno holds: with order sync off, say so and do not blame demand |
    | Page fault | `haszno_google_page_check` for the home page and one falling product page | noindex, wrong canonical, missing price |
-   | Google clicks | `haszno_api_call` `GET /api/search-console/performance`, `query` `{ "domain": "…", "days": "28" }` | 409: Search Console is not connected |
+   | Google clicks | `haszno_api_read` `GET /api/search-console/performance`, `query` `{ "domain": "…", "days": "28" }` | 409: Search Console is not connected |
    | Our own text changes | `haszno_google_text_results` with `connectionId` | Clicks and places before and after a saved text. Not a proof of cause |
 
 5. **Report:** the figure, the period, what you found, what you could not check. Never state a cause you did not measure.

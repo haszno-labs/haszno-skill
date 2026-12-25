@@ -10,9 +10,9 @@ Először `haszno_today` (hosztolt szerver): legfeljebb öt teendő minden boltb
 
 | Sorrend | Kérdés | MCP | CLI |
 | --- | --- | --- | --- |
-| 1 | Jó boltban vagyok? | `haszno_account_whoami`, hosztolt szerveren `haszno_api_call` `GET /api/auth/me` | `haszno account whoami --json` |
+| 1 | Jó boltban vagyok? | `haszno_account_whoami`, hosztolt szerveren `haszno_api_read` `GET /api/auth/me` | `haszno account whoami --json` |
 | 2 | Van elakadt vagy jóváhagyásra váró rendelés? | `haszno_orders_list`, hosztolt szerveren `haszno_list_orders` | `haszno orders list --json` |
-| 3 | Hány árjavaslat vár döntésre? | `haszno_proposals_list`, hosztolt szerveren `haszno_catalog_list_proposals` | `haszno proposals list --status pending --json` |
+| 3 | Mi vár a tulajdonos döntésére? | `haszno_proposals_list`, hosztolt szerveren `haszno_list_approvals` (árjavaslat, ügynöki kérés, rendelés) | `haszno proposals list --status pending --json` |
 | 4 | Fut az automatika? | `haszno_automation_get`, hosztolt szerveren `haszno_get_shop_settings` (`automationPaused`) | `haszno rules automation --json` |
 | 5 | Késik csomagfeladás? | `haszno_list_dispatch_delay_alerts` ([Recipe 34](recipes/34-late-dispatches.md)) | `haszno orders late --json` |
 | 6 | Hogy mennek a boltok? | `haszno_stores_overview` ([Recipe 31](recipes/31-how-are-my-shops-doing.md)) | `haszno stores --period 7 --json` |

@@ -45,8 +45,8 @@ const files = ['skills', 'commands', 'agents'].flatMap(walk)
 for (const file of files) {
   const text = prose(file).join('\n').replace(/`[^`\n]*`/g, '')
   for (const [, link] of text.matchAll(/\]\(\s*<?([^)\s>]+)>?[^)]*\)/g)) {
-    // External URLs and placeholders such as ${CLAUDE_PLUGIN_ROOT} or <file>.
-    if (/^[a-z][a-z0-9+.-]*:|[{}<>]/i.test(link)) continue
+    // External URLs and placeholders such as ${CLAUDE_PLUGIN_ROOT}, <file> or ![caption](url).
+    if (/^[a-z][a-z0-9+.-]*:|[{}<>]|^url$/i.test(link)) continue
     const [target, anchor] = link.split('#')
     const to = target ? path.join(path.dirname(file), decodeURI(target)) : file
     if (!fs.existsSync(to)) errors.push(`${file}: missing file ${link}`)

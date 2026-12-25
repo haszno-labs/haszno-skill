@@ -1,28 +1,29 @@
 ## Recipe 33: What runs out soon, what to reorder
 
-For „mi fogy el?”, „mit rendeljek utána?”, "low stock", "what should I reorder". Read only.
+For „mi fogy el?”, „mit rendeljek utána?”, "low stock", "what should I reorder". Read first, a draft only after a yes.
 
-- **MCP:** `haszno_api_call` with `method: "GET"`, `path: "/api/restock"`
+- **MCP:** `haszno_list_restock`. If your list lacks it: `haszno_api_read` with `path: "/api/restock"`, which gives the four lists at once
 - **CLI:** `haszno restock --json` ([commands](../commands/haszno-restock-low-stock.md))
 
-| Field | Meaning |
+| `list` | Meaning |
 |---|---|
-| `summary` | Counts: `toOrder`, `units`, `orderCostNet`, `soon`, `dontReorder`, `lowData`, `missingCost` |
-| `soon` | Runs out soon, most urgent first: `stock`, `daysLeft`, `incoming`, `leadTimeDays` |
-| `reorder` | Worth ordering: `suggestedQty`, `orderCostNet` |
+| `reorder` (default) | Worth ordering now: `suggestedQty`, `orderCostNet`, `supplier` |
+| `soon` | Runs out within its delivery time: `stock`, `daysLeft`, `incoming`, `inDraft`, `leadTimeDays` |
 | `dontReorder` | Would not reach the shop's own minimum profit |
 | `lowData` | Too few sales for a suggestion |
 
-1. **Say what is covered.** An agent key sees only products listed in Haszno with the orders Haszno holds. The best sellers of a
-   connected store are not in the answer (`stores` is empty), and products a supplier ships are left out (`dropshipped`).
-   `stockConnected: false` means the stock is not a synced count. The full list is at https://haszno.com/app/utanrendeles.
+1. **Say what is covered.** `notChecked` and `leftOut` name what is missing: the connected stores' own sales show only to a
+   signed-in person, and products a supplier ships are left out. The full list is at https://haszno.com/app/utanrendeles.
 2. Connected WooCommerce, Medusa or Shopify store: `haszno_store_list_products` shows `stock` for each product, without a forecast.
-3. A long answer can come back cut (MCP: `truncated` with a text `preview`; CLI: `"incomplete": true`). Do not treat it as the
-   whole list: send the owner to the page.
+3. `next` means the list goes on. A cut answer (`"truncated": true`, or `"incomplete": true` on the command line) is not the whole list either.
 4. Show at most ten rows: product, stock, days left, suggested quantity. `null` means unknown.
 
-**Purchase-order drafts** are a separate write; nothing is sent to the supplier. `haszno restock draft p12=40` shows a preview: ask
-the user first, then add `--yes`. Over MCP: `POST /api/restock/purchase-orders` with `haszno_api_call` (a `write` route).
-Both create the draft at once, without a separate approval by the owner, so do not send it twice. Existing orders:
-`haszno restock orders`. Marking one ordered, received or cancelled (`POST /api/restock/purchase-orders/{id}/status`) is a
-`confirm` route: it waits for the owner at the `approvalUrl`.
+### Purchase-order drafts
+
+A draft stays in Haszno: nothing is ordered and no supplier is told.
+
+1. `haszno_create_purchase_draft` with `items` (`id` such as `p12`, `quantity`) and without `confirm`, or `haszno restock draft p12=40`:
+   one draft per supplier, with `alreadyOnDraft` and `alreadyOrdered`. Show it and ask the user first.
+2. After the yes once with `confirm: true` or `--yes`. Do not repeat it: that makes a second draft. After an unclear
+   answer look at the drafts first: `haszno_list_supplier_orders`, or `haszno restock orders`.
+3. Ordering, and marking a draft as ordered, received or cancelled, is the owner's step on the page.

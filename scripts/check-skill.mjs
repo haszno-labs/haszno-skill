@@ -59,6 +59,14 @@ const TOOL_LIST = /^(?:allowed-tools|tools):|^\s*-\s*Bash\(/;
 
 const CODE_SPAN = /(?<!`)(`+)(?!`)(.+?)(?<!`)\1(?!`)/g;
 
+// The tool names in a text. A trailing "_" is a prefix or wildcard (haszno_adm_, haszno_booking_*);
+// "haszno__" is an MCP server namespace.
+const toolNames = (text) => [...text.replace(MCP_PREFIX, '').matchAll(/(?<![A-Za-z0-9])haszno_(?!_)[A-Za-z0-9_]+/g)]
+  .map(([name]) => name).filter((name) => !name.endsWith('_') && !NOT_TOOLS.has(name) && !TOKEN_PLACEHOLDER.test(name));
+
+/** Every tool the Markdown of this repository names. */
+export const namedTools = (root) => new Set(markdownFiles(root).flatMap((file) => toolNames(readFileSync(file, 'utf8'))));
+
 function unknownCommands(text, commands, groups) {
   const unknown = [];
   // "haszno" as a command word: not part of a path, package, domain or longer name.
@@ -161,12 +169,8 @@ export function checkSkill(root, truth) {
         for (const option of unknownOptions(full, truth.cliOptions, groups)) report(`unknown option: ${option}`);
       }
 
-      // Tool names are checked everywhere. A trailing "_" is a prefix or wildcard
-      // (haszno_adm_, haszno_booking_*); "haszno__" is an MCP server namespace.
-      for (const [tool] of line.replace(MCP_PREFIX, '').matchAll(/(?<![A-Za-z0-9])haszno_(?!_)[A-Za-z0-9_]+/g)) {
-        if (tool.endsWith('_') || tools.has(tool) || NOT_TOOLS.has(tool) || TOKEN_PLACEHOLDER.test(tool)) continue;
-        report(`unknown tool: ${tool}`);
-      }
+      // Tool names are checked everywhere.
+      for (const tool of toolNames(line)) if (!tools.has(tool)) report(`unknown tool: ${tool}`);
 
       if (code) return;
       const recipe = /\/references\/recipes(\.md|\/)/.test(name) && line.match(/^## Recipe (\d+)\b/);

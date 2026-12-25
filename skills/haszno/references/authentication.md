@@ -42,8 +42,9 @@ Do not read or print that file; point the program at it. Without the CLI the own
 (account menu → API-kulcsok).
 
 **What a shop token can reach:** its own shop's data on most routes, within its scope and, if the owner limited the key, its areas.
-Do not keep a list: `haszno_api_list` shows them, `haszno_api_describe` their risk. The hosted tool `haszno_api_call` reaches more
-routes than a direct HTTP call or `haszno api`: there 401 `key_not_accepted_here` means „use `haszno_api_call`”, not a bad key.
+Do not keep a list: `haszno_api_list` shows them, `haszno_api_describe` their risk. The hosted tools `haszno_api_read` and
+`haszno_api_call` reach more routes than a direct HTTP call or `haszno api`: there 401 `key_not_accepted_here` means „use these
+tools”, not a bad key.
 
 **What it cannot reach:** price-proposal decisions (403, by design), creating and listing keys, account export and deletion.
 
@@ -116,7 +117,7 @@ Rate-limited: 30 attempts/IP/15 min; 10 attempts/email/15 min.
 
 | Credential | Agent routes, hosted MCP | Marketplace | Other shop routes | Proposal decisions |
 |---|---|---|---|---|
-| Bearer `haszno_…` | ✅ by scope | ✅ by scope | ✅ through `haszno_api_call`; directly only some | ❌ |
+| Bearer `haszno_…` | ✅ by scope | ✅ by scope | ✅ through `haszno_api_read` and `haszno_api_call`; directly only some | ❌ |
 | HTTP Basic (demo) | demo data, no MCP | demo data | demo data | ❌ do not use |
 | `x-api-key` (self-hosted) | ✅ | ✅ | ✅ | ❌ do not use |
 | Session cookie | ❌ | ✅ | ✅ | ✅ the owner |

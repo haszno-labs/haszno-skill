@@ -26,16 +26,16 @@ The full spec is `GET https://haszno.com/api/openapi.json`. Each operation has `
 
 | Risk | What you do |
 |---|---|
-| `read` | Call it. |
+| `read` | Call it: `haszno_api_read`. |
 | `write` | Show the change, wait for a yes. |
 | `confirm` | Ask first. It moves money, publishes, sends e-mail or deletes. Hosted MCP: `confirm: true` only queues it for the shop owner and returns an `actionId` and an `approvalUrl` for the owner. It has not run: follow it with `haszno_api_call_status`, do not send it again. CLI: `--yes`. |
 | `blocked` | Refuse. Do not work around it. |
 
 ## Keys and scopes
 
-- Base URL in code: `https://haszno.com/api/v1`. `haszno_api_call` takes the path without the version, as `haszno_api_list` shows it: `/api/products`. Header: `Authorization: Bearer haszno_…`.
+- Base URL in code: `https://haszno.com/api/v1`. `haszno_api_read` and `haszno_api_call` take the path without the version, as `haszno_api_list` shows it: `/api/products`. Header: `Authorization: Bearer haszno_…`.
 - Scope `read` allows reads. Writes need `write`. Use the smallest scope that works.
-- A key reaches only its own shop. Not every route takes a key directly: 401 `key_not_accepted_here` means it works only through the hosted MCP tool `haszno_api_call`. Try a read before you build on a route. Approval routes stay closed to keys.
+- A key reaches only its own shop. Not every route takes a key directly: 401 `key_not_accepted_here` means it works only through the hosted MCP tools `haszno_api_read` and `haszno_api_call`. Try a read before you build on a route. Approval routes stay closed to keys.
 - Sign in with `haszno login` (`--read-only` for reading) or `/mcp`.
 - A key for a program: the owner creates it on https://haszno.com/app/api-kulcsok, or `haszno tokens create --name "<purpose>"`. It prints the key once on stdout. Redirect it to a protected file and do not read that file.
 - In code, read the key from `HASZNO_API_TOKEN`. Never put it in chat, source, logs or a command.
@@ -76,9 +76,17 @@ your test script. Show the request first. Never write code that approves price p
 
 ## Common mistakes
 
-- Using the unversioned `/api/...` path in new code, or `/api/v1/...` in `haszno_api_call`.
+- Using the unversioned `/api/...` path in new code, or `/api/v1/...` in the hosted tools.
 - Retry loops around POST, PATCH or DELETE.
 - Adding `--yes` to a script before the user agreed.
+
+## Model answer
+
+„429-et kapok, elromlott a kulcsom?” (made-up case: copy the form, not the content)
+
+> Nem, a kulcsod jó: túl sok kérést küldtél rövid idő alatt. A válaszban `Retry-After: 30` áll, tehát 30 másodperc múlva
+> küldd újra ugyanazt az olvasást. A programod ezt a fejlécet nézze, ne fix időt várjon.
+> Írásnál előbb olvasd vissza, megtörtént-e. A `requestId` értékét tedd el: azzal a Haszno vissza tudja keresni a kérést.
 
 ## More
 

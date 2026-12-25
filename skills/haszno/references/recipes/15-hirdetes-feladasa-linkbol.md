@@ -23,7 +23,7 @@ MCP:
      county=..., city=...,
      contactName=..., contactEmail=...,
      negotiable=false, showPhone=false, resellable=false, partnerCommissionPct=0,
-     confirm=true
+     confirm=true      # a teljes hirdetés jóváhagyása után
    )
 ```
 

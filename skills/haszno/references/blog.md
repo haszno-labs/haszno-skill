@@ -66,7 +66,7 @@ Cut on sight: "not just X but Y", rhetorical questions as headings, three adject
 
 ### 8. Pictures
 - One cover and, for a longer piece, two or three figures that explain something: a process, a comparison, a real screenshot, a chart of sourced numbers. No decorative stock photos.
-- Upload with haszno_blog_upload_image and use the URL it returns, on its own line: `![What the picture shows](url)`. The text is both alt text and caption, so describe what the reader should notice.
+- Upload with haszno_blog_upload_image and use the URL it returns, on its own line: ![What the picture shows](url). The text is both alt text and caption, so describe what the reader should notice.
 - Put text inside a picture only if it is legible on a 375 px wide screen, and make a version for each language.
 - Check every chart against the fact list.
 

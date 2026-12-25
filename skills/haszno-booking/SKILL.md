@@ -61,6 +61,16 @@ Each is a write: show it and ask the user first.
 - Counting the week from Sunday, or sending `09:00` instead of 540.
 - Copying customer names, phones or e-mails into files or texts without a request.
 
+## Model answer
+
+„Ki foglalt holnapra?” (made-up names and times: copy the form, not the content)
+
+> Holnap, kedden 2 foglalás van:
+> - 09:00–09:45, Hajvágás: Minta Mari
+> - 14:30–16:00, Festés: Próba Péter
+>
+> 10 és 14 óra között szabad vagy. Telefonszámot csak akkor írok ki, ha kéred.
+
 ## More
 
 - Rules for every Haszno task: [safety](../haszno/references/safety.md)
