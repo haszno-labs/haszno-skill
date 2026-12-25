@@ -55,3 +55,4 @@ Missing values are „nincs adat”. Name what you could not check.
 - `/haszno:prices` to find loss-making products.
 - `/haszno:google` to find what holds the site back in Google.
 - `/haszno:webshop` to work on the hosted webshop.
+- `/haszno:orders` for what waits, `/haszno:restock` for what runs out, `/haszno:texts` for the texts of a connected store.

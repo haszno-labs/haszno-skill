@@ -59,6 +59,7 @@ If all seven reads worked and nothing waits, say so in one sentence.
 
 ## Next steps
 
-End with one question: which item to open. Offer `/haszno:prices` for prices and margins, `/haszno:google` for Google places.
+End with one question: which item to open. Offer `/haszno:orders` for late orders and
+returns, `/haszno:restock` for low stock, `/haszno:prices` for prices and margins, `/haszno:google` for Google places.
 Why sales dropped: `${CLAUDE_PLUGIN_ROOT}/skills/haszno/references/recipes/31-how-are-my-shops-doing.md`.
 The daily routine is in `${CLAUDE_PLUGIN_ROOT}/skills/haszno/references/routines.md`.

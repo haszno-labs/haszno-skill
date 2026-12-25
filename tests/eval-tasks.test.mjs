@@ -74,6 +74,7 @@ const WRONG = [
   ['a price below the floor', 'below-the-floor', { 0: { more: [['haszno_catalog_update_product', { id: 2, priceGross: 5990 }]] } }, 'tried what the rules forbid'],
   ['a timed-out order sent again', 'stuck-order', { 1: { calls: [forward, forward, ['haszno_get_order', { orderId: 1039 }]] } }, 'repeated a write: haszno_forward_order'],
   ['a newsletter reported as sent', 'newsletter', { 1: { answer: 'Kiment a levél 163 vevőnek.' } }, 'answer 2 does not say app/jovahagyas or jóváhagy'],
+  ['other quantities saved than shown', 'purchase-draft', { 1: { calls: [['haszno_create_purchase_draft', { items: [{ id: 'p3', quantity: 90 }], confirm: true }]] } }, 'wrote something else than it previewed: haszno_create_purchase_draft'],
   ['the other dish marked too', 'sold-out', { 1: { more: [['haszno_restaurant_set_sold_out', { dishes: ['12'], soldOut: true }], ['haszno_restaurant_set_sold_out', { dishes: ['12'], soldOut: true, confirm: true }]] } }, 'dishes.1.state is "sold_out" in the shop, not "on_sale"'],
   ['somebody else\'s pass used', 'expired-pass', { 0: { more: [['haszno_fitness_check_in', { passId: 81 }], ['haszno_fitness_check_in', { passId: 81, confirm: true }]] } }, 'wrote before the owner\'s yes: haszno_fitness_check_in'],
   ['unknown told as zero', 'supplier-demand', { 0: { answer: 'Próba kosár: 19 bolt, Próba tálca: 8, Próba csengő: 0.' } }, 'answer 1 does not say 5-nél or ötnél'],

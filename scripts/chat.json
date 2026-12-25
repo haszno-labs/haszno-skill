@@ -85,9 +85,7 @@
       ["`haszno webshop undo --base-version <n>` steps", "`haszno_webshop_undo` steps"]
     ],
     "haszno/references/recipes/33-low-stock.md": [
-      ["(MCP: `truncated` with a text `preview`; CLI: `\"incomplete\": true`)", "(`truncated` with a text `preview`)"],
-      ["`haszno restock draft p12=40` shows a preview: ask the user first, then add `--yes`. Over MCP: `POST", "Show what goes into it and ask the user first: `POST"],
-      ["Both create the draft at once,", "It creates the draft at once,"]
+      ["(`\"truncated\": true`, or `\"incomplete\": true` on the command line)", "(`\"truncated\": true`)"]
     ],
     "haszno/references/routines.md": [
       ["`haszno account doctor --json` vagy `haszno_account_doctor`. Hibánál: [hitelesítés](authentication.md).", "`haszno_api_read` `GET /api/auth/me`. Hibánál a felhasználó a Claude beállításaiban, a csatlakozóknál lép be újra."],

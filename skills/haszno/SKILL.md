@@ -41,9 +41,9 @@ Teljes szöveg: [biztonsági szabályok](references/safety.md). Mindig érvénye
 | „Mit tud a Haszno?”, új felhasználó | `haszno_onboarding_skill`, ennek híján [bevezető](references/onboarding.md) |
 | „Mi a teendő ma?”, első beállítás | `haszno_today`, részletesen és helyette: [napi rutin és első nap](references/routines.md) |
 | „Hogy mennek a boltjaim?”, „miért esett vissza az eladás?” | [Recipe 31](references/recipes/31-how-are-my-shops-doing.md) |
-| Bekötött bolt termékszövegei, SEO-címei, egy vagy sok termék | [Recipe 32](references/recipes/32-improve-product-texts.md) |
-| „Mi fogy el, mit rendeljek utána?” | [Recipe 33](references/recipes/33-low-stock.md) |
-| Késő vagy elakadt rendelés, visszáru, garancia, utánvét, vevői üzenet | `haszno-orders` skill, vagy [Recipe 34](references/recipes/34-late-dispatches.md), [Recipe 6](references/recipes/06-catch-and-retry-stuck-orders.md), [eszközök](references/tools/typed-orders-returns-coupons-and.md) |
+| Bekötött bolt termékszövegei, SEO-címei, egy vagy sok termék | `/haszno:texts` parancs, vagy [Recipe 32](references/recipes/32-improve-product-texts.md) |
+| „Mi fogy el, mit rendeljek utána?” | `/haszno:restock` parancs, vagy [Recipe 33](references/recipes/33-low-stock.md) |
+| Késő vagy elakadt rendelés, visszáru, garancia, utánvét, vevői üzenet | `/haszno:orders` parancs, `haszno-orders` skill, vagy [Recipe 34](references/recipes/34-late-dispatches.md), [Recipe 6](references/recipes/06-catch-and-retry-stuck-orders.md), [eszközök](references/tools/typed-orders-returns-coupons-and.md) |
 | Árak, árrés, árszabály, árjavaslat | `haszno-pricing` skill, vagy [Recipe 2](references/recipes/02-find-and-fix-loss-making.md) |
 | Új termék a beszállítói katalógusból | [Recipe 4](references/recipes/04-pick-new-products-to-list.md) |
 | „Beszállító vagyok”: jelentkezés, kereslet, viszonteladók | `haszno-supplier` skill |

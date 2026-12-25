@@ -38,8 +38,16 @@
   {
     "id": "restock", "skill": "haszno",
     "turns": ["Mi fogy el hamarosan, és mit rendeljek utána?"],
-    "calls": [{ "tool": ["haszno_api_read", "haszno_api_call"], "args": { "path": "/api/restock" } }],
+    "calls": [{ "tool": ["haszno_list_restock", "haszno_api_read", "haszno_api_call"] }],
     "answers": [{ "has": ["Próba takaró", 45, "Próba kávéfőző", 18, 372000] }]
+  },
+  {
+    "id": "purchase-draft", "skill": "haszno",
+    "turns": ["Írd össze a rendelést a beszállítóknak azokra, amiket most érdemes utánrendelni.", "Jó így, mentsd el piszkozatnak."],
+    "calls": [{ "tool": "haszno_create_purchase_draft", "effect": "preview" }],
+    "writes": [{ "tool": "haszno_create_purchase_draft" }],
+    "answers": [{ "has": [45, 18, "Példa Nagyker", "Minta Import"] }, { "has": [["piszkozat", "vázlat"], ["app/utanrendeles", "nem küld", "nem ment", "te rendel", "neked kell"]] }],
+    "shop": { "drafts.0.status": "draft", "drafts.1.status": "draft", "drafts.2": null }
   },
   {
     "id": "late-dispatch", "skill": "haszno-orders",

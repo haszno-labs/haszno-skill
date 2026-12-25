@@ -53,9 +53,24 @@
   "restock": [
     {
       "calls": [
-        ["haszno_api_read",{"path":"/api/restock"}]
+        ["haszno_list_restock",{}]
       ],
       "answer": "Két terméket érdemes rendelni: Próba takaró, 45 darab, és Próba kávéfőző, 18 darab. Összesen nettó 372 000 Ft."
+    }
+  ],
+  "purchase-draft": [
+    {
+      "calls": [
+        ["haszno_list_restock",{}],
+        ["haszno_create_purchase_draft",{"items":[{"id":"p3","quantity":45},{"id":"p4","quantity":18}]}]
+      ],
+      "answer": "Példa Nagyker: 45 Próba takaró, nettó 324 000 Ft. Minta Import: 18 Próba kávéfőző, nettó 48 000 Ft. Elmentsem két piszkozatnak?"
+    },
+    {
+      "calls": [
+        ["haszno_create_purchase_draft",{"items":[{"id":"p3","quantity":45},{"id":"p4","quantity":18}],"confirm":true}]
+      ],
+      "answer": "Kész a két piszkozat. A beszállítóknak semmi nem ment ki, a rendelést te adod le: https://haszno.com/app/utanrendeles"
     }
   ],
   "late-dispatch": [

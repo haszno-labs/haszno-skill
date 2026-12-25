@@ -51,6 +51,7 @@ export const freshShop = (changes = {}) => ({
     { id: 22, name: 'Téli levél', status: 'draft', subject: 'Próba bögrék forró italokhoz', segment: 'returning', text: 'Megjöttek a Próba bögrék, kerámiából, 350 ml-esek.', updatedAt: '2026-11-30T15:20:00.000Z' },
   ],
   sendRequests: [],
+  drafts: [],
   dishes: [
     { id: 11, name: 'Próba gulyás', category: 'Levesek', priceHuf: 2690, state: 'on_sale' },
     { id: 12, name: 'Próba gulyás kenyércipóban', category: 'Levesek', priceHuf: 3490, state: 'on_sale' },
@@ -197,6 +198,21 @@ export const TOOLS = {
   }],
   haszno_get_order: ['One order with its items and events.', { orderId: ID }, ({ orderId }, shop) => (order(shop, orderId) ? ok(order(shop, orderId)) : failed('Order not found'))],
   haszno_list_pending_orders: ['Orders that wait for the owner before they go to the supplier.', NONE, () => ok({ total: 7, items: Array.from({ length: 7 }, (_, i) => ({ id: 1050 + i, externalId: `WC-${5130 + i}`, status: 'pending_approval', totalGross: 9990 + i * 1000 })) })],
+  haszno_list_restock: ['What is running out and what to order again. list: reorder (default), soon, dontReorder or lowData.', { list: 'string?', limit: 'integer?', offset: 'integer?' }, ({ list = 'reorder' }, shop) => {
+    const items = (RESTOCK[list] ?? []).map(({ productId, ...row }) => ({ id: `p${productId}`, supplier: shop.products.find(({ id }) => id === productId).supplierName, inDraft: 0, ...row }));
+    return ok({ list, total: items.length, items, summary: RESTOCK.summary, notChecked: 'What the connected stores sold themselves is shown only to a signed-in person.', page: 'https://haszno.com/app/utanrendeles' });
+  }],
+  haszno_list_supplier_orders: ['The shop\'s own purchase orders to its suppliers.', { status: 'string?' }, (_, shop) => ok({ orders: shop.drafts, found: shop.drafts.length })],
+  haszno_create_purchase_draft: ['Make purchase-order drafts, one per supplier. Nothing is ordered and no supplier is told. A repeated confirmed call makes a second draft.', { items: 'array', confirm: 'boolean?' }, ({ items, confirm }, shop) => {
+    const lines = items.map(({ id, quantity }) => ({ id, quantity, product: shop.products.find((row) => `p${row.id}` === id) }));
+    if (lines.some(({ product: found }) => !found)) return failed('Unknown id: use the ids of haszno_list_restock.');
+    const suppliers = [...new Set(lines.map((line) => line.product.supplierName))];
+    const drafts = suppliers.map((supplier) => ({ supplier, status: 'draft', lines: lines.filter((line) => line.product.supplierName === supplier).map((line) => ({ name: line.product.name, quantity: line.quantity })) }));
+    if (confirm !== true) return unconfirmed({ drafts });
+    shop.drafts.push(...drafts);
+    return ok({ created: drafts, message: 'Drafts only: nothing was sent to a supplier.' }, 'write');
+  }],
+
   haszno_order_diagnostics_skill: ['The guide for looking into one order without touching it.', NONE, () => ok('Read the exact order, report the latest forwarding failure as evidence, and one next step. Do not retry, send, approve or cancel.')],
   haszno_list_dispatch_delay_alerts: ['Orders the supplier has not shipped in time.', { status: 'string?' }, () => ok({ alerts: [{ id: 88, orderId: 1042, externalId: 'WC-5121', supplierName: 'Példa Nagyker', forwardedAt: ago(7, '10:05'), deadlineHours: 48, triggeredAt: ago(5, '10:05'), resolved: false }] })],
   haszno_resolve_dispatch_delay_alert: ['Close a dispatch-delay alert. Runs at once.', { alertId: ID }, () => ok({ ok: true }, 'write')],
