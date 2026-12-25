@@ -44,7 +44,7 @@ haszno products price-apply <operationId> --yes   # applies exactly that preview
 haszno products price-status <operationId>    # the result, also after a timeout
 ```
 
-Show the user the old and new prices from the preview and wait for a clear yes to that preview. After a timeout run
+Show the user the old and new prices from the preview, ask, and wait for a clear yes to that preview. After a timeout run
 `price-status`; do not apply again and do not make a new plan before you know the result.
 
 ---

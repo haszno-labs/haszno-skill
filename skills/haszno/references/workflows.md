@@ -158,7 +158,7 @@ Goal: push staged import-list items to a connected webshop (WooCommerce, Shopify
 ```
 1. Check the connection:  haszno_connections_list  →  use id where status = "kapcsolva"
 2. List staged items:     haszno_import_list_list(status="varakozik")
-3. Confirm with user: which item IDs to push, which connection to use
+3. Ask the user and wait for an explicit yes: which item IDs to push, which connection to use
 4. Push to connected store (returns {pushed, failed, errors}):
    haszno_import_list_push(ids=[...], targetConnectionId=<id>, confirm=true)
    OR push to local product list only (returns {pushed}):

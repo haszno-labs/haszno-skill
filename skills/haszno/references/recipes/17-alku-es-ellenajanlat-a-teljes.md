@@ -5,6 +5,9 @@ majd az eladó elfogadja a foglalást, és végül teljesítik.
 
 ### MCP szekvencia
 
+Minden lépés előtt mutasd meg, mi megy el, és várd meg a felhasználó igenjét. A hosztolt szerveren `confirm=true` nélkül csak
+előnézet készül.
+
 ```
 1. VEVŐ: Foglalás küldése ellenajánlattal:
    haszno_shop_reserve_ad(adId=42, offerPriceGross=180000, confirm=true)
@@ -12,16 +15,16 @@ majd az eladó elfogadja a foglalást, és végül teljesítik.
 
 2. ELADÓ: Ellenajánlat küldése:
    [Mutasd az eladónak: "Az aktuális ajánlat 180 000 Ft. Ellenajánlatot küldesz?"]
-   haszno_shop_counter_offer(id=7, priceGross=195000)
+   haszno_shop_counter_offer(id=7, priceGross=195000, confirm=true)
    → { reservation: { ..., counterPriceGross:195000 } }
    FONTOS: mindig kérd az eladó megerősítését az ellenajánlat összegével.
 
 3. VEVŐ: Ellenajánlat elfogadása:
-   haszno_shop_accept_counter(id=7)
+   haszno_shop_accept_counter(id=7, confirm=true)
    → { reservation: { ..., offerPriceGross:195000, counterPriceGross:null } }
 
 4. ELADÓ: Foglalás elfogadása:
-   haszno_shop_respond_reservation(id=7, action="accept")
+   haszno_shop_respond_reservation(id=7, action="accept", confirm=true)
    → { reservation: { ..., status:"elfogadva", heldUntil:... } }
 
 5. (Átadás/fizetés közvetlenül a felek között)
@@ -32,7 +35,7 @@ majd az eladó elfogadja a foglalást, és végül teljesítik.
 ```
 
 ```bash
-# CLI:
+# CLI (a `reservation` parancsok kérdés nélkül, azonnal lefutnak: előbb jóváhagyás):
 haszno shop reserve 42 --offer 180000 --yes
 haszno shop reservation counter 7 --price 195000
 haszno shop reservation accept-counter 7

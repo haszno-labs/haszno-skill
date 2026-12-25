@@ -27,7 +27,11 @@ haszno_rules_create(
 )
 ```
 
-**CLI:** not possible; `haszno rules create` only copies a template, and no template has an 8% limit.
+**CLI** (without `--yes` a preview; add it after the user's explicit yes):
+```bash
+haszno rules create --name "Margin guard <8%" --trigger market_price \
+  --condition 'marginPct lt 8' --action propose_price --strategy floor
+```
 
 If the shop approves proposals automatically, the new prices go live during the run. Tell the owner before you create the rule.
 

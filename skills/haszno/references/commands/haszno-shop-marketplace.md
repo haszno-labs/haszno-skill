@@ -2,8 +2,9 @@
 
 > The Haszno Shop is free. Never mention plans or pricing for using it.
 > Posting an ad, sending an inquiry, and reserving are real, visible actions —
-> show the user the final draft and get an explicit yes first. See SKILL.md §
-> "Haszno Shop golden rules".
+> show the user the final draft and get an explicit yes first. See the
+> [golden rules](../workflows.md#golden-rules). Only `post`, `reserve`, `import-url --post` and `post-bulk` ask back; every other
+> write below runs at once.
 
 ### `haszno shop categories [--json]` _(read)_
 
@@ -99,25 +100,25 @@ Edit an existing ad. Only the flags you pass are updated. `--from-photos` and `-
 
 ### `haszno shop pause <id>` _(write)_
 
-Pause an ad (hide from search results). Prompts for confirmation.
+Pause an ad (hide from search results). Runs at once, without a question: ask the user first.
 
 ---
 
 ### `haszno shop activate <id>` _(write)_
 
-Re-publish a paused ad. Prompts for confirmation.
+Re-publish a paused ad. Runs at once, without a question: ask the user first.
 
 ---
 
 ### `haszno shop sold <id> [--price <Ft>]` _(write)_
 
-Mark an ad as sold; optionally record the final sale price. Prompts for confirmation.
+Mark an ad as sold; optionally record the final sale price. Runs at once, without a question: ask the user first.
 
 ---
 
 ### `haszno shop renew <id>` _(write)_
 
-Bump an ad back to the top of search results. Prompts for confirmation.
+Bump an ad back to the top of search results. Runs at once, without a question: ask the user first.
 
 ---
 
@@ -129,7 +130,7 @@ List messages/inquiries received on your ads (seller view).
 
 ### `haszno shop inquire <adId> --name <név> --email <email> --message <text>` _(write)_
 
-Send a message to the seller of an ad. Prompts for confirmation.
+Send a message to the seller of an ad. Runs at once, without a question: ask the user first.
 
 **Flags:** `--name <név>` (required), `--email <email>` (required),
 `--phone <telefon>` (optional), `--message <text>` (required)
@@ -166,6 +167,7 @@ Send a reservation request to the seller.
 seller. Never say that money was moved via Haszno.
 
 ```bash
+# only after the user's explicit yes
 haszno shop reserve 42 --message "Átveszem Pest határán" --offer 7500 --yes
 ```
 
@@ -177,22 +179,22 @@ List your reservations. `--as buyer` (default) or `--as seller`.
 
 ---
 
-### `haszno shop reservation accept <id> [--held-until <ISO-datetime>]` _(write)_
+### `haszno shop reservation accept <id>` _(write)_
 
-(Seller) Accept a pending reservation. Optionally set a pick-up deadline with `--held-until`.
-Prompts for confirmation.
+(Seller) Accept a pending reservation. The server always sets a hold of 48 hours; `--held-until` has no effect.
+Runs at once, without a question: ask the user first.
 
 ---
 
 ### `haszno shop reservation decline <id>` _(write)_
 
-(Seller) Decline a pending reservation. Prompts for confirmation.
+(Seller) Decline a pending reservation. Runs at once, without a question: ask the user first.
 
 ---
 
 ### `haszno shop reservation cancel <id>` _(write)_
 
-(Buyer) Cancel your own reservation. Prompts for confirmation.
+(Buyer) Cancel your own reservation. Runs at once, without a question: ask the user first.
 
 ---
 
@@ -200,8 +202,7 @@ Prompts for confirmation.
 
 (Seller) Mark a reservation as completed. Optionally record the final sale price.
 Side effect: ad status → `"eladva"`; all other open reservations for the ad →
-`"elutasítva"`. Prompts for confirmation. (Note: there is no `--yes` flag for this
-command — always prompts interactively.)
+`"elutasítva"`. Runs at once, without a question: ask the user first. There is no `--yes` flag.
 
 ---
 
@@ -211,7 +212,7 @@ command — always prompts interactively.)
 `--price` is required (HUF gross, must be a positive integer).
 Always show the amount to the user and confirm before running — a counter-offer is
 immediately visible to the buyer.
-Prompts for confirmation.
+Runs at once, without a question: ask the user first.
 
 ---
 
@@ -219,7 +220,7 @@ Prompts for confirmation.
 
 (Buyer) Accept the seller's active counter-offer on a pending reservation.
 After acceptance the reservation remains `"fuggoben"` — the seller still needs to
-formally accept. Prompts for confirmation.
+formally accept. Runs at once, without a question: ask the user first.
 
 Errors: 409 if no active counter-offer exists.
 
@@ -237,6 +238,8 @@ Messages are shown oldest-first.
 Send a free-text message on a reservation thread.
 `--text` is required (1–2000 characters).
 
+The message is sent at once: show the text and ask the user first.
+
 **Never put the user's phone number or e-mail into the message body on their
 behalf without asking.** Use the dedicated contact fields instead.
 
@@ -249,7 +252,7 @@ Rate-limited: 20 messages per hour.
 Leave a review on a completed (`"teljesitve"`) reservation.
 `--rating` is required (integer 1–5). `--comment` is optional (max 1000 chars).
 Always show the rating and comment to the user and confirm — a review is permanent.
-Prompts for confirmation.
+Runs at once, without a question: ask the user first.
 
 Errors: 409 if the reservation is not `"teljesitve"` or already reviewed.
 
@@ -258,7 +261,7 @@ Errors: 409 if the reservation is not `"teljesitve"` or already reviewed.
 ### `haszno shop inquiry reply <id> --message <szöveg>` _(write)_
 
 (Seller) Reply to an inquiry from a buyer. `--message` is required (1–2000 chars).
-Each inquiry accepts exactly one reply.
+Each inquiry accepts exactly one reply. It is sent at once: show the text and ask the user first.
 
 **Never put the user's phone number or e-mail into the reply body on their
 behalf without asking.**
@@ -365,7 +368,7 @@ Delete the current ad creation draft. Idempotent.
 
 When passed alongside `--image` files, runs AI background removal on each uploaded
 image before creating the ad. The original images are preserved; the processed
-versions are used in the ad.
+versions are used in the ad. Ask the user before `--yes`.
 
 ```bash
 haszno shop post --image product.jpg --remove-bg \
@@ -412,4 +415,4 @@ haszno shop post-bulk ./photos --from-photos --yes
 
 ### `haszno shop delete <id>` _(write)_
 
-Permanently delete an ad. Irreversible. Prompts for confirmation.
+Permanently delete an ad. Irreversible. Runs at once, without a question: ask the user first.

@@ -16,4 +16,5 @@ Module IDs: `webshop`, `dropshipping_supplier`, `fitness`, `booking_salon`, `boo
 
 - Before `on`, tell the user the price from `modules list` and get their yes. Only the shop owner's write token works.
 - When a payment link comes back, the module is **not** on yet. Give the link to the user; never open or pay it yourself.
+- Ask the user before `off`, `cancel`, `resume` and `enable` too, and add `--yes` only after the yes.
 - Without `--yes`, `off`, `cancel` and `resume` change nothing.

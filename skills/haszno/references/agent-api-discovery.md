@@ -65,7 +65,7 @@ Pass `--refresh` to bypass the cache.
 
 ## Generic MCP tools
 
-Parameters, limits and what happens after `confirm: true`: [generic API tools](tools/generic-api-tools.md).
+Ask the user before any write. Parameters, limits and what happens after `confirm: true`: [generic API tools](tools/generic-api-tools.md).
 Reaching a tool your chat connector does not list: [chat connectors](tools/which-server-has-which-tool.md#chat-connectors-claudeai-chatgpt).
 
 Absolute URLs, double slashes and encoded path separators are refused.
@@ -89,12 +89,12 @@ haszno api describe POST /agent/proposals --json
 # Call a read route
 haszno api get /agent/products
 
-# Call a write route (prompts for confirmation in a TTY)
+# Call a write route: it runs AT ONCE, no question is asked. Show the body and ask the user first
 haszno api post /agent/proposals \
   --data '{"productId":42,"proposedPriceGross":4490,"reason":"...","nonce":"..."}'
 
-# Skip the TTY prompt (pre-confirmed in a script)
-haszno api post /agent/proposals --data @proposal.json --yes
+# Call a confirm route: asks y/N in a terminal, refuses without one. --yes only after the user's yes
+haszno api post /webshop-blog/posts/12/unpublish --yes
 
 # Pass query params
 haszno api get /agent/proposals --query status=pending
@@ -103,8 +103,8 @@ haszno api get /agent/proposals --query status=pending
 haszno api ls --refresh
 ```
 
-**--yes flag:** ask the user first. It is equivalent to `confirm: true` in the MCP. Only use it after the user has
-explicitly confirmed the operation. Never pass `--yes` automatically in a loop.
+**--yes flag:** ask the user first. It matters only on `confirm` routes, where the CLI then runs the call directly (the hosted
+MCP queues it for the owner). Only use it after the user has explicitly confirmed the operation. Never pass `--yes` automatically in a loop.
 
 ---
 

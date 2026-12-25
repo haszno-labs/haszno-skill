@@ -163,7 +163,7 @@ haszno_orders_get(id=<id>)
 Mutasd meg: "A #`<externalId>` rendelést (vevő: `<customerName>`) szállítottnak jelölöm.
 Nyomkövetési szám: `<trackingNumber>`. Megerősíted?"
 
-#### 3. lépés — Állapot frissítése Hasznoban
+#### 3. lépés — Állapot frissítése Hasznoban (csak a jóváhagyás után)
 
 ```
 MCP:

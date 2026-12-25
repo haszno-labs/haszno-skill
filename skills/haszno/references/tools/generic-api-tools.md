@@ -5,7 +5,7 @@ They reach every Haszno route open to your key. Prefer a typed tool when one exi
 
 | Tool | Parameters | Note |
 |---|---|---|
-| `haszno_api_list` | `query?`, `tag?`, `risk?`, `limit?` (default 50, max 200) | `query` matches a part of the path, summary or tag: use one English word |
+| `haszno_api_list` | `query?`, `tag?`, `risk?`, `limit?` (default 50, max 200) | `query`: one or more words, English or Hungarian („készlet”, "order refund"), or a path; best match first |
 | `haszno_api_describe` | `method`, `path` | Path template as listed, e.g. `/api/products/{id}` |
 | `haszno_api_call` | `method`, `path`, `query?`, `body?`, `confirm?`, `idempotencyKey?` | Real values in `path`, no `/v1`, no `?`: use `query` |
 | `haszno_api_call_status` | `actionId` | State of a queued `confirm` call: `pending`, `executed`, `failed`, `rejected`, `expired` |

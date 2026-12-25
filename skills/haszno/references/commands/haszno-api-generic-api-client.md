@@ -52,6 +52,7 @@ Execute a route. `METHOD` is case-insensitive (`get`, `GET`, etc.).
 - `--json` — machine-readable response output
 
 **Risk enforcement:**
+- `write` → executes **at once, without a question**: show the body and ask the user first
 - `blocked` → refused immediately with an error message
 - `confirm` without `--yes` and without a TTY → refused; with a TTY → prompts `y/N`
 - `confirm` with `--yes` → executes directly (use only after the user has confirmed)
@@ -63,11 +64,14 @@ haszno api get /agent/products
 # Read with query param
 haszno api get /agent/proposals --query status=pending
 
-# Write route — TTY prompt
+# Write route: runs at once, so ask the user first
 haszno api post /agent/proposals \
   --data '{"productId":42,"proposedPriceGross":4490,"reason":"Piaci min","nonce":"abc123"}'
 
-# Read from file
+# Confirm route: y/N in a terminal, refused without one unless --yes
+haszno api post /webshop-blog/posts/12/unpublish
+
+# Write route, body from a file: runs at once too
 haszno api post /agent/proposals --data @proposal.json
 
 # Force spec refresh

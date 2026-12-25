@@ -10,7 +10,7 @@ The tool's own schema is the reference for every parameter; this page holds what
 | `haszno_catalog_list_products` | `all?`, `cats?`, `supplier?` | At most 100, `truncated` says so; narrow by supplier. `recommended` has `priceGross` and `floorGross` |
 | `haszno_catalog_update_product` | `id`, then `priceGross?`, `marketMinGross?`, `marketShop?` | Runs at once. A price below the floor is refused |
 | `haszno_catalog_toggle_listing` | `id`, `listed` | Listing runs at once and **sets the price to the recommended one**. Unlisting is **confirm** |
-| `haszno_catalog_bulk_edit_products` | `ids` (up to 200), `patch` | Stock 0 unlists |
+| `haszno_catalog_bulk_edit_products` | `ids` (up to 200), `patch` | **confirm**; without it a preview. Stock 0 unlists |
 | `haszno_catalog_create_product` | `sku`, `name`, `priceGross`, … | Own stock, created unlisted |
 | `haszno_catalog_get_price_history` | `productId`, `connectionId?` | With the lowest price of 30 days |
 | `haszno_catalog_get_market_offers` | `productId` | Stored market offers of an own product, no credits |

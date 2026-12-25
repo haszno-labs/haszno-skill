@@ -21,7 +21,7 @@ A chat connection lists only a core set: overview, orders, own products and pric
 finders. A tool that a skill names but your list lacks is not gone. Reach the same function through its route:
 
 1. `haszno_capabilities` with a short `query`: the area, and often the route.
-2. `haszno_api_list` with one keyword (`restock`, `coupons`, `booking`): it matches part of the path or summary, so use one English word.
+2. `haszno_api_list` with a few words, English or Hungarian (`restock`, „kupon”, `order refund`), or a path: the best match comes first.
 3. `haszno_api_describe` with the `method` and `path`: parameters and `risk`.
 4. `haszno_api_call`. A `read` route answers at once. A `write` route runs at once, so ask the user first. A `confirm` route
    is only queued for the owner after `confirm: true`: give the owner the `approvalUrl` and follow the `actionId` with

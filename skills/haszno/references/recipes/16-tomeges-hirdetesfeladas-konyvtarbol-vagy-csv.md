@@ -18,7 +18,7 @@ Mappa-struktúra:
 # Előnézet (nem ad fel):
 haszno shop post-bulk ./termekek --from-photos --dry-run
 
-# Éles (minden alkönyvtárból egyet felad):
+# Éles, csak a felhasználó kifejezett jóváhagyása után (minden alkönyvtárból egyet felad):
 haszno shop post-bulk ./termekek --from-photos --yes
 ```
 
@@ -32,11 +32,11 @@ haszno shop post-bulk ./termekek --from-photos --yes
 # Előnézet:
 haszno shop post-bulk ads.csv --dry-run
 
-# Éles:
+# Éles, csak jóváhagyás után:
 haszno shop post-bulk ads.csv --yes
 ```
 
 **Aranyszabályok:**
 - Mindig futtasd `--dry-run` előbb — mutasd meg az előnézeti táblát a felhasználónak.
 - Az első hibánál megáll és jelenti a hiba okát.
-- Ne futtasd `--yes` nélkül, hacsak a felhasználó nem adott kifejezett jóváhagyást.
+- A `--yes` csak akkor kerülhet a parancsba, ha a felhasználó az előnézetet látta, és kifejezetten jóváhagyta.

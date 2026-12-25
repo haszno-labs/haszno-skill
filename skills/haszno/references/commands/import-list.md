@@ -25,7 +25,7 @@ haszno import add 101 102 103
 
 Push import-list items to the connected webshop. **Write — requires `--yes`.**
 
-Without `--yes` prints a preview of what would happen and exits without calling the API.
+Without `--yes` prints a preview of what would happen and exits without calling the API. Show it and ask the user before `--yes`.
 
 **Two paths depending on `--target`:**
 
