@@ -152,3 +152,15 @@ test('unknown options, also after a line continuation', (t) => {
     'skills/x/a.md:4: unknown option: haszno products list --margin',
   ]);
 });
+
+test('commands and agents are checked too, also tool names with the plugin prefix', (t) => {
+  assert.deepEqual(found(t, {
+    'commands/a.md': ['---', 'allowed-tools: Bash(haszno login:*), Bash(haszno nope:*), mcp__plugin_haszno_haszno__haszno_list_orders', '---', 'Run `haszno gone`. [x](missing.md)'],
+    'agents/b.md': ['---', 'tools: mcp__haszno__haszno_nope', '---'],
+  }), [
+    'agents/b.md:2: unknown tool: haszno_nope',
+    'commands/a.md:2: unknown command: haszno nope',
+    'commands/a.md:4: unknown command: haszno gone',
+    'commands/a.md:4: broken link: missing.md',
+  ]);
+});

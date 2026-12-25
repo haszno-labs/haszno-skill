@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "haszno": {
+      "type": "http",
+      "url": "https://haszno.com/api/mcp"
+    }
+  }
+}

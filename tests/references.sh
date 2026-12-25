@@ -1,15 +1,14 @@
 #!/usr/bin/env bash
-# Relative links and anchors in skills/haszno must resolve; the skill description fits 1024 characters.
+# Relative links and anchors in skills/, commands/ and agents/ must resolve; every skill description fits 1024 characters.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-node - skills/haszno <<'EOF'
+node - <<'EOF'
 const fs = require('fs')
 const path = require('path')
-const root = process.argv[2]
 const errors = []
 
-const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+const walk = (dir) => !fs.existsSync(dir) ? [] : fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
   e.isDirectory() ? walk(path.join(dir, e.name)) : e.name.endsWith('.md') ? [path.join(dir, e.name)] : [])
 
 // Lines outside fenced code blocks.
@@ -41,10 +40,13 @@ function anchors(file) {
   }))
 }
 
-for (const file of walk(root)) {
+const files = ['skills', 'commands', 'agents'].flatMap(walk)
+
+for (const file of files) {
   const text = prose(file).join('\n').replace(/`[^`\n]*`/g, '')
   for (const [, link] of text.matchAll(/\]\(\s*<?([^)\s>]+)>?[^)]*\)/g)) {
-    if (/^[a-z][a-z0-9+.-]*:/i.test(link)) continue
+    // External URLs and placeholders such as ${CLAUDE_PLUGIN_ROOT} or <file>.
+    if (/^[a-z][a-z0-9+.-]*:|[{}<>]/i.test(link)) continue
     const [target, anchor] = link.split('#')
     const to = target ? path.join(path.dirname(file), decodeURI(target)) : file
     if (!fs.existsSync(to)) errors.push(`${file}: missing file ${link}`)
@@ -53,19 +55,29 @@ for (const file of walk(root)) {
 }
 
 // Names the server's rule engine does not have: a rule using them is saved but never runs.
-for (const file of walk(root)) {
+for (const file of files) {
   for (const [name] of fs.readFileSync(file, 'utf8').matchAll(/market_update|generate_proposal|schedule:daily/g)) {
     errors.push(`${file}: unknown rule name ${name}`)
   }
 }
 
-const skill = path.join(root, 'SKILL.md')
-const block = /^description: >\n((?:[ \t]+.*\n)+)/m.exec(fs.readFileSync(skill, 'utf8'))
-if (!block) errors.push(`${skill}: no folded "description: >" block`)
-else {
-  const length = [...block[1].split('\n').map((l) => l.trim()).filter(Boolean).join(' ')].length
-  if (length > 1024) errors.push(`${skill}: description is ${length} characters (limit 1024)`)
-  else console.log(`Description: ${length}/1024 characters`)
+const skills = fs.readdirSync('skills', { withFileTypes: true }).filter((e) => e.isDirectory())
+  .map((e) => path.join('skills', e.name, 'SKILL.md'))
+if (!skills.length) errors.push('skills: no skill found')
+for (const skill of skills) {
+  if (!fs.existsSync(skill)) {
+    errors.push(`${skill}: missing`)
+    continue
+  }
+  const front = /^---\r?\n([\s\S]*?)\r?\n---/.exec(fs.readFileSync(skill, 'utf8'))?.[1] ?? ''
+  // The value on the "description:" line, or the indented block below it.
+  const found = /^description:[ \t]*(.*)((?:\r?\n(?:[ \t]+.*)?)*)/m.exec(front)
+  const lines = found ? [found[1].replace(/^[>|][+-]?$/, ''), ...found[2].split('\n')] : []
+  const value = lines.map((l) => l.trim()).filter(Boolean).join(' ').replace(/^(["'])(.*)\1$/, '$2')
+  const length = [...value].length
+  if (!length) errors.push(`${skill}: no description`)
+  else if (length > 1024) errors.push(`${skill}: description is ${length} characters (limit 1024)`)
+  else console.log(`${skill}: description ${length}/1024 characters`)
 }
 
 if (errors.length) {

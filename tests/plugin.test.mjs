@@ -1,8 +1,24 @@
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import test from 'node:test';
+import { scanText } from '../scripts/scan-skill.mjs';
 
-const read = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'));
+const at = (path) => new URL(`../${path}`, import.meta.url);
+const read = (path) => JSON.parse(readFileSync(at(path), 'utf8'));
+const URL_OF_SERVER = 'https://haszno.com/api/mcp';
+const MANIFEST_DIRS = readdirSync(at('.')).filter((name) => name === '.plugin' || name.endsWith('-plugin'));
+const MANIFESTS = MANIFEST_DIRS.map((dir) => `${dir}/plugin.json`);
+const FILES = [...MANIFESTS, '.claude-plugin/marketplace.json', '.mcp.json', 'hooks/hooks.json'];
+
+test('there is a manifest for every supported tool, all valid JSON with the same name and description', () => {
+  assert.deepEqual(MANIFEST_DIRS.sort(), ['.claude-plugin', '.codex-plugin', '.cursor-plugin', '.kimi-plugin', '.plugin']);
+  for (const file of FILES) assert.doesNotThrow(() => read(file), file);
+  const { description } = read('.claude-plugin/plugin.json');
+  for (const file of MANIFESTS) {
+    assert.equal(read(file).name, 'haszno', file);
+    assert.equal(read(file).description, description, file);
+  }
+});
 
 test('the plugin has no version, so every merged change reaches its users', () => {
   // With a version, Claude Code keeps the cached copy until that text changes.
@@ -10,13 +26,61 @@ test('the plugin has no version, so every merged change reaches its users', () =
   assert.equal(read('.claude-plugin/marketplace.json').plugins[0].version, undefined);
 });
 
+test('a version, where another tool wants one, is the one in package.json', () => {
+  const { version } = read('package.json');
+  assert.equal(read('.codex-plugin/plugin.json').version, version);
+  for (const file of MANIFESTS) assert.ok([undefined, version].includes(read(file).version), file);
+});
+
 test('the marketplace lists this repository as the haszno plugin', () => {
   const { plugins } = read('.claude-plugin/marketplace.json');
   assert.deepEqual(plugins.map(({ name, source }) => ({ name, source })), [{ name: 'haszno', source: './' }]);
-  assert.equal(read('.claude-plugin/plugin.json').name, 'haszno');
-  assert.ok(existsSync(new URL('../skills/haszno/SKILL.md', import.meta.url)));
+  assert.ok(existsSync(at('skills/haszno/SKILL.md')));
 });
 
-test('the MCP server is the hosted one and carries no key', () => {
-  assert.deepEqual(read('.claude-plugin/plugin.json').mcpServers, { haszno: { type: 'http', url: 'https://haszno.com/api/mcp' } });
+test('the MCP server is declared once, and every tool points to the same hosted one', () => {
+  assert.deepEqual(read('.mcp.json'), { mcpServers: { haszno: { type: 'http', url: URL_OF_SERVER } } });
+  // Claude Code loads .mcp.json by itself: a second declaration would add the server twice.
+  assert.equal(read('.claude-plugin/plugin.json').mcpServers, undefined);
+  assert.equal(read('.plugin/plugin.json').mcpServers, undefined);
+  for (const file of ['.cursor-plugin/plugin.json', '.codex-plugin/plugin.json']) assert.equal(read(file).mcpServers, './.mcp.json', file);
+  // Kimi Code reads no .mcp.json.
+  assert.deepEqual(read('.kimi-plugin/plugin.json').mcpServers, { haszno: { url: URL_OF_SERVER } });
+});
+
+test('paths named in the manifests exist', () => {
+  for (const file of MANIFESTS) {
+    const manifest = read(file);
+    for (const path of [manifest.skills, manifest.commands, manifest.mcpServers, manifest.logo, manifest.icon, manifest.interface?.logo]) {
+      if (typeof path === 'string') assert.ok(existsSync(at(path)), `${file}: ${path}`);
+    }
+  }
+});
+
+test('Claude Code takes commands/ and agents/ from the default folders', () => {
+  const manifest = read('.claude-plugin/plugin.json');
+  assert.equal(manifest.commands, undefined);
+  assert.equal(manifest.agents, undefined);
+});
+
+test('no key and no login data anywhere', () => {
+  for (const file of [...FILES, 'hooks/session-start.mjs']) {
+    const text = readFileSync(at(file), 'utf8');
+    assert.deepEqual(scanText(text, file).filter(({ rule }) => rule === 'secret'), [], file);
+    if (file.endsWith('.json')) assert.doesNotMatch(text, /authorization|bearer|"headers"|"env"|api[_-]?key|token|secret|password/i, file);
+  }
+});
+
+test('haszno_api_call takes the path without a version', () => {
+  // Its route list has only /api/...: /api/v1/... is for raw HTTP and answers "Route not found" here.
+  for (const dir of ['commands', 'agents']) {
+    for (const file of readdirSync(at(dir))) assert.doesNotMatch(readFileSync(at(`${dir}/${file}`), 'utf8'), /haszno_api_call[^.]{0,60}\/api\/v1/, file);
+  }
+});
+
+test('one SessionStart hook runs the script, with a short timeout', () => {
+  assert.deepEqual(read('hooks/hooks.json'), { hooks: { SessionStart: [{
+    matcher: 'startup|resume|clear|compact',
+    hooks: [{ type: 'command', command: 'command -v node >/dev/null 2>&1 || exit 0; node "${CLAUDE_PLUGIN_ROOT}/hooks/session-start.mjs"', timeout: 5 }],
+  }] } });
 });

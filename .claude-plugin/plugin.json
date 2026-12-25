@@ -1,7 +1,7 @@
 {
   "name": "haszno",
   "displayName": "Haszno",
-  "description": "Work with your Haszno shop from Claude: products, prices, orders, market prices and SEO data for Hungary. The skill and the hosted MCP server in one install.",
+  "description": "Work with your Haszno shop from your coding agent: products, prices, orders, market prices and SEO data for Hungary.",
   "author": {
     "name": "Haszno",
     "url": "https://haszno.com"
@@ -19,11 +19,5 @@
     "hungary",
     "mcp"
   ],
-  "icon": "./.claude-plugin/icon.png",
-  "mcpServers": {
-    "haszno": {
-      "type": "http",
-      "url": "https://haszno.com/api/mcp"
-    }
-  }
+  "icon": "./.claude-plugin/icon.png"
 }

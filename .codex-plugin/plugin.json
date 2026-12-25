@@ -1,0 +1,37 @@
+{
+  "name": "haszno",
+  "description": "Work with your Haszno shop from your coding agent: products, prices, orders, market prices and SEO data for Hungary.",
+  "author": {
+    "name": "Haszno",
+    "url": "https://haszno.com"
+  },
+  "homepage": "https://haszno.com/ai-agent",
+  "repository": "https://github.com/haszno-labs/haszno-skill",
+  "license": "MIT",
+  "keywords": [
+    "haszno",
+    "ecommerce",
+    "dropshipping",
+    "pricing",
+    "seo",
+    "hungary",
+    "mcp"
+  ],
+  "version": "0.5.0",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Haszno",
+    "shortDescription": "Work with your Haszno shop from your coding agent: products, prices, orders, market prices and SEO data for Hungary.",
+    "developerName": "Haszno",
+    "category": "Coding",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "websiteURL": "https://haszno.com/ai-agent",
+    "privacyPolicyURL": "https://haszno.com/en/privacy-policy",
+    "logo": "./.claude-plugin/icon.png",
+    "composerIcon": "./.claude-plugin/icon.png"
+  }
+}
