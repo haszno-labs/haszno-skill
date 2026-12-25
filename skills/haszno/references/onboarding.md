@@ -22,7 +22,7 @@ Csak azt a hármat mutasd, amelyik a válaszokhoz illik: egy mondat, mit nyer ve
 | Beszállítói katalógus | Saját raktár nélkül árulható termékek. |
 | Rendelések | Rendelés, szállítás, számla, visszáru egy helyen. |
 | Piac és SEO | Versenytársak ára, kulcsszavak, domainek. |
-| Webshop | Saját bolt készítése és szerkesztése. |
+| Webshop | Saját bolt készítése és szerkesztése; iPhone- és Android-app a webshopból. |
 | Időpontfoglalás, étterem, edzőterem, taxi, futár, B2B | Külön bekapcsolható modulok; az aktuális árat a `haszno_modules_manifest` mutatja. |
 | Haszno Shop, állások, blog, videó | Hirdetés, álláskeresés, cikkek, termékvideók. |
 
@@ -32,6 +32,7 @@ Csak azt a hármat mutasd, amelyik a válaszokhoz illik: egy mondat, mit nyer ve
 - Nincs bekötve a boltja: vezesd a [Bolt bekötése](https://haszno.com/app/bekotesek) oldalra. Kulcsot és jelszót ott ad meg, nem a beszélgetésben.
 - Most indul: legfeljebb öt termék a katalógusból a témájában, beszerzési árral és készlettel.
 - Szolgáltató: `haszno_booking_get_setup`, és nevezd meg a következő hiányzó lépést.
+- Telefonos appot szeretne a webshopjához: `haszno_mobile_app_list` megmutatja, melyik boltból készülhet és mi hiányzik; utána ajánld a `haszno_mobile_app_skill` útmutatóját.
 - Beszállító: jelentkezni a [partner-regisztráció](https://haszno.com/partner-regisztracio) oldalon tud; a saját beszerzési árát más bolt nem látja. Ha már beszállító: `haszno-supplier` skill.
 - Étterem: `haszno_restaurant_get_site`. Edzőterem, taxi, futár, nagyker: a modul első lépése a `haszno_modules_manifest` válaszából.
 - Állást keres: `haszno_shop_job_matches`; jelentkezést ne küldj.

@@ -49,6 +49,7 @@ Teljes szöveg: [biztonsági szabályok](references/safety.md). Mindig érvénye
 | „Beszállító vagyok”: jelentkezés, kereslet, viszonteladók | `haszno-supplier` skill |
 | Bolt bekötése, termékek kiküldése | `haszno-connect-shop` skill, vagy https://haszno.com/app/bekotesek |
 | Haszno-webshop szerkesztése; blogcikk | `haszno-webshop` skill, vagy [Recipe 29](references/recipes/29-edit-and-publish-the-hosted.md); [cikkírás](references/blog.md) |
+| Telefonos app a webshopból (App Store, Google Play) | `haszno_mobile_app_list`, majd a `haszno_mobile_app_skill` útmutatója |
 | Étterem: étlap, konyha. Edzőterem: bérlet, óra, beléptetés | `haszno-restaurant-gym` skill |
 | Időpontfoglaló oldal | `haszno-booking` skill, vagy [Recipe 27](references/recipes/27-booking-oldal-beallitasa-uzleti-leirasbol.md) |
 | Piaci ár, versenytárs, kulcsszó, boltelemzés | `haszno-market-data` skill, vagy [piaci eszközök](references/tools/market.md), [Recipe 30](references/recipes/30-analyse-a-webshop.md) |

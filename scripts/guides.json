@@ -33,7 +33,7 @@
           ]
         ]
       },
-      "sha256": "07991b0a55b0eae65726177430f5dcce7f143dbde98bb54c16bd8e48a2465aa0"
+      "sha256": "005c359833d55338600826339ccfc6a3e49157bcbafdc5472e254568cb8ca699"
     },
     "haszno_analysis_skill": {
       "file": "api/src/mcp/skills/shop-analysis-skill.ts",
@@ -132,7 +132,7 @@
           ]
         ]
       },
-      "sha256": "a08142e764adc4d1caa9769c755a3b2eaaa8e24c5b84e28cd8bf0a726dd8cd9e"
+      "sha256": "87cd980f2d31881abf4001d3ef7208ac5a2b750d431aadcfa1d971228168cc2e"
     },
     "haszno_site_builder_skill/workflow": {
       "file": "api/src/mcp/skills/site-builder-skill.ts",
