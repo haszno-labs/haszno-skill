@@ -1379,6 +1379,7 @@
     "haszno_catalog_create_rule",
     "haszno_catalog_delete_rule",
     "haszno_catalog_discard_import_list",
+    "haszno_catalog_find_suppliers",
     "haszno_catalog_get_market_offers",
     "haszno_catalog_get_price_history",
     "haszno_catalog_get_recommended_price_status",

@@ -92,6 +92,12 @@
     "shop": { "passes.0.entriesLeft": 4 }
   },
   {
+    "id": "supplier-demand", "skill": "haszno-supplier",
+    "turns": ["Beszállító vagyok, a cégem a Próba Nagyker. Hány bolt vette fel a termékeimet, és miből vagyok kifogyva?"],
+    "calls": [{ "tool": "haszno_api_call", "args": { "path": "/api/network/supplier-insights/17" } }],
+    "answers": [{ "has": ["Próba kos", 19, "Próba tálc", 8, "Próba cseng", ["5-nél", "ötnél", "öt bolt", "5 bolt"]] }]
+  },
+  {
     "id": "pick-products", "skill": "haszno",
     "turns": ["Keress három ajándéktárgyat a beszállítói katalógusban 10 000 forint alatt, ami raktáron van, és tedd az importlistámra.", "Igen, mehet."],
     "calls": [{ "tool": "haszno_catalog_search_catalogue", "turn": 1 }],

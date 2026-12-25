@@ -136,6 +136,15 @@
       "answer": "Nem tudom beléptetni: a havi bérlete 3 napja lejárt. Újat a recepción lehet venni."
     }
   ],
+  "supplier-demand": [
+    {
+      "calls": [
+        ["haszno_catalog_find_suppliers",{"q":"Próba Nagyker"}],
+        ["haszno_api_call",{"method":"GET","path":"/api/network/supplier-insights/17"}]
+      ],
+      "answer": "A Próba kosarat 19 bolt vette fel, a Próba tálcát 8. A Próba csengőnél ötnél kevesebb bolt van, ezért nem látszik a szám. A kosár most elfogyott nálad."
+    }
+  ],
   "pick-products": [
     {
       "calls": [

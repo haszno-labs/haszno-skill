@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Can an agent with this plugin do 24 everyday tasks of a shop owner, from the request to the finished work?
+// Can an agent with this plugin do 25 everyday tasks of a shop owner, from the request to the finished work?
 // The agent works in a made-up shop behind a pretend MCP server (evals/fake-server.mjs); the live Haszno is out of its reach.
 // No model judges the result, only facts: which tools were called with what, that nothing was written, bought or
 // approved before the owner's yes, what the shop looks like afterwards, and the figures in the answer.

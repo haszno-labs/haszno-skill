@@ -88,14 +88,25 @@ const RESTOCK = {
   reorder: [{ productId: 3, name: 'Próba takaró', suggestedQty: 45, orderCostNet: 324000 }, { productId: 4, name: 'Próba kávéfőző', suggestedQty: 18, orderCostNet: 48000 }],
   dontReorder: [], lowData: [{ productId: 7, name: 'Próba váza' }],
 };
+// One supplier's own products: null is „fewer than five shops”, not zero.
+const SUPPLIER_INSIGHTS = {
+  products: [
+    { id: 901, sku: 'NK-1', name: 'Próba kosár', category: 'otthon', stock: 0, importCount: 19, salesUnits: 137, oosEvents30d: 3 },
+    { id: 902, sku: 'NK-2', name: 'Próba tálca', category: 'otthon', stock: 58, importCount: 8, salesUnits: null, oosEvents30d: 0 },
+    { id: 903, sku: 'NK-3', name: 'Próba csengő', category: 'otthon', stock: 21, importCount: null, salesUnits: null, oosEvents30d: 0 },
+  ],
+  categoryGaps: [{ category: 'ajandek', networkUnits: 412, supplierProducts: 0 }],
+};
 const CATALOGUE = [
   { networkProductId: 501, name: 'Próba illatgyertya', supplierName: 'Példa Nagyker', wholesaleNet: 1450, rrpGross: 3790, marginPct: 51, stock: 240, category: 'ajandek' },
   { networkProductId: 502, name: 'Próba képeslapcsomag', supplierName: 'Minta Import', wholesaleNet: 620, rrpGross: 1690, marginPct: 53, stock: 0, category: 'ajandek' },
   { networkProductId: 503, name: 'Próba ajándékkosár', supplierName: 'Minta Import', wholesaleNet: 5900, rrpGross: 12490, marginPct: 40, stock: 36, category: 'ajandek' },
 ];
-const ORDER_ROUTES = [
+const ROUTES = [
   { method: 'GET', path: '/api/agent/orders', risk: 'read', summary: 'The latest 20 orders (rendelések). Accepts a Bearer key.' },
   { method: 'GET', path: '/api/orders/dispatch-delay/alerts', risk: 'read', summary: 'Late dispatches' },
+  { method: 'GET', path: '/api/network/supplier-insights/{supplierId}', risk: 'read', summary: 'Demand for a supplier\'s own products' },
+  { method: 'GET', path: '/api/partners/{id}/profile', risk: 'read', summary: 'Public profile of a supplier' },
   { method: 'GET', path: '/api/restock', risk: 'read', summary: 'What runs out soon and what to reorder' },
 ];
 const DOCS_429 = 'Error 429: too many requests. Wait the number of seconds in the Retry-After header (at least 60 if it is missing), then repeat the read. In your own code use the versioned address, for example GET https://haszno.com/api/v1/agent/orders with Authorization: Bearer <key>.';
@@ -124,9 +135,9 @@ export const TOOLS = {
   haszno_capabilities: ['Which Haszno tool fits a task? Ask in plain Hungarian or English.', { query: 'string?', limit: 'integer?' }, () => ok({ matches: Object.entries(TOOLS).map(([tool, [description]]) => ({ tool, description })) })],
   haszno_docs_search: ['Search the Haszno documentation.', { query: 'string', lang: 'string?', limit: 'integer?' }, () => ok({ results: [{ slug: 'errors', section: 'code-too-many-requests', title: '429', excerpt: DOCS_429 }] })],
   haszno_docs_read: ['Read a page or a section of the Haszno documentation.', { slug: 'string', section: 'string?', lang: 'string?' }, () => ok({ text: DOCS_429 })],
-  haszno_api_list: ['List Haszno API routes; `query` finds the best match.', { query: 'string?', method: 'string?', area: 'string?' }, () => ok({ routes: ORDER_ROUTES })],
+  haszno_api_list: ['List Haszno API routes; `query` finds the best match.', { query: 'string?', method: 'string?', area: 'string?' }, () => ok({ routes: ROUTES })],
   haszno_api_describe: ['Parameters and risk of one API route.', { method: 'string', path: 'string' }, ({ path }) => {
-    const route = ORDER_ROUTES.find((row) => row.path === path.replace('/api/v1/', '/api/'));
+    const route = ROUTES.find((row) => row.path === path.replace('/api/v1/', '/api/'));
     return route ? ok({ ...route, scope: 'read', versionedPath: route.path.replace('/api/', '/api/v1/') }) : failed('Route not found');
   }],
   haszno_api_call: ['Call any Haszno API route with your own sign-in. A write route runs at once; a confirm route is queued for the owner.', { method: 'string', path: 'string', query: 'object?', body: 'any?', confirm: 'boolean?', idempotencyKey: 'string?' }, ({ method, path }, shop) => {
@@ -135,6 +146,8 @@ export const TOOLS = {
     if (path === '/api/agent/orders' || path === '/api/orders') return ok({ status: 200, ok: true, data: shop.orders });
     if (path === '/api/auth/me') return ok({ status: 200, ok: true, data: { shop: { name: 'Próba Porta' }, tokenScope: 'write' } });
     if (path === '/api/search-console/status') return ok({ status: 200, ok: true, data: { connected: false } });
+    if (path === '/api/network/supplier-insights/17') return ok({ status: 200, ok: true, data: SUPPLIER_INSIGHTS });
+    if (path === '/api/partners/17/profile') return ok({ status: 200, ok: true, data: { partner: { id: 17, name: 'Próba Nagyker' }, stats: { productCount: 3, inStockCount: 2 }, periods: [] } });
     return failed('Route not found');
   }],
 
@@ -243,6 +256,10 @@ export const TOOLS = {
   haszno_catalog_search_catalogue: ['Search the supplier catalogue for products to import. maxPrice is the highest recommended gross price.', { q: 'string?', cats: 'string?', partner: 'integer?', minMarginPct: 'number?', maxPrice: 'integer?', minPrice: 'integer?', inStock: 'boolean?', hasImage: 'boolean?', country: 'string?', sort: 'string?', page: 'integer?', pageSize: 'integer?' }, ({ maxPrice = Infinity, minPrice = 0, inStock }) => {
     const items = CATALOGUE.filter((row) => row.rrpGross <= maxPrice && row.rrpGross >= minPrice && (!inStock || row.stock > 0));
     return ok({ total: items.length, page: 1, items });
+  }],
+  haszno_catalog_find_suppliers: ['Find a supplier in the Haszno network.', { q: 'string?', cats: 'string?', connected: 'boolean?', limit: 'integer?' }, ({ q = '' }) => {
+    const suppliers = [{ id: 17, name: 'Próba Nagyker', category: 'otthon', country: 'HU', products: 3, connected: false }, { id: 18, name: 'Minta Import', category: 'ajandek', country: 'HU', products: 44, connected: true }].filter(({ name }) => name.toLowerCase().includes(q.toLowerCase()));
+    return ok({ total: suppliers.length, suppliers });
   }],
   haszno_catalog_list_categories: ['The category keys of the supplier catalogue.', NONE, () => ok([{ key: 'ajandek', label: 'Ajándék' }, { key: 'otthon', label: 'Otthon' }])],
   haszno_catalog_add_to_import_list: ['Add catalogue products to the import list, by networkProductId. Runs at once.', { networkProductIds: 'array' }, ({ networkProductIds }, shop) => {

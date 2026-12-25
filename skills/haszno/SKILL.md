@@ -11,7 +11,7 @@ description: >
   marketplace ads and reservations (hirdetés, foglalás, alku), job ads and job search on
   Haszno (álláshirdetés, állást keresek), modules, linked GitHub repo, sign-in problems.
   Topic skills go deeper: pricing, orders and returns, marketing and Google Ads,
-  restaurant and gym, webshop editing and blog, booking page, connecting a store, market and SEO data, API code.
+  restaurant and gym, the supplier's side, webshop editing and blog, booking page, connecting a store, market and SEO data, API code.
 ---
 
 # Haszno: válassz eszközt a feladat alapján
@@ -46,6 +46,7 @@ Teljes szöveg: [biztonsági szabályok](references/safety.md). Mindig érvénye
 | Késő vagy elakadt rendelés, visszáru, garancia, utánvét, vevői üzenet | `haszno-orders` skill, vagy [Recipe 34](references/recipes/34-late-dispatches.md), [Recipe 6](references/recipes/06-catch-and-retry-stuck-orders.md), [eszközök](references/tools/typed-orders-returns-coupons-and.md) |
 | Árak, árrés, árszabály, árjavaslat | `haszno-pricing` skill, vagy [Recipe 2](references/recipes/02-find-and-fix-loss-making.md) |
 | Új termék a beszállítói katalógusból | [Recipe 4](references/recipes/04-pick-new-products-to-list.md) |
+| „Beszállító vagyok”: jelentkezés, kereslet, viszonteladók | `haszno-supplier` skill |
 | Bolt bekötése, termékek kiküldése | `haszno-connect-shop` skill, vagy https://haszno.com/app/bekotesek |
 | Haszno-webshop szerkesztése; blogcikk | `haszno-webshop` skill, vagy [Recipe 29](references/recipes/29-edit-and-publish-the-hosted.md); [cikkírás](references/blog.md) |
 | Étterem: étlap, konyha. Edzőterem: bérlet, óra, beléptetés | `haszno-restaurant-gym` skill |
