@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Regenerates the "cli", "cliOptions", "localTools" and "versions" parts of scripts/truth.json
-// from the installed npm packages:
+// Regenerates scripts/truth.json: the "cli", "cliOptions", "localTools" and "versions" parts
+// from the installed npm packages, "hostedOnlyTools" from the list the hosted server publishes:
 //
 //   npm install -g @haszno/cli @haszno/mcp && node scripts/update-truth.mjs
 //
@@ -8,12 +8,13 @@
 // server with tools/list over stdio (newline-delimited JSON-RPC). Both run with
 // an empty temporary HOME and without any API key.
 //
-// "hostedOnlyTools" is left unchanged: that list comes from a private repo (the
-// hosted endpoint https://haszno.com/api/v1/mcp) and must be updated by hand.
-// This repo is public: add only hosted tools that the skill documents, never the full list.
+// The server's list (server-list.mjs) names every hosted tool. Only the ones this repository's Markdown mentions are
+// written: a tool the server dropped leaves the file, and check-skill.mjs then finds the page that still names it.
+// When the list cannot be read, the old names stay and a warning says so.
 //
-// HASZNO_CLI_DIR / HASZNO_MCP_DIR override the package directories.
-// Usage: node scripts/update-truth.mjs [truth.json]
+// HASZNO_CLI_DIR / HASZNO_MCP_DIR override the package directories, HASZNO_TOOL_LIST the address or .json file of the list.
+// Usage: node scripts/update-truth.mjs [--hosted-only] [truth.json]
+//   --hosted-only   only "hostedOnlyTools", from the list; needs no installed package, and fails without the list
 import { execFile, execFileSync, spawn } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -21,9 +22,13 @@ import { dirname, join, resolve } from 'node:path';
 import { createInterface } from 'node:readline';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
+import { namedTools } from './check-skill.mjs';
+import { readServerList, SERVER_LIST_URL } from './server-list.mjs';
 
 const TIMEOUT_MS = 30_000;
-const truthPath = resolve(process.argv[2] ?? join(dirname(fileURLToPath(import.meta.url)), 'truth.json'));
+const scripts = dirname(fileURLToPath(import.meta.url));
+const hostedOnly = process.argv.includes('--hosted-only');
+const truthPath = resolve(process.argv.slice(2).find((arg) => !arg.startsWith('--')) ?? join(scripts, 'truth.json'));
 
 function installed(name, variable) {
   const dir = process.env[variable]
@@ -114,28 +119,49 @@ function mcpTools(entry, options) {
   });
 }
 
-const cli = installed('cli', 'HASZNO_CLI_DIR');
-const mcp = installed('mcp', 'HASZNO_MCP_DIR');
-const home = mkdtempSync(join(tmpdir(), 'haszno-truth-'));
-try {
-  // Pass only what is needed to run Node, so no key or user configuration leaks in.
-  const options = {
-    cwd: home,
-    env: { PATH: process.env.PATH, HOME: home, USERPROFILE: home, XDG_CONFIG_HOME: join(home, '.config') },
-    timeout: TIMEOUT_MS,
-  };
-  const previous = JSON.parse(readFileSync(truthPath, 'utf8'));
-  const commands = cliCommands(cli.entry, options);
-  const truth = {
-    versions: { cli: cli.version, mcp: mcp.version },
-    cli: commands,
-    cliOptions: await cliOptions(cli.entry, commands, options),
-    localTools: await mcpTools(mcp.entry, { cwd: options.cwd, env: options.env }),
-    hostedOnlyTools: previous.hostedOnlyTools,
-  };
-  if (!truth.cli.length || !truth.localTools.length) throw new Error('empty result; truth file not written');
-  writeFileSync(truthPath, `${JSON.stringify(truth, null, 2)}\n`);
-  console.log(`Wrote ${truthPath}: ${truth.cli.length} commands, ${truth.localTools.length} local tools`);
-} finally {
-  rmSync(home, { recursive: true, force: true });
+// The hosted tools that the skill names and the local server does not have.
+async function hostedTools(localTools) {
+  const { tools } = await readServerList(process.env.HASZNO_TOOL_LIST ?? SERVER_LIST_URL);
+  const hosted = new Set(tools);
+  return [...namedTools(join(scripts, '..'))].filter((name) => hosted.has(name) && !localTools.includes(name)).sort();
 }
+
+function save(truth) {
+  writeFileSync(truthPath, `${JSON.stringify(truth, null, 2)}\n`);
+  console.log(`Wrote ${truthPath}: ${truth.cli.length} commands, ${truth.localTools.length} local tools, ${truth.hostedOnlyTools.length} hosted tools`);
+}
+
+async function updateAll(previous) {
+  const cli = installed('cli', 'HASZNO_CLI_DIR');
+  const mcp = installed('mcp', 'HASZNO_MCP_DIR');
+  const home = mkdtempSync(join(tmpdir(), 'haszno-truth-'));
+  try {
+    // Pass only what is needed to run Node, so no key or user configuration leaks in.
+    const options = {
+      cwd: home,
+      env: { PATH: process.env.PATH, HOME: home, USERPROFILE: home, XDG_CONFIG_HOME: join(home, '.config') },
+      timeout: TIMEOUT_MS,
+    };
+    const commands = cliCommands(cli.entry, options);
+    const truth = {
+      versions: { cli: cli.version, mcp: mcp.version },
+      cli: commands,
+      cliOptions: await cliOptions(cli.entry, commands, options),
+      localTools: await mcpTools(mcp.entry, { cwd: options.cwd, env: options.env }),
+      hostedOnlyTools: previous.hostedOnlyTools,
+    };
+    if (!truth.cli.length || !truth.localTools.length) throw new Error('empty result; truth file not written');
+    try {
+      truth.hostedOnlyTools = await hostedTools(truth.localTools);
+    } catch (error) {
+      console.log(`::warning::hostedOnlyTools kept as it was, the server's list could not be read: ${error.message}`);
+    }
+    save(truth);
+  } finally {
+    rmSync(home, { recursive: true, force: true });
+  }
+}
+
+const previous = JSON.parse(readFileSync(truthPath, 'utf8'));
+if (hostedOnly) save({ ...previous, hostedOnlyTools: await hostedTools(previous.localTools) });
+else await updateAll(previous);

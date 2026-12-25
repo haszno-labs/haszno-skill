@@ -8,8 +8,11 @@ import { fileURLToPath } from 'node:url';
 
 const script = fileURLToPath(new URL('../scripts/update-truth.mjs', import.meta.url));
 
+const HELP = 'Usage: haszno api\n\nCommands:\n  ls  List\n';
+
 // Runs the updater against stub packages; apiHelp is the "Commands:" block of `haszno api --help`.
-function update(t, apiHelp) {
+// list: the answer of the hosted server, written to a file; without it the list cannot be read.
+function update(t, apiHelp, { list, args = [] } = {}) {
   const root = mkdtempSync(join(tmpdir(), 'update-truth-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const stub = (name, version, source) => {
@@ -28,11 +31,12 @@ function update(t, apiHelp) {
     if (id) console.log(JSON.stringify({ jsonrpc: '2.0', id, result }));
   })`);
   const file = join(root, 'truth.json');
-  const before = JSON.stringify({ hostedOnlyTools: ['haszno_hosted'] });
+  const before = JSON.stringify({ cli: ['login'], localTools: ['haszno_docs_read'], hostedOnlyTools: ['haszno_hosted'] });
   writeFileSync(file, before);
-  const env = { ...process.env, HASZNO_CLI_DIR: cli, HASZNO_MCP_DIR: mcp };
-  const { status } = spawnSync(process.execPath, [script, file], { env, encoding: 'utf8' });
-  return { status, before, after: readFileSync(file, 'utf8') };
+  if (list !== undefined) writeFileSync(join(root, 'list.json'), list);
+  const env = { ...process.env, HASZNO_CLI_DIR: cli, HASZNO_MCP_DIR: mcp, HASZNO_TOOL_LIST: join(root, 'list.json') };
+  const { status, stdout } = spawnSync(process.execPath, [script, ...args, file], { env, encoding: 'utf8' });
+  return { status, stdout, before, after: readFileSync(file, 'utf8') };
 }
 
 test('reads aliases, wrapped descriptions and every page of tools', (t) => {
@@ -53,4 +57,30 @@ test('keeps the old file when a command group cannot be read', (t) => {
   const { status, before, after } = update(t, 'Commands:\n\n  ls  List');
   assert.notEqual(status, 0);
   assert.equal(after, before);
+});
+
+test('takes the hosted tools from the server\'s list, only the ones this skill names', (t) => {
+  const list = JSON.stringify({ tools: ['haszno_today', 'haszno_docs_read', 'haszno_not_in_any_page', 'haszno_a'] });
+  const { status, after, stdout } = update(t, HELP, { list });
+  assert.equal(status, 0);
+  assert.deepEqual(JSON.parse(after).hostedOnlyTools, ['haszno_docs_read', 'haszno_today']);
+  assert.doesNotMatch(stdout, /warning/);
+});
+
+test('--hosted-only leaves the rest alone and drops what the local server has', (t) => {
+  const { status, after } = update(t, HELP, { args: ['--hosted-only'], list: JSON.stringify({ tools: ['haszno_today', 'haszno_docs_read'] }) });
+  assert.equal(status, 0);
+  assert.deepEqual(JSON.parse(after), { cli: ['login'], localTools: ['haszno_docs_read'], hostedOnlyTools: ['haszno_today'] });
+});
+
+test('without a usable list the old hosted names stay, with a warning', (t) => {
+  for (const list of [undefined, '<!doctype html>', '{"tools":[]}', '{"tools":["rm -rf"]}', '{"name":"Haszno"}']) {
+    const { status, after, stdout } = update(t, HELP, { list });
+    assert.equal(status, 0, list);
+    assert.deepEqual(JSON.parse(after).hostedOnlyTools, ['haszno_hosted'], list);
+    assert.match(stdout, /::warning::hostedOnlyTools kept/, list);
+    const only = update(t, HELP, { list, args: ['--hosted-only'] });
+    assert.notEqual(only.status, 0, list);
+    assert.equal(only.after, only.before, list);
+  }
 });
