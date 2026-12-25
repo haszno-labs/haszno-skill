@@ -47,8 +47,9 @@ The site check and the start need a `write` key. Steps and how to read the numbe
 ### Google ranking
 
 1. `haszno_google_growth_skill` or `haszno google guide`, and follow it.
-2. Check pages. The check reads HTML before JavaScript runs, so look at the loaded page in a browser before you call something fixed or missing. At most 30 checks per shop per 10 minutes.
-3. Changing texts is a separate write. See the `haszno-webshop` skill.
+2. Several sites: `haszno_stores_overview` shows the weekly measured Google places. Start with searches at places 4–20.
+3. Check pages. The check reads HTML before JavaScript runs, so look at the loaded page in a browser before you call something fixed or missing. At most 30 checks per shop per 10 minutes.
+4. Changing texts is a separate write. See the `haszno-webshop` skill.
 
 ## Needs a yes
 
