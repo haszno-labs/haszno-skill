@@ -10,8 +10,8 @@ description: >
   catalogue and import list (partnerkatalógus, dropshipping termék), daily report, Haszno
   marketplace ads and reservations (hirdetés, foglalás, alku), job ads and job search on
   Haszno (álláshirdetés, állást keresek), modules, linked GitHub repo, sign-in problems.
-  Topic skills go deeper: pricing, orders and returns, marketing and Google Ads, webshop
-  editing and blog, booking page, connecting a store, market and SEO data, API code.
+  Topic skills go deeper: pricing, orders and returns, marketing and Google Ads,
+  restaurant and gym, webshop editing and blog, booking page, connecting a store, market and SEO data, API code.
 ---
 
 # Haszno: válassz eszközt a feladat alapján
@@ -48,6 +48,7 @@ Teljes szöveg: [biztonsági szabályok](references/safety.md). Mindig érvénye
 | Új termék a beszállítói katalógusból | [Recipe 4](references/recipes/04-pick-new-products-to-list.md) |
 | Bolt bekötése, termékek kiküldése | `haszno-connect-shop` skill, vagy https://haszno.com/app/bekotesek |
 | Haszno-webshop szerkesztése; blogcikk | `haszno-webshop` skill, vagy [Recipe 29](references/recipes/29-edit-and-publish-the-hosted.md); [cikkírás](references/blog.md) |
+| Étterem: étlap, konyha. Edzőterem: bérlet, óra, beléptetés | `haszno-restaurant-gym` skill |
 | Időpontfoglaló oldal | `haszno-booking` skill, vagy [Recipe 27](references/recipes/27-booking-oldal-beallitasa-uzleti-leirasbol.md) |
 | Piaci ár, versenytárs, kulcsszó, boltelemzés | `haszno-market-data` skill, vagy [piaci eszközök](references/tools/market.md), [Recipe 30](references/recipes/30-analyse-a-webshop.md) |
 | „Miért nem talál meg a Google?” | `/haszno:google` parancs, vagy `haszno_google_growth_skill`, ill. `haszno google guide`; [részletek](references/tools/google.md). Helyezést ne ígérj |

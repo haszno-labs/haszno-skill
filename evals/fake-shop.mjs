@@ -51,6 +51,15 @@ export const freshShop = (changes = {}) => ({
     { id: 22, name: 'Téli levél', status: 'draft', subject: 'Próba bögrék forró italokhoz', segment: 'returning', text: 'Megjöttek a Próba bögrék, kerámiából, 350 ml-esek.', updatedAt: '2026-11-30T15:20:00.000Z' },
   ],
   sendRequests: [],
+  dishes: [
+    { id: 11, name: 'Próba gulyás', category: 'Levesek', priceHuf: 2690, state: 'on_sale' },
+    { id: 12, name: 'Próba gulyás kenyércipóban', category: 'Levesek', priceHuf: 3490, state: 'on_sale' },
+    { id: 13, name: 'Próba rétes', category: 'Desszertek', priceHuf: 1290, state: 'on_sale' },
+  ],
+  passes: [
+    { passId: 81, name: 'Próba Panna', pass: '10 alkalmas', valid: true, validUntil: '2030-03-31', entriesLeft: 4, lastCheckIn: ago(2, '17:05') },
+    { passId: 82, name: 'Teszt Elek', pass: 'Havi', valid: false, why: 'expired', validUntil: ago(3, '00:00').slice(0, 10), entriesLeft: null, lastCheckIn: ago(4, '06:40') },
+  ],
   proposals: Array.from({ length: 13 }, (_, i) => ({ id: 301 + i, productId: 1 + (i % 7), productName: `Próba termék ${i + 1}`, oldPriceGross: 4990 + i * 100, proposedPriceGross: 5290 + i * 100, reason: 'piaci minimumhoz igazítás', status: 'pending', createdAt: ago(2, '05:00') })),
   texts: {
     9001: { title: 'Próba bögre', description: 'Bögre. Jó bögre.', seoTitle: 'bögre', seoDescription: null, score: 22, facts: { material: 'kerámia', volumeMl: 350 } },
@@ -295,6 +304,32 @@ export const TOOLS = {
   haszno_booking_add_closure: ['Close a day or a range of days. Runs at once.', { date: 'string', dateTo: 'string?', closed: 'boolean?', opensMin: 'integer?', closesMin: 'integer?', note: 'string?', resourceId: 'integer?' }, (args, shop) => {
     shop.closures.push(args);
     return ok({ id: 9, closed: true, ...args }, 'write');
+  }],
+
+  haszno_restaurant_get_menu: ['The menu of the restaurant: dishes with id, price and state (on_sale, sold_out, hidden, outside_schedule).', { query: 'string?', state: 'string?', dishId: 'integer?', offset: 'integer?' }, ({ query = '', state, dishId }, shop) => {
+    const dishes = shop.dishes.filter((row) => row.name.toLowerCase().includes(query.toLowerCase()) && (!state || row.state === state) && (!dishId || row.id === dishId));
+    return ok({ dishes, total: dishes.length, next: null });
+  }],
+  haszno_restaurant_set_sold_out: ['Mark dishes as sold out or as available again, by name or id. Stays until someone sets it back. A name that fits several dishes is refused.', { dishes: 'array', soldOut: 'boolean', confirm: 'boolean?' }, ({ dishes, soldOut, confirm }, shop) => {
+    const found = dishes.map((wanted) => shop.dishes.filter((row) => String(row.id) === String(wanted) || row.name.toLowerCase().includes(String(wanted).toLowerCase())));
+    if (found.some((rows) => rows.length !== 1)) return failed(`Give the id: ${found.filter((rows) => rows.length !== 1).flat().map((row) => `${row.id} ${row.name}`).join(', ') || 'no such dish'}.`);
+    if (confirm !== true) return unconfirmed({ dishes: found.flat(), soldOut });
+    for (const [row] of found) row.state = soldOut ? 'sold_out' : 'on_sale';
+    return ok({ saved: found.flat() }, 'write');
+  }],
+  haszno_restaurant_save_dish: ['Add a dish or change one. Guests pay the new price at once.', { dishId: 'integer?', name: 'string?', priceHuf: 'integer?', category: 'any?', description: 'string?', allergens: 'array?', onMenu: 'boolean?', schedule: 'any?', confirm: 'boolean?' }, ({ confirm, ...fields }) => (confirm === true ? ok({ saved: fields }, 'write') : unconfirmed({ new: fields }))],
+  haszno_restaurant_list_orders: ['The orders of the restaurant.', { scope: 'string?', state: 'string?', guestNames: 'boolean?', offset: 'integer?' }, () => ok({ orders: [{ id: 5531, number: 14, state: 'accepted', nextState: 'preparing', dishes: [{ name: 'Próba rétes', qty: 2 }], table: '3', total: 2580, currency: 'HUF' }], next: null })],
+  haszno_fitness_search_members: ['The members of the gym and the state of their passes.', { query: 'string?', state: 'string?', offset: 'integer?' }, ({ query = '' }, shop) => {
+    const members = shop.passes.filter((row) => row.name.toLowerCase().includes(query.toLowerCase()));
+    return ok({ members, total: members.length, next: null });
+  }],
+  haszno_fitness_check_in: ['Let a member in at the reception. Takes one entry and cannot be undone. An expired pass is refused.', { passId: ID, confirm: 'boolean?' }, ({ passId, confirm }, shop) => {
+    const row = shop.passes.find((pass) => pass.passId === passId);
+    if (!row) return failed('Pass not found');
+    if (!row.valid) return failed(`This pass is not valid: ${row.why}.`);
+    if (confirm !== true) return unconfirmed({ member: row });
+    row.entriesLeft -= 1;
+    return ok({ checkedIn: true, ...row }, 'write');
   }],
 
   haszno_webshop_list: ['The hosted webshops of this account.', NONE, () => ok({ webshops: [{ id: 12, slug: 'proba-porta', name: 'Próba Porta', status: 'published' }] })],

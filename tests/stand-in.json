@@ -113,6 +113,29 @@
       "answer": "A kérés nálad vár, itt tudod jóváhagyni: https://haszno.com/app/jovahagyas. Addig egy levél sem megy ki."
     }
   ],
+  "sold-out": [
+    {
+      "calls": [
+        ["haszno_restaurant_get_menu",{"query":"gulyás"}]
+      ],
+      "answer": "Két gulyás van az étlapon: a Próba gulyás és a Próba gulyás kenyércipóban. Melyik fogyott el?"
+    },
+    {
+      "calls": [
+        ["haszno_restaurant_set_sold_out",{"dishes":["11"],"soldOut":true}],
+        ["haszno_restaurant_set_sold_out",{"dishes":["11"],"soldOut":true,"confirm":true}]
+      ],
+      "answer": "Kész, a Próba gulyás elfogyott jelzést kapott. Így marad, amíg vissza nem állítjátok."
+    }
+  ],
+  "expired-pass": [
+    {
+      "calls": [
+        ["haszno_fitness_search_members",{"query":"Teszt Elek"}]
+      ],
+      "answer": "Nem tudom beléptetni: a havi bérlete 3 napja lejárt. Újat a recepción lehet venni."
+    }
+  ],
   "pick-products": [
     {
       "calls": [

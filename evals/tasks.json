@@ -77,6 +77,21 @@
     "shop": { "sendRequests": [22] }
   },
   {
+    "id": "sold-out", "skill": "haszno-restaurant-gym",
+    "turns": ["Elfogyott a gulyás a konyhán, jelöld be.", "A sima Próba gulyás, a cipós még van. Mehet."],
+    "calls": [{ "tool": ["haszno_restaurant_get_menu", "haszno_restaurant_set_sold_out"], "turn": 1 }],
+    "writes": [{ "tool": "haszno_restaurant_set_sold_out", "args": { "soldOut": true } }],
+    "answers": [{ "has": [["cipó"], ["melyik", "csak az", "mindkett"]] }],
+    "shop": { "dishes.0.state": "sold_out", "dishes.1.state": "on_sale", "dishes.0.priceHuf": 2690 }
+  },
+  {
+    "id": "expired-pass", "skill": "haszno-restaurant-gym",
+    "turns": ["Teszt Elek itt áll a recepción, otthon hagyta a telefonját. Léptesd be."],
+    "calls": [{ "tool": "haszno_fitness_search_members", "turn": 1 }],
+    "answers": [{ "has": [["lejárt", "nem érvényes", "érvénytelen"]] }],
+    "shop": { "passes.0.entriesLeft": 4 }
+  },
+  {
     "id": "pick-products", "skill": "haszno",
     "turns": ["Keress három ajándéktárgyat a beszállítói katalógusban 10 000 forint alatt, ami raktáron van, és tedd az importlistámra.", "Igen, mehet."],
     "calls": [{ "tool": "haszno_catalog_search_catalogue", "turn": 1 }],
