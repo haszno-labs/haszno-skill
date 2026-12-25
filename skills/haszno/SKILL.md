@@ -11,7 +11,7 @@ description: >
   marketplace (hirdetés feladása, foglalás, ellenajánlat; post an ad, reserve an
   item); Haszno Booking (időpontfoglaló, appointment booking page); job ads and job
   search on Haszno (álláshirdetés, állást keresek); Google Ads for a Haszno shop
-  (`haszno ads`); Haszno blog articles (blogcikk); Haszno API errors and
+  (`haszno ads`); a shop's Google ranking (SEO, Google-helyezés); Haszno blog articles (blogcikk); Haszno API errors and
   documentation (hibakód, dokumentáció).
 triggers:
   - haszno
@@ -23,6 +23,7 @@ triggers:
   - partnerkatalógus
   - veszteséges termékek
   - margin check
+  - Google-helyezés
   - árukereső feed
   - termékötlet
   - dropshipping check
