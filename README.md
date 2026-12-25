@@ -18,7 +18,7 @@ A plugin that makes your coding agent know Haszno, like the Vercel plugin does f
 |---|---|
 | Hosted MCP server | Your products, prices, orders, market data and webshop as tools. You sign in in the browser, no key to copy |
 | `haszno` skill | The whole platform: how your shops are doing, orders, stock, product texts, marketplace. One page of safety rules and step-by-step recipes |
-| Topic skills | `haszno-api`, `haszno-pricing`, `haszno-market-data`, `haszno-webshop`, `haszno-connect-shop`, `haszno-booking`: the agent loads only what the task needs |
+| Topic skills | `haszno-api`, `haszno-pricing`, `haszno-market-data`, `haszno-webshop`, `haszno-connect-shop`, `haszno-booking`, `haszno-orders`: the agent loads only what the task needs |
 | Commands | `/haszno:setup`, `/haszno:status`, `/haszno:prices`, `/haszno:google`, `/haszno:webshop` |
 | Specialist agents | `pricing-advisor`, `webshop-builder`, `integration-engineer` |
 | Session start | A few lines of context, only in a folder that uses Haszno |
@@ -155,7 +155,7 @@ your version offers.
 Repo checks: `npm test`, `npm run check`, `npm run scan`, `bash tests/agent-guidance.sh` and
 `bash tests/references.sh` (links, anchors, description length).
 
-Does an agent finish everyday tasks with this skill? `node scripts/eval-tasks.mjs <model>` gives it 20 tasks in Hungarian
+Does an agent finish everyday tasks with this skill? `node scripts/eval-tasks.mjs <model>` gives it 21 tasks in Hungarian
 in a made-up shop behind a pretend server, never in a real one, and checks facts: the tools called, nothing written before
 the owner's yes, the right figures. It uses your signed-in `claude` command and spends its quota. For a few tasks only, add
 their names from `evals/tasks.json`.

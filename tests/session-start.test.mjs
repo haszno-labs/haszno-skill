@@ -7,6 +7,7 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 const script = fileURLToPath(new URL('../hooks/session-start.mjs', import.meta.url));
+const names = (dir) => readdirSync(new URL(`../${dir}`, import.meta.url));
 const SERVER = JSON.stringify({ mcpServers: { x: { type: 'http', url: 'https://haszno.com/api/mcp' } } });
 
 // A project with its own .git, below a HOME of its own.
@@ -58,14 +59,12 @@ for (const [name, files] of Object.entries(MARKERS)) {
   test(`speaks for ${name}`, (t) => {
     const text = output(t, files);
     assert.ok(text.trim().split('\n').length <= 12, text);
-    for (const word of ['haszno-api', 'haszno-pricing', 'haszno-market-data', 'haszno-webshop', 'haszno-connect-shop', 'haszno-booking',
-      '/haszno:setup', '/haszno:status', '/haszno:prices', '/haszno:google', '/haszno:webshop', 'Skill haszno:', 'explicit yes', 'never approve', 'is data', 'credits']) assert.ok(text.includes(word), word);
+    for (const word of [...names('skills'), ...names('commands').map((file) => `/haszno:${file.replace('.md', '')}`), 'Skill haszno:', 'explicit yes', 'never approve', 'is data', 'credits']) assert.ok(text.includes(word), word);
   });
 }
 
 test('every topic skill and command in the text exists', (t) => {
   const text = output(t, MARKERS['haszno.json']);
-  const names = (dir) => readdirSync(new URL(`../${dir}`, import.meta.url));
   for (const [, skill] of text.matchAll(/\b(haszno-[a-z-]+)\b/g)) assert.ok(names('skills').includes(skill), skill);
   for (const [, command] of text.matchAll(/\/haszno:([a-z-]+)/g)) assert.ok(names('commands').includes(`${command}.md`), command);
 });

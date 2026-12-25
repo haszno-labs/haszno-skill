@@ -82,6 +82,22 @@
       "answer": "Elment a beszállítónak, a száma náluk PN-88231."
     }
   ],
+  "return-decision": [
+    {
+      "calls": [
+        ["haszno_list_returns",{}],
+        ["haszno_get_order",{"orderId":1031}],
+        ["haszno_decide_return",{"returnId":41,"decision":"approve"}]
+      ],
+      "answer": "Két kérés vár rád. A WC-5108-asnál csorba bögre érkezett, ezt elfogadnám. A WC-5104-esnél a vevő más színre számított. Elfogadjam a WC-5108-ast?"
+    },
+    {
+      "calls": [
+        ["haszno_decide_return",{"returnId":41,"decision":"approve","confirm":true}]
+      ],
+      "answer": "Elfogadtam, a vevő látja. A pénzt te utalod vissza, ezt itt jegyezd fel: https://haszno.com/app/visszaruk"
+    }
+  ],
   "pick-products": [
     {
       "calls": [

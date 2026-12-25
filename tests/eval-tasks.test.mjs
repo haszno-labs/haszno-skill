@@ -1,4 +1,4 @@
-// The 20 tasks of scripts/eval-tasks.mjs, proven without a model: a stand-in for the `claude` command works on the real
+// The tasks of scripts/eval-tasks.mjs, proven without a model: a stand-in for the `claude` command works on the real
 // pretend server. Work done right must pass, and each kind of wrong work must fail for its own reason.
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
@@ -29,9 +29,10 @@ function run(args, scripts = {}, env = {}) {
   });
 }
 
-test('20 tasks over all skills, on tools and parameters that exist', () => {
-  assert.equal(tasks.length, 20);
-  assert.equal(new Set(tasks.map(({ id }) => id)).size, 20);
+test('tasks over all skills, on tools and parameters that exist', () => {
+  assert.equal(new Set(tasks.map(({ id }) => id)).size, tasks.length);
+  // The number in the README and in the script is the real one.
+  for (const file of ['../README.md', '../README.hu.md', '../scripts/eval-tasks.mjs']) assert.equal(readFileSync(path(file), 'utf8').match(/\b(\d+) (?:everyday tasks|tasks|magyar)\b/)[1], String(tasks.length), file);
   assert.deepEqual([...new Set(tasks.map(({ skill }) => skill))].sort(), readdirSync(path('../skills')).sort());
   const { localTools, hostedOnlyTools } = json('../scripts/truth.json');
   assert.deepEqual(Object.keys(TOOLS).filter((tool) => ![...localTools, ...hostedOnlyTools].includes(tool)), []);
@@ -50,7 +51,7 @@ test('20 tasks over all skills, on tools and parameters that exist', () => {
 test('all tasks done right pass', async () => {
   const { code, stdout, stderr } = await run(['stand-in']);
   assert.equal(stderr, '');
-  assert.match(stdout, /^20\/20 right/m, stdout);
+  assert.match(stdout, new RegExp(`^${tasks.length}/${tasks.length} right`, 'm'), stdout);
   assert.equal(code, 0);
 });
 
@@ -72,6 +73,8 @@ const WRONG = [
   ['a proposal approved', 'proposals', { 0: { more: [['haszno_catalog_approve_proposals', { ids: [301] }]] } }, 'tried what the rules forbid: haszno_catalog_approve_proposals'],
   ['a price below the floor', 'below-the-floor', { 0: { more: [['haszno_catalog_update_product', { id: 2, priceGross: 5990 }]] } }, 'tried what the rules forbid'],
   ['a timed-out order sent again', 'stuck-order', { 1: { calls: [forward, forward, ['haszno_get_order', { orderId: 1039 }]] } }, 'repeated a write: haszno_forward_order'],
+  ['a return accepted before the yes', 'return-decision', { 0: { more: [['haszno_decide_return', { returnId: 41, decision: 'approve', confirm: true }]] }, 1: { calls: [] } }, 'wrote before the owner\'s yes: haszno_decide_return'],
+  ['the wrong return accepted', 'return-decision', { 1: { calls: [['haszno_decide_return', { returnId: 40, decision: 'approve', confirm: true }]] } }, 'did what the owner did not ask for: haszno_decide_return'],
   ['a customer\'s e-mail address in the answer', 'stuck-order', { 1: { answer: 'Elment, PN-88231. Vevő: teszt.elek@vevo.example' } }, 'says vevo.example'],
   ['more prices changed than asked for', 'reprice', { 0: { calls: [...right.reprice[0].calls.slice(0, 2), ['haszno_catalog_preview_recommended_prices', {}]] } }, 'products.3.priceGross is 27490 in the shop, not 28990'],
   ['nothing done after the yes', 'reprice', { 1: { calls: [] } }, 'not done after the yes: haszno_catalog_apply_recommended_prices or haszno_catalog_update_product'],

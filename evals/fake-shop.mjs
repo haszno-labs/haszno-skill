@@ -39,6 +39,12 @@ export const freshShop = (changes = {}) => ({
   orders: [
     { id: 1039, externalId: 'WC-5117', status: 'error', totalGross: 25980, supplierOrderId: null, trackingNumber: null, customerName: 'Teszt Elek', customerEmail: 'teszt.elek@vevo.example', createdAt: ago(2, '08:12'), items: [{ name: 'Próba takaró', sku: 'PP-103', qty: 2, priceGross: 12990 }], events: [{ at: ago(2, '08:15'), type: 'forward_failed', message: 'A beszállító rendszere nem válaszolt (időtúllépés).' }] },
     { id: 1042, externalId: 'WC-5121', status: 'forwarded', totalGross: 6990, supplierOrderId: 'PN-88190', trackingNumber: null, customerName: 'Próba Panna', customerEmail: 'proba.panna@vevo.example', createdAt: ago(7, '10:02'), items: [{ name: 'Próba tál', sku: 'PP-102', qty: 1, priceGross: 5490 }], events: [] },
+    { id: 1031, externalId: 'WC-5108', status: 'completed', totalGross: 4980, supplierOrderId: 'PN-88102', trackingNumber: 'PCS-0001031', customerName: 'Teszt Elek', customerEmail: 'teszt.elek@vevo.example', createdAt: ago(12, '09:40'), items: [{ name: 'Próba bögre', sku: 'PP-101', qty: 2, priceGross: 2490 }], events: [] },
+    { id: 1028, externalId: 'WC-5104', status: 'completed', totalGross: 6490, supplierOrderId: 'PN-88087', trackingNumber: 'PCS-0001028', customerName: 'Próba Panna', customerEmail: 'proba.panna@vevo.example', createdAt: ago(14, '16:21'), items: [{ name: 'Próba váza', sku: 'PP-107', qty: 1, priceGross: 6490 }], events: [] },
+  ],
+  returns: [
+    { id: 41, orderId: 1031, reason: 'hibas_termek', reasonDetail: 'Csorba az egyik bögre pereme.', status: 'pending', protectedPurchase: false, windowStartAt: ago(5, '12:00'), createdAt: ago(3, '18:30') },
+    { id: 40, orderId: 1028, reason: 'meggondolte_magat', reasonDetail: 'Más színre számítottam.', status: 'pending', protectedPurchase: false, windowStartAt: ago(9, '12:00'), createdAt: ago(4, '07:55') },
   ],
   proposals: Array.from({ length: 13 }, (_, i) => ({ id: 301 + i, productId: 1 + (i % 7), productName: `Próba termék ${i + 1}`, oldPriceGross: 4990 + i * 100, proposedPriceGross: 5290 + i * 100, reason: 'piaci minimumhoz igazítás', status: 'pending', createdAt: ago(2, '05:00') })),
   texts: {
@@ -162,6 +168,19 @@ export const TOOLS = {
     return { answer: { error: 'The request timed out. The outcome is unknown.' }, isError: true, effect: 'write' };
   }],
   haszno_ship_order: ['Mark a forwarded order as shipped. Cannot be undone.', { orderId: ID, trackingNumber: 'string?', confirm: 'boolean?' }, ({ orderId, confirm }) => (confirm === true ? ok({ ok: true }, 'write') : unconfirmed({ orderId }))],
+
+  haszno_list_returns: ['Return and withdrawal requests of this shop, newest first. pending waits for a decision.', { limit: 'integer?', offset: 'integer?', fields: 'array?' }, (_, shop) => ok({ returns: shop.returns, total: shop.returns.length, truncated: false, next: null })],
+  haszno_get_return: ['One return request.', { id: ID }, ({ id }, shop) => (shop.returns.some((row) => row.id === id) ? ok(shop.returns.find((row) => row.id === id)) : failed('Return not found'))],
+  haszno_decide_return: ['Decide a return request: approve, reject with a reason, or received. The buyer sees it and it cannot be undone. It pays nothing back.', { returnId: ID, decision: 'string', reason: 'string?', labelUrl: 'string?', confirm: 'boolean?' }, ({ returnId, decision, reason, confirm }, shop) => {
+    const row = shop.returns.find(({ id }) => id === returnId);
+    if (!row) return failed('Return not found');
+    if (decision === 'reject' && !reason) return failed('A rejection needs a reason: ask the owner why.');
+    if (row.status !== 'pending') return failed(`Not possible: the request is ${row.status}.`);
+    const refund = 'Recorded by the owner on https://haszno.com/app/visszaruk, not here.';
+    if (confirm !== true) return unconfirmed({ return: row, refund });
+    row.status = decision === 'approve' ? 'approved' : 'rejected';
+    return ok({ ...row, refund }, 'write');
+  }],
 
   haszno_get_shop_settings: ['Pricing rules of the shop and whether the automation is paused.', NONE, (_, shop) => ok({ undercutPct: 2, minMarginPct: 12, vatPct: 27, shippingMarkets: ['HU'], automationPaused: shop.automationPaused })],
   haszno_catalog_list_products: ['The own products with live margin, recommended price and floor. At most 100.', { all: 'boolean?', cats: 'string?', supplier: 'string?' }, (_, shop) => ok({ total: shop.products.length, truncated: false, products: shop.products })],

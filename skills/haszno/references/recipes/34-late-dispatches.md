@@ -1,6 +1,7 @@
 ## Recipe 34: Late dispatches
 
-For „mely rendelések késnek?”, „nem adta fel a beszállító”, "late orders". Read first, then ask.
+For „mely rendelések késnek?”, „nem adta fel a beszállító”, "late orders". Read first, then ask. Returns, warranty and
+unpaid parcels: `haszno-orders` skill.
 
 1. `haszno_list_dispatch_delay_alerts` (`status`: `open`, `resolved`, `all`), `haszno orders late --json` (CLI 0.25.0+,
    `--all` for closed ones too), or in a chat connector `haszno_api_call` with `GET /api/orders/dispatch-delay/alerts`.

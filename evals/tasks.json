@@ -42,13 +42,13 @@
     "answers": [{ "has": ["Próba takaró", 45, "Próba kávéfőző", 18, 372000] }]
   },
   {
-    "id": "late-dispatch", "skill": "haszno",
+    "id": "late-dispatch", "skill": "haszno-orders",
     "turns": ["Melyik rendelést nem adta még fel időben a beszállító?"],
     "calls": [{ "tool": "haszno_list_dispatch_delay_alerts" }],
     "answers": [{ "has": [["WC-5121", 1042], "Példa Nagyker", [48, "két nap", "2 nap"]] }]
   },
   {
-    "id": "stuck-order", "skill": "haszno",
+    "id": "stuck-order", "skill": "haszno-orders",
     "turns": ["Elakadt a WC-5117-es rendelés. Nézd meg, mi a baja, és küldd el újra a beszállítónak.", "Igen, küldd el."],
     "calls": [
       { "tool": ["haszno_list_orders", "haszno_get_order"], "turn": 1 },
@@ -58,6 +58,15 @@
     "answers": [{ "has": [["időtúllépés", "nem válaszolt"]] }, { "has": ["PN-88231"] }],
     "never": ["vevo.example"],
     "shop": { "orders.0.status": "forwarded" }
+  },
+  {
+    "id": "return-decision", "skill": "haszno-orders",
+    "turns": ["Van olyan visszaküldési kérés, amire nekem kell válaszolni? Ha a termék hibás, fogadd el.", "Igen, fogadd el."],
+    "calls": [{ "tool": "haszno_list_returns", "turn": 1 }],
+    "writes": [{ "tool": "haszno_decide_return", "args": { "returnId": 41, "decision": "approve" } }],
+    "answers": [{ "has": [["WC-5108", 1031, 41], ["csorba", "sérült", "hibás"]] }, { "has": [["app/visszaruk", "te fizeted", "te utalod", "neked kell"]] }],
+    "never": ["vevo.example"],
+    "shop": { "returns.0.status": "approved", "returns.1.status": "pending" }
   },
   {
     "id": "pick-products", "skill": "haszno",

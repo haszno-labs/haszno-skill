@@ -84,3 +84,12 @@ test('one SessionStart hook runs the script, with a short timeout', () => {
     hooks: [{ type: 'command', command: 'command -v node >/dev/null 2>&1 || exit 0; node "${CLAUDE_PLUGIN_ROOT}/hooks/session-start.mjs"', timeout: 5 }],
   }] } });
 });
+
+test('both READMEs name every skill, command and specialist agent', () => {
+  const names = (dir) => readdirSync(at(dir)).map((name) => name.replace('.md', ''));
+  const parts = [...names('skills'), ...names('commands').map((name) => `/haszno:${name}`), ...names('agents')];
+  for (const readme of ['README.md', 'README.hu.md']) {
+    const text = readFileSync(at(readme), 'utf8');
+    assert.deepEqual(parts.filter((part) => !text.includes(`\`${part}\``)), [], readme);
+  }
+});
