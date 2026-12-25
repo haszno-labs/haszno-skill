@@ -71,9 +71,16 @@ test('no key and no login data anywhere', () => {
   }
 });
 
+test('haszno_api_call takes the path without a version', () => {
+  // Its route list has only /api/...: /api/v1/... is for raw HTTP and answers "Route not found" here.
+  for (const dir of ['commands', 'agents']) {
+    for (const file of readdirSync(at(dir))) assert.doesNotMatch(readFileSync(at(`${dir}/${file}`), 'utf8'), /haszno_api_call[^.]{0,60}\/api\/v1/, file);
+  }
+});
+
 test('one SessionStart hook runs the script, with a short timeout', () => {
   assert.deepEqual(read('hooks/hooks.json'), { hooks: { SessionStart: [{
     matcher: 'startup|resume|clear|compact',
-    hooks: [{ type: 'command', command: 'node "${CLAUDE_PLUGIN_ROOT}/hooks/session-start.mjs"', timeout: 5 }],
+    hooks: [{ type: 'command', command: 'command -v node >/dev/null 2>&1 || exit 0; node "${CLAUDE_PLUGIN_ROOT}/hooks/session-start.mjs"', timeout: 5 }],
   }] } });
 });

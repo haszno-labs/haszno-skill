@@ -58,7 +58,8 @@ Used the script below before? Remove what it installed, or you get the skill and
 [Uninstall](#uninstall) (this also removes the `haszno` command). To keep the command, remove only the old MCP server
 (`claude mcp remove haszno --scope user`) and the folder `~/.claude/skills/haszno`.
 
-Only the skills, for any other agent: `npx skills add haszno-labs/haszno-skill`.
+Only the skills, for any other agent: `npx skills add haszno-labs/haszno-skill`. Install all of them: the topic skills link to
+the `haszno` skill.
 
 ---
 
@@ -80,7 +81,7 @@ bash /tmp/haszno-skill-install/install.sh
 ### Local source (for development):
 
 ```bash
-HASZNO_SRC_DIR=~/Documents/medusa-shops/haszno-labs \
+HASZNO_SRC_DIR=~/src/haszno-labs \
   bash install.sh
 ```
 

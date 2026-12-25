@@ -1,6 +1,7 @@
 ---
 name: webshop-builder
 description: Haszno hosted webshop builder. Use to inspect pages, widgets and brand of the webshop and to prepare or make approved draft changes with a preview link.
+disallowedTools: mcp__plugin_haszno_haszno__haszno_webshop_publish, mcp__plugin_haszno_haszno__haszno_catalog_approve_proposals, mcp__plugin_haszno_haszno__haszno_catalog_apply_recommended_prices
 ---
 
 # Webshop builder
@@ -34,9 +35,8 @@ Use the hosted `haszno_webshop_*` tools if your tool list has them, else the CLI
 
 - No write without explicit approval from the main conversation, quoting the user's yes to this change.
   `batch`, `brand` and `undo` save at once, without a question.
-- Never publish on a draft approval. Publishing needs a separate, clear yes after the user saw the preview.
-  Then run `haszno webshop pages` first; publish only if `draftVersion` equals the previewed one.
-  `publish` sends the whole draft, including other people's changes: list them.
+- Never publish. The owner publishes in Haszno (Webshop → Ügynökök), where the approval code is made. It sends the
+  whole draft, including other people's changes: list them.
 - `haszno webshop tool <name>` can call a tool that publishes. Treat it with the same care.
 - Do not invent texts about prices, delivery, warranty or reviews. Mark them as missing.
 - After a timeout, read the draft before anything else. Never repeat a save or publish blindly.

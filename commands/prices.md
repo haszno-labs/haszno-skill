@@ -21,8 +21,8 @@ For a large shop, the `pricing-advisor` agent can do the reading.
 
 1. **Read products.** `haszno_catalog_list_products`, or `haszno products list --all --json`.
    CLI filters: `--losing`, `--over-market`. Apply the query to name, SKU or supplier.
-2. **Read floors.** `recommended.floorGross` comes with `GET /api/v1/agent/products`
-   (`haszno_api_call`, or `haszno api get /agent/products`). No floor for a product: propose no price for it.
+2. **Read floors.** `recommended.floorGross` comes with the products in step 1 (the MCP tool returns at most 100:
+   narrow by supplier for more). No floor for a product: propose no price for it.
 3. **Find problems.** Negative or low margin (compare with the shop's minimum in `haszno_get_shop_settings`,
    or `haszno account settings --json`), price above the market, price below the recommended one.
 4. **Compare with the market.** Use `marketMinGross` and `marketShop` from the product data.
@@ -53,8 +53,9 @@ Counts of checked and problem products, the table (worst first), and what was no
 Only after an explicit yes to the shown rows:
 
 - Check automation first (`automationPaused` or `paused` must be exactly `false`), else stop.
-- Bulk: `haszno products price-plan --ids <ids>` shows old and new prices and changes nothing.
-  After a yes to that preview: `haszno products price-apply <operationId> --yes`.
-  After a timeout: `haszno products price-status <operationId>`, never apply again blindly.
+- Bulk, to the recommended price: `haszno_catalog_preview_recommended_prices` shows old and new prices and changes
+  nothing. After a yes to that preview: `haszno_catalog_apply_recommended_prices` with its `operationId`.
+  After a timeout: `haszno_catalog_get_recommended_price_status`, never apply again blindly.
+  CLI: `haszno products price-plan --ids <ids>`, `price-apply <operationId> --yes`, `price-status <operationId>`.
 - Or submit proposals: `haszno proposals propose`. The owner approves them at
   https://haszno.com/app/jovahagyas. Never approve them yourself.

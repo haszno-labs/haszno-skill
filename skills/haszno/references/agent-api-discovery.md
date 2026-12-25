@@ -38,7 +38,7 @@ Every route in `GET https://haszno.com/api/openapi.json` carries a risk annotati
 |---|---|---|
 | `read` | Safe GET / HEAD. No side-effects. | Call freely; no confirmation needed. |
 | `write` | Modifies shop data (CRUD). Reversible by design. | Show the user what will change; get explicit confirmation; then call. |
-| `confirm` | High-impact: moves money, publishes, sends e-mail, or deletes irreversibly. | **Always ask the human first.** Pass `confirm: true` only after they say yes. Without `confirm: true`, `haszno_api_call` returns a dry-run description and stops. |
+| `confirm` | High-impact: moves money, publishes, sends e-mail, or deletes irreversibly. | **Always ask the human first.** Pass `confirm: true` only after they say yes. On the hosted server this queues the call for the shop owner's approval and returns an `actionId`; it has not run yet, so follow it with `haszno_api_call_status` and do not send it again. Without `confirm: true`, `haszno_api_call` returns a dry-run description and stops. |
 | `blocked` | Admin, cron, webhook, or auth-bootstrap route. | Refuse immediately. Never attempt to work around this. `haszno_api_call` refuses blocked paths before making any network call. |
 
 The CLI mirrors this: `blocked` → refused; `confirm` without `--yes` and without a TTY → refused; with a TTY → prompts `y/N`.
@@ -106,7 +106,7 @@ Execute any route using the caller's own token.
 - `path` _(string)_ — actual path with real values, e.g. `/api/products/42`
 - `query` _(Record<string,string>, optional)_ — query string params
 - `body` _(unknown, optional)_ — JSON body
-- `confirm` _(boolean, optional)_ — pass `true` to execute a `confirm`-risk route
+- `confirm` _(boolean, optional)_ — pass `true` to request a `confirm`-risk route; the hosted server queues it for the shop owner
 
 **Risk enforcement (enforced by the tool, not bypassed):**
 - `blocked` → refused with a clear error; use `haszno_api_list` to find accessible routes.

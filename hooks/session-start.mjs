@@ -66,6 +66,8 @@ function isHasznoProject(cwd) {
 
 async function main() {
   if (process.env.HASZNO_PLUGIN_CONTEXT?.trim().toLowerCase() === 'off') return;
+  // A caller that never closes stdin must not hold up the session.
+  setTimeout(() => process.exit(0), 1500).unref();
   let input = '';
   for await (const chunk of process.stdin.setEncoding('utf8')) {
     input += chunk;

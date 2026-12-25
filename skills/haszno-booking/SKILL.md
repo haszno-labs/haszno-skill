@@ -62,4 +62,5 @@ Every write: apply, service, resource, hours, closure, theme, delete, publish, u
 
 ## More
 
+- Rules for every Haszno task: [the main skill](../haszno/SKILL.md)
 - [Booking tools](../haszno/references/tools/booking.md), [booking commands](../haszno/references/commands/haszno-booking-idopontfoglalo.md)

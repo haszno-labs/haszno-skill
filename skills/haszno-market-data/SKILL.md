@@ -32,7 +32,7 @@ Research about the market, a domain or a public webshop with Haszno tools. All o
 ### Market question
 
 1. Ask for the EAN, keyword or domain if you do not have it. Do not guess an EAN.
-2. Say which calls you will make when there are many, because they cost credits.
+2. Data API calls cost credits: say which ones you will make and get a yes first.
 3. Report each figure with its `source`. Main coverage is Hungary.
 
 ### Webshop analysis (hosted MCP only)
@@ -52,7 +52,7 @@ The site check and the start need a `write` key. Steps and how to read the numbe
 
 ## Needs a yes
 
-Reading needs no yes. Changing a text, price or product because of the findings does.
+Data API calls that cost credits. Other reading needs no yes. Changing a text, price or product because of the findings does.
 
 ## Common mistakes
 
@@ -69,6 +69,7 @@ Reading needs no yes. Changing a text, price or product because of the findings 
 
 ## More
 
+- Rules for every Haszno task: [the main skill](../haszno/SKILL.md)
 - [Google tools](../haszno/references/tools/google.md), [Google commands](../haszno/references/commands/haszno-google-google-ranking.md)
 - [Daily market research](../haszno/references/recipes/22-napi-piaci-kutatas.md)
 - Pricing actions: the `haszno-pricing` skill.

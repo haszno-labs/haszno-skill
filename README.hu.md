@@ -59,7 +59,8 @@ Korábban a lenti szkripttel telepítettél? Távolítsd el, amit az telepített
 meg: lásd az eltávolításról szóló részt (ez a `haszno` parancsot is leveszi). Ha a parancsot megtartanád, csak a régi
 MCP-szervert (`claude mcp remove haszno --scope user`) és a `~/.claude/skills/haszno` mappát töröld.
 
-Csak a skillek, bármely más ügynökhöz: `npx skills add haszno-labs/haszno-skill`.
+Csak a skillek, bármely más ügynökhöz: `npx skills add haszno-labs/haszno-skill`. Mindet telepítsd: a témánkénti skillek a
+`haszno` skillre hivatkoznak.
 
 ---
 
@@ -81,7 +82,7 @@ bash /tmp/haszno-skill-install/install.sh
 ### Lokális forrásból (fejlesztéshez):
 
 ```bash
-HASZNO_SRC_DIR=~/Documents/medusa-shops/haszno-labs \
+HASZNO_SRC_DIR=~/src/haszno-labs \
   bash install.sh
 ```
 

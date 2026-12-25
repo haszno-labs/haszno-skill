@@ -32,12 +32,14 @@ Some local tools and some commands need a legacy key. Check the client's tool li
 2. Pick the action with the user:
    - **One proposal:** `haszno proposals propose --product-id <id> --price <gross> --reason "<why>"`. It stays pending. Needs a `write` key.
    - **Bulk price plan:** see below.
-   - **Rule:** `haszno rules templates`, then `haszno rules create --template <key> --name <name>`. Without `--yes` it only previews.
+   - **Rule:** hosted `haszno_catalog_create_rule`, or `haszno rules templates`, then `haszno rules create --template <key> --name <name>`. Without `--yes` it only previews.
 3. Show the result and say what is still pending.
 
 ### Bulk price plan
 
 Show the preview and ask the user first. Apply only after a yes.
+
+Hosted MCP: `haszno_catalog_preview_recommended_prices`, after a yes `haszno_catalog_apply_recommended_prices` with the `operationId`, after a timeout `haszno_catalog_get_recommended_price_status`. CLI:
 
 ```bash
 haszno products price-plan --ids 12,34        # or --supplier 3,7; not both. Changes nothing
@@ -70,6 +72,7 @@ Before any bulk price write check the automation switch. `automationPaused` (or 
 
 ## More
 
+- Rules for every Haszno task: [the main skill](../haszno/SKILL.md)
 - [Loss-making products](../haszno/references/recipes/02-find-and-fix-loss-making.md)
 - [Review proposals](../haszno/references/recipes/03-review-price-proposals-for-the.md)
 - [Margin guard rule](../haszno/references/recipes/05-create-a-margin-guard-automation.md)

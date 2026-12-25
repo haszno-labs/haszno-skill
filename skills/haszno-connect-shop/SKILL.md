@@ -49,7 +49,7 @@ It is off for a new connection. Haszno takes over the store's orders only when o
 
 1. Read the import list: `haszno_catalog_list_import_list` (hosted), `haszno_import_list_list` (local) or `haszno import list`.
 2. Show the items, their prices and the target store. Ask the user first and wait for a yes.
-3. Local server: `haszno_import_list_push` with `ids`, `targetConnectionId` and `confirm: true`. CLI: `haszno import push --ids <ids> --target <id>`. Without a target it only adds to the Haszno product list.
+3. Local server: `haszno_import_list_push` with `ids`, `targetConnectionId` and `confirm: true`. CLI: `haszno import push --ids <ids> --target <id>` only previews; add `--yes` after the yes. Without a target it only adds to the Haszno product list.
 4. Report `pushed` and `failed`, and show the errors.
 
 `haszno_catalog_push_to_shop` adds items to the own Haszno shop products, not to an outside store.
@@ -78,6 +78,7 @@ Every push, listing, price or order action. After a timeout read the import list
 
 ## More
 
+- Rules for every Haszno task: [the main skill](../haszno/SKILL.md)
 - [Connection tool](../haszno/references/tools/connections-list.md), [command](../haszno/references/commands/store-connections.md)
 - [Import list commands](../haszno/references/commands/import-list.md)
 - Hosted webshop instead of an own store: the `haszno-webshop` skill.
