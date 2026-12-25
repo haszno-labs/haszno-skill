@@ -12,6 +12,9 @@ Haszno tools or the `haszno` CLI must answer and be signed in. If not, point to 
 
 ## Plan
 
+Start with `haszno_today` if you have it: it covers waiting orders, late dispatches, sales, stock and proposals, and
+`notChecked` says what it could not read. Then do only the reads below that it does not answer.
+
 Eight reads. If one fails or has no tool, mark it „nincs adat” with the reason and go on. A 403 ends that
 check: do not try it through another channel. Never turn missing data into 0 or into „minden rendben”.
 
@@ -24,8 +27,8 @@ The hosted tool comes first; the second name is the CLI command. A local (stdio)
 2. **Connections.** `haszno_list_shop_connections`, or `haszno connections list --json`.
 3. **Waiting orders.** `haszno_list_orders`, or `haszno orders list --json`.
    Count orders that wait for approval or are in `error`. Note their ids.
-4. **Late dispatches.** `haszno_list_dispatch_delay_alerts`, or `haszno api get /orders/dispatch-delay/alerts --json`.
-5. **Sales.** `haszno_stores_overview` (no CLI command): stores with an `attention` code or a large drop.
+4. **Late dispatches.** `haszno_list_dispatch_delay_alerts`, or `haszno orders late --json`.
+5. **Sales.** `haszno_stores_overview`, or `haszno stores --period 7 --json`: stores with an `attention` code or a large drop.
 6. **Pending proposals.** `haszno_catalog_list_proposals` (pending), or
    `haszno proposals list --status pending --json`.
 7. **Automation.** `haszno_get_shop_settings` → `automationPaused`, or `haszno rules automation --json` → `paused`.
