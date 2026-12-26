@@ -97,7 +97,8 @@ test('both READMEs name every skill, command and specialist agent', () => {
 test('no specialist agent can write to a buyer, buy, approve or publish', () => {
   const never = ['api_call', 'catalog_approve_proposals', 'catalog_reject_proposals', 'catalog_apply_recommended_prices', 'approve_order', 'forward_order',
     'decide_return', 'create_order_invoice', 'create_order_shipping_label', 'reply_to_conversation', 'request_campaign_start', 'switch_auto_email',
-    'social_save_post', 'social_retry_post', 'webshop_publish', 'email_template_publish', 'email_template_edit', 'watch_competitor'];
+    'social_save_post', 'social_retry_post', 'webshop_publish', 'email_template_publish', 'email_template_edit', 'watch_competitor',
+    'watchers_set', 'watchers_run', 'watchers_dismiss', 'watchers_request_action'];
   for (const file of readdirSync(at('agents'))) {
     const [, list] = readFileSync(at(`agents/${file}`), 'utf8').match(/^disallowedTools: (.*)$/m);
     const blocked = list.split(', ');

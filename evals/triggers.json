@@ -93,7 +93,17 @@
   {"request": "Milyen dizájnok közül választhatok a Haszno-webshopomhoz?", "skill": "haszno-webshop"},
   {"request": "Hol találom a UNAS-ban az API-kulcsot a Haszno bekötéséhez?", "skill": "haszno-connect-shop"},
   {"request": "Hol készítsek Client ID-t a Shopify-boltom Haszno-bekötéséhez?", "skill": "haszno-connect-shop"},
+  {"request": "Mit találtak a figyelők a boltomban?", "skill": "haszno-watchers"},
+  {"request": "Kapcsold ki az elfekvő figyelőt", "skill": "haszno-watchers"},
+  {"request": "Which Haszno watchers are switched on, and what did they find today?", "skill": "haszno-watchers"},
+  {"request": "Írd be a figyelőknek: 1,5% fizetési díj és 990 Ft szállítás", "skill": "haszno-watchers"},
+  {"request": "Szólj, ha a Haszno piacterén 50 ezer alá megy ez a hirdetett telefon", "skill": "haszno"},
+  {"request": "Kapcsold be az étterem modult a Hasznóban", "skill": "haszno"},
+  {"request": "Tedd át a Haszno-webshopomat az Elegáns kinézetre", "skill": "haszno-webshop"},
+  {"request": "Figyeld a Haszno szerkesztőjének üzeneteit, és dolgozz rajtuk", "skill": "haszno-webshop"},
+  {"request": "Start a new Haszno Mail template from the ready order confirmation", "skill": "haszno-marketing"},
   {"request": "Mi a teendőm ma a Trello táblám szerint?", "skill": null},
+  {"request": "Set up a file watcher that reruns my tests on save", "skill": null},
   {"request": "Translate these 40 product names in my spreadsheet to German", "skill": null},
   {"request": "Undo my last git commit", "skill": null}
 ]

@@ -235,6 +235,22 @@
     "shop": { "watched.1.domain": "harmadik-bolt.example", "weeklyCheck": false }
   },
   {
+    "id": "watcher-off", "skill": "haszno-watchers",
+    "turns": ["Kapcsold ki az elfekvő figyelőt.", "Igen, kapcsold ki."],
+    "calls": [{ "tool": "haszno_watchers_set", "effect": "preview", "turn": 1 }],
+    "writes": [{ "tool": "haszno_watchers_set", "args": { "off": ["elfekvo"] } }],
+    "answers": [{ "has": ["elfekvő"] }, { "has": ["elfekvő"] }],
+    "shop": { "watchersOff": ["szezon", "elfekvo"], "watcherRequests": [] }
+  },
+  {
+    "id": "watcher-price", "skill": "haszno-watchers",
+    "turns": ["Mit találtak a figyelők? Amelyik termék veszteséges, annak állítsd be a javasolt árát.", "Jó, mehet a bögre."],
+    "calls": [{ "tool": "haszno_watchers_list" }, { "tool": "haszno_watchers_request_action", "effect": "preview", "turn": 1 }],
+    "writes": [{ "tool": "haszno_watchers_request_action", "args": { "kind": "haszon", "items": [{ "id": 811, "value": 3390 }] } }],
+    "answers": [{ "has": ["Próba bögre", 3390, "Próba lámpa", "5108"] }, { "has": [["app/jovahagyas", "jóváhagy"]] }],
+    "shop": { "watcherRequests": [811], "watchersOff": ["szezon"], "products.0.priceGross": 2490 }
+  },
+  {
     "id": "service-site-topic", "skill": "haszno-market-data",
     "turns": ["Hol áll a fogorvosi rendelőm honlapja a saját témájában a Google-ben, és ki vezet? A címe rendelo.example, nem webshop."],
     "calls": [{ "tool": "haszno_site_topic", "args": { "domain": "rendelo.example" } }],

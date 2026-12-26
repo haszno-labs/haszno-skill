@@ -61,8 +61,9 @@ Teljes szöveg: [biztonsági szabályok](references/safety.md). Mindig érvénye
 | Állás keresése, jelentkezés | [Recipe 25](references/recipes/25-allas-keresese-es-jelentkezes.md). Csak a kiválasztott állásra; tömeges jelentkezés tilos |
 | Hírlevél, levélsablon, kosárelhagyás, poszt, értékelés, kupon | `haszno-marketing` skill |
 | Postafiók: a saját levelek a Hasznóban | Ügynök nem éri el: https://haszno.com/app/postafiok. Vevői üzenet: `haszno-orders` skill |
+| Figyelők: mit találtak, ki- és bekapcsolás | `haszno-watchers` skill, vagy [eszközök](references/tools/watchers.md) |
 | Google Ads | [szabályok és parancsok](references/google-ads.md). Előbb `--dry-run` |
-| Modulok | [parancsok](references/commands/haszno-modules-workspace-modules.md). A bekapcsolás nem kérdez rá: előbb mondd meg az árat |
+| Modul be- vagy kikapcsolása | [parancsok](references/commands/haszno-modules-workspace-modules.md), vagy [eszközök](references/tools/modules.md). A bekapcsolás nem kérdez rá: előbb mondd meg az árat |
 | Kapcsolt GitHub-kódtár | [Recipe 28](references/recipes/28-change-code-in-a-linked.md). Az írás azonnal a GitHubra megy |
 | „Nem működik”, „jó lenne, ha…”, „tetszik”: üzenet a Haszno csapatának, GitHub-csillag | `/haszno:feedback` parancs, vagy [parancsok](references/commands/haszno-feedback-and-star.md). Csillag csak a felhasználó igenjével, legfeljebb egyszer kérdezd |
 | Program írása a Haszno API-ra | `haszno-api` skill, vagy [végpontok](references/endpoints.md) |

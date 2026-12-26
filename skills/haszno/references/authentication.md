@@ -41,6 +41,13 @@ the owner the link **and** the code, and let them approve in the browser. The pa
 Do not read or print that file; point the program at it. Without the CLI the owner can create a key in the web app
 (account menu → API-kulcsok).
 
+**Hosted MCP server, without a key:** the user signs in in the browser and allows reading, or writing too.
+
+| Where | How |
+|---|---|
+| Claude Code on a computer | The plugin, then `/mcp`; or `claude mcp add --transport http haszno https://haszno.com/api/mcp` |
+| Claude Code on the web (claude.ai/code) | claude.ai → Settings → Connectors → Add custom connector: `https://haszno.com/api/mcp?tools=all`. Tools appear in a new session. Without `?tools=all` a claude.ai connector lists only the core tools |
+
 **What a shop token can reach:** its own shop's data on most routes, within its scope and, if the owner limited the key, its areas.
 Do not keep a list: `haszno_api_list` shows them, `haszno_api_describe` their risk. The hosted tools `haszno_api_read` and
 `haszno_api_call` reach more routes than a direct HTTP call or `haszno api`: there 401 `key_not_accepted_here` means „use these

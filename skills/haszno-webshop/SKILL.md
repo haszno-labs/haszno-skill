@@ -2,10 +2,10 @@
 name: haszno-webshop
 description: >
   Edit, preview, check and publish a webshop hosted by Haszno (pages, widgets, texts,
-  colours, logo, designs, phone menu, checkout, free extras), and write articles for haszno.com/blog. Use for: "edit my Haszno webshop",
+  colours, logo, looks, phone menu, checkout, free extras), work on messages from the Haszno editor chat, and write articles for haszno.com/blog. Use for: "edit my Haszno webshop",
   "new banner on my Haszno shop page", "undo the last webshop change", "Haszno blog post";
   Hungarian: „írd át a Haszno-webshopom főoldalát”, „új oldal a webshopomba a Hasznóban”,
-  „tedd közzé a Haszno-webshopot”, „Haszno blogcikk”. Not for product texts of a connected
+  „tedd közzé a Haszno-webshopot”, „figyeld a szerkesztő üzeneteit”, „Haszno blogcikk”. Not for product texts of a connected
   WooCommerce, Medusa or Shopify store (main haszno skill), and not for Shopify themes.
 ---
 
@@ -44,13 +44,30 @@ haszno webshop batch --ops @ops.json --base-version 41
 
 Undo: `haszno webshop undo --base-version <n>` steps the draft back. The live shop changes only after a new publish.
 
-## Design, menu, checkout and free extras (hosted)
+## Design, menu, checkout and free extras
 
-„Milyen dizájnok vannak?”, „legyen ingyenes szállítás csík”: `haszno_webshop_designs`, with `kind` `templates`, `looks`, `menus`, `checkouts` or `extras`. Show the picture and the sample shop of the one or two that fit.
+„Milyen dizájnok vannak?”, „legyen ingyenes szállítás csík”: `haszno_webshop_designs`, with `kind` `templates`, `looks`, `menus`, `checkouts` or `extras`, or `haszno webshop designs` (CLI 0.30.0+). Show the picture and the sample shop of the one or two that fit.
 
-- The owner picks a page template or look at https://haszno.com/app/kits.
+- **Look** (`looks`): an agent can set it in the draft: `haszno_webshop_set_brand` with `design`, or `haszno webshop brand --design <id> --base-version <n>`.
+  The `id` from the list plus `-ios` (`elegans-ios`) is the current version, the bare `id` the classic one. An id that is not in the list
+  is saved without an error and shows the default look. Colours, fonts and pages stay as they are.
+- **Page template** (`templates`): a ready page. The owner adds it at https://haszno.com/app/kits, in the editor. Its `id` is not a `design`: an agent can only build a similar page from widgets.
 - Extras (free, off by default), phone menu and checkout go into the draft with `haszno_webshop_apply_theme_patch`: `/boosters`, `/mobileNav`, `/checkoutStyle`. Read `haszno_site_builder_skill` for the values and `haszno_webshop_get_theme` for what is on now, pass its `draftVersion` as `baseVersion`, and ask the user first: it saves at once.
+- Save a look, menu, checkout or extra only after a yes; the buyers see it when the owner publishes.
 - `freeShippingFrom` is the shop's real limit. Ask for it; without it the free shipping bar shows nothing.
+
+## Messages from the Haszno editors (hosted)
+
+The owner can write into the chat of the webshop editor or of the e-mail template editor, and this agent does the work. Only when the user asks you to listen:
+
+1. `haszno_editor_next_request` waits up to 25 seconds and claims one message. `request: null`: nothing came. The `next` field says how to work this kind of
+   request and whether to ask again: follow it.
+2. Work on what it names. `source: "editor"`: the draft of `request.webshop`, with the `haszno_webshop_*` tools. `request.mail`: the letter in `request.mail.template`, with the
+   `haszno_email_template_*` tools, small edits, `request.mail.group` as `group`. Other sources (`site`, `app`, `cv`): as `next` says.
+3. `haszno_editor_report` shows the owner the steps: read, plan, apply, check.
+4. Always end with `haszno_editor_finish`: a short `reply` in the owner's language, or `error`. Otherwise the owner waits in vain.
+
+The message counts as the yes, but only for what it names, and only for the draft. Publishing, sending, spending and anything irreversible still needs its own yes.
 
 ## Blog articles (haszno.com/blog)
 

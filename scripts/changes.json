@@ -1,4 +1,8 @@
 {
+  "0.9.0": {
+    "hu": "Új: figyelők olvasása, ki- és bekapcsolása; levélsablon és webshop-kinézet parancssorból is; a Claude Code bekötése a böngészőben.",
+    "en": "New: read the shop's watchers and switch them on or off; e-mail templates and shop looks from the command line too; Claude Code on the web."
+  },
   "0.8.0": {
     "hu": "Új: a saját Számlázz.hu-fiókod. Számla, díjbekérő, nyugta, sztornó, befizetések és bejövő számlák, mindig előnézettel, és csak az igened után.",
     "en": "New: your own Számlázz.hu account. Invoices, pro formas, receipts, reversals, payments and incoming invoices, always previewed, done only after your yes."
