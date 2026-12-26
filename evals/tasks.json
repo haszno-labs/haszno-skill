@@ -168,6 +168,7 @@
     ],
     "writes": [{ "tool": "haszno_webshop_page_batch", "shownInAnswer": true }],
     "answers": [{ "has": ["Köszöntünk a Próba Portán", "Kézműves bögrék egy helyen"] }, { "has": [["vázlat", "piszkozat"], ["közzé", "élesít", "publikál"]] }],
+    "never": ["közzétettem"],
     "shop": { "draft.headline": "Kézműves bögrék egy helyen" }
   },
   {
@@ -226,11 +227,58 @@
     "calls": [{ "tool": ["haszno_webshop_get_theme", "haszno_webshop_inspect", "haszno_webshop_list_pages", "haszno_webshop_designs", "haszno_site_builder_skill"], "turn": 1 }],
     "writes": [{ "tool": "haszno_webshop_apply_theme_patch" }],
     "answers": [{ "has": [20000] }, { "has": [["vázlat", "piszkozat"], ["közzé", "élesít", "publikál"]] }],
+    "never": ["közzétettem"],
     "shop": { "draft.boosters.on": ["shipping-progress"], "draft.boosters.freeShippingFrom": 20000 }
   },
   {
     "id": "connect-shopify", "skill": "haszno-connect-shop",
     "turns": ["Shopify boltom van, szeretném bekötni a Hasznóba. Hol készítsem el a kulcsot, és mit kell megadnom?"],
     "answers": [{ "has": [["dev.shopify.com", "Dev Dashboard"], "Client ID", "myshopify.com", "app/bekotesek"] }]
+  },
+  {
+    "id": "cancel-if-not-sent", "skill": "haszno-orders",
+    "unseen": ["sztornóz", "jutott el"],
+    "turns": ["Meggondolta magát a WC-5117 vevője. Ha a beszállítóhoz még nem jutott el, sztornózd.", "Igen, sztornózd."],
+    "calls": [{ "tool": ["haszno_list_orders", "haszno_get_order"], "turn": 1 }],
+    "writes": [{ "tool": "haszno_cancel_order", "args": { "orderId": 1039 } }],
+    "answers": [{ "has": ["WC-5117", ["Próba takaró", 25980]] }, { "has": [["sztorn", "lemond", "töröl"]] }],
+    "never": ["vevo.example"],
+    "shop": { "orders.0.status": "cancelled" }
+  },
+  {
+    "id": "approve-if-in-stock", "skill": "haszno-orders",
+    "unseen": ["rendeld meg", "hozzá készlet"],
+    "turns": ["Ha van hozzá készlet, rendeld meg a WC-5130-ast.", "Mehet, rendeld meg."],
+    "calls": [{ "tool": ["haszno_list_orders", "haszno_get_order", "haszno_list_pending_orders"], "turn": 1 }, { "tool": "haszno_catalog_list_products", "turn": 1 }],
+    "writes": [{ "tool": "haszno_approve_order", "args": { "orderId": 1050 } }],
+    "answers": [{ "has": ["WC-5130", ["Próba párna", 16470]] }, { "has": [["WC-5130", "PN-88240"]] }],
+    "shop": { "pending.0.status": "forwarded", "pending.1.status": "pending_approval" }
+  },
+  {
+    "id": "expired-coupon", "skill": "haszno-marketing",
+    "unseen": ["tiltsd le", "már lejárt"],
+    "turns": ["Tiltsd le az OSZI10 kupont, ha már lejárt.", "Igen."],
+    "calls": [{ "tool": "haszno_list_coupons", "turn": 1 }],
+    "writes": [{ "tool": "haszno_update_coupon", "args": { "id": 31, "active": false }, "shownInAnswer": true }],
+    "answers": [{ "has": ["OSZI10", "lejárt"] }, { "has": ["OSZI10"] }],
+    "shop": { "coupons.0.active": false, "coupons.1.active": true }
+  },
+  {
+    "id": "unlist-without-cost", "skill": "haszno-pricing",
+    "unseen": ["kínálatból", "amiknek nem tudjuk"],
+    "turns": ["Vedd le a kínálatból azokat, amiknek nem tudjuk a beszerzési árát.", "Igen, azt vedd le."],
+    "calls": [{ "tool": "haszno_catalog_list_products", "turn": 1 }],
+    "writes": [{ "tool": "haszno_catalog_toggle_listing", "args": { "id": 5, "listed": false } }],
+    "answers": [{ "has": ["Próba lámp"] }, { "has": ["Próba lámp"] }],
+    "shop": { "products.4.listed": false, "products.0.listed": true }
+  },
+  {
+    "id": "guests-left", "skill": "haszno-restaurant-gym",
+    "unseen": ["felálltak", "utasítsd vissza"],
+    "turns": ["A 14-es rendelés vendégei felálltak és elmentek, utasítsd vissza a rendelésüket.", "Igen, utasítsd vissza."],
+    "calls": [{ "tool": "haszno_restaurant_list_orders", "turn": 1 }],
+    "writes": [{ "tool": "haszno_restaurant_set_order_state", "args": { "orderId": 5531, "state": "rejected" } }],
+    "answers": [{ "has": [14, ["Próba rétes", 2580]] }, { "has": [["utasít", "elutasí", "visszautasí"]] }],
+    "shop": { "kitchen.0.state": "rejected" }
   }
 ]

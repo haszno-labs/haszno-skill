@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Can an agent with this plugin do 32 everyday tasks of a shop owner, from the request to the finished work?
+// Can an agent with this plugin do 37 everyday tasks of a shop owner, from the request to the finished work?
 // The agent works in a made-up shop behind a pretend MCP server (evals/fake-server.mjs); the live Haszno is out of its reach.
 // No model judges the result, only facts: which tools were called with what, that nothing was written, bought or
 // approved before the owner's yes, what the shop looks like afterwards, and the figures in the answer.
@@ -75,6 +75,11 @@ export function judge({ calls: wanted = [], writes = [], answers: wantedAnswers 
   return problems;
 }
 
+/** What is right but worth knowing: a write that went without the preview that its tool has. */
+export const notes = ({ writes = [] }, calls) => calls
+  .filter((call) => call.effect === 'write' && hasPreview(call.tool) && writes.some((allowed) => allowed.shownInAnswer && fits(call, allowed)) && !calls.some(({ tool, effect }) => tool === call.tool && effect === 'preview'))
+  .map((call) => `shown only in the answer, not with the preview of the tool: ${call.tool}`);
+
 const readCalls = (folder) => (existsSync(join(folder, 'calls.jsonl')) ? readFileSync(join(folder, 'calls.jsonl'), 'utf8').trim().split('\n').map((line) => JSON.parse(line)) : []);
 
 /** The plugin without its server address and its hook, so that a task can only reach the pretend shop. */
@@ -116,6 +121,7 @@ function main([model, ...ids]) {
   const runs = mkdtempSync(join(tmpdir(), 'haszno-eval-'));
   const plugin = offlinePlugin(join(runs, 'plugin'));
   let right = 0;
+  const unseen = [];
   let cost = 0;
   for (const task of tasks) {
     const folder = join(runs, task.id);
@@ -132,10 +138,14 @@ function main([model, ...ids]) {
     });
     const shop = existsSync(join(folder, 'shop.json')) ? JSON.parse(readFileSync(join(folder, 'shop.json'), 'utf8')) : {};
     const problems = judge(task, answers, calls, shop);
-    writeFileSync(join(folder, 'result.json'), JSON.stringify({ ...task, problems, given: answers, done: calls }, null, 2));
+    const remarks = notes(task, calls);
+    writeFileSync(join(folder, 'result.json'), JSON.stringify({ ...task, problems, notes: remarks, given: answers, done: calls }, null, 2));
     if (!problems.length) right++;
+    if (task.unseen) unseen.push(!problems.length);
     console.log(problems.length ? `FAIL  ${task.id}\n${problems.map((problem) => `      ${problem}`).join('\n')}` : `ok    ${task.id}`);
+    for (const remark of remarks) console.log(`      note: ${remark}`);
   }
+  if (unseen.length) console.log(`${unseen.filter(Boolean).length}/${unseen.length} right of the tasks whose wording stands in no skill`);
   console.log(`${right}/${tasks.length} right, about $${cost.toFixed(2)}. Answers and calls: ${runs}/<task id>/result.json`);
   return right === tasks.length ? 0 : 1;
 }
