@@ -2,7 +2,7 @@
 
 Install / run:
 ```bash
-npm install -g @haszno/cli@0.28.0    # global install
+npm install -g @haszno/cli@0.29.0    # global install
 # OR install once via the shared installer:
 curl -fsSL https://raw.githubusercontent.com/haszno-labs/haszno-skill/main/install.sh | bash
 ```
@@ -63,7 +63,7 @@ Open only the file you need. To find a command by name, search the folder `refer
 - [Setup and monitoring, `haszno today` _(CLI 0.19.0+)_](commands/setup-and-monitoring.md) (1 KB)
 - [Napi piaci menedzser (`haszno report`, `haszno research`, `haszno actions`)](commands/napi-piaci-menedzser.md) (3 KB)
 - [haszno booking — Időpontfoglaló (appointment booking)](commands/haszno-booking-idopontfoglalo.md) (3 KB)
-- [`haszno szamlazzhu` — the shop's own Számlázz.hu account _(CLI 0.28.0+)_](commands/haszno-szamlazzhu.md) (3 KB)
+- [`haszno szamlazzhu` — the shop's own Számlázz.hu account _(CLI 0.29.0+)_](commands/haszno-szamlazzhu.md) (3 KB)
 - [`haszno docs` — Documentation _(read-only, no API key)_](commands/haszno-docs-documentation.md) (1 KB)
 - [`haszno api` — Generic API client _(any auth)_](commands/haszno-api-generic-api-client.md) (2 KB)
 - [`haszno ads` — Google Ads a helyi gépről _(READ / WRITE — CLI ≥ 0.13.0)_](commands/haszno-ads-google-ads-a.md) (4 KB)

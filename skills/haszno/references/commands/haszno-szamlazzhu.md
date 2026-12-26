@@ -1,4 +1,4 @@
-## `haszno szamlazzhu` — the shop's own Számlázz.hu account _(CLI 0.28.0+)_
+## `haszno szamlazzhu` — the shop's own Számlázz.hu account _(CLI 0.29.0+)_
 
 Needs a shop token; writing, `refresh`, `amounts` and the preview of `issue` need `write` scope. Also `haszno szamlazz`. Steps: `haszno-szamlazzhu` skill.
 

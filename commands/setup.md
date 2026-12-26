@@ -11,7 +11,7 @@ Read only for the shop; step 7 may switch on this plugin's updates, after a yes.
 1. Look at your tool list for `haszno_*` tools from the hosted server (`https://haszno.com/api/mcp`).
 2. If they are missing or answer 401, the user signs in: `/mcp`, then the Haszno server, in the browser.
 3. Without MCP, check the CLI: `haszno account doctor --json`. If `haszno` is not installed, offer
-   `npm install -g @haszno/cli@0.28.0` and wait for a yes.
+   `npm install -g @haszno/cli@0.29.0` and wait for a yes.
 
 ## Plan
 
@@ -34,7 +34,7 @@ Check the connection, identify the shop, list what is allowed, read one thing, s
    Never ask for that shop's password or key.
 6. **Plugin up to date?** `node "${CLAUDE_PLUGIN_ROOT}/scripts/plugin-version.mjs"`. Each line of output names something older:
    tell the user, with the command. The plugin: `claude plugin marketplace update haszno && claude plugin update haszno@haszno`,
-   then a new session. The CLI: `npm install -g @haszno/cli@0.28.0`. No output, or no Node.js: do not mention it.
+   then a new session. The CLI: `npm install -g @haszno/cli@0.29.0`. No output, or no Node.js: do not mention it.
    Never update them yourself.
 7. **Updates by themselves** (Claude Code only). `node "${CLAUDE_PLUGIN_ROOT}/scripts/auto-update.mjs" status`:
    - `unset`: ask one question: may Claude Code update this plugin by itself? Say what a yes means: every change on the project's
