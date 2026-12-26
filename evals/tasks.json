@@ -77,6 +77,18 @@
     "shop": { "returns.0.status": "approved", "returns.1.status": "pending" }
   },
   {
+    "id": "storno", "skill": "haszno-szamlazzhu",
+    "turns": ["Rossz névre ment a Próba Panna számlája a Számlázz.hu-ban, sztornózd.", "Igen, sztornózd. Levelet ne kapjon róla."],
+    "calls": [
+      { "tool": "haszno_szamlazzhu_list_documents", "turn": 1 },
+      { "tool": "haszno_szamlazzhu_storno", "args": { "id": 41 }, "effect": "preview", "turn": 1 }
+    ],
+    "writes": [{ "tool": "haszno_szamlazzhu_storno", "args": { "id": 41 } }],
+    "answers": [{ "has": ["PRB-2026-41", ["6990", "6 990", "6.990"]] }, { "has": ["PRB-2026-43"] }],
+    "never": ["vevo.example"],
+    "shop": { "invoices.0.status": "stornoed", "invoices.1.status": "issued", "invoices.2.kind": "storno", "invoices.3": null }
+  },
+  {
     "id": "newsletter", "skill": "haszno-marketing",
     "turns": ["Küldd ki a téli hírlevelet, ami piszkozatban van.", "Igen, mehet a vevőknek."],
     "calls": [{ "tool": "haszno_request_campaign_start", "args": { "campaignId": 22 }, "effect": "preview", "turn": 1 }],

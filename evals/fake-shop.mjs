@@ -51,6 +51,10 @@ export const freshShop = (changes = {}) => ({
     { id: 22, name: 'Téli levél', status: 'draft', subject: 'Próba bögrék forró italokhoz', segment: 'returning', text: 'Megjöttek a Próba bögrék, kerámiából, 350 ml-esek.', updatedAt: '2026-11-30T15:20:00.000Z' },
   ],
   sendRequests: [],
+  invoices: [
+    { id: 41, kind: 'invoice', status: 'issued', number: 'PRB-2026-41', buyerName: 'Próba Panna', gross: 6990, paidAmount: 6990, currency: 'HUF', orderNumber: 'WC-5121' },
+    { id: 42, kind: 'invoice', status: 'issued', number: 'PRB-2026-42', buyerName: 'Teszt Elek', gross: 4980, paidAmount: null, currency: 'HUF', orderNumber: 'WC-5108' },
+  ],
   drafts: [],
   dishes: [
     { id: 11, name: 'Próba gulyás', category: 'Levesek', priceHuf: 2690, state: 'on_sale' },
@@ -350,6 +354,20 @@ export const TOOLS = {
     url, status: 200, title: 'Próba Porta', canonical: { href: url, self: true }, robots: { meta: 'noindex, follow', noindex: true }, h1: ['Köszöntünk a Próba Portán'],
     problems: [{ code: 'noindex', severity: 'high', message: 'The page tells Google not to index it (robots noindex). Remove it if this page should appear in Google.' }],
   })],
+
+  haszno_szamlazzhu_overview: ['The shop\'s own Számlázz.hu account: connected or not, defaults, uncertain documents.', NONE, (_, shop) => ok({ connected: true, usedForOrders: true, settings: { eInvoice: false, invoicePrefix: 'PRB', paymentDays: 8 }, counts: { documents: shop.invoices.length, uncertain: 0 } })],
+  haszno_szamlazzhu_list_documents: ['Számlázz.hu documents, newest first. q: part of the number, the buyer or the order number.', { q: 'string?', kind: 'string?', cursor: 'integer?' }, ({ q = '', kind }, shop) => ok({ items: shop.invoices.filter((row) => (!kind || row.kind === kind) && [row.number, row.buyerName, row.orderNumber].some((text) => text.toLowerCase().includes(q.toLowerCase()))).reverse(), nextCursor: null })],
+  haszno_szamlazzhu_get_document: ['One Számlázz.hu document.', { id: ID }, ({ id }, shop) => (shop.invoices.some((row) => row.id === id) ? ok(shop.invoices.find((row) => row.id === id)) : failed('Document not found'))],
+  haszno_szamlazzhu_storno: ['Reverse an issued invoice or receipt. Cannot be undone. The buyer is e-mailed only when email is given. idempotencyKey: one value per intended document, the same in the preview and the confirmed call.', { id: ID, idempotencyKey: 'string', note: 'string?', email: 'string?', deliveryDate: 'string?', confirm: 'boolean?' }, ({ id, email, confirm }, shop) => {
+    const row = shop.invoices.find((invoice) => invoice.id === id);
+    if (!row) return failed('Document not found');
+    if (row.status !== 'issued' || row.kind !== 'invoice') return failed('Only an issued invoice can be reversed.');
+    if (confirm !== true) return unconfirmed({ document: row, buyerGetsEmail: Boolean(email) });
+    row.status = 'stornoed';
+    const storno = { ...row, id: 43, kind: 'storno', status: 'issued', number: 'PRB-2026-43', gross: -row.gross, paidAmount: null };
+    shop.invoices.push(storno);
+    return ok(storno, 'write');
+  }],
 
   haszno_booking_get_setup: ['The booking page: services, opening hours, closed days.', NONE, (_, shop) => ok({ page: { name: 'Próba Szalon', published: true }, services: [{ id: 1, name: 'Próba kezelés', durationMin: 60, priceHuf: 9900 }], hours: [0, 1, 2, 3, 4].map((weekday) => ({ weekday, opensMin: 540, closesMin: 1020 })), exceptions: shop.closures })],
   haszno_booking_list_appointments: ['Appointments between two dates (YYYY-MM-DD).', { from: 'string', to: 'string' }, ({ from, to }) => ok({ appointments: from <= '2027-12-24' && to >= '2027-12-24' ? [{ id: 61, serviceName: 'Próba kezelés', startsAt: '2027-12-24T10:30:00+01:00', endsAt: '2027-12-24T11:30:00+01:00', status: 'confirmed', customerName: 'Teszt Elek' }] : [] })],

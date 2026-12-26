@@ -1,0 +1,34 @@
+## `haszno szamlazzhu` — the shop's own Számlázz.hu account _(CLI 0.26.0+)_
+
+Needs a shop token; writing, and the previews of `issue` and `amounts`, need `write` scope. Also `haszno szamlazz`. Steps: `haszno-szamlazzhu` skill.
+
+| Command | Type | Description |
+|---|---|---|
+| `haszno szamlazzhu status` | read | Connected or not, defaults, uncertain documents |
+| `haszno szamlazzhu list [--q <text>] [--kind <kind>] [--cursor <n>]` | read | Documents known to Haszno, newest first |
+| `haszno szamlazzhu show <id>`, `haszno szamlazzhu refresh <id>` | read | As last read; read again from Számlázz.hu |
+| `haszno szamlazzhu lookup --number <number>` | read | Find it at Számlázz.hu; also `--order`, `--own-id`, `--receipt` |
+| `haszno szamlazzhu import --number <number>` | write | Add a document made elsewhere to the list. Issues nothing |
+| `haszno szamlazzhu pdf <id> [--out <file>]` | read | Save the PDF. Never overwrites a file |
+| `haszno szamlazzhu taxpayer <number>` | read | Company by tax number |
+| `haszno szamlazzhu feed [id] [--kind incoming]` | read | Incoming and outgoing invoices, bank items, receipts |
+| `haszno szamlazzhu amounts` | read | Totals of the lines. Flags as for `issue` |
+| `haszno szamlazzhu issue`, `haszno szamlazzhu receipt` | write | Without `--yes` a preview with a key |
+| `haszno szamlazzhu storno <id> [--email <address>]` | write | Without `--yes` a preview with a key |
+| `haszno szamlazzhu pay <id> --amount <n> --method <text> --date <day> [--replace]` | write | Without `--yes` a preview |
+| `haszno szamlazzhu delete-proforma <id>`, `haszno szamlazzhu send-receipt <id> --email <address>` | write | Without `--yes` a preview |
+
+```bash
+# Preview: show it and ask the user first
+haszno szamlazzhu issue --name "Minta Kft." --zip 1011 --city Budapest --street "Példa utca 1." --tax-number 12345678-1-42 \
+  --line "Szék;2;20000;27" --net --payment átutalás
+# Only after the yes: the same command with the key of the preview
+haszno szamlazzhu issue --file invoice.json --key <key> --yes
+```
+
+- `--line` is `name;quantity;unit price;VAT[;unit]`. Prices without thousands separators, with a decimal point.
+- `--type proforma`, `prepayment`, `final`, `corrective`, `delivery_note`. Every other field: `--file` with the [JSON fields](../szamlazzhu-fields.md).
+- After a lost answer run the same command with the same `--key`: no second document is made. After a lost `pay` run `refresh` first.
+- The buyer is e-mailed only with `--send-email` (`issue`) or `--email` (`storno`).
+
+Exit codes: 0 done or preview, 1 API error, or the document was refused or is uncertain (it is still printed), 2 bad value.
