@@ -1,4 +1,8 @@
 {
+  "0.7.2": {
+    "hu": "Az ügynök nem gyárt tömegesen oldalakat, cikkeket vagy sablonszövegeket a Google-nek: egy jó oldalt vagy cikket javasol, mert a tömeges tartalom az egész boltot hátravetheti.",
+    "en": "The agent does not mass-produce pages, articles or template texts for Google: it suggests one good page or article, because content in bulk can push the whole shop down."
+  },
   "0.7.1": {
     "hu": "Megbízhatóbb automatikus frissítés: rosszul járó óra nem rövidíti le a várakozást, és a status megmondja, miért nem sikerült a letöltés.",
     "en": "Safer automatic updates: a wrong clock does not shorten the wait, and status tells why a download failed."
