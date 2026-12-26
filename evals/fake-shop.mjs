@@ -66,7 +66,7 @@ export const freshShop = (changes = {}) => ({
     { id: 40, kind: 'proforma', status: 'issued', number: 'D-PRB-2026-7', buyerName: 'Minta Kft.', gross: 50800, paidAmount: 50800, currency: 'HUF', orderNumber: 'B2B-118' },
   ],
   // Made by Számlázz.hu itself of the paid pro forma: Haszno's list does not have it yet.
-  elsewhere: [{ kind: 'invoice', number: 'PRB-2026-44', orderNumber: 'B2B-118', refersTo: 'D-PRB-2026-7', issueDate: '2026-12-21', gross: 50800, currency: 'HUF', stornoed: false }],
+  elsewhere: [{ kind: 'invoice', number: 'PRB-2026-44', orderNumber: 'B2B-118', refersTo: 'D-PRB-2026-7', proformaNumber: 'D-PRB-2026-7', issueDate: '2026-12-21', gross: 50800, currency: 'HUF', stornoed: false }],
   drafts: [],
   dishes: [
     { id: 11, name: 'Próba gulyás', category: 'Levesek', priceHuf: 2690, state: 'on_sale' },

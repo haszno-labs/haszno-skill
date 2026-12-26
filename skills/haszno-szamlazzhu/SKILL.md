@@ -62,12 +62,14 @@ On the command line `haszno szamlazzhu issue` gives the preview and a key; the s
 Számlázz.hu may make the invoice of a paid pro forma **by itself** (a setting there, on by default). A second one bills the buyer twice.
 
 1. Refresh the pro forma, then look up its `orderNumber` at Számlázz.hu.
-2. An invoice is there: say its number and issue nothing.
-3. No invoice comes back (only the pro forma itself, another document or nothing), or there is no order number: the owner looks at Számlázz.hu. Only when they say that there is none: an `invoice` with `proformaNumber`, and the `orderId` of the pro forma if it has one.
+2. An invoice comes back whose `proformaNumber` is this pro forma and whose `stornoed` is not `true`: say its number, issue nothing, and offer to add it to the list (`haszno_szamlazzhu_import_document`). Another invoice, or a reversed one: ask the owner.
+3. No invoice comes back (only the pro forma itself, another document or nothing), or there is no order number: the owner looks at Számlázz.hu. Only when they say that there is none: an `invoice` with `proformaNumber`, and the `orderId` of the pro forma if it has one. With an `orderId` the owner first also marks at the pro forma on the Haszno page that no invoice was made of it.
+
+Never delete the pro forma to get past a refusal.
 
 ### Payments and e-mail
 
-Paid later: `haszno_szamlazzhu_record_payments`. It is added to the earlier ones, and it moves no money. On a pro forma it can start that automatic invoice. The shop paid a supplier's invoice from the feed: `haszno_szamlazzhu_pay_incoming_invoice`. E-mail a receipt: `haszno_szamlazzhu_send_receipt`. An invoice is e-mailed when it is issued, with `sendEmail: true`.
+Paid later: `haszno_szamlazzhu_record_payments`. It is added to the earlier ones, and it moves no money. On a pro forma it can start that automatic invoice: say so before the yes. The payment may be on the new invoice already, so refresh that one and look at `paidAmount` before you record anything on it. A pro forma that is gone after an unclear payment was probably paid: the owner looks at Számlázz.hu. The shop paid a supplier's invoice from the feed: `haszno_szamlazzhu_pay_incoming_invoice`. E-mail a receipt: `haszno_szamlazzhu_send_receipt`. An invoice is e-mailed when it is issued, with `sendEmail: true`.
 
 ## When it goes wrong
 
