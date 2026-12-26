@@ -2,7 +2,7 @@
 
 Install / run:
 ```bash
-npm install -g @haszno/cli@0.27.0    # global install
+npm install -g @haszno/cli@0.28.0    # global install
 # OR install once via the shared installer:
 curl -fsSL https://raw.githubusercontent.com/haszno-labs/haszno-skill/main/install.sh | bash
 ```

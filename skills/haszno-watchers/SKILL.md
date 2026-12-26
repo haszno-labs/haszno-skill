@@ -29,8 +29,8 @@ is the address for the owner. A watcher that is off shows no findings, and a `fa
 |---|---|---|
 | `csomag` | The courier reported nothing new for at least 3 working days | Tells only: write to the buyer or the courier |
 | `utanrendeles` | Runs out before new stock could arrive | Request: a purchase-order draft per supplier. `value`: quantity |
-| `hirdetes` | Ad money on a sold-out or loss-making product or campaign | Request, only where `stop` is not `null`: the product leaves the paid ads, or the campaign is paused |
-| `haszon` | Loses money over 90 days with ads, returns, payment fee and shipping counted in | Request: the new price. `value`: its `neededGross`. `null`: no price helps |
+| `hirdetes` | Ad money on a sold-out or loss-making product or campaign | Request, only where `stop` is `feed`: the product leaves the shop's Google feed. `campaign`: the owner pauses it on the page. Missing: only in the ad account |
+| `haszon` | Loses money over 90 days with ads, returns, payment fee and shipping counted in | Request: the new price. `value`: its `neededGross`. Missing: no price helps |
 | `dragulas` | The purchase price went up and the profit shrank | Request: the new price. `value`: its `neededGross` |
 | `google` | A product of a connected store lost at least 30% of its Google clicks in 4 weeks | Tells only: better texts, main `haszno` skill |
 | `szezon` | A holiday or season within six weeks, with at least 3 products for it | Tells only: the owner prepares the sale on the page; newsletter: `haszno-marketing` skill |
