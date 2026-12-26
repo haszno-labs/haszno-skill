@@ -11,8 +11,8 @@ name. The Hungarian rates are `27`, `18`, `5` and `0`. The others (`7`, `19`, `2
 | `K.AFA` | Margin scheme (különbözeti adózás) |
 | `TAHK`, `ATK` | Outside the scope of VAT |
 | `EUT`, `EUKT` | Within the EU, outside the EU (older codes) |
-| `KBAET` | Supply of goods to another EU country |
-| `KBAUK` | Supply of a new means of transport to another EU country (this is NAV's meaning; the English documentation of Számlázz.hu says „to UK”). Ask the accountant |
+| `KBAET` | „Intra-Community supply of goods to ET” |
+| `KBAUK` | „Intra-Community supply of goods to UK” |
 | `EAM` | Export of goods to a country outside the EU |
 | `NAM` | Exempt for another international reason |
 | `EUFAD37` | Service in another EU country, reverse charge, section 37 of the VAT Act |
@@ -20,6 +20,8 @@ name. The Hungarian rates are `27`, `18`, `5` and `0`. The others (`7`, `19`, `2
 | `EUE` | In another EU country, not reverse charge |
 | `HO` | In a country outside the EU |
 
+- **`KBAET` and `KBAUK`:** the table holds the words of the Számlázz.hu documentation, which does not explain ET and UK. Do not take UK for the
+  United Kingdom, which is no longer in the EU: ask the accountant which of the two it is.
 - **`K.AFA`:** the invoice names the scheme, so the line's `name` or the `note` holds the fitting words: „használt cikk”, „utazási iroda”,
   „műalkotás”, „gyűjteménydarab” or „régiség”. Second-hand goods, art and antiques: one line with the full sale price, its VAT is 0 and
   gross equals net. Tour operators have rules of their own: ask the accountant.

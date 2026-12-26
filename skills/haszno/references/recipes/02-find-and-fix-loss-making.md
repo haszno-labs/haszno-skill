@@ -1,5 +1,8 @@
 ## Recipe 2: Find and fix loss-making products
 
+With a shop token (hosted server, or `haszno login`) use the `haszno-pricing` skill: `haszno_catalog_list_products` with `view: "losing"`,
+then the bulk price plan with its preview. The steps below are for the local server and the CLI with a legacy key.
+
 ### Step 1 — identify
 
 ```bash
@@ -18,7 +21,7 @@ Never auto-fix. Ask: "Apply recommended prices to these N products?"
 ### Step 3 — apply (if user approves)
 
 For direct edits only with an already authorized legacy connection, never
-to bypass a pending proposal. With a shop token stop this recipe here.
+to bypass a pending proposal. With a shop token stop this recipe here: the price plan of the `haszno-pricing` skill is the way.
 Do not switch credentials or submit proposals instead. A separate proposal
 request needs a new preview and confirmation; only the owner approves in the UI.
 For authorized direct edits, check

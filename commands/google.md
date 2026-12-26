@@ -29,8 +29,9 @@ For several sites or many pages, the `google-advisor` agent can do the reading.
    Haszno; name this as the first fix, because clicks cannot be measured without it.
 4. **Pick at most three searches per site.** First the ones at places 4–20 that people really search for, then the
    ones with demand where the site is not found.
-   A service site, not a webshop: `haszno_site_topic` with its domain gives up to ten searches of its topic, its place and
-   who leads (it needs a `write` key but changes nothing). `measured: false` is „nincs adat”. The Haszno index holds webshops only, so do not look the site up there.
+   A service site, not a webshop: section 7 of the guide. `haszno_site_topic` with its domain gives up to ten searches of its
+   topic, its place and who leads (up to two minutes; it needs a `write` key but changes nothing). Do not look the site up in the
+   Haszno index: that holds webshops only.
 5. **Check pages.** `haszno_google_page_check`, or `haszno google check <url>`: home, one category or service page,
    one product, and the page that should answer the chosen search. At most 30 checks per 10 minutes for the whole shop.
    Look for: wrong canonical, noindex, missing or repeated h1, h1 that names the shop instead of the page,
@@ -41,7 +42,9 @@ For several sites or many pages, the `google-advisor` agent can do the reading.
 
 - Each finding names its URL and what the check returned.
 - The check reads the HTML before JavaScript: say „a szerver HTML-jében”, and confirm in a browser before a fix.
-- Haszno-index places are not Google places. Say which one a number is, and its date.
+- Haszno-index places are not Google places. Say which one a number is, and its date. In `haszno_site_topic` only `source`
+  "Google" makes it a Google place.
+- `place: null` means not among the checked results (`checkedResults`), not „nincs a Google-ben”. `measured: false` is „nincs adat”.
 
 ## Summary
 

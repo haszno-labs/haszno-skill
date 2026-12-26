@@ -4,7 +4,7 @@
 
 This review is read-only. It does not require automation to be running.
 
-**MCP:** `haszno_proposals_list(status="pending")`
+**MCP:** `haszno_catalog_list_proposals` with `status` `pending` (hosted), `haszno_proposals_list(status="pending")` (local)
 **CLI:** `haszno proposals list --status pending --json`
 
 Compute and show:

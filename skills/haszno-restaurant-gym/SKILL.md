@@ -11,9 +11,7 @@ description: >
 
 # Haszno restaurant and gym
 
-## When to use
-
-The owner or the staff run a restaurant (menu, kitchen) or a gym (passes, classes) on Haszno. People ask in the middle of a shift: answer short, the needed fact first.
+People ask in the middle of a shift: answer short, the needed fact first.
 
 ## First calls (read only)
 
@@ -48,12 +46,13 @@ Selling a pass, a new class and a refund have no tool here: https://haszno.com/a
 
 ## Needs a yes
 
+The request itself is not the yes, also when it sounds like an order: show what would happen, end your turn with the question, and write only after the answer.
+
 [Safety rules](../haszno/references/safety.md) apply: call without `confirm` first, show what comes back, and ask the user first. Repeat with `confirm: true` after a yes to that dish, order or member.
 
 ## Common mistakes
 
 - Changing a price when the owner only said the dish ran out.
-- Sending the order's number as `orderId`.
 - Checking a member in twice after a timeout: read `lastCheckIn` first.
 - Reading out a guest's or a member's data that nobody asked for.
 
@@ -70,5 +69,4 @@ Selling a pass, a new class and a refund have no tool here: https://haszno.com/a
 
 ## More
 
-- Rules for every Haszno task: [safety](../haszno/references/safety.md)
 - Appointments with a time slot: `haszno-booking` skill

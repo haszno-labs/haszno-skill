@@ -57,15 +57,18 @@ On the command line `haszno szamlazzhu issue` gives the preview and a key; the s
 | Goods leave without an invoice | `delivery_note`; it is invoiced or voided only on the website of Számlázz.hu |
 | Private buyer who asks for no invoice | `haszno_szamlazzhu_issue_receipt`; the prefix may not be one used for invoices |
 
-Paid later: `haszno_szamlazzhu_record_payments`. It is added to the earlier ones, and it moves no money. E-mail a receipt: `haszno_szamlazzhu_send_receipt`. An invoice is e-mailed when it is issued, with `sendEmail: true`.
+Paid later: `haszno_szamlazzhu_record_payments`. It is added to the earlier ones, and it moves no money. The shop paid a supplier's invoice from the feed: `haszno_szamlazzhu_pay_incoming_invoice`. E-mail a receipt: `haszno_szamlazzhu_send_receipt`. An invoice is e-mailed when it is issued, with `sendEmail: true`.
 
 ## When it goes wrong
 
 | What you see | What to do |
 |---|---|
 | `uncertain` or `pending` (HTTP 202) | **Not a success:** the document may exist. Say so, and call `haszno_szamlazzhu_refresh_document`. Never a new key |
+| Still `uncertain` after the refresh | Only the owner can settle it: they look at Számlázz.hu, and if it is not there, mark it on the Haszno page |
+| `szamlazzhu_proforma_unclear` | Számlázz.hu may have made an invoice of the paid pro forma by itself. Do not leave out `orderId` to get around it. The owner looks, then marks the pro forma on the page |
 | No answer at all | Look for it in the list, then refresh it. Not there: the same call with the **same** key |
-| `szamlazzhu_payment_unclear` | Refresh and look at the payments. Record it again only if it is not there: sent twice, it counts twice |
+| `szamlazzhu_payment_unclear` | Refresh and look at the payments. Record it again only if it is not there: sent twice, it counts twice. An incoming invoice cannot be refreshed: the owner looks at Számlázz.hu |
+| `szamlazzhu_other_account` | Made with another Agent key. Do not make it again: the owner saves the earlier key |
 | `refused` | It was surely not made. Correct what the error names, show a new preview with a new key |
 | 71, 152: the order number is used | Look it up: the invoice is probably there. Otherwise ask the owner, who can change the setting at Számlázz.hu |
 | 54: no e-invoice in the package | Ask the owner: a paper invoice (`eInvoice: false`) or another package |
@@ -73,7 +76,7 @@ Paid later: `haszno_szamlazzhu_record_payments`. It is added to the earlier ones
 | 202: prefix not registered | The owner adds it at Számlázz.hu (Beállítások, Előtagok), or use one that exists |
 | 491: „új KATA” protection | A business cannot be invoiced from this account. Never leave out the tax number to get around it: the owner decides |
 | 3: key refused; 135: signed in elsewhere | The owner checks the key on the Haszno page; signs out of Számlázz.hu in the browser |
-| 1: maintenance | Nothing was made. Try once more later |
+| 1: maintenance | Try once more later; refresh an uncertain document first |
 
 **Never repeat in a loop.** Számlázz.hu allows five sendings of the same request, all together, and may ban who sends more. Stop after the second same error and ask the owner.
 
@@ -83,11 +86,11 @@ Use a Számlázz.hu test account: its documents are samples and are not reported
 
 ## Only the owner, in the browser
 
-Connecting and removing the key, default settings, payment notices, the financial data connection, self-billing. An agent gets 403 there: do not look for another way.
+Connecting and removing the key, saying that an uncertain document was not made, default settings, payment notices, the financial data connection, self-billing. An agent gets 403 there: do not look for another way.
 
 ## Needs a yes
 
-[Safety rules](../haszno/references/safety.md) apply, document by document: issue, receipt, reverse, record payments, delete, e-mail. A yes to the pro forma is not a yes to the invoice. A buyer's address or tax number stays out of the answer unless it belongs to the preview.
+The request itself is not the yes, also when it sounds like an order: show the preview, end your turn with the question, and issue only after the answer. [Safety rules](../haszno/references/safety.md) apply, document by document: issue, receipt, reverse, record payments, delete, e-mail. A yes to the pro forma is not a yes to the invoice. A buyer's address or tax number stays out of the answer unless it belongs to the preview.
 
 ## Common mistakes
 

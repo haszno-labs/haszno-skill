@@ -1,7 +1,7 @@
 {
   "versions": {
-    "cli": "0.26.0",
-    "mcp": "0.15.0"
+    "cli": "0.27.0",
+    "mcp": "0.16.0"
   },
   "cli": [
     "account doctor",
@@ -58,6 +58,7 @@
     "api patch",
     "api post",
     "api put",
+    "approvals",
     "blog help",
     "blog latest",
     "booking apply",
@@ -123,6 +124,7 @@
     "google check",
     "google guide",
     "google help",
+    "google topic",
     "help",
     "ideas fill-keywords",
     "ideas help",
@@ -208,6 +210,8 @@
     "restaurant site",
     "restock draft",
     "restock orders",
+    "returns",
+    "reviews",
     "rules automation",
     "rules create",
     "rules delete",
@@ -253,6 +257,7 @@
     "shop unwatch",
     "shop watch",
     "signup",
+    "stores diagnose",
     "stores show",
     "stores texts",
     "supplier help",
@@ -292,6 +297,7 @@
     "szamlazzhu status",
     "szamlazzhu storno",
     "szamlazzhu taxpayer",
+    "today",
     "tokens create",
     "tokens help",
     "tokens list",
@@ -480,6 +486,7 @@
       "--query",
       "--yes"
     ],
+    "approvals": [],
     "blog": [],
     "blog latest": [
       "--limit",
@@ -668,6 +675,9 @@
       "--type"
     ],
     "google guide": [],
+    "google topic": [
+      "--part"
+    ],
     "ideas": [],
     "ideas fill-keywords": [
       "--yes"
@@ -936,6 +946,15 @@
     "restock orders": [
       "--status"
     ],
+    "returns": [
+      "--limit",
+      "--status"
+    ],
+    "reviews": [
+      "--limit",
+      "--max-rating",
+      "--status"
+    ],
     "rules": [],
     "rules create": [
       "--action",
@@ -1098,6 +1117,9 @@
     "stores": [
       "--period"
     ],
+    "stores diagnose": [
+      "--period"
+    ],
     "stores show": [
       "--period"
     ],
@@ -1114,6 +1136,7 @@
       "--yes"
     ],
     "szamlazz amounts": [
+      "--bank",
       "--city",
       "--corrected",
       "--country",
@@ -1121,6 +1144,7 @@
       "--delivery-date",
       "--due",
       "--email",
+      "--eu-tax-number",
       "--file",
       "--gross",
       "--issue-date",
@@ -1135,7 +1159,9 @@
       "--prefix",
       "--prepayment",
       "--proforma",
+      "--rate",
       "--send-email",
+      "--show-sku",
       "--street",
       "--tax-number",
       "--type",
@@ -1144,10 +1170,6 @@
     "szamlazz delete-proforma": [
       "--yes"
     ],
-    "szamlazz feed": [
-      "--cursor",
-      "--kind"
-    ],
     "szamlazz import": [
       "--number",
       "--order",
@@ -1155,6 +1177,7 @@
       "--receipt"
     ],
     "szamlazz issue": [
+      "--bank",
       "--city",
       "--corrected",
       "--country",
@@ -1162,6 +1185,7 @@
       "--delivery-date",
       "--due",
       "--email",
+      "--eu-tax-number",
       "--file",
       "--gross",
       "--issue-date",
@@ -1177,7 +1201,9 @@
       "--prefix",
       "--prepayment",
       "--proforma",
+      "--rate",
       "--send-email",
+      "--show-sku",
       "--street",
       "--tax-number",
       "--type",
@@ -1207,6 +1233,7 @@
       "--out"
     ],
     "szamlazz receipt": [
+      "--bank",
       "--currency",
       "--file",
       "--gross",
@@ -1218,6 +1245,8 @@
       "--order-number",
       "--payment",
       "--prefix",
+      "--rate",
+      "--template",
       "--yes"
     ],
     "szamlazz refresh": [],
@@ -1233,8 +1262,10 @@
     "szamlazz storno": [
       "--delivery-date",
       "--email",
+      "--eu-tax-number",
       "--key",
       "--note",
+      "--tax-number",
       "--yes"
     ],
     "szamlazz taxpayer": [],
@@ -1242,6 +1273,7 @@
       "--yes"
     ],
     "szamlazzhu amounts": [
+      "--bank",
       "--city",
       "--corrected",
       "--country",
@@ -1249,6 +1281,7 @@
       "--delivery-date",
       "--due",
       "--email",
+      "--eu-tax-number",
       "--file",
       "--gross",
       "--issue-date",
@@ -1263,7 +1296,9 @@
       "--prefix",
       "--prepayment",
       "--proforma",
+      "--rate",
       "--send-email",
+      "--show-sku",
       "--street",
       "--tax-number",
       "--type",
@@ -1272,10 +1307,6 @@
     "szamlazzhu delete-proforma": [
       "--yes"
     ],
-    "szamlazzhu feed": [
-      "--cursor",
-      "--kind"
-    ],
     "szamlazzhu import": [
       "--number",
       "--order",
@@ -1283,6 +1314,7 @@
       "--receipt"
     ],
     "szamlazzhu issue": [
+      "--bank",
       "--city",
       "--corrected",
       "--country",
@@ -1290,6 +1322,7 @@
       "--delivery-date",
       "--due",
       "--email",
+      "--eu-tax-number",
       "--file",
       "--gross",
       "--issue-date",
@@ -1305,7 +1338,9 @@
       "--prefix",
       "--prepayment",
       "--proforma",
+      "--rate",
       "--send-email",
+      "--show-sku",
       "--street",
       "--tax-number",
       "--type",
@@ -1335,6 +1370,7 @@
       "--out"
     ],
     "szamlazzhu receipt": [
+      "--bank",
       "--currency",
       "--file",
       "--gross",
@@ -1346,6 +1382,8 @@
       "--order-number",
       "--payment",
       "--prefix",
+      "--rate",
+      "--template",
       "--yes"
     ],
     "szamlazzhu refresh": [],
@@ -1361,11 +1399,14 @@
     "szamlazzhu storno": [
       "--delivery-date",
       "--email",
+      "--eu-tax-number",
       "--key",
       "--note",
+      "--tax-number",
       "--yes"
     ],
     "szamlazzhu taxpayer": [],
+    "today": [],
     "tokens": [],
     "tokens create": [
       "--api-url",
@@ -1705,6 +1746,14 @@
     "haszno_create_purchase_draft",
     "haszno_decide_return",
     "haszno_delete_coupon",
+    "haszno_email_template_check",
+    "haszno_email_template_create",
+    "haszno_email_template_edit",
+    "haszno_email_template_get",
+    "haszno_email_template_publish",
+    "haszno_email_template_skill",
+    "haszno_email_template_variants",
+    "haszno_email_templates_list",
     "haszno_fitness_check_in",
     "haszno_fitness_list_classes",
     "haszno_fitness_search_members",
@@ -1737,6 +1786,7 @@
     "haszno_list_supplier_orders",
     "haszno_list_unpaid_cod",
     "haszno_list_warranty_claims",
+    "haszno_list_watched_competitors",
     "haszno_mark_order_cod_refused",
     "haszno_market_brand",
     "haszno_market_changes",
@@ -1773,6 +1823,7 @@
     "haszno_set_order_note",
     "haszno_set_shipping_rules",
     "haszno_ship_order",
+    "haszno_site_builder_skill",
     "haszno_site_topic",
     "haszno_social_list_posts",
     "haszno_social_retry_post",
@@ -1799,6 +1850,7 @@
     "haszno_szamlazzhu_list_feed",
     "haszno_szamlazzhu_lookup",
     "haszno_szamlazzhu_overview",
+    "haszno_szamlazzhu_pay_incoming_invoice",
     "haszno_szamlazzhu_record_payments",
     "haszno_szamlazzhu_refresh_document",
     "haszno_szamlazzhu_send_receipt",
@@ -1808,10 +1860,15 @@
     "haszno_update_notification_prefs",
     "haszno_update_occasion",
     "haszno_update_shop_settings",
+    "haszno_watch_competitor",
+    "haszno_webshop_apply_theme_patch",
     "haszno_webshop_blog_get",
     "haszno_webshop_blog_list",
     "haszno_webshop_blog_save",
     "haszno_webshop_describe_widget",
+    "haszno_webshop_designs",
+    "haszno_webshop_get_theme",
+    "haszno_webshop_inspect",
     "haszno_webshop_inspect_page",
     "haszno_webshop_list",
     "haszno_webshop_list_pages",

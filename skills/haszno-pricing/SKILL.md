@@ -11,10 +11,6 @@ description: >
 
 # Haszno pricing
 
-## When to use
-
-The user asks about prices or margins of their own Haszno shop.
-
 ## First calls (read only)
 
 | Need | MCP (hosted / local) | CLI |
@@ -36,7 +32,7 @@ The hosted list holds at most 100 products in one answer: `view: "losing"` gives
    - **One price:** hosted `haszno_catalog_update_product` with `id` and `priceGross`. It writes at once.
    - **One proposal:** `haszno_proposals_propose` (local) or `haszno proposals propose --product-id <id> --price <gross> --reason "<why>"`. It stays pending. Needs a `write` key.
    - **Bulk price plan:** see below.
-   - **Rule:** hosted `haszno_catalog_create_rule`, or `haszno rules templates`, then `haszno rules create --template <key> --name <name>`. Without `--yes` it only previews.
+   - **Rule:** show trigger, conditions and action, and get the yes first. Hosted `haszno_catalog_create_rule` saves at once; it previews only a rule that lists or unlists by itself. CLI: `haszno rules templates`, then `haszno rules create --template <key> --name <name>`, which only previews without `--yes`.
 3. Show the result and say what is still pending.
 
 ### Bulk price plan
@@ -55,10 +51,11 @@ Before any bulk price write check the automation switch. `automationPaused` (or 
 
 ## Needs a yes
 
+The request itself is not the yes, also when it sounds like an order: show what would happen, end your turn with the question, and write only after the answer.
+
 [Safety rules](../haszno/references/safety.md) apply. Ask the user first for:
 
 - Every proposal, price change, listing change, rule create, update or run, and pricing strategy change. Show old and new values first. A yes covers only what you showed.
-- Rule runs can change listings and create proposals. Treat them as writes.
 - `haszno_catalog_toggle_listing` with `listed: true` also sets the recommended price.
 - You can neither approve nor reject a price proposal, also after a yes in chat. The owner decides at https://haszno.com/app/jovahagyas.
 - Never price below `recommended.floorGross`. After a refused price do not try a lower one.
@@ -85,8 +82,6 @@ Before any bulk price write check the automation switch. `automationPaused` (or 
 
 ## More
 
-- Rules for every Haszno task: [safety](../haszno/references/safety.md)
-- [Loss-making products](../haszno/references/recipes/02-find-and-fix-loss-making.md)
 - [Review proposals](../haszno/references/recipes/03-review-price-proposals-for-the.md)
 - [Margin guard rule](../haszno/references/recipes/05-create-a-margin-guard-automation.md)
 - [Product commands](../haszno/references/commands/haszno-products-own-shop-products.md), [proposal commands](../haszno/references/commands/haszno-proposals-price-proposals.md), [rule commands](../haszno/references/commands/haszno-rules-automation-rules.md)

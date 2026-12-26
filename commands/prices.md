@@ -36,8 +36,6 @@ For a large shop, the `pricing-advisor` agent can do the reading.
    The new price is never below `floorGross`. If the market is below the floor, say the shop cannot match it.
 6. **Stop.** Ask which rows to change. Do not apply, propose, update or unlist anything.
 
-More: `${CLAUDE_PLUGIN_ROOT}/skills/haszno/references/recipes/02-find-and-fix-loss-making.md`.
-
 ## Verification
 
 - Every number is from the shop's own data or a public market price.

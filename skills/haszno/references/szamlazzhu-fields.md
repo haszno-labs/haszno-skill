@@ -14,7 +14,7 @@ required. An unknown field is refused, so do not invent one.
 | **`paymentMethod`** | Free text: átutalás, készpénz, bankkártya, utánvét, PayPal, SZÉP kártya |
 | `paid` | `true` when it is already paid |
 | `issueDate`, `deliveryDate`, `dueDate` | `YYYY-MM-DD`. Default: today; the due date follows the settings |
-| `currency`, `exchange` | Default `HUF`. For another currency `{ "bank": "MNB" }` takes the current MNB rate, or give `rate` too |
+| `currency`, `exchange` | Default `HUF`. For another currency `{ "bank": "MNB" }` takes the current MNB rate, or give `rate` too. A receipt always needs both |
 | `language`, `eInvoice`, `prefix` | Default: the settings |
 | `orderNumber`, `orderId` | The printed order number; the id of the Haszno order. One order has one valid invoice |
 | `proformaNumber`, `prepaymentNumber`, `correctedNumber` | The document it follows |
@@ -23,7 +23,7 @@ required. An unknown field is refused, so do not invent one.
 
 `taxpayer`: `-1` private person, `1` has a Hungarian tax number, `6` company in the EU, `7` company outside the EU, `0` unknown.
 
-Rare fields go into `more` of the MCP tool, or beside the others in a file: `euVat`, `simpleItems`, `template`, `payableCorrection`,
+Rare fields go into `more` of the MCP tool, or beside the others in a file: `euVat`, `showSku` (prints the `sku` of the lines), `simpleItems`, `template`, `payableCorrection`,
 `extraLogo`, `seller`, `waybill`, `attachments` (at most five, only when the buyer is e-mailed).
 
 ## Rules that surprise
@@ -38,4 +38,9 @@ Rare fields go into `more` of the MCP tool, or beside the others in a file: `euV
 ## Receipt
 
 `haszno_szamlazzhu_issue_receipt`: **`lines`**, **`paymentMethod`**, **`idempotencyKey`**, `pricesAre` (default `gross`), `payments` (mixed payment, the sum equals the total),
-`prefix`, `currency`, `exchange`, `note`, `orderNumber`, `orderId`. It has no buyer.
+`prefix`, `currency`, `exchange`, `note`, `orderNumber`, `orderId`, and in `more`: `template` (`A` A4, `N` 80 mm, `J` ticket, `L` ticket with logo), `ledgerCustomer`. It has no buyer.
+
+## Storno and payment
+
+- Storno: **`idempotencyKey`**, `note`, `email` (only then is the buyer e-mailed), and for invoices only `deliveryDate`, and the buyer's `taxNumber` and `euTaxNumber`.
+- Payment: `payments`, 1–5 of **`date`, `method`, `amount`**, `note`; `additive` (default `true`; `false` puts them in place of the earlier ones).

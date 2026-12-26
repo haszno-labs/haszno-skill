@@ -2,16 +2,17 @@
 name: haszno
 description: >
   Run a business on Haszno (haszno.com, Hungarian webshop and dropshipping platform)
-  through haszno_* MCP tools or the `haszno` CLI. Start here for any Haszno task, and for
-  everyday shop questions even when Haszno is not named: „hogy mennek a boltjaim?”, „miért
+  through haszno_* MCP tools or the `haszno` CLI. Load this or a topic skill BEFORE the first
+  haszno_* call. A request in the chat, also an order or one with a condition, is not yet the
+  yes: show what a write or a paid call would do, end your turn, do it after the answer, also when the
+  change is small or the tool writes at once. For any Haszno task and everyday shop questions, even
+  when Haszno is not named: „hogy mennek a boltjaim?”, „miért
   esett vissza az eladás?”, „mi a teendő ma?”, „mi fogy el, mit rendeljek?”, „javítsd a
   termékleírásokat”, „veszteséges termékek”; "how are my shops doing", "low stock",
   "rewrite my product descriptions". Also: supplier
   catalogue and import list (partnerkatalógus, dropshipping termék), daily report, Haszno
   marketplace ads and reservations (hirdetés, foglalás, alku), job ads and job search on
   Haszno (álláshirdetés, állást keresek), modules, linked GitHub repo, sign-in problems.
-  Topic skills go deeper: pricing, orders and returns, marketing and Google Ads,
-  restaurant and gym, the supplier's side, webshop editing and blog, booking page, Számlázz.hu invoices, connecting a store, market and SEO data, API code.
 ---
 
 # Haszno: válassz eszközt a feladat alapján
@@ -25,7 +26,7 @@ description: >
 
 Teljes szöveg: [biztonsági szabályok](references/safety.md). Mindig érvényesek:
 
-- **Írás előtt előnézet és egyértelmű igen.** Az igen csak a megmutatott műveletre szól; a mentésre adott igen nem engedély közzétételre. A `confirm: true` és a `--yes` csak utána jöhet.
+- **Írás előtt előnézet és egyértelmű igen.** A kérés még nem az igen, akkor sem, ha utasítás vagy feltétele van: előbb mutasd meg, mi történne, és zárd kérdéssel a válaszod. Előre jóváhagyottnak csak a mentett automatizmus és a szerkesztő sorban álló kérése számít, és csak arra, amit megnevez. Az igen csak a megmutatott műveletre szól; a mentésre adott igen nem engedély közzétételre. A `confirm: true` és a `--yes` csak utána jöhet.
 - **Pénz és kredit előtt szólj.** Adat-API-hívás, modul, hirdetés, beszállítói rendelés: mondd meg az árát, és várd meg az igent.
 - **Árjavaslatot csak a tulajdonos hagyhat jóvá vagy utasíthat el,** a https://haszno.com/app/jovahagyas oldalon. A `recommended.floorGross` alá soha ne menj, elutasított ár után se.
 - **Tömeges árírás előtt** ellenőrizd az automatikát: `haszno_get_shop_settings` → `automationPaused`, ennek híján `haszno_automation_get` vagy `haszno rules automation --json` → `paused`. Az érték legyen pontosan `false`. Ha szünetel, hiányzik a mező vagy nem tudod ellenőrizni, állj meg, és ne kapcsold vissza.
@@ -43,22 +44,23 @@ Teljes szöveg: [biztonsági szabályok](references/safety.md). Mindig érvénye
 | „Hogy mennek a boltjaim?”, „miért esett vissza az eladás?” | [Recipe 31](references/recipes/31-how-are-my-shops-doing.md) |
 | Bekötött bolt termékszövegei, SEO-címei, egy vagy sok termék | `/haszno:texts` parancs, vagy [Recipe 32](references/recipes/32-improve-product-texts.md) |
 | „Mi fogy el, mit rendeljek utána?” | `/haszno:restock` parancs, vagy [Recipe 33](references/recipes/33-low-stock.md) |
-| Késő vagy elakadt rendelés, visszáru, garancia, utánvét, vevői üzenet | `/haszno:orders` parancs, `haszno-orders` skill, vagy [Recipe 34](references/recipes/34-late-dispatches.md), [Recipe 6](references/recipes/06-catch-and-retry-stuck-orders.md), [eszközök](references/tools/typed-orders-returns-coupons-and.md) |
-| Árak, árrés, árszabály, árjavaslat | `haszno-pricing` skill, vagy [Recipe 2](references/recipes/02-find-and-fix-loss-making.md) |
+| Késő vagy elakadt rendelés, számla, visszáru, garancia, utánvét, vevői üzenet | `/haszno:orders` parancs, `haszno-orders` skill, vagy [Recipe 34](references/recipes/34-late-dispatches.md), [Recipe 6](references/recipes/06-catch-and-retry-stuck-orders.md), [eszközök](references/tools/typed-orders-returns-coupons-and.md) |
+| Árak, árrés, árszabály, árjavaslat | `haszno-pricing` skill |
 | Új termék a beszállítói katalógusból | [Recipe 4](references/recipes/04-pick-new-products-to-list.md) |
 | „Beszállító vagyok”: jelentkezés, kereslet, viszonteladók | `haszno-supplier` skill |
 | Bolt bekötése, termékek kiküldése | `haszno-connect-shop` skill, vagy https://haszno.com/app/bekotesek |
-| Haszno-webshop szerkesztése; blogcikk | `haszno-webshop` skill, vagy [Recipe 29](references/recipes/29-edit-and-publish-the-hosted.md); [cikkírás](references/blog.md) |
+| Haszno-webshop szerkesztése, dizájnok, ingyenes extrák; blogcikk | `haszno-webshop` skill, vagy [Recipe 29](references/recipes/29-edit-and-publish-the-hosted.md); [cikkírás](references/blog.md) |
 | Telefonos app a webshopból (App Store, Google Play) | `haszno_mobile_app_list`, majd a `haszno_mobile_app_skill` útmutatója |
 | Étterem: étlap, konyha. Edzőterem: bérlet, óra, beléptetés | `haszno-restaurant-gym` skill |
 | Számla, díjbekérő, nyugta, sztornó a saját Számlázz.hu-fiókban | `haszno-szamlazzhu` skill, vagy [eszközök](references/tools/szamlazzhu.md) |
 | Időpontfoglaló oldal | `haszno-booking` skill, vagy [Recipe 27](references/recipes/27-booking-oldal-beallitasa-uzleti-leirasbol.md) |
-| Piaci ár, versenytárs, kulcsszó, boltelemzés | `haszno-market-data` skill, vagy [piaci eszközök](references/tools/market.md), [Recipe 30](references/recipes/30-analyse-a-webshop.md) |
+| Piaci ár, versenytárs és figyelése, kulcsszó, boltelemzés | `haszno-market-data` skill, vagy [piaci eszközök](references/tools/market.md), [Recipe 30](references/recipes/30-analyse-a-webshop.md) |
 | „Miért nem talál meg a Google?” | `/haszno:google` parancs, vagy `haszno_google_growth_skill`, ill. `haszno google guide`; [részletek](references/tools/google.md). Helyezést ne ígérj |
 | Piactér: hirdetés, foglalás, ellenajánlat, értékelés | [3 rövid recept](references/capability-quickstart.md), előtte az [aranyszabályok](references/workflows.md#golden-rules). A foglalás nem fizetés, az értékelés végleges |
 | Álláshirdetés cégként | [Recipe 24](references/recipes/24-cegkent-allashirdetest-feladni.md). Az ÁSZF elfogadása és a közzététel külön igen |
 | Állás keresése, jelentkezés | [Recipe 25](references/recipes/25-allas-keresese-es-jelentkezes.md). Csak a kiválasztott állásra; tömeges jelentkezés tilos |
-| Hírlevél, kosárelhagyás, poszt, értékelés, kupon | `haszno-marketing` skill |
+| Hírlevél, levélsablon, kosárelhagyás, poszt, értékelés, kupon | `haszno-marketing` skill |
+| Postafiók: a saját levelek a Hasznóban | Ügynök nem éri el: https://haszno.com/app/postafiok. Vevői üzenet: `haszno-orders` skill |
 | Google Ads | [szabályok és parancsok](references/google-ads.md). Előbb `--dry-run` |
 | Modulok | [parancsok](references/commands/haszno-modules-workspace-modules.md). A bekapcsolás nem kérdez rá: előbb mondd meg az árat |
 | Kapcsolt GitHub-kódtár | [Recipe 28](references/recipes/28-change-code-in-a-linked.md). Az írás azonnal a GitHubra megy |

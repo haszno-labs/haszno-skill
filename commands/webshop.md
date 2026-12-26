@@ -15,12 +15,10 @@ Task: `$ARGUMENTS`. If empty, show the webshop's pages and ask what to do. Reply
 
 ## Plan
 
-Read, propose the change, save the draft after a yes, validate, let the owner look. Customers see it only after publishing,
+The task itself is not the yes: show the change first and end your turn. Read, propose the change, save the draft after a yes, validate, let the owner look. Customers see it only after publishing,
 and that is the owner's step.
 
 ## Steps
-
-Full recipe: `${CLAUDE_PLUGIN_ROOT}/skills/haszno/references/recipes/29-edit-and-publish-the-hosted.md`.
 
 1. **Read.** `haszno webshop pages` (note `draftVersion`), then `haszno webshop inspect <page>`.
 2. **New widget?** `haszno webshop widgets`, then `haszno webshop widget <type>`. Do not guess settings.

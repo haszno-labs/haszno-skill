@@ -133,7 +133,7 @@ HTTP Basic provides the synthetic demo dataset, not live shop data.
 |---|---|---|
 | `401 unauthenticated` on `/api/agent/*` | Token expired, revoked, or format wrong | Reissue token in web app |
 | `403 forbidden` on `POST /api/agent/proposals` | Using `read`-scope token | Reissue with `write` scope |
-| `403 "Az ügynök-token nem hagyhat jóvá árjavaslatokat."` | Calling approve/reject/rollback with Bearer | Use web UI or legacy key |
+| `403 "Az ügynök-token nem hagyhat jóvá árjavaslatokat."` | Calling approve/reject/rollback with Bearer | Stop, no other key. The owner decides on the web |
 | `401 demo` with `demo: true` | Missing HTTP Basic on haszno.com route | Set `HASZNO_BASIC` |
 | `403 seller_type_required` | Trying to syndicate a partner ad as `maganszemely` | Shop must be `kereskedo` type |
 | `429 rate_limited` | Too many failed auth attempts (20/15 min) | Wait 15 min; check token format |
