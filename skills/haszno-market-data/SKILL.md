@@ -46,7 +46,7 @@ The two servers have different `haszno_market_*` tools, also for a competitor's 
 
 ### Watch a competitor (hosted MCP only)
 
-„Figyeld a konkurens.hu-t”: `haszno_watch_competitor` with `action`, `ownDomain` and `competitorDomain`. Without `confirm` it shows what would change; ask the user first, then `confirm: true`. At most ten for each own domain.
+„Figyeld a konkurens boltot”: `haszno_watch_competitor` with `action`, `ownDomain` and `competitorDomain`. Without `confirm` it shows what would change; ask the user first, then `confirm: true`. At most ten for each own domain.
 
 - Adding starts no measuring. That is `action: "weekly_on"`, a yes of its own: it measures every week and may e-mail the owner.
 - The score (0–100) is speed, SEO and page quality. It is neither a price nor a Google place. `null`: not measured yet.
