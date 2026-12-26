@@ -19,7 +19,7 @@ A plugin that makes your coding agent know Haszno, like the Vercel plugin does f
 | Hosted MCP server | Your products, prices, orders, market data and webshop as tools. You sign in in the browser, no key to copy |
 | `haszno` skill | The whole platform: how your shops are doing, orders, stock, product texts, marketplace. One page of safety rules and step-by-step recipes |
 | Topic skills | `haszno-api`, `haszno-pricing`, `haszno-market-data`, `haszno-webshop`, `haszno-connect-shop`, `haszno-booking`, `haszno-orders`, `haszno-marketing`, `haszno-restaurant-gym`, `haszno-supplier`, `haszno-szamlazzhu`: the agent loads only what the task needs |
-| Commands | `/haszno:setup`, `/haszno:status`, `/haszno:prices`, `/haszno:google`, `/haszno:webshop`, `/haszno:orders`, `/haszno:texts`, `/haszno:restock` |
+| Commands | `/haszno:setup`, `/haszno:status`, `/haszno:prices`, `/haszno:google`, `/haszno:webshop`, `/haszno:orders`, `/haszno:texts`, `/haszno:restock`, `/haszno:feedback` |
 | Specialist agents | `pricing-advisor`, `order-advisor`, `google-advisor`, `webshop-builder`, `integration-engineer` |
 | Session start | A few lines of context, only in a folder that uses Haszno |
 
@@ -49,9 +49,7 @@ Or inside Claude Code, without Node.js for the installation:
 Then start a new session and sign in: in Claude Code run `/mcp` and choose the Haszno server, or run `/haszno:setup`. If you have
 more than one shop, you pick one there. The shop's owner also decides whether the agent may write; everyone else gives read access.
 
-Update in Claude Code: `claude plugin marketplace update haszno && claude plugin update haszno@haszno`, then start a new session.
-In other tools run the install command again. `/haszno:setup` tells you when your plugin is older than the newest version on
-GitHub; it never updates by itself.
+How it stays up to date: [Updates](#updates).
 
 No session start text wanted? Set `HASZNO_PLUGIN_CONTEXT=off` where you start your agent.
 
@@ -76,7 +74,7 @@ same pages:
 3. Connect your shop: [claude.ai/customize/connectors](https://claude.ai/customize/connectors) → Add → Add custom connector, with
    the address `https://haszno.com/api/mcp`, then sign in. Pictures: [haszno.com/mcp](https://haszno.com/mcp).
 
-The uploaded skill does not update itself: build and upload it again after a new version. The build stops when a command would
+The uploaded skill cannot update itself: build and upload it again after a new version. It knows its own version. The build stops when a command would
 stay in the text. What is left out or worded differently is listed in `scripts/chat.json`; after changing a skill, read
 `node scripts/build-chat.mjs --dropped`.
 
@@ -125,6 +123,55 @@ choose a new `HASZNO_HOME`; the installer will not overwrite the old copy.
 
 ---
 
+## Updates
+
+| How you installed it | What happens |
+|---|---|
+| Claude Code, `npx plugins add` | Claude Code updates it itself: the command above switches that on, unless you say no |
+| Claude Code, `/plugin marketplace add` | Off until somebody switches it on. Run `/haszno:setup` once (it asks, and switches it on after your yes), or use `/plugin` → Marketplaces → haszno |
+| Codex | Codex updates it itself when you start it in the terminal. If the update changed our start-up script, Codex asks you to approve it again |
+| `install.sh` | The skill looks for a new release once a day and updates itself a day after it first saw one. More below. The `haszno` command and the local MCP server do not: you get one line when there is a newer one |
+| Uploaded to claude.ai or the Claude desktop app | Cannot update itself. Upload the new file |
+| `npx skills add` | By hand: `npx skills update` |
+| Your own `git clone` or copy | By hand: `git pull`, and copy it again |
+
+Claude Code looks within about ten minutes of your first message, and the new version is there in the next session. It follows
+the newest state of the `main` branch directly: no release, no waiting day. By hand, or in another tool: `claude plugin marketplace update haszno &&
+claude plugin update haszno@haszno`, or the install command again.
+
+### The copy that `install.sh` makes
+
+It looks when you start Claude Code, in the background, at most once a day. No network: nothing happens. After an update, one line in
+the next session says which version came and what changed. Other agents do not start this look, so there you run `now` yourself.
+
+```bash
+node ~/.claude/skills/haszno/update/update.mjs status   # version, on or off, last look, last error, what waits
+node ~/.claude/skills/haszno/update/update.mjs back     # back to the version before
+node ~/.claude/skills/haszno/update/update.mjs off      # no updates by itself; "on" switches it back
+node ~/.claude/skills/haszno/update/update.mjs now      # update now, without the waiting day; says how old the release is
+```
+
+`HASZNO_SKILL_AUTO_UPDATE=0` switches it off too, also when you run the installer.
+
+- It installs only a published release of this repository, never an older version than yours.
+- It waits a day, twice over: GitHub has to say that the release and its file are at least 24 hours old, and your computer has to have
+  seen exactly the same content at least 24 hours before. So a new version comes at the earliest a day after your computer first saw it,
+  with the next start of Claude Code. If the content changes meanwhile, the day starts again and you are told.
+  The day has to go by on your computer's clock and on GitHub's.
+- The installer itself does not wait: `install.sh` puts the newest release in place at once, however new it is.
+- If the Haszno plugin is installed in Claude Code too, this copy does not update: Claude Code then uses the plugin's. Keep one of the two.
+- A session that is open during an update reads the new pages from then on. To have only the new ones, start a new session.
+- The release has to match its tag, a commit on `main`, and the fingerprint of every file. Then the security check of the version you
+  already have reads the new files. If anything is wrong, your version stays and you are told. If only a rule of
+  your version stops an honest release, the next one may pass, or run the installer again: it does not make these checks.
+- Did you change something in the skill? Then it is not overwritten: you are told what you changed and how to switch.
+- What it cannot protect you from: somebody who takes over our GitHub account and is not noticed for a day. The scan finds known patterns, not every bad intention.
+
+**Installed with the script before version 0.7.0?** That copy cannot update itself yet. Run the installer once more, then it can.
+On Windows the script works only inside WSL; without it, use the plugin.
+
+---
+
 ## Configuration
 
 Sign in once; you approve the key in the browser:
@@ -133,7 +180,7 @@ Sign in once; you approve the key in the browser:
 haszno login
 ```
 
-The installer installs pinned releases, not the newest `main`. See the top of `install.sh` to override them.
+The installer installs released versions, not the newest `main`. See the top of `install.sh` to override them.
 How to handle keys: [key safety](skills/haszno/references/key-safety.md).
 
 The legacy `ARFUTAR_API_URL` / `ARFUTAR_API_KEY` env vars and the `~/.config/arfutar`
@@ -154,6 +201,10 @@ your version offers.
 
 Repo checks: `npm test`, `npm run check`, `npm run scan`, `bash tests/agent-guidance.sh` and
 `bash tests/references.sh` (links, anchors, description length).
+
+A change that people install needs a new `version` in `package.json` (and in `.codex-plugin/plugin.json`) and one line for the users in
+`scripts/changes.json`; `node scripts/release.mjs check` tells you, and `node scripts/release.mjs accepted` whether the copies of the last
+release would take it. They never take a new allowance in `scripts/scan-allow.json` for a page of the skill: if the scan stops a page, change the page. After the merge the release workflow makes the tag and the release.
 
 Does an agent finish everyday tasks with this skill? `node scripts/eval-tasks.mjs <model>` gives it 38 tasks in Hungarian
 in a made-up shop behind a pretend server, never in a real one, and checks facts: the tools called, nothing written before

@@ -6,13 +6,13 @@ Mindkét menet csak olvas. Ami írás lenne, azt javaslatként írd le, és kül
 
 Kérés, amire való: „nézd meg a boltomat”, „mi a teendő ma?”.
 
-Először `haszno_today` (hosztolt szerver): legfeljebb öt teendő minden boltból, a legsürgősebb elöl, `next` mutatja a folytatást. A `notChecked` ismeretlen, nem üres. Ha nincs ilyen eszközöd, vagy többet kérnek, menj végig ezen:
+Először `haszno_today` (hosztolt szerver) vagy `haszno today --json` (CLI 0.26.0+): legfeljebb öt teendő minden boltból, a legsürgősebb elöl, `next` mutatja a folytatást. A `notChecked` ismeretlen, nem üres. Ha egyik sincs, vagy többet kérnek, menj végig ezen:
 
 | Sorrend | Kérdés | MCP | CLI |
 | --- | --- | --- | --- |
 | 1 | Jó boltban vagyok? | `haszno_account_whoami`, hosztolt szerveren `haszno_api_read` `GET /api/auth/me` | `haszno account whoami --json` |
 | 2 | Van elakadt vagy jóváhagyásra váró rendelés? | `haszno_orders_list`, hosztolt szerveren `haszno_list_orders` | `haszno orders list --json` |
-| 3 | Mi vár a tulajdonos döntésére? | `haszno_proposals_list`, hosztolt szerveren `haszno_list_approvals` (árjavaslat, ügynöki kérés, rendelés) | `haszno proposals list --status pending --json` |
+| 3 | Mi vár a tulajdonos döntésére? | `haszno_proposals_list`, hosztolt szerveren `haszno_list_approvals` (árjavaslat, ügynöki kérés, rendelés) | `haszno approvals --json` (CLI 0.26.0+), régebbin `haszno proposals list --status pending --json` |
 | 4 | Fut az automatika? | `haszno_automation_get`, hosztolt szerveren `haszno_get_shop_settings` (`automationPaused`) | `haszno rules automation --json` |
 | 5 | Késik csomagfeladás? | `haszno_list_dispatch_delay_alerts` ([Recipe 34](recipes/34-late-dispatches.md)) | `haszno orders late --json` |
 | 6 | Hogy mennek a boltok? | `haszno_stores_overview` ([Recipe 31](recipes/31-how-are-my-shops-doing.md)) | `haszno stores --period 7 --json` |

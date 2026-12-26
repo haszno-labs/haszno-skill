@@ -4,7 +4,7 @@ description: >
   Work with the shop's own Számlázz.hu account through Haszno: issue invoices, pro formas, prepayment,
   final and corrective invoices and receipts, reverse them, record payments, find documents, see incoming
   invoices, and settle Számlázz.hu errors. Use for: "issue an invoice in Számlázz.hu", "send a pro forma",
-  "reverse this invoice", "Számlázz.hu error 54"; Hungarian: „állíts ki számlát a Számlázz.hu-ban”, „küldj
+  "reverse this invoice", "Számlázz.hu error 54"; Hungarian: „állíts ki számlát a Számlázz.hu-n”, „küldj
   díjbekérőt”, „sztornózd a számlát”, „adj róla nyugtát”, „kifizették a számlát”, „előlegszámla és
   végszámla”, „milyen bejövő számláim vannak?”, „elkészült ez a számla?”. Not for the Haszno számlázó,
   where Haszno itself issues and reports the invoice, not for Billingo, and not for the invoice of a
@@ -65,9 +65,12 @@ Paid later: `haszno_szamlazzhu_record_payments`. It is added to the earlier ones
 |---|---|
 | `uncertain` or `pending` (HTTP 202) | **Not a success:** the document may exist. Say so, and call `haszno_szamlazzhu_refresh_document`. Never a new key |
 | Still `uncertain` after the refresh | Only the owner can settle it: they look at Számlázz.hu, and if it is not there, mark it on the Haszno page |
-| `szamlazzhu_proforma_unclear` | Számlázz.hu may have made an invoice of the paid pro forma by itself. Do not leave out `orderId` to get around it. The owner looks, then marks the pro forma on the page |
+| `szamlazzhu_proforma_unclear` | Számlázz.hu may have made an invoice of the paid pro forma by itself. Do not leave out `orderId` to get around it. The owner looks, then marks the pro forma (`documentId`) on the page |
 | No answer at all | Look for it in the list, then refresh it. Not there: the same call with the **same** key |
 | `szamlazzhu_payment_unclear` | Refresh and look at the payments. Record it again only if it is not there: sent twice, it counts twice. An incoming invoice cannot be refreshed: the owner looks at Számlázz.hu |
+| `szamlazzhu_overpaid` | More than what is left of the incoming invoice. Say what is left and ask whether it is recorded already. `allowOverpay: true` only when the user says it is a further payment |
+| `szamlazzhu_busy` on a storno | An earlier storno is not settled: refresh the document in `documentId`, not the original. Send no other storno |
+| `szamlazzhu_too_many_attempts` | With `documentId` it may exist: issue nothing new, the owner looks and marks it on the page |
 | `szamlazzhu_other_account` | Made with another Agent key. Do not make it again: the owner saves the earlier key |
 | `refused` | It was surely not made. Correct what the error names, show a new preview with a new key |
 | 71, 152: the order number is used | Look it up: the invoice is probably there. Otherwise ask the owner, who can change the setting at Számlázz.hu |

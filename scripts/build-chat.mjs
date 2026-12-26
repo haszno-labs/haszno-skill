@@ -146,6 +146,11 @@ export function buildChat(source = join(root, 'skills'), { leaveOut, change } = 
     pages.set(target(file), parts[0] ? `---\n${parts[0]}\n---\n\n${page}` : page);
   }
 
+  // An uploaded skill cannot update itself, so it knows its version and says when the server names a newer one.
+  const { version } = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
+  const main = 'haszno/SKILL.md';
+  if (pages.has(main)) pages.set(main, `${pages.get(main)}\n## Verzió\n\nEz a feltöltött skill a ${version} verzió, és magától nem frissül. Ha a Haszno szerver bemutatkozó szövege ennél újabb skill-verziót nevez meg, a válaszod végén egyszer, egy mondatban szólj: az új fájl itt van: https://haszno.com/skill. Ha a skill és egy eszköz leírása eltér, az eszközé az érvényes.\n`);
+
   for (const [path, text] of pages) {
     text.split('\n').forEach((line, i) => { if (isCommand(line)) problems.push(`${path}:${i + 1}: still about the command line: ${line.trim()}`); });
     for (const [, , link] of text.matchAll(LINK)) {

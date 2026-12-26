@@ -43,4 +43,5 @@ Rare fields go into `more` of the MCP tool, or beside the others in a file: `euV
 ## Storno and payment
 
 - Storno: **`idempotencyKey`**, `note`, `email` (only then is the buyer e-mailed), and for invoices only `deliveryDate`, and the buyer's `taxNumber` and `euTaxNumber`.
-- Payment: `payments`, 1–5 of **`date`, `method`, `amount`**, `note`; `additive` (default `true`; `false` puts them in place of the earlier ones).
+- Payment: `payments`, 1–5 of **`date`, `method`, `amount`**, `note`; `additive` (default `true`; `false` puts them in place of the earlier ones). For an incoming
+  invoice also `allowOverpay`: `true` only when the user says that it is really more than what is left.

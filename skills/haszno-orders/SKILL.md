@@ -19,7 +19,7 @@ description: >
 | One order: items, note, invoice, parcel | `haszno_get_order` | `haszno orders show <id> --json` |
 | Late at the supplier | `haszno_list_dispatch_delay_alerts` | `haszno orders late --json` |
 | Waits for the owner | `haszno_list_approvals`, `haszno_list_pending_orders` | |
-| Returns | `haszno_list_returns`: `pending` waits for a decision | |
+| Returns | `haszno_list_returns`: `pending` waits for a decision | `haszno returns --status pending --json` (CLI 0.26.0+) |
 | Warranty claims | `haszno_list_warranty_claims` with `status: "nyitott"` | |
 | Cash on delivery not paid out | `haszno_list_unpaid_cod` | |
 | Buyer messages | `haszno_incoming_messages` | |

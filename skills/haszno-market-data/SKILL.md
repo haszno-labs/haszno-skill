@@ -30,7 +30,7 @@ Reading only, but the Data API uses credits. The user's own sales: the main `has
 | Competitors the shop follows, with their website score | `haszno_list_watched_competitors` (hosted) | |
 | What our saved product texts brought in Google | `haszno_google_text_results` (hosted) | |
 | Did a Google update hit us? | `haszno_api_read` `GET /api/search-console/updates` with `domain` | |
-| Topic of a site that is not a webshop: its searches, its place, who leads | `haszno_site_topic` (hosted, `write` key, up to two minutes) | |
+| Topic of a site that is not a webshop: its searches, its place, who leads | `haszno_site_topic` (hosted, `write` key, up to two minutes) | `haszno google topic <domain>` (CLI 0.26.0+) |
 | Check one page for Google | `haszno_google_page_check` | `haszno google check <url>` |
 | Credits left, and the price of a call before you make it (free) | `haszno_market_usage` (hosted), with `tool` and `arguments` for one call | `haszno data usage` |
 

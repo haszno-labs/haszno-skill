@@ -7,18 +7,18 @@ The shop's own Számlázz.hu account. Steps, which document to choose, and error
 |---|---|---|
 | `haszno_szamlazzhu_overview` | none | `connected`, `settings`, `usedForOrders`, `counts.uncertain`. Call it first |
 | `haszno_szamlazzhu_list_documents` | `q?`, `kind?`, `cursor?` | Newest first |
-| `haszno_szamlazzhu_get_document` | `id` | Lines, buyer, payments as last read, and the `idempotencyKey` it was made with |
+| `haszno_szamlazzhu_get_document` | `id` | Lines, buyer, payments as last read, the `idempotencyKey` it was made with, `related` documents with their `status`; `notMadeFrom`: from when the owner can settle an unclear one |
 | `haszno_szamlazzhu_lookup` | one of `number`, `orderNumber`, `ownId`; `receipt?` | Asks Számlázz.hu, also for documents made elsewhere |
 | `haszno_szamlazzhu_get_taxpayer` | `taxNumber` | Hungarian company |
 | `haszno_szamlazzhu_amounts` | `lines`, `pricesAre`, `currency?` | Totals. Nothing is sent |
-| `haszno_szamlazzhu_list_feed` | `kind?`, `cursor?`, `id?` | `incoming`, `outgoing`, `bank`, `receipt`; with `id` one item in full |
+| `haszno_szamlazzhu_list_feed` | `kind?`, `cursor?`, `id?` | `incoming`, `outgoing`, `bank`, `receipt`; with `id` one item in full; of an incoming invoice also `paid`: `recorded` from here, `receivable` left to pay |
 | `haszno_szamlazzhu_refresh_document` | `id` | Settles `uncertain` and `pending`. Issues nothing |
 | `haszno_szamlazzhu_import_document` | as lookup | Adds a document made elsewhere to the list |
 | `haszno_szamlazzhu_issue_document` | the document, `idempotencyKey` | **confirm.** Real tax document |
 | `haszno_szamlazzhu_issue_receipt` | the receipt, `idempotencyKey` | **confirm.** |
 | `haszno_szamlazzhu_storno` | `id`, `idempotencyKey`, `email?`, `note?`, `taxNumber?`, `euTaxNumber?` | **confirm.** Cannot be undone |
 | `haszno_szamlazzhu_record_payments` | `id`, `payments`, `additive?` | **confirm.** At most five in a call. Moves no money |
-| `haszno_szamlazzhu_pay_incoming_invoice` | `id` from the feed, `payments`, `additive?` | **confirm.** The shop paid a supplier's invoice. Moves no money |
+| `haszno_szamlazzhu_pay_incoming_invoice` | `id` from the feed, `payments`, `additive?`, `allowOverpay?` | **confirm.** The shop paid a supplier's invoice. Moves no money. More than what is left is refused |
 | `haszno_szamlazzhu_delete_proforma` | `id` | **confirm.** |
 | `haszno_szamlazzhu_send_receipt` | `id`, `email` | **confirm.** The buyer gets a letter |
 

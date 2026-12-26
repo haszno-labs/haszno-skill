@@ -19,7 +19,7 @@ Bővítmény, amellyel a kódoló ügynököd ismeri a Hasznót, ahogy a Vercel 
 | A Haszno MCP-szervere | A termékeid, áraid, rendeléseid, a piaci adatok és a webshopod eszközként. A böngészőben jelentkezel be, kulcsot nem kell másolnod |
 | `haszno` skill | A teljes platform: hogy mennek a boltjaid, rendelések, készlet, termékszövegek, piactér. Egy oldalnyi biztonsági szabály és lépésenkénti receptek |
 | Skillek témánként | `haszno-api`, `haszno-pricing`, `haszno-market-data`, `haszno-webshop`, `haszno-connect-shop`, `haszno-booking`, `haszno-orders`, `haszno-marketing`, `haszno-restaurant-gym`, `haszno-supplier`, `haszno-szamlazzhu`: az ügynök csak azt tölti be, ami a feladathoz kell |
-| Parancsok | `/haszno:setup`, `/haszno:status`, `/haszno:prices`, `/haszno:google`, `/haszno:webshop`, `/haszno:orders`, `/haszno:texts`, `/haszno:restock` |
+| Parancsok | `/haszno:setup`, `/haszno:status`, `/haszno:prices`, `/haszno:google`, `/haszno:webshop`, `/haszno:orders`, `/haszno:texts`, `/haszno:restock`, `/haszno:feedback` |
 | Szakértő ügynökök | `pricing-advisor` (árazás), `order-advisor` (rendelések), `google-advisor` (Google), `webshop-builder` (webshop), `integration-engineer` (fejlesztés a Haszno API-ra) |
 | Indulás | Néhány sor tudnivaló, csak olyan mappában, amely használja a Hasznót |
 
@@ -50,9 +50,7 @@ Utána kezdj új munkamenetet, és jelentkezz be: a Claude Code-ban futtasd a `/
 futtasd a `/haszno:setup` parancsot. Ha több boltod van, ott választasz közülük. Hogy az ügynök írhat-e is, azt a bolt tulajdonosa
 dönti el; mások csak olvasási jogot adhatnak.
 
-Frissítés Claude Code-ban: `claude plugin marketplace update haszno && claude plugin update haszno@haszno`, utána kezdj új
-munkamenetet. Más eszközben futtasd újra a telepítő parancsot. A `/haszno:setup` szól, ha a GitHubon már van újabb változat;
-magától nem frissít.
+Hogyan marad friss: [Frissítések](#frissítések).
 
 Nem kéred az induláskor megjelenő tudnivalókat? Állítsd be a `HASZNO_PLUGIN_CONTEXT=off` változót ott, ahonnan az ügynököt indítod.
 
@@ -77,7 +75,7 @@ oldalakból készül:
 3. Kösd be a boltodat: [claude.ai/customize/connectors](https://claude.ai/customize/connectors) → Add → Add custom connector,
    a cím `https://haszno.com/api/mcp`, utána jelentkezz be. Képekkel: [haszno.com/mcp](https://haszno.com/mcp).
 
-A feltöltött skill magától nem frissül: új változat után készítsd el és töltsd fel újra. Ha egy parancs benne maradna a
+A feltöltött skill magától nem tud frissülni: új változat után készítsd el és töltsd fel újra. A saját verzióját tudja. Ha egy parancs benne maradna a
 szövegben, a fájl nem készül el. A `scripts/chat.json` sorolja fel, mi marad ki, és mi szól másképp; ha egy skillen változtattál,
 nézd át a `node scripts/build-chat.mjs --dropped` kimenetét.
 
@@ -125,6 +123,57 @@ Régi, jelöletlen `HASZNO_SRC_DIR` fejlesztői másolat frissítéséhez válas
 
 ---
 
+## Frissítések
+
+| Hogyan telepítetted | Mi történik |
+|---|---|
+| Claude Code, `npx plugins add` | A Claude Code magától frissíti: a parancs ezt bekapcsolja, hacsak nemet nem mondasz |
+| Claude Code, `/plugin marketplace add` | Kikapcsolva indul. Futtasd egyszer a `/haszno:setup` parancsot (megkérdezi, és az igened után bekapcsolja), vagy: `/plugin` → Marketplaces → haszno |
+| Codex | A Codex magától frissíti, amikor a terminálban elindítod. Ha az indulási szkriptünk változott, újra jóváhagyást kér rá |
+| `install.sh` | A skill naponta egyszer új kiadást keres, és egy nappal azután, hogy először látta, magától frissül, lásd lent. A `haszno` parancs és a helyi MCP-szerver nem: egy sorban szólunk, ha van újabb |
+| Feltöltve a claude.ai-ra vagy az asztali Claude appba | Magától nem tud frissülni. Töltsd fel az új fájlt |
+| `npx skills add` | Kézzel: `npx skills update` |
+| Saját `git clone` vagy másolat | Kézzel: `git pull`, majd másold át újra |
+
+A Claude Code az első üzeneted után nagyjából tíz percen belül néz utána, és az új változat a következő munkamenetben él. Közvetlenül
+a `main` ág legfrissebb állapotát követi: nem vár kiadásra, sem egy napot. Kézzel, vagy más eszközben: `claude plugin marketplace update haszno && claude plugin
+update haszno@haszno`, illetve futtasd újra a telepítő parancsot.
+
+### Az `install.sh` által telepített skill
+
+Akkor néz új kiadás után, amikor elindítod a Claude Code-ot: a háttérben, naponta legfeljebb egyszer. Ha nincs internet, nem történik
+semmi. Frissítés után a következő munkamenet elején egy sor mondja meg, melyik verzió jött és mi változott. Más ügynök ezt nem
+indítja el, ott a `now` parancsot te futtatod.
+
+```bash
+node ~/.claude/skills/haszno/update/update.mjs status   # verzió, be van-e kapcsolva, utolsó ellenőrzés és hiba, mi vár
+node ~/.claude/skills/haszno/update/update.mjs back     # vissza az előző verzióra
+node ~/.claude/skills/haszno/update/update.mjs off      # ne frissüljön magától; az „on” visszakapcsolja
+node ~/.claude/skills/haszno/update/update.mjs now      # frissítsen most, várakozás nélkül; megmondja, milyen régi a kiadás
+```
+
+A `HASZNO_SKILL_AUTO_UPDATE=0` változó is kikapcsolja, a telepítő futtatásakor is.
+
+- Csak ennek a tárolónak a közzétett kiadását telepíti, és a tiédnél régebbit soha.
+- Kétszeresen is vár egy napot: a GitHub szerint a kiadás és a fájlja legalább 24 órás, és a te géped is legalább 24 órával korábban
+  látta pontosan ugyanezt a tartalmat. Az új verzió tehát leghamarabb egy nappal azután jön, hogy a géped először látta, a Claude Code
+  következő indításakor. Ha közben változik a tartalom, a nap újraindul, és szólunk.
+  A napnak a géped órája és a GitHub órája szerint is le kell telnie.
+- Maga a telepítő nem vár: az `install.sh` azonnal a legújabb kiadást teszi fel, bármilyen friss is.
+- Ha a Haszno bővítmény is telepítve van a Claude Code-ban, ez a példány nem frissül: a Claude Code ilyenkor a bővítményét használja. A
+  kettőből egyet tarts meg.
+- A frissítéskor nyitva lévő munkamenet onnantól az új oldalakat olvassa. Ha csak az újakat szeretnéd, indíts új munkamenetet.
+- A kiadásnak egyeznie kell a címkéjével, a `main` ág egy commitjával és minden fájl ujjlenyomatával. Utána a már nálad lévő verzió
+  biztonsági ellenőrzése átnézi az új fájlokat. Ha bármi nem stimmel, a mostani marad, és szólunk. Ha csak a te
+  verziód egyik szabálya állít meg egy rendes kiadást, a következő átmehet, vagy futtasd újra a telepítőt: az ezeket nem ellenőrzi.
+- Változtattál a skillen? Akkor nem írjuk felül: megmondjuk, min változtattál, és hogyan válthatsz át.
+- Amitől nem véd meg: ha valaki átveszi a GitHub-fiókunkat, és ez egy napig nem tűnik fel. Az ellenőrzés ismert mintákat talál meg, nem minden rossz szándékot.
+
+**A 0.7.0 előtt telepítettél a szkripttel?** Az a példány még nem tud magától frissülni. Futtasd le még egyszer a telepítőt, onnantól
+tud. Windowson a szkript csak WSL-ben működik; anélkül a bővítményt használd.
+
+---
+
 ## Konfiguráció
 
 Egyszer jelentkezz be; a kulcsot a böngészőben hagyod jóvá:
@@ -133,7 +182,7 @@ Egyszer jelentkezz be; a kulcsot a böngészőben hagyod jóvá:
 haszno login
 ```
 
-A telepítő rögzített kiadásokat telepít, nem a legfrissebb `main` ágat. A felülírás módja az `install.sh` elején olvasható.
+A telepítő kiadott verziókat telepít, nem a legfrissebb `main` ágat. A felülírás módja az `install.sh` elején olvasható.
 A kulcsok kezeléséről: [kulcsbiztonság](skills/haszno/references/key-safety.md).
 
 A régi `ARFUTAR_API_URL` / `ARFUTAR_API_KEY` env-változók és a `~/.config/arfutar`
@@ -154,6 +203,12 @@ https://docs.haszno.com/llms.txt.
 
 A repó ellenőrzései: `npm test`, `npm run check`, `npm run scan`, `bash tests/agent-guidance.sh` és
 `bash tests/references.sh` (linkek, horgonyok, a leírás hossza).
+
+Ha olyasmi változik, amit az emberek telepítenek, kell egy új `version` a `package.json`-ba (és a `.codex-plugin/plugin.json`-ba), és egy
+sor a felhasználóknak a `scripts/changes.json`-ba; a `node scripts/release.mjs check` szól, ha hiányzik, a `node scripts/release.mjs accepted` pedig
+akkor, ha a legutóbbi kiadás példányai nem fogadnák el. A skill egy oldalára új kivételt a `scripts/scan-allow.json`-ban soha nem
+fogadnak el: ha az ellenőrzés megállít egy oldalt, az oldalt kell átírni. A beolvasztás után a release
+workflow készíti el a címkét és a kiadást.
 
 Végig tud vinni egy ügynök mindennapi feladatokat ezzel a skillel? A `node scripts/eval-tasks.mjs <modell>` 38 magyar
 feladatot ad neki egy kitalált boltban, színlelt szerveren, sosem valódi boltban, és tényeket ellenőriz: mit hívott meg, nem

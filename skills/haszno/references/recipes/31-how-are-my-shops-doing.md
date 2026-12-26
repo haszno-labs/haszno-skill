@@ -7,10 +7,11 @@ For „hogy mennek a boltjaim?”, „miért esett vissza az eladás?”, "how i
    `lastDayWithOrders`, Google places and `attention` codes. At most 20 stores; name `omittedStores`.
    A booking site has no revenue: do not write 0 Ft.
 2. **One store:** `haszno_get_store_stats` with `connectionId` and `period`, or `haszno stores show <id> --json`.
-3. **Why did it change?** `haszno_store_diagnose` with `connectionId` and `period` (`7` or `30`): the evidence in one answer.
+3. **Why did it change?** `haszno_store_diagnose` with `connectionId` and `period` (`7` or `30`), or
+   `haszno stores diagnose <id> --period 30 --json` (CLI 0.26.0+): the evidence in one answer.
    - `findings` are facts with their numbers. `mayMean` is only a possible cause: say „lehet, hogy”.
    - `notChecked` and `cannotTell`: unknown, not fine. Tell the owner.
-4. **More detail, or no `haszno_store_diagnose` in your list:**
+4. **More detail, or neither of the two at hand:**
 
    | Check | Tool | What it means |
    |---|---|---|

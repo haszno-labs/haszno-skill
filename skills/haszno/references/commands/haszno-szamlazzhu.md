@@ -1,4 +1,4 @@
-## `haszno szamlazzhu` — the shop's own Számlázz.hu account _(CLI 0.27.0+)_
+## `haszno szamlazzhu` — the shop's own Számlázz.hu account _(CLI 0.28.0+)_
 
 Needs a shop token; writing, and the previews of `issue` and `amounts`, need `write` scope. Also `haszno szamlazz`. Steps: `haszno-szamlazzhu` skill.
 
@@ -16,7 +16,7 @@ Needs a shop token; writing, and the previews of `issue` and `amounts`, need `wr
 | `haszno szamlazzhu issue`, `haszno szamlazzhu receipt` | write | Without `--yes` a preview with a key |
 | `haszno szamlazzhu storno <id> [--email <address>]` | write | Without `--yes` a preview with a key |
 | `haszno szamlazzhu pay <id> --amount <n> --method <text> --date <day> [--replace]` | write | Without `--yes` a preview |
-| `haszno szamlazzhu feed pay <id> --amount <n> --method <text> --date <day> [--replace]` | write | The shop paid an incoming invoice. Without `--yes` a preview |
+| `haszno szamlazzhu feed pay <id> --amount <n> --method <text> --date <day> [--replace] [--allow-overpay]` | write | The shop paid an incoming invoice. Without `--yes` a preview |
 | `haszno szamlazzhu delete-proforma <id>`, `haszno szamlazzhu send-receipt <id> --email <address>` | write | Without `--yes` a preview |
 
 ```bash
@@ -31,6 +31,8 @@ haszno szamlazzhu issue --file invoice.json --key <key> --yes
 - `--type proforma`, `prepayment`, `final`, `corrective`, `delivery_note`. Every other field: `--file` with the [JSON fields](../szamlazzhu-fields.md).
 - Not HUF: `--currency EUR --bank MNB` takes the current rate, or `--bank <bank> --rate <rate>`; a receipt needs both.
 - `--show-sku` prints the `sku` of the lines (from the file). `receipt --template A|N|J|L`. `storno --tax-number`, `--eu-tax-number`: the buyer's.
+- `feed show` tells what was recorded from here and what is left to pay. More than that is refused (`szamlazzhu_overpaid`): `--allow-overpay` only when the user says it is a further payment.
+- An error with `documentId` in the JSON is about that document: `haszno szamlazzhu refresh <documentId>`, not the original.
 - `uncertain` or `pending` is no success (`"certain": false` in the JSON): run `haszno szamlazzhu refresh <id>`, never `issue` with a new key.
 - After a lost answer look at the list first. Not there: the same command with the same `--key`. After an unclear `pay` always `refresh` first; after an unclear `feed pay` the owner looks at Számlázz.hu.
 - The buyer is e-mailed only with `--send-email` (`issue`) or `--email` (`storno`).

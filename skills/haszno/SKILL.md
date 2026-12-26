@@ -1,7 +1,7 @@
 ---
 name: haszno
 description: >
-  Run a business on Haszno (haszno.com, Hungarian webshop and dropshipping platform)
+  Run a business on Haszno (haszno.com, webshop and dropshipping platform worldwide)
   through haszno_* MCP tools or the `haszno` CLI. Load this or a topic skill BEFORE the first
   haszno_* call. A request in the chat, also an order or one with a condition, is not yet the
   yes: show what a write or a paid call would do, end your turn, do it after the answer, also when the
@@ -64,6 +64,7 @@ Teljes szöveg: [biztonsági szabályok](references/safety.md). Mindig érvénye
 | Google Ads | [szabályok és parancsok](references/google-ads.md). Előbb `--dry-run` |
 | Modulok | [parancsok](references/commands/haszno-modules-workspace-modules.md). A bekapcsolás nem kérdez rá: előbb mondd meg az árat |
 | Kapcsolt GitHub-kódtár | [Recipe 28](references/recipes/28-change-code-in-a-linked.md). Az írás azonnal a GitHubra megy |
+| „Nem működik”, „jó lenne, ha…”, „tetszik”: üzenet a Haszno csapatának, GitHub-csillag | `/haszno:feedback` parancs, vagy [parancsok](references/commands/haszno-feedback-and-star.md). Csillag csak a felhasználó igenjével, legfeljebb egyszer kérdezd |
 | Program írása a Haszno API-ra | `haszno-api` skill, vagy [végpontok](references/endpoints.md) |
 
 Minden recept: [receptek](references/recipes.md). Több bolt esetén előbb tisztázd, melyik a cél.

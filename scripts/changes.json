@@ -1,0 +1,14 @@
+{
+  "0.8.0": {
+    "hu": "Új: a saját Számlázz.hu-fiókod. Számla, díjbekérő, nyugta, sztornó, befizetések és bejövő számlák, mindig előnézettel, és csak az igened után.",
+    "en": "New: your own Számlázz.hu account. Invoices, pro formas, receipts, reversals, payments and incoming invoices, always previewed, done only after your yes."
+  },
+  "0.7.1": {
+    "hu": "Megbízhatóbb automatikus frissítés: rosszul járó óra nem rövidíti le a várakozást, és a status megmondja, miért nem sikerült a letöltés.",
+    "en": "Safer automatic updates: a wrong clock does not shorten the wait, and status tells why a download failed."
+  },
+  "0.7.0": {
+    "hu": "A skill ezután magától frissül. Új parancsok: mai teendők, jóváhagyások, visszáruk, értékelések, és /haszno:feedback: üzenet a Haszno csapatának.",
+    "en": "The skill now updates itself. New commands: today's tasks, approvals, returns, reviews, and /haszno:feedback: a message to the Haszno team."
+  }
+}

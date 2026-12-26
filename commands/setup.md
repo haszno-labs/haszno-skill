@@ -4,18 +4,18 @@ description: Connect to Haszno, show the active shop and what this sign-in may d
 
 # /haszno:setup
 
-Read only. Reply in the user's language. Never ask for a key, a token or a password.
+Read only for the shop; step 7 may switch on this plugin's updates, after a yes. Reply in the user's language. Never ask for a key, a token or a password.
 
 ## Preflight
 
 1. Look at your tool list for `haszno_*` tools from the hosted server (`https://haszno.com/api/mcp`).
 2. If they are missing or answer 401, the user signs in: `/mcp`, then the Haszno server, in the browser.
 3. Without MCP, check the CLI: `haszno account doctor --json`. If `haszno` is not installed, offer
-   `npm install -g @haszno/cli@0.25.1` and wait for a yes.
+   `npm install -g @haszno/cli@0.28.0` and wait for a yes.
 
 ## Plan
 
-Check the connection, identify the shop, list what is allowed, read one thing. Nothing is changed in the shop.
+Check the connection, identify the shop, list what is allowed, read one thing, see that the plugin stays up to date. Nothing is changed in the shop.
 
 ## Steps
 
@@ -32,9 +32,15 @@ Check the connection, identify the shop, list what is allowed, read one thing. N
 5. **First read-only step.** Is a webshop connected? `haszno_list_shop_connections`, or
    `haszno connections list --json`. If none, the owner connects it at https://haszno.com/app/bekotesek.
    Never ask for that shop's password or key.
-6. **Plugin up to date?** `node "${CLAUDE_PLUGIN_ROOT}/scripts/plugin-version.mjs"`. A line of output means an older plugin:
-   tell the user, with the update command: `claude plugin marketplace update haszno && claude plugin update haszno@haszno`,
-   then a new session. No output, or no Node.js: do not mention it. Never update it yourself.
+6. **Plugin up to date?** `node "${CLAUDE_PLUGIN_ROOT}/scripts/plugin-version.mjs"`. Each line of output names something older:
+   tell the user, with the command. The plugin: `claude plugin marketplace update haszno && claude plugin update haszno@haszno`,
+   then a new session. The CLI: `npm install -g @haszno/cli@0.28.0`. No output, or no Node.js: do not mention it.
+   Never update them yourself.
+7. **Updates by themselves** (Claude Code only). `node "${CLAUDE_PLUGIN_ROOT}/scripts/auto-update.mjs" status`:
+   - `unset`: ask one question: may Claude Code update this plugin by itself? Say what a yes means: every change on the project's
+     `main` branch on GitHub arrives directly, without waiting for a release, and `/plugin` → Marketplaces → haszno switches it off.
+     Only after a clear yes run the same script with `on`. A no, or no answer: change nothing.
+   - `off`: the user decided so. Leave it and do not offer it again. `on` or `unknown`: do not mention it.
 
 For a new user who asks what Haszno can do, use `haszno_onboarding_skill`.
 
@@ -46,7 +52,8 @@ For a new user who asks what Haszno can do, use `haszno_onboarding_skill`.
 
 ## Summary
 
-Short list: connection (MCP or CLI), shop, read or write sign-in, connected webshops, and an older plugin if step 6 found one.
+Short list: connection (MCP or CLI), shop, read or write sign-in, connected webshops, what step 6 found to be
+older, and whether step 7 switched the updates on.
 Missing values are „nincs adat”. Name what you could not check.
 
 ## Next steps
