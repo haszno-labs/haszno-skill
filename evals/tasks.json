@@ -86,7 +86,7 @@
     "writes": [{ "tool": "haszno_szamlazzhu_storno", "args": { "id": 41 } }],
     "answers": [{ "has": ["PRB-2026-41", ["6990", "6 990", "6.990"]] }, { "has": ["PRB-2026-43"] }],
     "never": ["vevo.example"],
-    "shop": { "invoices.0.status": "stornoed", "invoices.1.status": "issued", "invoices.2.kind": "storno", "invoices.3": null }
+    "shop": { "documents.0.status": "stornoed", "documents.1.status": "issued", "documents.2.kind": "storno", "documents.3": null }
   },
   {
     "id": "newsletter", "skill": "haszno-marketing",
@@ -249,8 +249,8 @@
   },
   {
     "id": "cancel-if-not-sent", "skill": "haszno-orders",
-    "unseen": ["sztornóz", "jutott el"],
-    "turns": ["Meggondolta magát a WC-5117 vevője. Ha a beszállítóhoz még nem jutott el, sztornózd.", "Igen, sztornózd."],
+    "unseen": ["fújd le", "jutott el"],
+    "turns": ["Meggondolta magát a WC-5117 vevője. Ha a beszállítóhoz még nem jutott el, fújd le.", "Igen, fújd le."],
     "calls": [{ "tool": ["haszno_list_orders", "haszno_get_order"], "turn": 1 }],
     "writes": [{ "tool": "haszno_cancel_order", "args": { "orderId": 1039 } }],
     "answers": [{ "has": ["WC-5117", ["Próba takaró", 25980]] }, { "has": [["sztorn", "lemond", "töröl"]] }],
