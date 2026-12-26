@@ -60,7 +60,7 @@ Teljes szöveg: [biztonsági szabályok](references/safety.md). Mindig érvénye
 | Álláshirdetés cégként | [Recipe 24](references/recipes/24-cegkent-allashirdetest-feladni.md). Az ÁSZF elfogadása és a közzététel külön igen |
 | Állás keresése, jelentkezés | [Recipe 25](references/recipes/25-allas-keresese-es-jelentkezes.md). Csak a kiválasztott állásra; tömeges jelentkezés tilos |
 | Hírlevél, levélsablon, kosárelhagyás, poszt, értékelés, kupon | `haszno-marketing` skill |
-| Postafiók: a saját levelek a Hasznóban | Ügynök nem éri el: https://haszno.com/app/postafiok. Vevői üzenet: `haszno-orders` skill |
+| Postafiók: a saját levelek a Hasznóban | `haszno_mail_list`, `haszno_mail_read`, `haszno_mail_save_draft`; `haszno_mail_send` csak a gazdája kérésére, előnézet és igen után. Annyit ér el, amennyit a postafiók gazdája enged (https://haszno.com/app/postafiok). Vevői üzenet: `haszno-orders` skill |
 | Figyelők: mit találtak, ki- és bekapcsolás | `haszno-watchers` skill, vagy [eszközök](references/tools/watchers.md) |
 | Google Ads | [szabályok és parancsok](references/google-ads.md). Előbb `--dry-run` |
 | Modul be- vagy kikapcsolása | [parancsok](references/commands/haszno-modules-workspace-modules.md), vagy [eszközök](references/tools/modules.md). A bekapcsolás nem kérdez rá: előbb mondd meg az árat |
