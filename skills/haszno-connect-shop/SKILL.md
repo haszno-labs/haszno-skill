@@ -11,10 +11,6 @@ description: >
 
 # Connect a webshop to Haszno
 
-## When to use
-
-The user has a WooCommerce, Shopify, Medusa, UNAS or Shoprenter store and wants it with Haszno, or a connection fails.
-
 ## First calls (read only)
 
 - MCP: `haszno_list_shop_connections` (hosted) or `haszno_connections_list` (local).
@@ -70,13 +66,11 @@ Shopify step by step, with every menu name: `haszno_docs_read` `connect-store`, 
 
 ## Needs a yes
 
-[Safety rules](../haszno/references/safety.md) apply: every push, listing, price or order action needs a yes. After a timeout read the
-import list first.
+[Safety rules](../haszno/references/safety.md) apply: ask the user first before every push and every switch. After a timeout read the import list first.
 
 ## Common mistakes
 
 - Asking for store keys or passwords in chat, files or commands. If one was pasted, tell the owner to revoke it.
-- Turning on order sync as part of connecting.
 - Editing the store admin in a browser without being asked.
 
 ## Model answer
@@ -90,7 +84,6 @@ import list first.
 
 ## More
 
-- Rules for every Haszno task: [safety](../haszno/references/safety.md)
 - After connecting: [how the shops are doing](../haszno/references/recipes/31-how-are-my-shops-doing.md), [product texts](../haszno/references/recipes/32-improve-product-texts.md)
 - [Connection tool](../haszno/references/tools/connections-list.md), [command](../haszno/references/commands/store-connections.md)
 - [Import list commands](../haszno/references/commands/import-list.md)

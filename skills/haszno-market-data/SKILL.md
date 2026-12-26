@@ -13,9 +13,7 @@ description: >
 
 # Haszno market data
 
-## When to use
-
-Research about the market, a domain or a public webshop with Haszno tools. Reading only, but the Data API uses credits. For the user's own sales use the main `haszno` skill.
+Reading only, but the Data API uses credits. The user's own sales: the main `haszno` skill.
 
 ## First calls (read only)
 
@@ -34,14 +32,14 @@ Research about the market, a domain or a public webshop with Haszno tools. Readi
 | Check one page for Google | `haszno_google_page_check` | `haszno google check <url>` |
 | Credits left, and the price of a call before you make it (free) | `haszno_market_usage` (hosted), with `tool` and `arguments` for one call | `haszno data usage` |
 
-The tool descriptions and `haszno data --help` show the credit cost. The two servers have different `haszno_market_*` tools, also for a competitor's products, changes and price gaps: [market tools](../haszno/references/tools/market.md). All commands: [data commands](../haszno/references/commands/haszno-data-seo-and-market.md).
+The two servers have different `haszno_market_*` tools, also for a competitor's products, changes and price gaps: [market tools](../haszno/references/tools/market.md). All commands: [data commands](../haszno/references/commands/haszno-data-seo-and-market.md).
 
 ## Steps
 
 ### Market question
 
 1. Ask for the EAN, keyword or domain if you do not have it. Do not guess an EAN.
-2. Data API calls cost credits: say which ones you will make and get a yes first.
+2. Say which Data API calls you will make and what they cost, and get a yes first.
 3. Report each figure with its `source`. Main coverage is Hungary.
 
 ### Watch a competitor (hosted MCP only)
@@ -68,14 +66,13 @@ In the Claude Code plugin `/haszno:google` runs this whole routine and stops bef
 1. `haszno_google_growth_skill` or `haszno google guide`, and follow it.
 2. Several sites: `haszno_stores_overview` or `haszno stores` shows the weekly measured Google places. Start with searches at places 4–20.
 3. Check pages. The check reads HTML before JavaScript runs, so look at the loaded page in a browser before you call something fixed or missing. At most 30 checks per shop per 10 minutes.
-4. Changing texts is a separate write. See the `haszno-webshop` skill.
+4. Changing texts is a separate write: products of a connected store with [Recipe 32](../haszno/references/recipes/32-improve-product-texts.md), pages of a Haszno webshop with the `haszno-webshop` skill.
 
 Google updates: `GET /api/search-console/updates` lists the latest ones; `reports` compares the week before and after, only while `watching` is on. The owner switches it on, and connects Search Console, at https://haszno.com/app/boltelemzes#google. A fall after an update does not prove the update caused it.
 
 ## Needs a yes
 
-[Safety rules](../haszno/references/safety.md) apply: Data API calls that cost credits need a yes, and so does any change made because of
-the findings. Other reading does not.
+[Safety rules](../haszno/references/safety.md) apply: calls that cost credits, and any change made because of the findings.
 
 ## Common mistakes
 
@@ -98,7 +95,6 @@ the findings. Other reading does not.
 
 ## More
 
-- Rules for every Haszno task: [safety](../haszno/references/safety.md)
 - [Google tools](../haszno/references/tools/google.md), [Google commands](../haszno/references/commands/haszno-google-google-ranking.md)
 - [Daily market research](../haszno/references/recipes/22-napi-piaci-kutatas.md)
 - Pricing actions: the `haszno-pricing` skill.

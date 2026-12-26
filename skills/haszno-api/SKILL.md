@@ -10,9 +10,7 @@ description: >
 
 # Haszno API
 
-## When to use
-
-A developer writes or debugs code that calls Haszno. For a shop task with a ready tool (prices, orders, booking), use that tool, not raw HTTP.
+For a shop task with a ready tool (prices, orders, booking), use that tool, not raw HTTP.
 
 ## First calls (read only)
 
@@ -72,13 +70,8 @@ List of codes: [error codes](../haszno/references/error-codes.md).
 ## Needs a yes
 
 [Safety rules](../haszno/references/safety.md) apply: every write, publish, order, message or spending call needs a yes, also from
-your test script. Show the request first. Never write code that approves price proposals.
-
-## Common mistakes
-
-- Using the unversioned `/api/...` path in new code, or `/api/v1/...` in the hosted tools.
-- Retry loops around POST, PATCH or DELETE.
-- Adding `--yes` to a script before the user agreed.
+your test script. Show the request first, and put no `--yes` into a script before the user agreed. Never write code that approves
+price proposals.
 
 ## Model answer
 
@@ -90,7 +83,6 @@ your test script. Show the request first. Never write code that approves price p
 
 ## More
 
-- Rules for every Haszno task: [safety](../haszno/references/safety.md)
 - [API discovery](../haszno/references/agent-api-discovery.md)
 - [`haszno api` commands](../haszno/references/commands/haszno-api-generic-api-client.md)
 - [Generic MCP tools](../haszno/references/tools/generic-api-tools.md)

@@ -11,10 +11,6 @@ description: >
 
 # Haszno marketing
 
-## When to use
-
-The owner wants to write to buyers, post something, ask for reviews, prepare for an occasion or look after paid ads.
-
 ## First calls (read only)
 
 | Need | MCP |
@@ -77,9 +73,8 @@ Page: https://haszno.com/app/mailer/sablonok. Sending is done by a program with 
 
 ## Common mistakes
 
-- Reporting a queued newsletter as sent.
-- Taking product claims from nowhere: use the product's own data.
 - Listing buyers by name or e-mail. The tools give counts; that is enough.
+- Writing product claims that are not in the product's own data.
 
 ## Model answer
 
@@ -93,5 +88,4 @@ Page: https://haszno.com/app/mailer/sablonok. Sending is done by a program with 
 
 ## More
 
-- Rules for every Haszno task: [safety](../haszno/references/safety.md)
 - Blog articles and the webshop's pages: `haszno-webshop` skill

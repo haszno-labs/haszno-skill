@@ -4,6 +4,9 @@ Ez a recept leírja, hogyan lehet egy Haszno-partner szállítójának termékei
 az import listára felvenni, majd a bekötött webshopba kiküldeni — és hogyan lehet
 meghívóval P2P-partnerséget kialakítani.
 
+Hosztolt szerveren ugyanez: `haszno_catalog_search_catalogue`, `haszno_catalog_add_to_import_list`, `haszno_catalog_list_import_list`; a kiküldés
+menete a `haszno-connect-shop` skillben van. Az alábbi nevek a helyi szerveré.
+
 ### A teljes folyamat
 
 #### 1. lépés — Katalógus böngészése, termékek kiválasztása

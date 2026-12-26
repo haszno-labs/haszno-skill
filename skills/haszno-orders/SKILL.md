@@ -11,10 +11,6 @@ description: >
 
 # Haszno orders
 
-## When to use
-
-A buyer, a parcel or money is waiting: an order is late or stuck, something comes back, a claim is open, or a cash-on-delivery sum is missing.
-
 ## First calls (read only)
 
 | Need | MCP | CLI |
@@ -81,5 +77,4 @@ Read the thread with `haszno_get_conversation_messages`, write the reply, show i
 
 ## More
 
-- Rules for every Haszno task: [safety](../haszno/references/safety.md)
 - [Order, return and warranty tools](../haszno/references/tools/typed-orders-returns-coupons-and.md)
