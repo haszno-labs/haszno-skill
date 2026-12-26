@@ -2,7 +2,7 @@
 
 Install / run:
 ```bash
-npm install -g @haszno/cli@0.26.0    # global install
+npm install -g @haszno/cli@0.27.0    # global install
 # OR install once via the shared installer:
 curl -fsSL https://raw.githubusercontent.com/haszno-labs/haszno-skill/main/install.sh | bash
 ```
@@ -49,6 +49,7 @@ Open only the file you need. To find a command by name, search the folder `refer
 - [`haszno rules` — Automation rules](commands/haszno-rules-automation-rules.md) (2 KB)
 - [`haszno stores` — all connected shops and their product texts _(CLI 0.25.0+)_](commands/haszno-stores-connected-shops.md) (2 KB)
 - [`haszno restock` — what runs out, what to order _(CLI 0.25.0+)_](commands/haszno-restock-low-stock.md) (2 KB)
+- [`haszno feedback`, `haszno star` — a word to the Haszno team _(CLI 0.27.0+)_](commands/haszno-feedback-and-star.md) (2 KB)
 - [`haszno orders`, `haszno returns`, `haszno reviews` — Orders and what comes after](commands/haszno-orders-orders.md) (1 KB)
 - [`haszno ideas` — Product ideas](commands/haszno-ideas-product-ideas.md) (1 KB)
 - [`haszno feeds` — Import/export feeds](commands/haszno-feeds-import-export-feeds.md) (1 KB)
