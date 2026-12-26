@@ -19,7 +19,7 @@ Bővítmény, amellyel a kódoló ügynököd ismeri a Hasznót, ahogy a Vercel 
 | A Haszno MCP-szervere | A termékeid, áraid, rendeléseid, a piaci adatok és a webshopod eszközként. A böngészőben jelentkezel be, kulcsot nem kell másolnod |
 | `haszno` skill | A teljes platform: hogy mennek a boltjaid, rendelések, készlet, termékszövegek, piactér. Egy oldalnyi biztonsági szabály és lépésenkénti receptek |
 | Skillek témánként | `haszno-api`, `haszno-pricing`, `haszno-market-data`, `haszno-webshop`, `haszno-connect-shop`, `haszno-booking`, `haszno-orders`, `haszno-marketing`, `haszno-restaurant-gym`, `haszno-supplier`: az ügynök csak azt tölti be, ami a feladathoz kell |
-| Parancsok | `/haszno:setup`, `/haszno:status`, `/haszno:prices`, `/haszno:google`, `/haszno:webshop`, `/haszno:orders`, `/haszno:texts`, `/haszno:restock` |
+| Parancsok | `/haszno:setup`, `/haszno:status`, `/haszno:prices`, `/haszno:google`, `/haszno:webshop`, `/haszno:orders`, `/haszno:texts`, `/haszno:restock`, `/haszno:feedback` |
 | Szakértő ügynökök | `pricing-advisor` (árazás), `order-advisor` (rendelések), `google-advisor` (Google), `webshop-builder` (webshop), `integration-engineer` (fejlesztés a Haszno API-ra) |
 | Indulás | Néhány sor tudnivaló, csak olyan mappában, amely használja a Hasznót |
 
