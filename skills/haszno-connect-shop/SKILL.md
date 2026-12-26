@@ -30,7 +30,7 @@ The owner connects the store in the browser. There is no CLI command that create
 |---|---|
 | WooCommerce | **One click:** „Csatlakoztatás egy kattintással”, then approves on the store's own page within 15 minutes. No key. If that fails: WooCommerce → Settings → Advanced → REST API, a key with Read/Write |
 | Shopify | Makes an own app on https://dev.shopify.com/dashboard with the scopes `read_products,write_products,read_inventory,write_inventory,read_orders,read_locations`, installs it on the store, asks for „Protected customer data access”, and gives the Client ID, the Client secret and the `mystore.myshopify.com` address. An old `shpat_` token still works |
-| UNAS (beta) | Beállítások → Külső kapcsolatok → API kapcsolat: a key with `getProduct`, `setProduct` and `getOrder` |
+| UNAS (beta) | Beállítások → Külső kapcsolatok → API kapcsolat: a key with `getProduct`, `setProduct` and `getOrder`, and the base category id if new products will be sent there. UNAS gives API limits only for the PREMIUM and VIP packages: with another one the owner asks UNAS first |
 | Shoprenter (beta) | Beállítások → API beállítások: an API client's Client ID and Client Secret, and the shop name (`mystore` of `mystore.shoprenter.hu`). Not the admin password |
 | Medusa | Settings → API keys: a Secret key, not Publishable |
 
@@ -42,14 +42,14 @@ Shopify step by step, with every menu name: `haszno_docs_read` `connect-store`, 
 
 ## Order sync
 
-„Rendelések átvétele” is off for a new connection. Leave it off until the owner asks; then the owner turns it on in the store's settings. Only orders that arrive after that come over. Haszno does not write the order status back to the store.
+„Rendelések átvétele” is off for a new connection. Leave it off until the owner asks; then the owner turns it on in the store's settings. The first time only orders that arrive after that come over. **Switched off and on again, the orders of the break come too,** and may go to the supplier at once: say so before the owner switches it back on. Haszno does not write the order status back to the store.
 
 ## Push products
 
 1. Read the import list: `haszno_catalog_list_import_list` (hosted), `haszno_import_list_list` (local) or `haszno import list`.
 2. Show the items, their prices and the target store. Ask the user first and wait for a yes.
 3. Local server, legacy key: `haszno_import_list_push` with `ids`, `targetConnectionId` and `confirm: true`. CLI: `haszno import push --ids <ids> --target <id>` only previews; add `--yes` after the yes. Without a target it only adds to the Haszno product list.
-   With a shop token find the route with `haszno_api_describe` (`POST /api/connect/stores/{id}/push`): it is a `confirm` route, so the call is queued for the owner. Always send `importListIds`: without it everything that waits goes out. Or the owner pushes on the web.
+   With a shop token find the route with `haszno_api_describe` (`POST /api/connect/stores/{id}/push`): it is a `confirm` route, so the call is queued for the owner. Always send `importListIds` with at least one id: without it, or with an empty list, everything that waits goes out. Or the owner pushes on the web.
 4. Report `pushed` and `failed`, and show the errors.
 
 `haszno_catalog_push_to_shop` adds items to the own Haszno shop products, not to an outside store.
@@ -62,6 +62,7 @@ Shopify step by step, with every menu name: `haszno_docs_read` `connect-store`, 
 | 403 from the store | The key lacks write permission. Shopify: release a new app version with every scope, then accept it in the store |
 | Shopify refuses the Client ID or secret | Paste both again; the app must be installed on the store and belong to the same Shopify organisation |
 | Shopify orders missing, or without an address | „Protected customer data access” was not asked for, or the store is below the Grow plan |
+| UNAS refuses a new product („alapkategória”) | The connection has no base category id, and new products need one. The owner enters it in the connection wizard: „UNAS-alapkategória azonosítója” |
 | Store not reachable | Check the address, maintenance mode, security plugin |
 
 ## Needs a yes

@@ -45,7 +45,7 @@ For „csinálj egy üdvözlő e-mail sablont”, „írd át a sablon tárgyát
 
 1. Read `haszno_email_template_skill`. Then `haszno_email_template_get`, or `haszno_email_template_create` with a ready `starter`.
 2. `haszno_email_template_edit` with `base_version` and `ops`. It saves the draft at once, and letters already in use stay as they are: ask the user first, unless they asked for exactly this change. „Mutass több változatot”: `haszno_email_template_variants`, the owner chooses.
-3. `haszno_email_template_check` finds dead links and missing pictures; a `blocking` one stops publishing.
+3. `haszno_email_template_check` finds missing pictures, texts and links; a `blocking` one stops publishing. Once, at the end, with `links: true`: only then does it open the links and find dead ones.
 4. Show the letter. `haszno_email_template_publish` without `confirm`, and after a yes with `version` and `confirm: true`. It only asks: the owner publishes at the `approvalUrl`.
 
 Page: https://haszno.com/app/mailer/sablonok. Sending is done by a program with `POST /api/mailer/emails`, and that goes to real people at once: do not call it to try something out.

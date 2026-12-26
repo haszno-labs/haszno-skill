@@ -97,11 +97,13 @@ test('both READMEs name every skill, command and specialist agent', () => {
 test('no specialist agent can write to a buyer, buy, approve or publish', () => {
   const never = ['api_call', 'catalog_approve_proposals', 'catalog_reject_proposals', 'catalog_apply_recommended_prices', 'approve_order', 'forward_order',
     'decide_return', 'create_order_invoice', 'create_order_shipping_label', 'reply_to_conversation', 'request_campaign_start', 'switch_auto_email',
-    'social_save_post', 'social_retry_post', 'webshop_publish'];
+    'social_save_post', 'social_retry_post', 'webshop_publish', 'email_template_publish', 'email_template_edit', 'watch_competitor'];
   for (const file of readdirSync(at('agents'))) {
     const [, list] = readFileSync(at(`agents/${file}`), 'utf8').match(/^disallowedTools: (.*)$/m);
     const blocked = list.split(', ');
-    assert.deepEqual(never.filter((tool) => !blocked.includes(`mcp__plugin_haszno_haszno__haszno_${tool}`)), [], file);
+    // Saving the webshop draft after an approval is the work of the webshop builder alone.
+    const forbidden = file === 'webshop-builder.md' ? never : [...never, 'webshop_apply_theme_patch'];
+    assert.deepEqual(forbidden.filter((tool) => !blocked.includes(`mcp__plugin_haszno_haszno__haszno_${tool}`)), [], file);
     assert.equal(new Set(blocked).size, blocked.length, file);
   }
 });

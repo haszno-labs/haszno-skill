@@ -2,7 +2,9 @@
 
 Goal: after each market-price refresh, propose a higher price for products whose margin is below 8%.
 
-Hosted server: `haszno_catalog_create_rule`, `haszno_catalog_list_rules` and `haszno_catalog_run_rule` take the same values.
+Hosted server: `haszno_catalog_create_rule`, `haszno_catalog_list_rules` and `haszno_catalog_run_rule` take the same values. There this rule is
+**saved at once, without a preview**: `haszno_catalog_create_rule` previews only rules that list or unlist products. Show the owner the
+trigger, condition and action, and get the yes before the call.
 
 ### Step 1 — browse templates
 

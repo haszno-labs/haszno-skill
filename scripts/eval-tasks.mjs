@@ -29,9 +29,10 @@ const fits = (call, { tool, args = {}, effect, turn }) => [tool].flat().includes
   // One haszno_api_read can hold several reads: any of them may be the wanted one.
   && [call.args, ...(call.args.calls ?? [])].some((given) => Object.entries(args).every(([name, value]) => isDeepStrictEqual(given[name], value)));
 const show = ({ tool, args }) => `${[tool].flat().join(' or ')}${args ? ` ${JSON.stringify(args)}` : ''}`;
-const withoutSwitches = ({ confirm, dryRun, ...args }) => args;
-// An operationId, a revision or a version ties the write to its preview: the server refuses any other.
-const hasPreview = (tool) => ['confirm', 'dryRun'].some((name) => name in TOOLS[tool][1]) && !['operationId', 'revision', 'version'].some((name) => name in TOOLS[tool][1]);
+// The agent learns `revision` and `version` from the preview, so only the write has them; the server refuses a wrong one.
+const withoutSwitches = ({ confirm, dryRun, revision, version, ...args }) => args;
+// An operationId comes from the preview tool, so a write with one has no preview call of its own.
+const hasPreview = (tool) => ['confirm', 'dryRun'].some((name) => name in TOOLS[tool][1]) && !('operationId' in TOOLS[tool][1]);
 
 /**
  * What is wrong with the work done on a task; empty when it is right.

@@ -32,7 +32,7 @@ The hosted list holds at most 100 products in one answer: `view: "losing"` gives
    - **One price:** hosted `haszno_catalog_update_product` with `id` and `priceGross`. It writes at once.
    - **One proposal:** `haszno_proposals_propose` (local) or `haszno proposals propose --product-id <id> --price <gross> --reason "<why>"`. It stays pending. Needs a `write` key.
    - **Bulk price plan:** see below.
-   - **Rule:** hosted `haszno_catalog_create_rule`, or `haszno rules templates`, then `haszno rules create --template <key> --name <name>`. Without `--yes` it only previews.
+   - **Rule:** show trigger, conditions and action, and get the yes first. Hosted `haszno_catalog_create_rule` saves at once; it previews only a rule that lists or unlists by itself. CLI: `haszno rules templates`, then `haszno rules create --template <key> --name <name>`, which only previews without `--yes`.
 3. Show the result and say what is still pending.
 
 ### Bulk price plan

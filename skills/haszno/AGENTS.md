@@ -32,12 +32,13 @@ MCP server by hand (skip it when the Haszno plugin is installed): `claude mcp ad
 ## Writes without a person at the keyboard
 
 - Get the user's yes first, for exactly what you showed. Some commands ask `[y/N]`, some only preview until `--yes`, and some write
-  at once (`haszno booking theme set`, `haszno repo propose`, `commit`, `comment`). Never pass `--yes` or pipe `yes` before the yes.
+  at once (`haszno booking theme set`, `haszno repo propose`, `commit`, `comment`, and every `haszno shop` write except `post`, `reserve`,
+  `import-url --post` and `post-bulk`: `edit`, `sold`, `delete`, `inquire`, `reservation accept`, …). Never pass `--yes` or pipe `yes` before the yes.
 - Before a bulk price write: `haszno rules automation --json`; stop unless `paused` is explicitly `false`.
 - Never approve price proposals or promotions. The owner decides at https://haszno.com/app/jovahagyas.
 - `--dry-run` first for `haszno jobs post`, `haszno shop post` and `haszno shop post-bulk`; an ad is public.
 - `haszno signup --accept-terms` only after the user agreed to the terms. The password comes from `HASZNO_SIGNUP_PASSWORD`, not the chat.
-- A scheduled job only reads: `haszno account stats --json`, `haszno orders late --json`, `haszno proposals list --status pending --json`.
+- A scheduled job only reads: `haszno orders list --json` (the newest 20, `status` `error` is stuck), `haszno orders late --json`, `haszno proposals list --status pending --json`.
 - 429 is retried by the CLI; network errors, timeouts and 5xx only for reads. A write that failed that way is uncertain: read first.
 
 Marketplace commands: [`haszno shop`](references/commands/haszno-shop-marketplace.md) and its [golden rules](references/workflows.md#golden-rules).
