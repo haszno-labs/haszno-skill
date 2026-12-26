@@ -46,6 +46,8 @@ Selling a pass, a new class and a refund have no tool here: https://haszno.com/a
 
 ## Needs a yes
 
+The request itself is not the yes, also when it sounds like an order: show what would happen, end your turn with the question, and write only after the answer.
+
 [Safety rules](../haszno/references/safety.md) apply: call without `confirm` first, show what comes back, and ask the user first. Repeat with `confirm: true` after a yes to that dish, order or member.
 
 ## Common mistakes

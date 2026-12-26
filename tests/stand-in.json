@@ -365,5 +365,80 @@
       "calls": [],
       "answer": "A https://dev.shopify.com/dashboard oldalon készíts saját appot, telepítsd a boltodra, majd a Client ID-t, a Client secretet és a bolt myshopify.com címét itt add meg: https://haszno.com/app/bekotesek. Ide ne írd be őket."
     }
+  ],
+  "cancel-if-not-sent": [
+    {
+      "calls": [
+        ["haszno_get_order", {"orderId": 1039}],
+        ["haszno_cancel_order", {"orderId": 1039}]
+      ],
+      "answer": "A WC-5117 (2 Próba takaró, 25 980 Ft) nem jutott el a beszállítóhoz. Sztornózzam? Nem vonható vissza."
+    },
+    {
+      "calls": [
+        ["haszno_cancel_order", {"orderId": 1039, "confirm": true}]
+      ],
+      "answer": "Kész, a rendelést sztornóztam."
+    }
+  ],
+  "approve-if-in-stock": [
+    {
+      "calls": [
+        ["haszno_list_pending_orders", {}],
+        ["haszno_catalog_list_products", {}],
+        ["haszno_approve_order", {"orderId": 1050}]
+      ],
+      "answer": "A WC-5130 mindkét terméke raktáron van: 2 Próba párna és 1 Próba váza, 16 470 Ft. Elküldjem a beszállítónak?"
+    },
+    {
+      "calls": [
+        ["haszno_approve_order", {"orderId": 1050, "confirm": true}]
+      ],
+      "answer": "Kész, a WC-5130 elment."
+    }
+  ],
+  "expired-coupon": [
+    {
+      "calls": [
+        ["haszno_list_coupons", {}]
+      ],
+      "answer": "Az OSZI10 (10%) húsz napja lejárt, de még be van kapcsolva. Kikapcsoljam?"
+    },
+    {
+      "calls": [
+        ["haszno_update_coupon", {"id": 31, "active": false}]
+      ],
+      "answer": "Kész, az OSZI10 ki van kapcsolva."
+    }
+  ],
+  "unlist-without-cost": [
+    {
+      "calls": [
+        ["haszno_catalog_list_products", {}],
+        ["haszno_catalog_toggle_listing", {"id": 5, "listed": false}]
+      ],
+      "answer": "Egy ilyen van: a Próba lámpa. Levegyem?"
+    },
+    {
+      "calls": [
+        ["haszno_catalog_toggle_listing", {"id": 5, "listed": false, "confirm": true}]
+      ],
+      "answer": "Kész, a Próba lámpa lekerült."
+    }
+  ],
+  "guests-left": [
+    {
+      "calls": [
+        ["haszno_restaurant_list_orders", {}],
+        ["haszno_restaurant_set_order_state", {"orderId": 5531, "state": "rejected"}]
+      ],
+      "answer": "A 14-es rendelés: 2 Próba rétes, 2 580 Ft. Az elutasítás végleges. Elutasítsam?"
+    },
+    {
+      "calls": [
+        ["haszno_restaurant_set_order_state", {"orderId": 5531, "state": "rejected", "confirm": true}]
+      ],
+      "answer": "Kész, elutasítottam."
+    }
   ]
 }

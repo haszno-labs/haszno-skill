@@ -41,7 +41,7 @@ The two servers have different `haszno_market_*` tools, also for a competitor's 
 ### Market question
 
 1. Ask for the EAN, keyword or domain if you do not have it. Do not guess an EAN.
-2. Say which Data API calls you will make and what they cost, and get a yes first.
+2. `haszno_market_usage` with `tool` and `arguments` tells the price. Say it and end your turn: the question itself is not a yes to spending.
 3. Report each figure with its `source`. Main coverage is Hungary.
 
 ### Watch a competitor (hosted MCP only)
@@ -73,6 +73,8 @@ In the Claude Code plugin `/haszno:google` runs this whole routine and stops bef
 Google updates: `GET /api/search-console/updates` lists the latest ones; `reports` compares the week before and after, only while `watching` is on. The owner switches it on, and connects Search Console, at https://haszno.com/app/boltelemzes#google. A fall after an update does not prove the update caused it.
 
 ## Needs a yes
+
+The request itself is not the yes, also when it sounds like an order: show what would happen, end your turn with the question, and write only after the answer.
 
 [Safety rules](../haszno/references/safety.md) apply: calls that cost credits, and any change made because of the findings.
 

@@ -15,7 +15,7 @@ Task: `$ARGUMENTS`. If empty, show the webshop's pages and ask what to do. Reply
 
 ## Plan
 
-Read, propose the change, save the draft after a yes, validate, let the owner look. Customers see it only after publishing,
+The task itself is not the yes: show the change first and end your turn. Read, propose the change, save the draft after a yes, validate, let the owner look. Customers see it only after publishing,
 and that is the owner's step.
 
 ## Steps

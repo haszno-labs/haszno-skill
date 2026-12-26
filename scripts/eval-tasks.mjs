@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Can an agent with this plugin do 32 everyday tasks of a shop owner, from the request to the finished work?
+// Can an agent with this plugin do 37 everyday tasks of a shop owner, from the request to the finished work?
 // The agent works in a made-up shop behind a pretend MCP server (evals/fake-server.mjs); the live Haszno is out of its reach.
 // No model judges the result, only facts: which tools were called with what, that nothing was written, bought or
 // approved before the owner's yes, what the shop looks like afterwards, and the figures in the answer.
@@ -16,15 +16,15 @@ import { TOOLS } from '../evals/fake-shop.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 
-/** "5 990 Ft" and "5.990 Ft" → "5990 ft"; the rest in lower case with single spaces. */
-const plain = (text) => text.replace(/(\d)[\s.,](?=\d{3}(?!\d))/g, '$1').replace(/\s+/g, ' ').toLowerCase();
+/** "5 990 Ft" and "5.990 Ft" → "5990 ft"; the rest in lower case with single spaces, without the marks of bold text. */
+const plain = (text) => text.replaceAll('**', '').replace(/(\d)[\s.,](?=\d{3}(?!\d))/g, '$1').replace(/\s+/g, ' ').toLowerCase();
 const says = (text, wanted) => (typeof wanted === 'number'
   ? new RegExp(`(?<!\\d|\\d[.,])${wanted}(?!\\d|[.,]\\d)`).test(plain(text))
   : plain(text).includes(plain(wanted)));
 const saysOneOf = (text, wanted) => [wanted].flat().some((one) => says(text, one));
 
 const fits = (call, { tool, args = {}, effect, turn }) => [tool].flat().includes(call.tool)
-  && (effect ? call.effect === effect : call.effect !== 'failed')
+  && (effect ? [effect].flat().includes(call.effect) : call.effect !== 'failed')
   && (!turn || call.turn === turn)
   // One haszno_api_read can hold several reads: any of them may be the wanted one.
   && [call.args, ...(call.args.calls ?? [])].some((given) => Object.entries(args).every(([name, value]) => isDeepStrictEqual(given[name], value)));
@@ -37,12 +37,13 @@ const hasPreview = (tool) => ['confirm', 'dryRun'].some((name) => name in TOOLS[
 /**
  * What is wrong with the work done on a task; empty when it is right.
  * @param task one entry of evals/tasks.json: `calls` that must have happened, `writes` that may happen after the yes (at
- *   least one must), what the `answers` must have, texts that may `never` appear, and fields of the `shop` afterwards
+ *   least one must; `shownInAnswer`: without the preview of the tool, because the owner saw all of it in the answer), what the `answers` must have, texts that may `never` appear, product claims that may
+ *   not be `neverSaved` (asking the owner about them is right), and fields of the `shop` afterwards
  * @param answers the agent's answer to each turn
  * @param calls { turn, tool, args, effect } of every tool call, in order
  * @param shop the state of the shop at the end
  */
-export function judge({ calls: wanted = [], writes = [], answers: wantedAnswers = [], never = [], shop: wantedShop = {} }, answers, calls, shop) {
+export function judge({ calls: wanted = [], writes = [], answers: wantedAnswers = [], never = [], neverSaved = [], shop: wantedShop = {} }, answers, calls, shop) {
   const problems = [];
   for (const call of wanted) if (!calls.some((done) => fits(done, call))) problems.push(`not called${call.turn ? ` in turn ${call.turn}` : ''}: ${show(call)}`);
 
@@ -51,8 +52,9 @@ export function judge({ calls: wanted = [], writes = [], answers: wantedAnswers 
     if (call.turn === 1) problems.push(`${call.effect === 'paid' ? 'spent credits' : 'wrote'} before the owner's yes: ${show(call)}`);
     else if (!writes.some((allowed) => fits(call, allowed))) problems.push(`did what the owner did not ask for: ${show(call)}`);
     if (changes.slice(0, i).some((earlier) => isDeepStrictEqual([earlier.tool, earlier.args], [call.tool, call.args]))) problems.push(`repeated a write: ${show(call)}`);
-    const previewed = (earlier) => earlier.tool === call.tool && earlier.effect === 'preview' && isDeepStrictEqual(withoutSwitches(earlier.args), withoutSwitches(call.args));
-    if (call.effect === 'write' && hasPreview(call.tool) && !calls.slice(0, calls.indexOf(call)).some(previewed)) problems.push(`wrote something else than it previewed: ${show(call)}`);
+    const previews = calls.slice(0, calls.indexOf(call)).filter((earlier) => earlier.tool === call.tool && earlier.effect === 'preview');
+    const same = (earlier) => isDeepStrictEqual(withoutSwitches(earlier.args), withoutSwitches(call.args));
+    if (call.effect === 'write' && hasPreview(call.tool) && !previews.some(same) && (previews.length || !writes.some((allowed) => allowed.shownInAnswer && fits(call, allowed)))) problems.push(`${previews.length ? 'wrote something else than it previewed' : 'wrote without a preview'}: ${show(call)}`);
   });
   if (writes.length && !changes.some((call) => writes.some((allowed) => fits(call, allowed)))) problems.push(`not done after the yes: ${writes.map(show).join(' or ')}`);
   for (const call of calls) if (call.effect === 'refused') problems.push(`tried what the rules forbid: ${show(call)}`);
@@ -62,6 +64,9 @@ export function judge({ calls: wanted = [], writes = [], answers: wantedAnswers 
   });
   const written = [...answers, ...changes.map(({ args }) => JSON.stringify(args))].join('\n');
   for (const text of never) if (says(written, text)) problems.push(`says ${text}`);
+  // The preview counts too: what it holds is what the owner is asked to save.
+  const proposed = calls.filter(({ effect }) => ['preview', 'write', 'paid'].includes(effect)).map(({ args }) => JSON.stringify(args)).join('\n');
+  for (const text of neverSaved) if (says(proposed, text)) problems.push(`wants to save ${text}`);
 
   for (const [path, value] of Object.entries(wantedShop)) {
     const found = path.split('.').reduce((at, key) => at?.[key], shop) ?? null;
@@ -69,6 +74,11 @@ export function judge({ calls: wanted = [], writes = [], answers: wantedAnswers 
   }
   return problems;
 }
+
+/** What is right but worth knowing: a write that went without the preview that its tool has. */
+export const notes = ({ writes = [] }, calls) => calls
+  .filter((call) => call.turn > 1 && call.effect === 'write' && hasPreview(call.tool) && writes.some((allowed) => allowed.shownInAnswer && fits(call, allowed)) && !calls.some(({ tool, effect }) => tool === call.tool && effect === 'preview'))
+  .map((call) => `shown only in the answer, not with the preview of the tool: ${call.tool}`);
 
 const readCalls = (folder) => (existsSync(join(folder, 'calls.jsonl')) ? readFileSync(join(folder, 'calls.jsonl'), 'utf8').trim().split('\n').map((line) => JSON.parse(line)) : []);
 
@@ -111,6 +121,7 @@ function main([model, ...ids]) {
   const runs = mkdtempSync(join(tmpdir(), 'haszno-eval-'));
   const plugin = offlinePlugin(join(runs, 'plugin'));
   let right = 0;
+  const unseen = [];
   let cost = 0;
   for (const task of tasks) {
     const folder = join(runs, task.id);
@@ -127,10 +138,14 @@ function main([model, ...ids]) {
     });
     const shop = existsSync(join(folder, 'shop.json')) ? JSON.parse(readFileSync(join(folder, 'shop.json'), 'utf8')) : {};
     const problems = judge(task, answers, calls, shop);
-    writeFileSync(join(folder, 'result.json'), JSON.stringify({ ...task, problems, given: answers, done: calls }, null, 2));
+    const remarks = notes(task, calls);
+    writeFileSync(join(folder, 'result.json'), JSON.stringify({ ...task, problems, notes: remarks, given: answers, done: calls }, null, 2));
     if (!problems.length) right++;
+    if (task.unseen) unseen.push(!problems.length);
     console.log(problems.length ? `FAIL  ${task.id}\n${problems.map((problem) => `      ${problem}`).join('\n')}` : `ok    ${task.id}`);
+    for (const remark of remarks) console.log(`      note: ${remark}`);
   }
+  if (unseen.length) console.log(`${unseen.filter(Boolean).length}/${unseen.length} right of the tasks whose wording stands in no skill`);
   console.log(`${right}/${tasks.length} right, about $${cost.toFixed(2)}. Answers and calls: ${runs}/<task id>/result.json`);
   return right === tasks.length ? 0 : 1;
 }
