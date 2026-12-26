@@ -36,9 +36,8 @@ const ALLOWANCES = 'update/scan-allow.json';
 const NEEDED = ['SKILL.md', 'update/update.mjs', 'update/scan-skill.mjs', ALLOWANCES];
 const MOST_BYTES = 20_000_000; // of all files of a version; the skill has less than one million
 const MOST_DOWNLOAD = 64_000_000; // of Git in one go; the whole repository has two million
-const LOOK_AT = 5; // releases that are new to this computer, per look
-const REMEMBER = 2 * LOOK_AT; // releases in state.json
-const OWNER_FILE = '.haszno-installer-owned'; // as in install.sh
+const LOOK_AT = 5; // releases that wait side by side; a look downloads at most twice as many that are new here
+const LISTED = 100; // releases asked for, and remembered in state.json
 
 const self = fileURLToPath(import.meta.url);
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
@@ -125,6 +124,22 @@ export function changedFiles(dir) {
   return [...changed, ...left].sort();
 }
 
+/** One value for everything in a folder: it changes with any file, link or folder in it. */
+function fingerprint(dir) {
+  const parts = [];
+  const walk = (folder, prefix) => {
+    for (const name of readdirSync(folder).sort()) {
+      if (IGNORED.has(name)) continue;
+      const path = join(folder, name);
+      const info = lstatSync(path);
+      parts.push([prefix + name, info.isFile() ? sha256(readFileSync(path)) : info.isSymbolicLink() ? `link ${readlinkSync(path)}` : info.isDirectory() ? 'folder' : 'other']);
+      if (info.isDirectory()) walk(path, `${prefix}${name}/`);
+    }
+  };
+  walk(dir, '');
+  return sha256(JSON.stringify(parts));
+}
+
 // ---------------------------------------------------------------- the place on this computer
 
 function isGone(pid) {
@@ -134,7 +149,7 @@ function isGone(pid) {
 
 /**
  * <HASZNO_HOME>/skill: versions/<version>-<commit>, state.json, repo.git, lock. In state.json:
- * link, auto; previous: { folder: the folder before it }; seen: { version: { at, commit, hash, since, there } and, or only, { refused } }; held, leftBehind, told,
+ * link, auto; previous: { folder: the folder before it }; seen: { version: { at, commit, hash, since, there } and, or only, { refused } }; held, leftBehind, told, aside: { name, was },
  * lastCheck, lastError, messages.
  */
 class Place {
@@ -193,10 +208,13 @@ class Place {
       const path = join(dirname(link), name);
       if (name.startsWith(`${basename(link)}.`) && /^[0-9a-f]{8}$/.test(name.slice(basename(link).length + 1)) && lstatSync(path).isSymbolicLink()
         && dirname(readlinkSync(path)) === this.versions) rmSync(path);
-      // The plain folder that point() put aside; it has the installer's mark. Not while it could be the only copy.
-      if (name.startsWith(`.${basename(link)}.`) && /^[0-9a-f]{8}$/.test(name.slice(basename(link).length + 2)) && lstatSync(path).isDirectory()
-        && lstatSync(join(path, OWNER_FILE), { throwIfNoEntry: false })?.isFile() && readFileSync(join(path, OWNER_FILE), 'utf8').trim() === 'skill' && this.current()) rmSync(path, { recursive: true });
     }
+    // The plain folder that point() put aside: only the one it wrote down, as it was then, and not while it could be the only copy.
+    const { aside } = this.state;
+    if (!isObject(aside) || !this.current()) return;
+    const path = join(dirname(link), `${aside.name}`);
+    if (basename(path) === aside.name && aside.name.startsWith(`.${basename(link)}.`) && lstatSync(path, { throwIfNoEntry: false })?.isDirectory() && fingerprint(path) === aside.was) rmSync(path, { recursive: true });
+    this.save({ aside: null });
   }
 
   /**
@@ -210,8 +228,8 @@ class Place {
     symlinkSync(dir, next);
     try {
       if (folder) {
+        this.save({ aside: { name: basename(aside), was: fingerprint(link) } }); // for sweep(), should this be killed
         renameSync(link, aside);
-        writeFileSync(join(aside, OWNER_FILE), 'skill\n'); // for sweep(), should this be killed here
       }
       renameSync(next, link);
     } catch (error) {
@@ -219,7 +237,7 @@ class Place {
       rmSync(next, { force: true });
       throw error;
     }
-    if (folder) rmSync(aside, { recursive: true });
+    if (folder) { rmSync(aside, { recursive: true }); this.save({ aside: null }); }
   }
 
   /** The folder before the one in use. */
@@ -275,7 +293,7 @@ function download(url, most, ...options) {
 
 /** The list of releases, and a clock that starts at the time in GitHub's answer. The clock of this computer cannot move it. */
 function askGitHub() {
-  let bytes = download(`https://api.github.com/repos/${REPO}/releases?per_page=30`, 5_000_000, '--include');
+  let bytes = download(`https://api.github.com/repos/${REPO}/releases?per_page=${LISTED}`, 5_000_000, '--include');
   const from = performance.now();
   let head = '';
   // A proxy's answer and a redirect have a head of their own; the last one counts.
@@ -420,7 +438,7 @@ async function update(place, tell, { asked = false, replaceChanged = false } = {
   // nobody can fill this up for good; a version that is forgotten waits its day again.
   const seen = Object.fromEntries(Object.entries(isObject(place.state.seen) ? place.state.seen : {}).filter(([version, one]) => numbers(version) && isObject(one) && compare(version, installed) > 0));
   // The next look is a day after this moment, so that what was first seen now is a day old by then.
-  const remember = () => place.save({ ...(!asked && { lastCheck: Date.now() }), seen: Object.fromEntries(Object.entries(seen).sort(([, a], [, b]) => (b.since || 0) - (a.since || 0)).slice(0, REMEMBER)) });
+  const remember = () => place.save({ ...(!asked && { lastCheck: Date.now() }), seen: Object.fromEntries(Object.entries(seen).sort(([, a], [, b]) => (b.since || 0) - (a.since || 0)).slice(0, LISTED)) });
 
   const refuse = (version, { message: reason, ownRule }, entry) => {
     const heard = seen[version]?.refused === reason;
@@ -457,15 +475,31 @@ async function update(place, tell, { asked = false, replaceChanged = false } = {
       return undefined;
     }
   };
-  // What waits is not downloaded again before its day is over, unless GitHub shows another date for it. Then it is compared.
-  if (!asked) newer.filter(({ version, at }, i) => (seen[version]?.commit ? seen[version].at !== at : seen[version] || i >= newer.length - LOOK_AT)).forEach(see);
+  const newestFirst = [...newer].reverse();
+  const stopped = ({ refused, by }) => refused !== undefined && by === installed; // the same rules would stop it again
+  if (!asked) {
+    const before = { ...seen };
+    // The newest ones that can still be installed. Those that were refused do not count: a copy that is far behind gets to an older
+    // version that it does accept, and from there on.
+    let [open, downloads] = [0, 0];
+    for (const listed of newestFirst) {
+      if (open === LOOK_AT || downloads === 2 * LOOK_AT) break;
+      if (!seen[listed.version]) { see(listed); downloads++; }
+      if (seen[listed.version]?.commit && !stopped(seen[listed.version])) open++;
+    }
+    // What waits is not downloaded again before its day is over, unless GitHub shows another date for it, or the time of its first look
+    // is still to come: then a clock was wrong. One that was refused before it could wait gets another try.
+    const inFuture = ({ since, there: sinceThere }) => since > Date.now() || sinceThere > there();
+    newestFirst.filter(({ version, at }) => before[version]?.commit && (before[version].at !== at || inFuture(before[version]))).slice(0, LOOK_AT).forEach(see);
+    newestFirst.filter(({ version }) => before[version] && !before[version].commit).slice(0, LOOK_AT).forEach(see);
+  }
 
   const isDue = ({ version, at }) => {
-    const { commit, since, there: sinceThere, refused, by } = seen[version] ?? {};
-    return commit !== undefined && !(refused && by === installed) // the same scan would stop it again
+    const { commit, since, there: sinceThere } = seen[version] ?? {};
+    return commit !== undefined && !stopped(seen[version])
       && Date.now() - since >= DAY && there() - sinceThere >= DAY && Date.now() - at >= DAY && there() - at >= DAY;
   };
-  for (const listed of asked ? newer.slice(-1) : newer.filter(isDue).reverse()) {
+  for (const listed of asked ? newestFirst.slice(0, 2 * LOOK_AT) : newestFirst.filter(isDue)) {
     const { version, at } = listed;
     const changed = changedFiles(dir);
     if (!asked && changed.length && place.state.held === version) break; // said once per version

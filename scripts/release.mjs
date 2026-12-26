@@ -33,14 +33,15 @@ export function problems(dir, base) {
 /**
  * Runs the update check of the last released version on the files of `commit`: its own code, so its scanner, its list of allowances and its
  * rules for file names. What it refuses, no installed copy would ever install.
- * @returns {Promise<{ last?: string, refused?: string }>} no `last`: there is no release yet that can update itself
+ * @returns {Promise<{ last: string, refused?: string }>}
  */
 export async function accepted(dir, commit = 'HEAD') {
   const git = (...args) => gitIn(dir, args).toString().trim();
   const id = git('rev-parse', '--verify', `${commit}^{commit}`);
   const last = git('tag', '--merged', id, '--list', 'v*', '--sort=-v:refname').split('\n')
     .find((tag) => /^v\d+\.\d+\.\d+$/.test(tag) && git('rev-parse', `refs/tags/${tag}^{commit}`) !== id);
-  if (!last || !git('ls-tree', '--name-only', last, 'standalone/update/update.mjs')) return {};
+  // Every release since 0.7.0 has one, so without it the tags were not fetched.
+  if (!last || !git('ls-tree', '--name-only', last, 'standalone/update/update.mjs')) throw new Error('the tag of the last release is missing here: git fetch --tags, with the whole history');
   const temp = mkdtempSync(join(tmpdir(), 'haszno-accepted-'));
   const write = (folder, files) => {
     for (const [path, bytes] of files) { mkdirSync(dirname(join(temp, folder, path)), { recursive: true }); writeFileSync(join(temp, folder, path), bytes); }
@@ -75,8 +76,7 @@ async function main([what, value]) {
   }
   if (what === 'accepted') {
     const { last, refused } = await accepted(root, value);
-    if (!last) console.log('Skipped: no release yet that can update itself.');
-    else if (refused) console.error(`The copies that have ${last} would refuse this version: ${refused}. Change the new files so that they pass; otherwise everybody has to run the installer again.`);
+    if (refused) console.error(`The copies that have ${last} would refuse this version: ${refused}. Change the new files so that they pass; otherwise everybody has to run the installer again.`);
     else console.log(`The copies that have ${last} take this version.`);
     return refused ? 1 : 0;
   }

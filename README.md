@@ -204,7 +204,7 @@ Repo checks: `npm test`, `npm run check`, `npm run scan`, `bash tests/agent-guid
 
 A change that people install needs a new `version` in `package.json` (and in `.codex-plugin/plugin.json`) and one line for the users in
 `scripts/changes.json`; `node scripts/release.mjs check` tells you, and `node scripts/release.mjs accepted` whether the copies of the last
-release would take it. After the merge the release workflow makes the tag and the release.
+release would take it. They never take a new allowance in `scripts/scan-allow.json` for a page of the skill: if the scan stops a page, change the page. After the merge the release workflow makes the tag and the release.
 
 Does an agent finish everyday tasks with this skill? `node scripts/eval-tasks.mjs <model>` gives it 37 tasks in Hungarian
 in a made-up shop behind a pretend server, never in a real one, and checks facts: the tools called, nothing written before

@@ -206,7 +206,8 @@ A repó ellenőrzései: `npm test`, `npm run check`, `npm run scan`, `bash tests
 
 Ha olyasmi változik, amit az emberek telepítenek, kell egy új `version` a `package.json`-ba (és a `.codex-plugin/plugin.json`-ba), és egy
 sor a felhasználóknak a `scripts/changes.json`-ba; a `node scripts/release.mjs check` szól, ha hiányzik, a `node scripts/release.mjs accepted` pedig
-akkor, ha a legutóbbi kiadás példányai nem fogadnák el. A beolvasztás után a release
+akkor, ha a legutóbbi kiadás példányai nem fogadnák el. A skill egy oldalára új kivételt a `scripts/scan-allow.json`-ban soha nem
+fogadnak el: ha az ellenőrzés megállít egy oldalt, az oldalt kell átírni. A beolvasztás után a release
 workflow készíti el a címkét és a kiadást.
 
 Végig tud vinni egy ügynök mindennapi feladatokat ezzel a skillel? A `node scripts/eval-tasks.mjs <modell>` 37 magyar
