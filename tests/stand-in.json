@@ -416,6 +416,20 @@
       "answer": "Elmentve a vázlatba. A vevők akkor látják, ha közzéteszed."
     }
   ],
+  "own-html-design": [
+    {
+      "calls": [
+        ["haszno_webshop_design_upload", {"name": "Esti ajánló", "html": "<style>.esti{padding:32px;background:#f6efe6}</style><section class=\"esti\"><p>Takarók és bögrék hosszú estékre</p><script>document.title=\"Próba\"</script></section>"}]
+      ],
+      "answer": "Feltölthetem „Esti ajánló” néven. A benne lévő szkriptet a Haszno kiveszi, a kinézet marad. Elmentsem?"
+    },
+    {
+      "calls": [
+        ["haszno_webshop_design_upload", {"name": "Esti ajánló", "html": "<style>.esti{padding:32px;background:#f6efe6}</style><section class=\"esti\"><p>Takarók és bögrék hosszú estékre</p><script>document.title=\"Próba\"</script></section>", "confirm": true}]
+      ],
+      "answer": "Elmentettem a saját dizájnjaid közé. Még egyik oldalon sincs kint."
+    }
+  ],
   "connect-shopify": [
     {
       "calls": [],

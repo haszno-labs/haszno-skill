@@ -19,7 +19,7 @@ Rules for every file below ([all safety rules](safety.md)):
 
 Open only the file you need. To find a tool by name, search the folder `references/tools/`.
 
-- [Which server has which tool](tools/which-server-has-which-tool.md) (2 KB)
+- [Which server has which tool](tools/which-server-has-which-tool.md) (5 KB)
 - [Documentation (`haszno_docs_*`) _(hosted and stdio, no extra scope; stdio needs 0.12.0+)_](tools/docs.md) (1 KB)
 - [SEO and market data (`haszno_market_*`) _(uses Data API credits)_](tools/market.md) (2 KB)
 - [Google ranking of the shop (`haszno_google_*`) _(read-only, no credits; stdio needs 0.15.0+)_](tools/google.md) (1 KB)
@@ -43,6 +43,7 @@ Open only the file you need. To find a tool by name, search the folder `referenc
 - [Booking (`haszno_booking_*`) _(shop token)_](tools/booking.md) (2 KB)
 - [Products and texts of a connected store (`haszno_store_*`) _(hosted)_](tools/store-products.md) (2 KB)
 - [Watchers (`haszno_watchers_*`) _(hosted)_](tools/watchers.md) (2 KB)
+- [Own pictures, designs and page templates for the webshop (`haszno_upload_url`, `haszno_webshop_design_*`, `haszno_webshop_template_*`) _(hosted)_](tools/webshop-uploads.md) (6 KB)
 - [Generic API tools _(hosted, shop token)_](tools/generic-api-tools.md) (2 KB)
 - [Typed orders, returns, coupons, and shop settings _(shop token)_](tools/typed-orders-returns-coupons-and.md) (4 KB)
 - [Számlázz.hu (`haszno_szamlazzhu_*`) _(hosted, shop token)_](tools/szamlazzhu.md) (2 KB)

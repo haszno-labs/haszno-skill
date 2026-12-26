@@ -121,7 +121,14 @@
           "haszno_create_purchase_draft",
           "haszno_list_supplier_orders"
         ],
+        "skills/haszno-webshop/SKILL.md": [
+          "haszno_upload_url",
+          "haszno_webshop_template_list",
+          "haszno_webshop_template_save",
+          "haszno_webshop_template_apply"
+        ],
         "skills/haszno/references/tools/which-server-has-which-tool.md": [
+          "haszno_upload_url",
           "haszno_api_describe",
           "haszno_api_read",
           "haszno_api_call_status",
@@ -132,7 +139,7 @@
           ]
         ]
       },
-      "sha256": "dbf74f2fcc147cb7922577b84fa17e6b837c6bd31a5b31f22584d9ba7250d95a"
+      "sha256": "540d43e3e3635298a82084bcd7620203e0cf730c39f8276b13eec6d8ae027e86"
     },
     "haszno_site_builder_skill/workflow": {
       "file": "api/src/mcp/skills/site-builder-skill.ts",
@@ -154,6 +161,7 @@
           ]
         ],
         "skills/haszno-webshop/SKILL.md": [
+          "haszno_webshop_design_upload",
           "Webshop → Ügynökök",
           "draftVersion",
           "haszno_webshop_page_batch",
@@ -172,7 +180,7 @@
           ]
         ]
       },
-      "sha256": "3961e2a51cdb462d9953ff3a127ecb7e17440021bcdd6a174a4b82de92759dc2"
+      "sha256": "c010156aaa190a4727c920f6eea6e8e0518f09100f74a5d90125a844baf5acc7"
     }
   },
   "notRestated": {

@@ -49,7 +49,7 @@ Teljes szöveg: [biztonsági szabályok](references/safety.md). Mindig érvénye
 | Új termék a beszállítói katalógusból | [Recipe 4](references/recipes/04-pick-new-products-to-list.md) |
 | „Beszállító vagyok”: jelentkezés, kereslet, viszonteladók | `haszno-supplier` skill |
 | Bolt bekötése, termékek kiküldése | `haszno-connect-shop` skill, vagy https://haszno.com/app/bekotesek |
-| Haszno-webshop szerkesztése, dizájnok, ingyenes extrák; blogcikk | `haszno-webshop` skill, vagy [Recipe 29](references/recipes/29-edit-and-publish-the-hosted.md); [cikkírás](references/blog.md) |
+| Haszno-webshop szerkesztése, dizájnok, ingyenes extrák; saját kép, HTML-dizájn vagy sablon feltöltése; blogcikk | `haszno-webshop` skill, vagy [Recipe 29](references/recipes/29-edit-and-publish-the-hosted.md); [cikkírás](references/blog.md) |
 | Telefonos app a webshopból (App Store, Google Play) | `haszno_mobile_app_list`, majd a `haszno_mobile_app_skill` útmutatója |
 | Étterem: étlap, konyha. Edzőterem: bérlet, óra, beléptetés | `haszno-restaurant-gym` skill |
 | Számla, díjbekérő, nyugta, sztornó a saját Számlázz.hu-fiókban | `haszno-szamlazzhu` skill, vagy [eszközök](references/tools/szamlazzhu.md) |
@@ -60,7 +60,7 @@ Teljes szöveg: [biztonsági szabályok](references/safety.md). Mindig érvénye
 | Álláshirdetés cégként | [Recipe 24](references/recipes/24-cegkent-allashirdetest-feladni.md). Az ÁSZF elfogadása és a közzététel külön igen |
 | Állás keresése, jelentkezés | [Recipe 25](references/recipes/25-allas-keresese-es-jelentkezes.md). Csak a kiválasztott állásra; tömeges jelentkezés tilos |
 | Hírlevél, levélsablon, kosárelhagyás, poszt, értékelés, kupon | `haszno-marketing` skill |
-| Postafiók: a saját levelek a Hasznóban | Ügynök nem éri el: https://haszno.com/app/postafiok. Vevői üzenet: `haszno-orders` skill |
+| Postafiók: a saját levelek a Hasznóban | `haszno_mail_list`, `haszno_mail_read`, `haszno_mail_save_draft`; `haszno_mail_send` csak a gazdája kérésére, előnézet és igen után. Annyit ér el, amennyit a postafiók gazdája enged (https://haszno.com/app/postafiok). Vevői üzenet: `haszno-orders` skill |
 | Figyelők: mit találtak, ki- és bekapcsolás | `haszno-watchers` skill, vagy [eszközök](references/tools/watchers.md) |
 | Google Ads | [szabályok és parancsok](references/google-ads.md). Előbb `--dry-run` |
 | Modul be- vagy kikapcsolása | [parancsok](references/commands/haszno-modules-workspace-modules.md), vagy [eszközök](references/tools/modules.md). A bekapcsolás nem kérdez rá: előbb mondd meg az árat |

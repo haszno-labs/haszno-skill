@@ -1,6 +1,6 @@
 {
   "name": "haszno-skill",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "description": "Haszno Claude-skill és egységes telepítő / Claude agent skill and unified installer for Haszno",
   "private": true,
   "publishConfig": {
@@ -15,7 +15,7 @@
   },
   "license": "MIT",
   "haszno": {
-    "cli": "0.30.0",
+    "cli": "0.31.0",
     "mcp": "0.16.1"
   },
   "files": [

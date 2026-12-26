@@ -1,6 +1,6 @@
 {
   "versions": {
-    "cli": "0.30.0",
+    "cli": "0.31.0",
     "mcp": "0.16.1"
   },
   "cli": [
@@ -348,6 +348,7 @@
     "update enable",
     "update help",
     "update status",
+    "upload",
     "vaszon",
     "video create",
     "video help",
@@ -367,10 +368,14 @@
     "webshop help",
     "webshop inspect",
     "webshop list",
+    "webshop mintak",
+    "webshop own-designs",
     "webshop pages",
     "webshop preview",
     "webshop publish",
+    "webshop sajat-dizajnok",
     "webshop studio",
+    "webshop templates",
     "webshop tool",
     "webshop undo",
     "webshop validate",
@@ -1603,6 +1608,9 @@
     "update disable": [],
     "update enable": [],
     "update status": [],
+    "upload": [
+      "--purpose"
+    ],
     "vaszon": [
       "--allow-origin",
       "--open",
@@ -2003,6 +2011,10 @@
     "haszno_list_unpaid_cod",
     "haszno_list_warranty_claims",
     "haszno_list_watched_competitors",
+    "haszno_mail_list",
+    "haszno_mail_read",
+    "haszno_mail_save_draft",
+    "haszno_mail_send",
     "haszno_mark_order_cod_refused",
     "haszno_market_brand",
     "haszno_market_changes",
@@ -2076,6 +2088,7 @@
     "haszno_update_notification_prefs",
     "haszno_update_occasion",
     "haszno_update_shop_settings",
+    "haszno_upload_url",
     "haszno_watch_competitor",
     "haszno_watchers_dismiss",
     "haszno_watchers_list",
@@ -2087,6 +2100,10 @@
     "haszno_webshop_blog_list",
     "haszno_webshop_blog_save",
     "haszno_webshop_describe_widget",
+    "haszno_webshop_design_delete",
+    "haszno_webshop_design_get",
+    "haszno_webshop_design_list",
+    "haszno_webshop_design_upload",
     "haszno_webshop_designs",
     "haszno_webshop_get_theme",
     "haszno_webshop_inspect",
@@ -2097,6 +2114,11 @@
     "haszno_webshop_page_batch",
     "haszno_webshop_publish",
     "haszno_webshop_set_brand",
+    "haszno_webshop_template_apply",
+    "haszno_webshop_template_delete",
+    "haszno_webshop_template_get",
+    "haszno_webshop_template_list",
+    "haszno_webshop_template_save",
     "haszno_webshop_undo",
     "haszno_webshop_validate"
   ]

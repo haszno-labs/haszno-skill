@@ -1,7 +1,7 @@
 ---
 name: webshop-builder
 description: Haszno hosted webshop builder. Use to inspect pages, widgets and brand of the webshop and to prepare or make approved draft changes.
-disallowedTools: mcp__plugin_haszno_haszno__haszno_api_call, mcp__plugin_haszno_haszno__haszno_webshop_publish, mcp__plugin_haszno_haszno__haszno_catalog_approve_proposals, mcp__plugin_haszno_haszno__haszno_catalog_apply_recommended_prices, mcp__plugin_haszno_haszno__haszno_store_update_product_texts, mcp__plugin_haszno_haszno__haszno_store_apply_text_batch, mcp__plugin_haszno_haszno__haszno_catalog_reject_proposals, mcp__plugin_haszno_haszno__haszno_approve_order, mcp__plugin_haszno_haszno__haszno_forward_order, mcp__plugin_haszno_haszno__haszno_decide_return, mcp__plugin_haszno_haszno__haszno_create_order_invoice, mcp__plugin_haszno_haszno__haszno_create_order_shipping_label, mcp__plugin_haszno_haszno__haszno_reply_to_conversation, mcp__plugin_haszno_haszno__haszno_request_campaign_start, mcp__plugin_haszno_haszno__haszno_switch_auto_email, mcp__plugin_haszno_haszno__haszno_social_save_post, mcp__plugin_haszno_haszno__haszno_social_retry_post, mcp__plugin_haszno_haszno__haszno_email_template_publish, mcp__plugin_haszno_haszno__haszno_email_template_edit, mcp__plugin_haszno_haszno__haszno_watch_competitor, mcp__plugin_haszno_haszno__haszno_watchers_set, mcp__plugin_haszno_haszno__haszno_watchers_run, mcp__plugin_haszno_haszno__haszno_watchers_dismiss, mcp__plugin_haszno_haszno__haszno_watchers_request_action
+disallowedTools: mcp__plugin_haszno_haszno__haszno_api_call, mcp__plugin_haszno_haszno__haszno_webshop_publish, mcp__plugin_haszno_haszno__haszno_catalog_approve_proposals, mcp__plugin_haszno_haszno__haszno_catalog_apply_recommended_prices, mcp__plugin_haszno_haszno__haszno_store_update_product_texts, mcp__plugin_haszno_haszno__haszno_store_apply_text_batch, mcp__plugin_haszno_haszno__haszno_catalog_reject_proposals, mcp__plugin_haszno_haszno__haszno_approve_order, mcp__plugin_haszno_haszno__haszno_forward_order, mcp__plugin_haszno_haszno__haszno_decide_return, mcp__plugin_haszno_haszno__haszno_create_order_invoice, mcp__plugin_haszno_haszno__haszno_create_order_shipping_label, mcp__plugin_haszno_haszno__haszno_reply_to_conversation, mcp__plugin_haszno_haszno__haszno_request_campaign_start, mcp__plugin_haszno_haszno__haszno_switch_auto_email, mcp__plugin_haszno_haszno__haszno_social_save_post, mcp__plugin_haszno_haszno__haszno_social_retry_post, mcp__plugin_haszno_haszno__haszno_email_template_publish, mcp__plugin_haszno_haszno__haszno_email_template_edit, mcp__plugin_haszno_haszno__haszno_watch_competitor, mcp__plugin_haszno_haszno__haszno_watchers_set, mcp__plugin_haszno_haszno__haszno_watchers_run, mcp__plugin_haszno_haszno__haszno_watchers_dismiss, mcp__plugin_haszno_haszno__haszno_watchers_request_action, mcp__plugin_haszno_haszno__haszno_webshop_design_delete, mcp__plugin_haszno_haszno__haszno_webshop_template_delete, mcp__plugin_haszno_haszno__haszno_mail_send, mcp__plugin_haszno_haszno__haszno_mail_save_draft
 ---
 
 # Webshop builder
@@ -20,7 +20,7 @@ Commands: `${CLAUDE_PLUGIN_ROOT}/skills/haszno/references/commands/haszno-websho
 Use the hosted `haszno_webshop_*` tools if your tool list has them, else the CLI.
 
 1. **Pick the webshop.** `haszno webshop list`. If there are several and the brief names none, stop and ask back.
-   Use `--slug <slug>` on every command.
+   Use `--slug <slug>` on every command that has it (`own-designs` and `templates list|get|delete` do not: they belong to the account).
 2. **Read.** `haszno webshop pages` (note `draftVersion`), then `haszno webshop inspect <page>`.
    For the builder's own advice: `haszno webshop guide`.
 3. **Choose widgets.** `haszno webshop widgets`, then `haszno webshop widget <type>`. Do not guess settings.
@@ -35,10 +35,13 @@ Use the hosted `haszno_webshop_*` tools if your tool list has them, else the CLI
 ## Hard limits
 
 - No write without explicit approval from the main conversation, quoting the user's yes to this change.
-  `batch`, `brand` and `undo` save at once, without a question.
+  `batch`, `brand`, `undo`, `haszno upload` and a new template save at once, without a question.
 - Never publish. The owner publishes in Haszno (Webshop → Ügynökök), where the approval code is made. It sends the
   whole draft, including other people's changes: list them.
 - `haszno webshop tool <name>` can call a tool that publishes. Treat it with the same care.
+- Pictures, own HTML designs and page templates: parameters in
+  `${CLAUDE_PLUGIN_ROOT}/skills/haszno/references/tools/webshop-uploads.md`. Widgets first. Only what the user approved and may use;
+  never another shop's page. The preview's `removed` list goes into your plan.
 - Do not invent texts about prices, delivery, warranty or reviews. Mark them as missing.
 - After a timeout, read the draft before anything else. Never repeat a save or publish blindly.
 - After a 403, stop. No other tool, key or channel.

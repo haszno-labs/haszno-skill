@@ -1,4 +1,8 @@
 {
+  "0.10.0": {
+    "hu": "Kép, saját HTML-dizájn és oldalsablon a gépedről a webshopod vázlatába; hat új figyelő; az ügynök a postafiókodat is olvassa, és csak az igened után küld, ha engeded.",
+    "en": "Pictures, own HTML designs and page templates from your computer into the webshop draft; six new watchers; your mailbox: read, draft, and send only after your yes, if you allow it."
+  },
   "0.9.0": {
     "hu": "Új: figyelők olvasása, ki- és bekapcsolása; levélsablon és webshop-kinézet parancssorból is; a Claude Code bekötése a böngészőben.",
     "en": "New: read the shop's watchers and switch them on or off; e-mail templates and shop looks from the command line too; Claude Code on the web."

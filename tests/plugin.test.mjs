@@ -98,12 +98,13 @@ test('no specialist agent can write to a buyer, buy, approve or publish', () => 
   const never = ['api_call', 'catalog_approve_proposals', 'catalog_reject_proposals', 'catalog_apply_recommended_prices', 'approve_order', 'forward_order',
     'decide_return', 'create_order_invoice', 'create_order_shipping_label', 'reply_to_conversation', 'request_campaign_start', 'switch_auto_email',
     'social_save_post', 'social_retry_post', 'webshop_publish', 'email_template_publish', 'email_template_edit', 'watch_competitor',
-    'watchers_set', 'watchers_run', 'watchers_dismiss', 'watchers_request_action'];
+    'watchers_set', 'watchers_run', 'watchers_dismiss', 'watchers_request_action',
+    'webshop_design_delete', 'webshop_template_delete', 'mail_send', 'mail_save_draft'];
   for (const file of readdirSync(at('agents'))) {
     const [, list] = readFileSync(at(`agents/${file}`), 'utf8').match(/^disallowedTools: (.*)$/m);
     const blocked = list.split(', ');
-    // Saving the webshop draft after an approval is the work of the webshop builder alone.
-    const forbidden = file === 'webshop-builder.md' ? never : [...never, 'webshop_apply_theme_patch'];
+    // Saving the webshop draft after an approval, and what goes into it, is the work of the webshop builder alone.
+    const forbidden = file === 'webshop-builder.md' ? never : [...never, 'webshop_apply_theme_patch', 'upload_url', 'webshop_design_upload', 'webshop_template_save', 'webshop_template_apply'];
     assert.deepEqual(forbidden.filter((tool) => !blocked.includes(`mcp__plugin_haszno_haszno__haszno_${tool}`)), [], file);
     assert.equal(new Set(blocked).size, blocked.length, file);
   }

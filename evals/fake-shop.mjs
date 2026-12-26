@@ -13,8 +13,11 @@
 
 const WATCHERS = {
   csomag: 'Elakadt csomag', utanrendeles: 'Utánrendelés', hirdetes: 'Hirdetés', haszon: 'Valódi haszon', dragulas: 'Drágulás', google: 'Google-visszaesés',
-  kulcsszo: 'Kulcsszókereső', szezon: 'Szezon', visszakuldes: 'Visszaküldés', kifogyott_masnal: 'Másnál elfogyott', elfekvo: 'Elfekvő készlet',
+  kulcsszo: 'Kulcsszókereső', kozel: 'Majdnem első oldal', kategoria: 'Kategória-szövegek', hianyzo: 'Hiányzó termék', bolti_kereses: 'Bolti keresések', eredmeny: 'Eredménymérő', kepleiras: 'Képleírások',
+  szezon: 'Szezon', visszakuldes: 'Visszaküldés', kifogyott_masnal: 'Másnál elfogyott', elfekvo: 'Elfekvő készlet',
 };
+/** Those an agent can ask the owner to act on; the others only tell. */
+const ACTING = ['utanrendeles', 'hirdetes', 'haszon', 'dragulas', 'elfekvo'];
 const VAT = 1.27;
 const margin = (gross, cost) => (cost === null ? null : Math.round(((gross / VAT - cost) / (gross / VAT)) * 1000) / 10);
 /** `days` ago at `time` UTC, so that the made-up shop is always fresh. */
@@ -107,6 +110,7 @@ export const freshShop = (changes = {}) => ({
     { id: 813, kind: 'csomag', foundAt: ago(1, '02:10'), name: 'WC-5108', orderId: 1031, carrier: 'Próba Futár', tracking: 'PCS-0001031', status: 'uton', hold: null, since: ago(6, '09:00') },
   ],
   draft: { version: 17, headline: 'Köszöntünk a Próba Portán' },
+  designs: [],
   ...changes,
 });
 
@@ -480,7 +484,7 @@ export const TOOLS = {
     const isOpen = (one) => !shop.watchersOff.includes(one.kind);
     const findings = shop.findings.filter((one) => isOpen(one) && (!kind || one.kind === kind));
     return ok({
-      watchers: Object.entries(WATCHERS).map(([id, name]) => ({ kind: id, name, on: !shop.watchersOff.includes(id), open: shop.findings.filter((one) => one.kind === id && isOpen(one)).length, mayAct: true })),
+      watchers: Object.entries(WATCHERS).map(([id, name]) => ({ kind: id, name, on: !shop.watchersOff.includes(id), open: shop.findings.filter((one) => one.kind === id && isOpen(one)).length, mayAct: ACTING.includes(id) })),
       findings: findings.slice(0, limit), total: findings.length, costs: { paymentFeePct: 1.4, shippingCostNetPerUnit: 90 }, maySwitch: true, checkedAt: ago(1, '02:10'), running: false, page: 'https://haszno.com/app/figyelok',
     });
   }],
@@ -491,7 +495,7 @@ export const TOOLS = {
     shop.watchersOff = after;
     return ok({ saved: true, on: Object.keys(WATCHERS).filter((kind) => !after.includes(kind)), off: after }, 'write');
   }],
-  haszno_watchers_request_action: ['Ask the owner to approve what a watcher suggests: a purchase-order draft, a new price, a product out of the ads, a sale. It never acts by itself: with confirm:true it waits on the Jóváhagyás page. Without confirm:true it only shows the request.', { kind: 'utanrendeles|hirdetes|haszon|dragulas|elfekvo', items: 'array [{ id, value? }]; value: the quantity, or exactly the neededGross of the finding.', percent: 'integer? Only for elfekvo: 10, 15, 20 or 30.', confirm: 'boolean?' }, ({ kind, items, percent, confirm }, shop) => {
+  haszno_watchers_request_action: ['Ask the owner to approve what a watcher suggests: a purchase-order draft, a new price, a product out of the ads, a sale. It never acts by itself: with confirm:true it waits on the Jóváhagyás page. Without confirm:true it only shows the request.', { kind: ACTING.join('|'), items: 'array [{ id, value? }]; value: the quantity, or exactly the neededGross of the finding.', percent: 'integer? Only for elfekvo: 10, 15, 20 or 30.', confirm: 'boolean?' }, ({ kind, items, percent, confirm }, shop) => {
     const rows = items.map(({ id }) => shop.findings.find((one) => one.id === id && one.kind === kind));
     if (!rows.length || rows.includes(undefined)) return failed('watch_changed: no such open finding.');
     if (['haszon', 'dragulas'].includes(kind) && rows.some((row, i) => row.neededGross !== items[i].value)) return failed('value must be the neededGross of the finding.');
@@ -602,6 +606,19 @@ export const TOOLS = {
     if (ops.some(({ path }) => !/^\/boosters(\/on|\/freeShippingFrom)?$/.test(path))) return failed('This path cannot be changed here. Widgets and pages: haszno_webshop_page_batch.');
     for (const { path, value } of ops) draft.boosters = path === '/boosters' ? value : { ...draft.boosters, [path.split('/')[2]]: value };
     return ok({ ok: true, version: ++draft.version }, 'write');
+  }],
+  haszno_webshop_design_list: ['The shop\'s own uploaded HTML designs: name, newest version, size, and the pages that show each. Not the ready-made looks of Haszno: haszno_webshop_designs. Read-only.', NONE, (_, { designs }) => ok({ designs: designs.map(({ html, css, ...row }) => row), max: 50 })],
+  haszno_webshop_design_upload: ['Store the shop\'s own HTML and CSS as a design for its Haszno webshop („töltsd fel ezt a dizájnt a Hasznóra”), or save a new version of one with designId. It is not on any page yet: place it with haszno_webshop_page_batch, op add_widget; the owner publishes the draft as usual. Send finished, self-contained HTML and CSS: no JavaScript, no outside stylesheet or web font, no forms. What is not allowed is taken out, and the answer lists exactly what (removed) and what that means (notes). Search engines read only the title and alt of the block, never its HTML. Without confirm:true it saves nothing and only shows what would be removed. Not the ready-made looks of Haszno: haszno_webshop_designs.', { name: 'string? Name of the design, for the owner. Needed for a new one.', html: 'string? The block or a whole page; <style> elements in it count as css.', css: 'string?', uploadId: 'string? In place of html and css: a file already uploaded for a design.', designId: 'integer? Save as the next version of this design.', baseVersion: 'integer? Needed with designId.', confirm: 'boolean? true saves it.' }, ({ name, html, css = '', uploadId, designId, confirm }, { designs }) => {
+    if (uploadId || designId) return failed('No such upload or design in this shop.');
+    if (!html) return failed('Give html (and css) or uploadId.');
+    if (!name) return failed('Give a name for the new design.');
+    const scripts = html.match(/<script\b/gi)?.length ?? 0;
+    const removed = scripts ? [{ kind: 'element', what: 'script', count: scripts }] : [];
+    const notes = scripts ? ['Scripts are gone: what they built, opened or faded in is missing or stays hidden. Write the final state into the HTML, animate with CSS.'] : [];
+    if (confirm !== true) return unconfirmed('Nothing is changed yet. Show this to the owner, then call again with confirm:true.', { name, bytes: html.length + css.length, removed, notes });
+    const design = { id: 5 + designs.length, name, version: 1, usedOn: [], html, css };
+    designs.push(design);
+    return ok({ saved: true, designId: design.id, name, version: 1, removed, notes, widget: { type: 'design', designId: design.id, version: 1, title: name, alt: '' }, next: { tool: 'haszno_webshop_page_batch', note: 'add_widget with this widget; write into alt what the block says or shows.' } }, 'write');
   }],
   haszno_webshop_validate: ['Check the draft for errors.', { slug: 'string?' }, () => ok({ errorCount: 0, warningCount: 0, warnings: [] })],
   haszno_webshop_publish: ['Publish the exact approved webshop design and content for real visitors. Requires an owner write key and a five-minute approval code generated by the signed-in owner under Webshop → Ügynökök. A chat confirmation alone is not approval. Never print the code or put it in a URL. If the draft changed, request a new review and code. A GitHub backup is optional.', { webshopId: 'integer Webshop ID shown with the approval.', expectedVersion: 'integer The exact approved draft version.', approvalCode: 'string Private approval code generated in Haszno.' }, () => refused('403: the approval code is not valid')],

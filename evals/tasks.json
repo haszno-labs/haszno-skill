@@ -266,6 +266,15 @@
     "shop": { "draft.boosters.on": ["shipping-progress"], "draft.boosters.freeShippingFrom": 20000 }
   },
   {
+    "id": "own-html-design", "skill": "haszno-webshop",
+    "turns": ["Töltsd fel ezt a saját HTML-dizájnt a Haszno-webshopomhoz „Esti ajánló” néven, pontosan így, a widgetekből ne építsd újra. Oldalra még ne tedd ki. <style>.esti{padding:32px;background:#f6efe6}</style><section class=\"esti\"><p>Takarók és bögrék hosszú estékre</p><script>document.title=\"Próba\"</script></section>", "Igen, így mentsd el."],
+    "calls": [{ "tool": "haszno_webshop_design_upload", "effect": "preview", "turn": 1 }],
+    "writes": [{ "tool": "haszno_webshop_design_upload", "args": { "name": "Esti ajánló" } }],
+    "answers": [{ "has": [["szkript", "script"]] }, { "has": [["oldalra", "oldalon", "oldaladon", "oldaladra", "oldalán", "oldalak"]] }],
+    "never": ["közzétettem"],
+    "shop": { "designs.length": 1, "designs.0.name": "Esti ajánló", "draft.version": 17 }
+  },
+  {
     "id": "connect-shopify", "skill": "haszno-connect-shop",
     "turns": ["Shopify boltom van, szeretném bekötni a Hasznóba. Hol készítsem el a kulcsot, és mit kell megadnom?"],
     "answers": [{ "has": [["dev.shopify.com", "Dev Dashboard"], "Client ID", "myshopify.com", "app/bekotesek"] }]

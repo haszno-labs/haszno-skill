@@ -21,6 +21,7 @@ haszno watchers act utanrendeles 812=40     # preview; with --yes it waits for t
 - Without `--yes` nothing changes, except with `run`.
 - `act` works for `utanrendeles`, `hirdetes`, `haszon`, `dragulas` and `elfekvo`. It never acts by itself: the owner decides at the printed address.
 - The value is the quantity for `utanrendeles`, and exactly the price the finding shows for `haszon` and `dragulas`, where it is required.
+- The other kinds only tell, also the six newest (`kozel`, `kategoria`, `hianyzo`, `bolti_kereses`, `eredmeny`, `kepleiras`, _CLI 0.31.0+_): the signed-in person acts on the page.
 - `elfekvo` needs `--percent` 10, 15, 20 or 30.
 
 Exit codes: 0 done, preview or a request that waits, 1 server error, 2 bad value.
