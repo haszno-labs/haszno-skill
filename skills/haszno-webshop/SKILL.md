@@ -48,6 +48,14 @@ Undo: `haszno webshop undo --base-version <n>` steps the draft back. The live sh
 
 Full steps: [Recipe 29](../haszno/references/recipes/29-edit-and-publish-the-hosted.md).
 
+## Design, menu, checkout and free extras (hosted)
+
+„Milyen dizájnok vannak?”, „legyen ingyenes szállítás csík”: `haszno_webshop_designs`, with `kind` `templates`, `looks`, `menus`, `checkouts` or `extras`. Show the picture and the sample shop of the one or two that fit.
+
+- The owner picks a page template or look on the webshop's Sablonok page.
+- Extras (free, off by default), phone menu and checkout go into the draft with `haszno_webshop_apply_theme_patch`: `/boosters`, `/mobileNav`, `/checkoutStyle`. Read `haszno_site_builder_skill` for the values, pass `baseVersion`, and ask the user first: it saves at once.
+- `freeShippingFrom` is the shop's real limit. Ask for it; without it the free shipping bar shows nothing.
+
 ## Blog articles (haszno.com/blog)
 
 1. Read [the writing guide](../haszno/references/blog.md), or call `haszno_blog_skill`. The writing tools are on the hosted MCP server.

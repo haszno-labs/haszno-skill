@@ -27,31 +27,33 @@ Status: `uj` new, `domain_ok` domain checked, `kapcsolva` connected, `hiba` erro
 The owner connects the store in the browser. There is no CLI command that creates a connection.
 
 1. Ask for the platform and the store address. Nothing secret.
-2. Send the owner to https://haszno.com/app/bekotesek to start the connection. For Shopify they enter the `mystore.myshopify.com` address.
-3. Tell them where to make the key. They paste it into that page, never into the chat.
+2. Send the owner to https://haszno.com/app/bekotesek: they enter the address there, and Haszno recognises the platform.
+3. Tell them what that page will ask for. A key goes into that page, never into the chat.
 
-| Platform | Where in the store admin | Note |
-|---|---|---|
-| WooCommerce | WooCommerce → Settings → Advanced → REST API | Read/Write permission |
-| Shopify | Settings → Apps and sales channels → Develop apps | Products and Inventory read and write; Orders and Locations read |
-| UNAS | Beállítások → API-integráció | Turn the API on |
-| Shoprenter | Beállítások → API beállítások | API user and API password, not the admin password; subdomain is the first part of the API address |
-| Medusa | Settings → API keys | A Secret key, not Publishable |
+| Platform | What the owner does |
+|---|---|
+| WooCommerce | **One click:** „Csatlakoztatás egy kattintással”, then approves on the store's own page within 15 minutes. No key. If that fails: WooCommerce → Settings → Advanced → REST API, a key with Read/Write |
+| Shopify | Makes an own app on https://dev.shopify.com/dashboard with the scopes `read_products,write_products,read_inventory,write_inventory,read_orders,read_locations`, installs it on the store, asks for „Protected customer data access”, and gives the Client ID, the Client secret and the `mystore.myshopify.com` address. An old `shpat_` token still works |
+| UNAS (beta) | Beállítások → Külső kapcsolatok → API kapcsolat: a key with `getProduct`, `setProduct` and `getOrder` |
+| Shoprenter (beta) | Beállítások → API beállítások: an API client's Client ID and Client Secret, and the shop name (`mystore` of `mystore.shoprenter.hu`). Not the admin password |
+| Medusa | Settings → API keys: a Secret key, not Publishable |
 
 4. After the connection test, read the connections again and report the status.
 
-Current menus and help: https://docs.haszno.com/en/connect-store.html
+**Beta (UNAS, Shoprenter):** products, prices, stock and orders work; editing product texts and variants does not yet. Say so before they start.
+
+Shopify step by step, with every menu name: `haszno_docs_read` `connect-store`, section `shopify`, or https://docs.haszno.com/en/connect-store.html
 
 ## Order sync
 
-It is off for a new connection. Haszno takes over the store's orders only when order sync is on in the store settings. Leave it off until the owner asks. Then the owner turns it on. Haszno does not write the order status back to the store at present.
+„Rendelések átvétele” is off for a new connection. Leave it off until the owner asks; then the owner turns it on in the store's settings. Only orders that arrive after that come over. Haszno does not write the order status back to the store.
 
 ## Push products
 
 1. Read the import list: `haszno_catalog_list_import_list` (hosted), `haszno_import_list_list` (local) or `haszno import list`.
 2. Show the items, their prices and the target store. Ask the user first and wait for a yes.
 3. Local server, legacy key: `haszno_import_list_push` with `ids`, `targetConnectionId` and `confirm: true`. CLI: `haszno import push --ids <ids> --target <id>` only previews; add `--yes` after the yes. Without a target it only adds to the Haszno product list.
-   With a shop token find the route with `haszno_api_describe` (`POST /api/connect/stores/{id}/push`): it is a `confirm` route, so the call is queued for the owner. Or the owner pushes on the web.
+   With a shop token find the route with `haszno_api_describe` (`POST /api/connect/stores/{id}/push`): it is a `confirm` route, so the call is queued for the owner. Always send `importListIds`: without it everything that waits goes out. Or the owner pushes on the web.
 4. Report `pushed` and `failed`, and show the errors.
 
 `haszno_catalog_push_to_shop` adds items to the own Haszno shop products, not to an outside store.
@@ -61,7 +63,9 @@ It is off for a new connection. Haszno takes over the store's orders only when o
 | Sign | Fix |
 |---|---|
 | 401 | The owner pastes the whole key again, or makes a new one |
-| 403 from the store | The key lacks write permission or a Shopify scope |
+| 403 from the store | The key lacks write permission. Shopify: release a new app version with every scope, then accept it in the store |
+| Shopify refuses the Client ID or secret | Paste both again; the app must be installed on the store and belong to the same Shopify organisation |
+| Shopify orders missing, or without an address | „Protected customer data access” was not asked for, or the store is below the Grow plan |
 | Store not reachable | Check the address, maintenance mode, security plugin |
 
 ## Needs a yes

@@ -27,7 +27,9 @@ Research about the market, a domain or a public webshop with Haszno tools. Readi
 | Keyword | `haszno_market_keyword_metrics` | `haszno data keyword "<word>"` |
 | Domain and competitors | `haszno_market_domain_overview`, `haszno_market_competitors` | `haszno data domain <domain>`, `haszno data competitors <domain>` |
 | Keywords a competitor has | `haszno_market_keyword_gap` | `haszno data gap <domain> <competitor>` |
+| Competitors the shop follows, with their website score | `haszno_list_watched_competitors` (hosted) | |
 | What our saved product texts brought in Google | `haszno_google_text_results` (hosted) | |
+| Did a Google update hit us? | `haszno_api_read` `GET /api/search-console/updates` with `domain` | |
 | Topic of a site that is not a webshop: its searches, its place, who leads | `haszno_site_topic` (hosted, `write` key, up to two minutes) | |
 | Check one page for Google | `haszno_google_page_check` | `haszno google check <url>` |
 | Credits left, and the price of a call before you make it (free) | `haszno_market_usage` (hosted), with `tool` and `arguments` for one call | `haszno data usage` |
@@ -41,6 +43,14 @@ The tool descriptions and `haszno data --help` show the credit cost. The two ser
 1. Ask for the EAN, keyword or domain if you do not have it. Do not guess an EAN.
 2. Data API calls cost credits: say which ones you will make and get a yes first.
 3. Report each figure with its `source`. Main coverage is Hungary.
+
+### Watch a competitor (hosted MCP only)
+
+„Figyeld a konkurens.hu-t”: `haszno_watch_competitor` with `action`, `ownDomain` and `competitorDomain`. Without `confirm` it shows what would change; ask the user first, then `confirm: true`. At most ten for each own domain.
+
+- Adding starts no measuring. That is `action: "weekly_on"`, a yes of its own: it measures every week and may e-mail the owner.
+- The score (0–100) is speed, SEO and page quality. It is neither a price nor a Google place. `null`: not measured yet.
+- Page: https://haszno.com/app/versenytars-figyelo
 
 ### Webshop analysis (hosted MCP only)
 
@@ -59,6 +69,8 @@ In the Claude Code plugin `/haszno:google` runs this whole routine and stops bef
 2. Several sites: `haszno_stores_overview` or `haszno stores` shows the weekly measured Google places. Start with searches at places 4–20.
 3. Check pages. The check reads HTML before JavaScript runs, so look at the loaded page in a browser before you call something fixed or missing. At most 30 checks per shop per 10 minutes.
 4. Changing texts is a separate write. See the `haszno-webshop` skill.
+
+Google updates: `GET /api/search-console/updates` lists the latest ones; `reports` compares the week before and after, only while `watching` is on. The owner switches it on, and connects Search Console, at https://haszno.com/app/boltelemzes#google. A fall after an update does not prove the update caused it.
 
 ## Needs a yes
 

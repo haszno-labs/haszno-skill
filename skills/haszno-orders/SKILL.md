@@ -37,6 +37,7 @@ A list with `next` goes on: make that call before you say „minden”. Buyers' 
 - Label: `haszno_create_order_shipping_label` uses the shop's own carrier account, which may charge for it.
 - Invoice: `haszno_create_order_invoice` makes a legal document that cannot be withdrawn here. Check buyer, items and total first.
 - `mockMode: true` in the answer means practice: no real invoice or label was made. Say so.
+- Haszno számlázó (https://haszno.com/app/fejlesztoknek/szamlazo) makes only test invoices today: never give one to a buyer. Orders are invoiced through the shop's own provider with the tool above. Test invoices from a program: `haszno_docs_read` `invoicing-api`.
 
 ## Returns
 
