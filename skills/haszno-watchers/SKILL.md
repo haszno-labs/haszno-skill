@@ -1,7 +1,7 @@
 ---
 name: haszno-watchers
 description: >
-  The watchers (figyelők) of a shop on Haszno: ten daily checks for a stuck parcel, a product about to run out, an ad or product
+  The watchers (figyelők) of a shop on Haszno: eleven daily checks for a stuck parcel, a product about to run out, an ad or product
   that loses money, a purchase price that went up, lost Google clicks, a coming season, frequent returns, dead stock. Read what
   they found, switch each on or off, set the payment fee and shipping cost they count with, look again now, put a finding aside,
   ask the owner to act on it. Use for: "what did the watchers find", "turn off the dead stock watcher"; Hungarian: „mit találtak a
@@ -15,7 +15,7 @@ A watcher looks through the shop's own data once a day. It only finds and sugges
 
 ## First calls (read only)
 
-| Need | MCP (hosted) | CLI (0.28.0+) |
+| Need | MCP (hosted) | CLI (0.29.0+) |
 |---|---|---|
 | What they found, which are on | `haszno_watchers_list` | `haszno watchers --json` |
 | One watcher only | the same with `kind` | `haszno watchers list --kind elfekvo --json` |
@@ -23,7 +23,7 @@ A watcher looks through the shop's own data once a day. It only finds and sugges
 In the answer: `watchers` (`on`, `open` findings, `mayAct`, `failed`), `findings` with their `id`, `total`, `costs`, `checkedAt`. `page`
 is the address for the owner. A watcher that is off shows no findings, and a `failed` one could not look: neither means „minden rendben”.
 
-## The ten kinds
+## The eleven kinds
 
 | `kind` | Finds | What can follow |
 |---|---|---|
@@ -33,6 +33,7 @@ is the address for the owner. A watcher that is off shows no findings, and a `fa
 | `haszon` | Loses money over 90 days with ads, returns, payment fee and shipping counted in | Request: the new price. `value`: its `neededGross`. Missing: no price helps |
 | `dragulas` | The purchase price went up and the profit shrank | Request: the new price. `value`: its `neededGross` |
 | `google` | A product of a connected store lost at least 30% of its Google clicks in 4 weeks | Tells only: better texts, main `haszno` skill |
+| `kulcsszo` | A product of a connected store whose page does not say the words people search for it with | Tells only: the owner has the text written on the page, or better texts, main `haszno` skill |
 | `szezon` | A holiday or season within six weeks, with at least 3 products for it | Tells only: the owner prepares the sale on the page; newsletter: `haszno-marketing` skill |
 | `visszakuldes` | At least 3 returns, and at least 10% came back | Tells only: the most frequent reason |
 | `kifogyott_masnal` | In stock here, sold out in other shops | Tells only |
@@ -43,7 +44,7 @@ is the address for the owner. A watcher that is off shows no findings, and a `fa
 Show it, ask, and write only after the yes. MCP: the call without `confirm` is the preview, then the same with `confirm: true`. CLI: without
 `--yes` a preview, then the same with `--yes`.
 
-| Task | MCP (hosted) | CLI (0.28.0+) |
+| Task | MCP (hosted) | CLI (0.29.0+) |
 |---|---|---|
 | Switch on or off | `haszno_watchers_set` with `on`, `off`: lists of kinds | `haszno watchers on <kind...>`, `haszno watchers off <kind...>` |
 | Costs that `haszon` counts with | `haszno_watchers_set` with `costs`: `paymentFeePct` (0–20), `shippingCostNetPerUnit` (net Ft, 0–50 000) | `haszno watchers costs --payment-fee <pct> --shipping <Ft>` |

@@ -1,8 +1,8 @@
 ## Watchers (`haszno_watchers_*`) _(hosted, shop token)_
 
-Ten daily checks of the shop's own data. What each finds and how the work goes: `haszno-watchers` skill. All but the list need a `write` key.
+Eleven daily checks of the shop's own data. What each finds and how the work goes: `haszno-watchers` skill. All but the list need a `write` key.
 
-Kinds: `csomag`, `utanrendeles`, `hirdetes`, `haszon`, `dragulas`, `google`, `szezon`, `visszakuldes`, `kifogyott_masnal`, `elfekvo`.
+Kinds: `csomag`, `utanrendeles`, `hirdetes`, `haszon`, `dragulas`, `google`, `kulcsszo`, `szezon`, `visszakuldes`, `kifogyott_masnal`, `elfekvo`.
 
 | Tool | Parameters | Note |
 |---|---|---|

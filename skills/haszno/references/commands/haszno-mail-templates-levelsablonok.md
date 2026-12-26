@@ -1,4 +1,4 @@
-## `haszno mail-templates` — e-mail templates of Haszno Mail _(CLI 0.28.0+)_
+## `haszno mail-templates` — e-mail templates of Haszno Mail _(CLI 0.29.0+)_
 
 The same work as the hosted `haszno_email_template_*` tools; steps: `haszno-marketing` skill. A template is not a newsletter and not an automatic letter.
 

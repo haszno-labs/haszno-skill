@@ -11,7 +11,7 @@ it for that. The owner publishes in Haszno, under Webshop → Ügynökök; a yes
 | `haszno webshop inspect [page] [--verbose]` | read | The whole draft, or one page with its widgets |
 | `haszno webshop widgets [--category <category>]` | read | Available widgets |
 | `haszno webshop widget <type>` | read | Settings and an example of one widget |
-| `haszno webshop designs [--kind <kind>]` | read | Page templates, looks, phone menus, checkouts and free extras, with sample shops _(CLI 0.28.0+)_ |
+| `haszno webshop designs [--kind <kind>]` | read | Page templates, looks, phone menus, checkouts and free extras, with sample shops _(CLI 0.29.0+)_ |
 | `haszno webshop guide [section]` | read | The site builder guide |
 | `haszno webshop validate` | read | Errors and warnings in the draft |
 | `haszno webshop preview [--page <page>]` | read | Address of the published site or page; the draft is not visible there |

@@ -2,7 +2,7 @@
 
 Install / run:
 ```bash
-npm install -g @haszno/cli@0.28.0    # global install
+npm install -g @haszno/cli@0.29.0    # global install
 # OR install once via the shared installer:
 curl -fsSL https://raw.githubusercontent.com/haszno-labs/haszno-skill/main/install.sh | bash
 ```
@@ -26,7 +26,7 @@ curl -fsSL https://raw.githubusercontent.com/haszno-labs/haszno-skill/main/insta
 
 | Command | Shop token |
 |---|---|
-| `watchers`, `mail-templates` _(CLI 0.28.0+)_, `today`, `approvals`, `returns`, `reviews` _(CLI 0.26.0+)_, `stores`, `restock`, `orders late`, `shop`, `jobs`, `booking`, `webshop`, `repo`, `data`, `google`, `docs`, `api`, `modules` | ✅ |
+| `watchers`, `mail-templates` _(CLI 0.29.0+)_, `today`, `approvals`, `returns`, `reviews` _(CLI 0.26.0+)_, `stores`, `restock`, `orders late`, `shop`, `jobs`, `booking`, `webshop`, `repo`, `data`, `google`, `docs`, `api`, `modules` | ✅ |
 | `products list`, `show`, `price-plan`, `price-apply`, `price-status`; `orders list`; `proposals list`, `propose`; `account settings`, `rules list`, `rules automation`, `catalogue search`, `import list`, `connections list`, `blog` | ✅ |
 | `proposals approve`, `reject`, `rollback` | ❌ The owner decides in the web UI |
 | `account stats`, `impact`, `suppliers`, `settings update`; `products update`, `listing`, `apply-prices`, `describe`; other `rules` commands; `orders ship`; `import add`, `push`; `ideas`, `peers`, `feeds import-*` | ❌ Legacy key. With a shop token use the hosted MCP tools |
@@ -67,8 +67,8 @@ Open only the file you need. To find a command by name, search the folder `refer
 - [`haszno api` — Generic API client _(any auth)_](commands/haszno-api-generic-api-client.md) (2 KB)
 - [`haszno ads` — Google Ads a helyi gépről _(READ / WRITE — CLI ≥ 0.13.0)_](commands/haszno-ads-google-ads-a.md) (4 KB)
 - [`haszno repo` — linked GitHub repositories](commands/haszno-repo-linked-github-repositories.md) (1 KB)
-- [`haszno watchers` — the shop's watchers (figyelők) _(CLI 0.28.0+)_](commands/haszno-watchers-figyelok.md) (2 KB)
-- [`haszno mail-templates` — e-mail templates of Haszno Mail _(CLI 0.28.0+)_](commands/haszno-mail-templates-levelsablonok.md) (3 KB)
+- [`haszno watchers` — the shop's watchers (figyelők) _(CLI 0.29.0+)_](commands/haszno-watchers-figyelok.md) (2 KB)
+- [`haszno mail-templates` — e-mail templates of Haszno Mail _(CLI 0.29.0+)_](commands/haszno-mail-templates-levelsablonok.md) (3 KB)
 - [`haszno webshop` — edit the hosted webshop](commands/haszno-webshop-edit-the-hosted.md) (2 KB)
 - [`haszno modules` — workspace modules](commands/haszno-modules-workspace-modules.md) (1 KB)
 - [`haszno oneletrajz` — job-seeker profile (alias: `haszno jobseeker`)](commands/haszno-oneletrajz-job-seeker-profile.md) (1 KB)

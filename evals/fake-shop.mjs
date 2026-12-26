@@ -13,7 +13,7 @@
 
 const WATCHERS = {
   csomag: 'Elakadt csomag', utanrendeles: 'Utánrendelés', hirdetes: 'Hirdetés', haszon: 'Valódi haszon', dragulas: 'Drágulás', google: 'Google-visszaesés',
-  szezon: 'Szezon', visszakuldes: 'Visszaküldés', kifogyott_masnal: 'Másnál elfogyott', elfekvo: 'Elfekvő készlet',
+  kulcsszo: 'Kulcsszókereső', szezon: 'Szezon', visszakuldes: 'Visszaküldés', kifogyott_masnal: 'Másnál elfogyott', elfekvo: 'Elfekvő készlet',
 };
 const VAT = 1.27;
 const margin = (gross, cost) => (cost === null ? null : Math.round(((gross / VAT - cost) / (gross / VAT)) * 1000) / 10);
