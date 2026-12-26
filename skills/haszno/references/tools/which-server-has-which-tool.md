@@ -29,7 +29,7 @@ finders. A tool that a skill names but your list lacks is not gone. Reach the sa
 
 For larger work the owner can connect Haszno again with an address that lists more tools: `https://haszno.com/api/mcp?tools=all` for every
 tool (Claude Code on the web, claude.ai/code), or only some areas, for example
-`https://haszno.com/api/mcp?areas=orders,catalog` or `https://haszno.com/api/mcp?areas=webshop,site`. The address changes the list, not what is allowed.
+`https://haszno.com/mcp?areas=orders,catalog` or `https://haszno.com/mcp?areas=webshop,site`. The address changes the list, not what is allowed.
 
 | Not in the core list | Route |
 |---|---|

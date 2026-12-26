@@ -125,14 +125,14 @@
           "haszno_api_describe",
           "haszno_api_read",
           "haszno_api_call_status",
-          "https://haszno.com/api/mcp?areas=webshop,site",
+          "https://haszno.com/mcp?areas=webshop,site",
           [
             "do not send it again",
             "Do not send it again"
           ]
         ]
       },
-      "sha256": "80cfeb971870014ebf90aa9c94d9c476fb15869c43b4cbab26f276c2894ea25b"
+      "sha256": "dbf74f2fcc147cb7922577b84fa17e6b837c6bd31a5b31f22584d9ba7250d95a"
     },
     "haszno_site_builder_skill/workflow": {
       "file": "api/src/mcp/skills/site-builder-skill.ts",
