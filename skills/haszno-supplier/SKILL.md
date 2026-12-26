@@ -52,6 +52,8 @@ Haszno e-mails the resellers' orders to the supplier; no tool lists them. Say so
 
 ## Needs a yes
 
+The request itself is not the yes, also when it sounds like an order: show what would happen, end your turn with the question, and write only after the answer.
+
 [Safety rules](../haszno/references/safety.md) apply: show it and ask the user first before every upload, invitation and message.
 
 ## Model answer

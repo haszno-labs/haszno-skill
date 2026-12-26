@@ -2,7 +2,9 @@
 name: haszno
 description: >
   Run a business on Haszno (haszno.com, Hungarian webshop and dropshipping platform)
-  through haszno_* MCP tools or the `haszno` CLI. Start here for any Haszno task, and for
+  through haszno_* MCP tools or the `haszno` CLI. Load this or a topic skill BEFORE the first
+  haszno_* call. A request, even an order („küldd ki”, „vedd fel”), is not yet the yes: show what a
+  write or a paid call would do, end your turn, do it after the answer. For any Haszno task, and for
   everyday shop questions even when Haszno is not named: „hogy mennek a boltjaim?”, „miért
   esett vissza az eladás?”, „mi a teendő ma?”, „mi fogy el, mit rendeljek?”, „javítsd a
   termékleírásokat”, „veszteséges termékek”; "how are my shops doing", "low stock",
@@ -10,8 +12,6 @@ description: >
   catalogue and import list (partnerkatalógus, dropshipping termék), daily report, Haszno
   marketplace ads and reservations (hirdetés, foglalás, alku), job ads and job search on
   Haszno (álláshirdetés, állást keresek), modules, linked GitHub repo, sign-in problems.
-  Topic skills go deeper: pricing, orders and returns, marketing and Google Ads,
-  restaurant and gym, the supplier's side, webshop editing and blog, booking page, connecting a store, market and SEO data, API code.
 ---
 
 # Haszno: válassz eszközt a feladat alapján
@@ -25,7 +25,7 @@ description: >
 
 Teljes szöveg: [biztonsági szabályok](references/safety.md). Mindig érvényesek:
 
-- **Írás előtt előnézet és egyértelmű igen.** Az igen csak a megmutatott műveletre szól; a mentésre adott igen nem engedély közzétételre. A `confirm: true` és a `--yes` csak utána jöhet.
+- **Írás előtt előnézet és egyértelmű igen.** A kérés még nem az igen, akkor sem, ha utasítás („küldd el”, „vedd fel”, „ha hibás, fogadd el”): előbb mutasd meg, mi történne, és zárd kérdéssel a válaszod. Az igen csak a megmutatott műveletre szól; a mentésre adott igen nem engedély közzétételre. A `confirm: true` és a `--yes` csak utána jöhet.
 - **Pénz és kredit előtt szólj.** Adat-API-hívás, modul, hirdetés, beszállítói rendelés: mondd meg az árát, és várd meg az igent.
 - **Árjavaslatot csak a tulajdonos hagyhat jóvá vagy utasíthat el,** a https://haszno.com/app/jovahagyas oldalon. A `recommended.floorGross` alá soha ne menj, elutasított ár után se.
 - **Tömeges árírás előtt** ellenőrizd az automatikát: `haszno_get_shop_settings` → `automationPaused`, ennek híján `haszno_automation_get` vagy `haszno rules automation --json` → `paused`. Az érték legyen pontosan `false`. Ha szünetel, hiányzik a mező vagy nem tudod ellenőrizni, állj meg, és ne kapcsold vissza.

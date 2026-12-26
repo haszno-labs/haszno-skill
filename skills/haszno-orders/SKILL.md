@@ -56,6 +56,8 @@ Read the thread with `haszno_get_conversation_messages`, write the reply, show i
 
 ## Needs a yes
 
+The request itself is not the yes, also when it sounds like an order: show what would happen, end your turn with the question, and write only after the answer.
+
 [Safety rules](../haszno/references/safety.md) apply: ask the user first, order by order. That is approve, reject, forward (a purchase), ship, cancel, label, invoice, note, return decision, refused parcel, reply. A yes to one order is not a yes to the next.
 
 ## Common mistakes

@@ -28,7 +28,8 @@ can do the reading.
 4. **Show the list,** oldest promise to a buyer first: order number, what waits, since when, what you would do. At most ten rows,
    then how many are left.
 5. **Ask which one to handle.** The steps and their traps are in
-   `${CLAUDE_PLUGIN_ROOT}/skills/haszno-orders/SKILL.md`. Show the change and ask the user first, for each order.
+   `${CLAUDE_PLUGIN_ROOT}/skills/haszno-orders/SKILL.md`. Show the change and ask the user first, for each order: a request
+   such as „küldd el újra” is not yet the yes.
 
 ## Verification
 

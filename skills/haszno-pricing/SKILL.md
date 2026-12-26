@@ -51,6 +51,8 @@ Before any bulk price write check the automation switch. `automationPaused` (or 
 
 ## Needs a yes
 
+The request itself is not the yes, also when it sounds like an order: show what would happen, end your turn with the question, and write only after the answer.
+
 [Safety rules](../haszno/references/safety.md) apply. Ask the user first for:
 
 - Every proposal, price change, listing change, rule create, update or run, and pricing strategy change. Show old and new values first. A yes covers only what you showed.

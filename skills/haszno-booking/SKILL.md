@@ -40,12 +40,14 @@ Each is a write: show it and ask the user first.
 
 - One service or resource: `haszno_booking_upsert_service`, `haszno_booking_upsert_resource`. They match by name, so a new spelling creates a new entry.
 - Hours: `haszno_booking_set_hours` with `rows` replaces the whole week. Send every open day. Without `confirm: true` it is a preview.
-- Holiday: `haszno_booking_add_closure`.
+- Holiday: `haszno_booking_add_closure`. It has no preview and closes the day at once: first read the appointments of those days, name them, and ask. To take one back: `haszno_booking_get_setup` has its id, then `haszno_api_call` `DELETE /api/agent/booking/exceptions/{id}`, which waits for the owner.
 - Theme: `haszno_booking_set_theme`, or `haszno booking theme set --headline "<text>"`. It has no preview and changes the live page at once.
 - Offline: `haszno_booking_publish` with `published: false`, or `haszno booking unpublish --yes`.
 - CLI: use 0.25.0 or newer, older ones lose prices and hours. `haszno booking apply` has a dry run, the single commands save at once: [booking commands](../haszno/references/commands/haszno-booking-idopontfoglalo.md).
 
 ## Needs a yes
+
+The request itself is not the yes, also when it sounds like an order: show what would happen, end your turn with the question, and write only after the answer.
 
 [Safety rules](../haszno/references/safety.md) apply: show it and ask the user first before every apply, service, resource, hours, closure, theme, delete, publish and unpublish.
 

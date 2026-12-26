@@ -3,7 +3,9 @@
 These hold for every Haszno skill, command, tool and API call. The other files name only their own exceptions.
 
 1. **Preview, then yes, then write.** Reading needs no permission. Before a write show what changes (old and new value, target
-   store) and wait for the user's clear yes. The yes covers only what you showed. A draft is not permission to save, and a yes to
+   store) and wait for the user's clear yes. **The request is not that yes,** also when it is an order („küldd el”, „vedd fel”) or has a
+   condition („ha hibás, fogadd el”): the user has not seen yet which one, how much or to whom. So the turn that brings the request
+   ends with your question, not with the write. Choosing from what you showed („a sima, mehet”) is a yes. It covers only what you showed. A draft is not permission to save, and a yes to
    saving is not a yes to publishing. `confirm: true` and `--yes` come only after that yes. Some tools write at once without
    asking: the rule is the same for them.
 2. **Money and credits first.** Data API calls (`haszno_market_*`, `haszno data`), modules, ads and orders to a supplier cost

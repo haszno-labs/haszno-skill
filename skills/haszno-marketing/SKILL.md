@@ -69,6 +69,8 @@ Page: https://haszno.com/app/mailer/sablonok. Sending is done by a program with 
 
 ## Needs a yes
 
+The request itself is not the yes, also when it sounds like an order: show what would happen, end your turn with the question, and write only after the answer.
+
 [Safety rules](../haszno/references/safety.md) apply: ask the user first for every letter, switch, post, coupon, review decision and title. A yes to the text is not a yes to sending.
 
 ## Common mistakes
