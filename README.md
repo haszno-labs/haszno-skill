@@ -157,11 +157,13 @@ node ~/.claude/skills/haszno/update/update.mjs now      # update now, without th
 - It waits a day, twice over: GitHub has to say that the release and its file are at least 24 hours old, and your computer has to have
   seen exactly the same content at least 24 hours before. So a new version comes at the earliest a day after your computer first saw it,
   with the next start of Claude Code. If the content changes meanwhile, the day starts again and you are told.
+  The day has to go by on your computer's clock and on GitHub's.
 - The installer itself does not wait: `install.sh` puts the newest release in place at once, however new it is.
 - If the Haszno plugin is installed in Claude Code too, this copy does not update: Claude Code then uses the plugin's. Keep one of the two.
 - A session that is open during an update reads the new pages from then on. To have only the new ones, start a new session.
 - The release has to match its tag, a commit on `main`, and the fingerprint of every file. Then the security check of the version you
-  already have reads the new files. If anything is wrong, your version stays and you are told.
+  already have reads the new files. If anything is wrong, your version stays and you are told. If only a rule of
+  your version stops an honest release, the next one may pass, or run the installer again: it does not make these checks.
 - Did you change something in the skill? Then it is not overwritten: you are told what you changed and how to switch.
 - What it cannot protect you from: somebody who takes over our GitHub account and is not noticed for a day. The scan finds known patterns, not every bad intention.
 
@@ -201,7 +203,8 @@ Repo checks: `npm test`, `npm run check`, `npm run scan`, `bash tests/agent-guid
 `bash tests/references.sh` (links, anchors, description length).
 
 A change that people install needs a new `version` in `package.json` (and in `.codex-plugin/plugin.json`) and one line for the users in
-`scripts/changes.json`; `node scripts/release.mjs check` tells you. After the merge the release workflow makes the tag and the release.
+`scripts/changes.json`; `node scripts/release.mjs check` tells you, and `node scripts/release.mjs accepted` whether the copies of the last
+release would take it. After the merge the release workflow makes the tag and the release.
 
 Does an agent finish everyday tasks with this skill? `node scripts/eval-tasks.mjs <model>` gives it 37 tasks in Hungarian
 in a made-up shop behind a pretend server, never in a real one, and checks facts: the tools called, nothing written before

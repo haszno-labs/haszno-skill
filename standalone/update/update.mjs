@@ -5,7 +5,8 @@
 // What is trusted, all of it or nothing is installed:
 // - a published release of haszno-labs/haszno-skill over HTTPS; never a branch, never an older version
 // - its age, twice: GitHub says that the release and its haszno-skill.json are at least a day old, and this computer saw the same
-//   commit and the same haszno-skill.json at least a day ago. A date can be old while the content is new, so any change starts the day again
+//   commit and the same haszno-skill.json at least a day ago. A date can be old while the content is new, so any change starts the day again.
+//   A day has to go by on the clock of this computer and on GitHub's: one that is set forward does not shorten the wait
 // - its tag, which must point to a commit that is on main, with that version in package.json; a main that was rewritten is refused
 // - haszno-skill.json, which the release carries: the same version and commit, and the SHA-256 of every file
 // - the security scan (scan-skill.mjs) of the version that is installed now, run on the new files
@@ -36,6 +37,8 @@ const NEEDED = ['SKILL.md', 'update/update.mjs', 'update/scan-skill.mjs', ALLOWA
 const MOST_BYTES = 20_000_000; // of all files of a version; the skill has less than one million
 const MOST_DOWNLOAD = 64_000_000; // of Git in one go; the whole repository has two million
 const LOOK_AT = 5; // releases that are new to this computer, per look
+const REMEMBER = 2 * LOOK_AT; // releases in state.json
+const OWNER_FILE = '.haszno-installer-owned'; // as in install.sh
 
 const self = fileURLToPath(import.meta.url);
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
@@ -57,7 +60,10 @@ export function compare(a, b) {
 class SwitchedOff extends Error {}
 
 /** Something that must stop the update and that the user should hear about. Never with a text out of the release in it. */
-class Refused extends Error {}
+class Refused extends Error {
+  /** `ownRule`: a rule of the installed version stopped it. An honest release can run into one, and then only the installer helps. */
+  constructor(reason, { ownRule = false } = {}) { super(reason); this.ownRule = ownRule; }
+}
 
 // ---------------------------------------------------------------- the files of a version
 
@@ -77,7 +83,7 @@ export const git = (dir, args, options) => execFileSync('git', ['-C', dir, ...ar
 /** @returns {{ version: string, commit: string, haszno: object, files: Map<string, Buffer> }} the skill as it is in a commit */
 export function readCommit(dir, commit) {
   const { version, haszno } = parse(git(dir, ['cat-file', 'blob', `${commit}:package.json`]).toString(), 'package.json') ?? {};
-  if (!numbers(version)) throw new Refused(`no version in package.json of ${commit}`);
+  if (!numbers(version)) throw new Refused(`no version in package.json of ${commit}`, { ownRule: true });
   const files = new Map();
   const seen = new Set();
   let bytes = 0;
@@ -86,12 +92,12 @@ export function readCommit(dir, commit) {
     const place = placeOf(path);
     if (place === undefined) continue;
     // No links, no odd names, and no two names that are one file on a Mac.
-    if (!/^100(?:644|755)$/.test(mode) || !/^(?:[\w-][\w.-]*|\.claude-plugin)(?:\/[\w-][\w.-]*)*$/.test(place) || seen.has(place.toLowerCase())) throw new Refused('a link, or a file with an unexpected name');
-    if ((bytes += Number(size)) > MOST_BYTES) throw new Refused('it is far too large');
+    if (!/^100(?:644|755)$/.test(mode) || !/^(?:[\w-][\w.-]*|\.claude-plugin)(?:\/[\w-][\w.-]*)*$/.test(place) || seen.has(place.toLowerCase())) throw new Refused('a link, or a file with an unexpected name', { ownRule: true });
+    if ((bytes += Number(size)) > MOST_BYTES) throw new Refused('it is far too large', { ownRule: true });
     seen.add(place.toLowerCase());
     files.set(place, git(dir, ['cat-file', 'blob', id]));
   }
-  for (const needed of NEEDED) if (!files.has(needed)) throw new Refused(`${needed} is missing from ${version}`);
+  for (const needed of NEEDED) if (!files.has(needed)) throw new Refused(`${needed} is missing from ${version}`, { ownRule: true });
   return { version, commit, haszno, files };
 }
 
@@ -128,7 +134,7 @@ function isGone(pid) {
 
 /**
  * <HASZNO_HOME>/skill: versions/<version>-<commit>, state.json, repo.git, lock. In state.json:
- * link, auto; previous: { folder: the folder before it }; seen: { version: { commit, hash, since } or { refused } }; held, leftBehind, told,
+ * link, auto; previous: { folder: the folder before it }; seen: { version: { at, commit, hash, since, there } and, or only, { refused } }; held, leftBehind, told,
  * lastCheck, lastError, messages.
  */
 class Place {
@@ -187,6 +193,9 @@ class Place {
       const path = join(dirname(link), name);
       if (name.startsWith(`${basename(link)}.`) && /^[0-9a-f]{8}$/.test(name.slice(basename(link).length + 1)) && lstatSync(path).isSymbolicLink()
         && dirname(readlinkSync(path)) === this.versions) rmSync(path);
+      // The plain folder that point() put aside; it has the installer's mark. Not while it could be the only copy.
+      if (name.startsWith(`.${basename(link)}.`) && /^[0-9a-f]{8}$/.test(name.slice(basename(link).length + 2)) && lstatSync(path).isDirectory()
+        && lstatSync(join(path, OWNER_FILE), { throwIfNoEntry: false })?.isFile() && readFileSync(join(path, OWNER_FILE), 'utf8').trim() === 'skill' && this.current()) rmSync(path, { recursive: true });
     }
   }
 
@@ -200,7 +209,10 @@ class Place {
     const aside = join(dirname(link), `.${basename(next)}`);
     symlinkSync(dir, next);
     try {
-      if (folder) renameSync(link, aside);
+      if (folder) {
+        renameSync(link, aside);
+        writeFileSync(join(aside, OWNER_FILE), 'skill\n'); // for sweep(), should this be killed here
+      }
       renameSync(next, link);
     } catch (error) {
       if (folder && existsSync(aside) && !lstatSync(link, { throwIfNoEntry: false })) renameSync(aside, link);
@@ -253,10 +265,42 @@ class Place {
 
 // ---------------------------------------------------------------- the release on GitHub
 
-function download(url, most) {
+function download(url, most, ...options) {
   // -q: a personal .curlrc could switch the certificate check off. A proxy from the environment still works.
-  return execFileSync('curl', ['-q', '--silent', '--show-error', '--fail', '--location', '--max-redirs', '3', '--proto', '=https', '--proto-redir', '=https',
-    '--max-time', '30', '--max-filesize', String(most), '--user-agent', 'haszno-skill-update', url], { maxBuffer: most, timeout: 40_000, stdio: ['ignore', 'pipe', 'pipe'] });
+  try {
+    return execFileSync('curl', ['-q', '--silent', '--show-error', '--fail', '--location', '--max-redirs', '3', '--proto', '=https', '--proto-redir', '=https',
+      '--max-time', '30', '--max-filesize', String(most), '--user-agent', 'haszno-skill-update', ...options, url], { maxBuffer: most + 100_000, timeout: 40_000, stdio: ['ignore', 'pipe', 'pipe'] });
+  } catch (error) { throw new Error(`curl did not get ${basename(new URL(url).pathname)}: ${line(String(error.stderr ?? '')) || error.code || error.status}`); }
+}
+
+/** The list of releases, and a clock that starts at the time in GitHub's answer. The clock of this computer cannot move it. */
+function askGitHub() {
+  let bytes = download(`https://api.github.com/repos/${REPO}/releases?per_page=30`, 5_000_000, '--include');
+  const from = performance.now();
+  let head = '';
+  // A proxy's answer and a redirect have a head of their own; the last one counts.
+  while (bytes.subarray(0, 5).toString() === 'HTTP/' && bytes.includes('\r\n\r\n')) {
+    const end = bytes.indexOf('\r\n\r\n');
+    head = bytes.subarray(0, end).toString();
+    bytes = bytes.subarray(end + 4);
+  }
+  const date = Date.parse(/^date: *(.+)$/im.exec(head)?.[1]);
+  if (Number.isNaN(date)) throw new Error('GitHub did not say what time it is');
+  return { releases: parse(bytes.toString(), 'the list of releases'), there: () => Math.floor(date + performance.now() - from) };
+}
+
+/** Why Git could not download, in words of our own: its message can hold text of the other side. */
+export function whyNot({ code, signal, status, stderr }) {
+  const text = String(stderr ?? '');
+  if (code === 'ENOENT' || status === 127) return 'git was not found';
+  if (code === 'ETIMEDOUT') return 'it took too long';
+  if (signal === 'SIGXFSZ' || /died of signal (?:25|31)\b|file (?:too large|size limit exceeded)/i.test(text)) return 'it is too large';
+  if (/no space left|quota exceeded/i.test(text)) return 'the disk is full';
+  if (/permission denied|read-only file system/i.test(text)) return 'its folder cannot be written';
+  if (/couldn't find remote ref/i.test(text)) return 'GitHub does not have the tag or main';
+  if (/certificate|\bSSL\b|\bTLS\b/i.test(text)) return 'the secure connection to GitHub failed';
+  if (/could not resolve|connect|timed out|early EOF|hung up/i.test(text)) return 'no connection to GitHub';
+  return `git stopped with ${status ?? signal ?? code}`;
 }
 
 /** The published versions, oldest first. `at`: when the release or its ASSET was last put there; the release's own date alone says little. */
@@ -288,15 +332,20 @@ function fetchRelease(place, version) {
     { env: gitEnv(), timeout: 120_000, maxBuffer: 50_000_000, stdio: ['ignore', 'pipe', 'pipe'] });
   } catch (error) {
     const packs = join(repo, 'objects', 'pack');
-    for (const name of existsSync(packs) ? readdirSync(packs) : []) if (name.startsWith('tmp_')) rmSync(join(packs, name), { force: true });
+    let cutOff = false; // Git itself does not say that the shell stopped it
+    for (const name of existsSync(packs) ? readdirSync(packs) : []) {
+      if (!name.startsWith('tmp_')) continue;
+      cutOff ||= statSync(join(packs, name)).size >= MOST_DOWNLOAD / 1024 * 512;
+      rmSync(join(packs, name), { force: true });
+    }
     if (/\[rejected\]|fsck|bad object/.test(String(error.stderr))) throw new Refused(`main was rewritten, or the download of ${tag} is damaged`);
-    throw new Error(`the download of ${tag} did not work or was too large`);
+    throw new Error(`git did not get ${tag}: ${cutOff ? 'it is too large' : whyNot(error)}`);
   }
   const commit = git(repo, ['rev-parse', '--verify', `refs/tags/${tag}^{commit}`]).toString().trim();
   try { git(repo, ['merge-base', '--is-ancestor', commit, 'refs/heads/main']); } catch { throw new Refused(`the commit of ${tag} is not on main`); }
   const release = readCommit(repo, commit);
   const own = describe(release);
-  if (claim?.format !== 1) throw new Refused(`${tag} needs a newer installer`);
+  if (claim?.format !== 1) throw new Refused(`${tag} needs a newer installer`, { ownRule: true });
   if (claim.version !== version || own.version !== version || claim.commit !== commit) throw new Refused(`the version or the commit of ${tag} is not what the release says`);
   const paths = Object.keys(own.files);
   if (!isObject(claim.files) || Object.keys(claim.files).length !== paths.length || paths.some((path) => claim.files[path] !== own.files[path])) {
@@ -306,7 +355,7 @@ function fetchRelease(place, version) {
 }
 
 /** The scan of the installed version, for the files of a new one. */
-async function scanner() {
+export async function scanner() {
   const { scanSkill, scanText } = await import('./scan-skill.mjs');
   const known = json(join(dirname(self), 'scan-allow.json'));
   return (stage) => {
@@ -317,12 +366,12 @@ async function scanner() {
     const next = parse(text, 'scan-allow.json');
     const same = (a, b) => a.rule === b.rule && a.file === b.file && a.match === b.match;
     if (!Array.isArray(next) || !next.every((entry) => typeof entry?.file === 'string' && (!placeOf(entry.file) || known.some((one) => same(one, entry))))) {
-      throw new Refused('it would let the next security scan pass over something');
+      throw new Refused('it would let the next security scan pass over something', { ownRule: true });
     }
     const rest = known.reduce((left, { match }) => left.replaceAll(JSON.stringify(match), '""'), text);
     const findings = [...scanSkill(stage, allow).findings.filter(({ file }) => file !== ALLOWANCES), ...scanText(rest, ALLOWANCES)];
     const bad = findings.find(({ severity }) => /^(?:critical|high)$/.test(severity));
-    if (bad) throw new Refused(`the security scan stopped it: ${bad.rule}`);
+    if (bad) throw new Refused(`the security scan stopped it: ${bad.rule}`, { ownRule: true });
   };
 }
 
@@ -350,8 +399,8 @@ function olderTools(place, dir) {
   return [say(`Van újabb Haszno-eszköz a gépedre: ${old}. Frissítés: futtasd újra a telepítőt.`, `A newer Haszno tool is out for this computer: ${old}. To update it, run the installer again.`)];
 }
 
-function age(at) {
-  const hours = Math.floor((Date.now() - at) / (60 * 60 * 1000));
+function age(at, now) {
+  const hours = Math.floor((now - at) / (60 * 60 * 1000));
   if (hours < 1) return say('Kevesebb mint egy órája került ki.', 'It was put there less than an hour ago.');
   if (hours < 48) return say(`${hours} órája került ki.`, `It was put there ${hours} hours ago.`);
   return say(`${Math.floor(hours / 24)} napja került ki.`, `It was put there ${Math.floor(hours / 24)} days ago.`);
@@ -365,25 +414,28 @@ async function update(place, tell, { asked = false, replaceChanged = false } = {
   // After `back` only a version newer than the one that was left, unless the user asks.
   const { leftBehind } = place.state;
   const floor = !asked && numbers(leftBehind) && compare(leftBehind, installed) > 0 ? leftBehind : installed;
-  const newer = published(parse(download(`https://api.github.com/repos/${REPO}/releases?per_page=30`, 5_000_000).toString(), 'the list of releases'))
-    .filter(({ version }) => compare(version, floor) > 0);
-  // Kept as long as the version is not installed, also when it is gone from the list: it could come back with something else in it.
+  const { releases, there } = askGitHub();
+  const newer = published(releases).filter(({ version }) => compare(version, floor) > 0);
+  // Kept also when a version is gone from the list: it could come back with something else in it. What was seen last stays longest, so
+  // nobody can fill this up for good; a version that is forgotten waits its day again.
   const seen = Object.fromEntries(Object.entries(isObject(place.state.seen) ? place.state.seen : {}).filter(([version, one]) => numbers(version) && isObject(one) && compare(version, installed) > 0));
-  const looked = asked ? newer.slice(-1) : newer.filter(({ version }, i) => i >= newer.length - LOOK_AT || Object.hasOwn(seen, version));
+  // The next look is a day after this moment, so that what was first seen now is a day old by then.
+  const remember = () => place.save({ ...(!asked && { lastCheck: Date.now() }), seen: Object.fromEntries(Object.entries(seen).sort(([, a], [, b]) => (b.since || 0) - (a.since || 0)).slice(0, REMEMBER)) });
 
-  const refuse = (version, reason, entry) => {
+  const refuse = (version, { message: reason, ownRule }, entry) => {
     const heard = seen[version]?.refused === reason;
-    seen[version] = { ...entry, refused: reason };
+    seen[version] = { since: Date.now(), ...entry, refused: reason, by: installed };
     if (asked || !heard) {
-      tell(say(`A Haszno skill ${version} verzióját nem telepítettem, mert nem ment át az ellenőrzésen (${reason}). Maradt a ${installed}.`,
-        `Haszno skill ${version} was not installed because it did not pass the checks (${reason}). ${installed} stays.`));
+      const [hu, en] = ownRule ? [' Várd meg a következő verziót, vagy ha ebben megbízol, futtasd újra a telepítőt: az ezt nem ellenőrzi.', ' Wait for the next version, or run the installer again if you trust this one: the installer does not check this.'] : ['', ''];
+      tell(say(`A Haszno skill ${version} verzióját nem telepítettem, mert nem ment át az ellenőrzésen (${reason}). Maradt a ${installed}.${hu}`,
+        `Haszno skill ${version} was not installed because it did not pass the checks (${reason}). ${installed} stays.${en}`));
     }
-    place.save({ seen });
+    remember();
   };
 
-  const found = [];
   let failed;
-  for (const { version, at } of looked) {
+  /** Downloads a version and compares it with what this computer saw before. */
+  const see = ({ version, at }) => {
     try {
       place.alive();
       const one = fetchRelease(place, version);
@@ -394,28 +446,38 @@ async function update(place, tell, { asked = false, replaceChanged = false } = {
           : say(`A Haszno skill ${version} verzióját kicserélték a GitHubon, mióta ez a gép először látta. Nem telepítettem, az egynapos várakozás újraindul.`,
             `Haszno skill ${version} was replaced on GitHub after this computer first saw it. It was not installed, and the wait of one day starts again.`));
       }
-      if (!same || !(before.since <= Date.now())) seen[version] = { commit: one.commit, hash: one.hash, since: Date.now() };
-      place.save({ seen });
-      found.unshift({ ...one, at });
+      // A time that is still to come was written with a wrong clock.
+      seen[version] = same && before.since <= Date.now() && before.there <= there() ? { ...before, at } : { at, commit: one.commit, hash: one.hash, since: Date.now(), there: there() };
+      remember();
+      return one;
     } catch (error) {
-      if (error instanceof Refused) refuse(version, error.message);
+      if (error instanceof Refused) refuse(version, error);
       else if (asked) throw error;
       else failed = error; // the other versions still get their look
+      return undefined;
     }
-  }
-  // The next look is a day after this moment, so that what was first seen now is a day old by then.
-  if (!asked) place.save({ lastCheck: Date.now() });
+  };
+  // What waits is not downloaded again before its day is over, unless GitHub shows another date for it. Then it is compared.
+  if (!asked) newer.filter(({ version, at }, i) => (seen[version]?.commit ? seen[version].at !== at : seen[version] || i >= newer.length - LOOK_AT)).forEach(see);
 
-  const old = (since) => Date.now() - since >= DAY;
-  for (const { version, at, release, record } of found.filter((one) => asked || (old(one.at) && old(seen[one.version].since)))) {
+  const isDue = ({ version, at }) => {
+    const { commit, since, there: sinceThere, refused, by } = seen[version] ?? {};
+    return commit !== undefined && !(refused && by === installed) // the same scan would stop it again
+      && Date.now() - since >= DAY && there() - sinceThere >= DAY && Date.now() - at >= DAY && there() - at >= DAY;
+  };
+  for (const listed of asked ? newer.slice(-1) : newer.filter(isDue).reverse()) {
+    const { version, at } = listed;
     const changed = changedFiles(dir);
+    if (!asked && changed.length && place.state.held === version) break; // said once per version
+    const one = see(listed);
+    if (!one || !(asked || isDue(listed))) continue;
+    const { release, record } = one;
     if (changed.length && !replaceChanged) {
-      if (!asked && place.state.held === version) return; // said once per version
       place.save({ held: version });
       const names = `${changed.slice(0, 3).join(', ')}${changed.length > 3 ? ', …' : ''}`;
       tell(say(`A Haszno skill ${version} verziója megjelent, de nem írtam felül, mert ezeken változtattál: ${names}. Átállás (a mostani mappa megmarad): ${command(place, 'now --replace-changed')}`,
         `Haszno skill ${version} is out. It was not installed because you changed: ${names}. To switch (your folder is kept): ${command(place, 'now --replace-changed')}`));
-      return;
+      break;
     }
     try {
       const scan = await scanner();
@@ -426,13 +488,12 @@ async function update(place, tell, { asked = false, replaceChanged = false } = {
     } catch (error) {
       if (error instanceof SwitchedOff) return;
       if (!(error instanceof Refused)) throw error;
-      const { commit, hash, since } = seen[version];
-      refuse(version, error.message, { commit, hash, since });
+      refuse(version, error, seen[version]);
       continue; // an older one that is new here too may be fine
     }
     place.save({ leftBehind: null, held: null, seen: Object.fromEntries(Object.entries(seen).filter(([one]) => compare(one, version) > 0)) });
     const undo = command(place, 'back');
-    const [hu, en] = asked ? [` ${age(at).hu}`, ` ${age(at).en}`] : ['', ''];
+    const [hu, en] = asked ? [` ${age(at, there()).hu}`, ` ${age(at, there()).en}`] : ['', ''];
     tell(say(`A Haszno skill frissült: ${installed} → ${version}.${hu} ${record.changes.hu} Vissza az előzőre: ${undo}`, `The Haszno skill was updated: ${installed} → ${version}.${en} ${record.changes.en} To go back: ${undo}`));
     break;
   }
