@@ -11,7 +11,7 @@ Read only. Reply in the user's language. Never ask for a key, a token or a passw
 1. Look at your tool list for `haszno_*` tools from the hosted server (`https://haszno.com/api/mcp`).
 2. If they are missing or answer 401, the user signs in: `/mcp`, then the Haszno server, in the browser.
 3. Without MCP, check the CLI: `haszno account doctor --json`. If `haszno` is not installed, offer
-   `npm install -g @haszno/cli@0.25.0` and wait for a yes.
+   `npm install -g @haszno/cli@0.25.1` and wait for a yes.
 
 ## Plan
 

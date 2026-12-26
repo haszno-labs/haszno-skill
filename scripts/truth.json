@@ -1,6 +1,6 @@
 {
   "versions": {
-    "cli": "0.25.0",
+    "cli": "0.25.1",
     "mcp": "0.15.0"
   },
   "cli": [
@@ -1511,7 +1511,6 @@
     "haszno_webshop_list_pages",
     "haszno_webshop_list_widgets",
     "haszno_webshop_page_batch",
-    "haszno_webshop_preview_url",
     "haszno_webshop_publish",
     "haszno_webshop_set_brand",
     "haszno_webshop_undo",
