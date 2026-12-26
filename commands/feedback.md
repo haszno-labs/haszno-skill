@@ -28,17 +28,19 @@ The message goes to the Haszno support inbox, where people read it.
    Never offer anything for a star, never star without the yes, and never ask for one right after a failure.
 4. **Preview and yes.** Run the command of step 5 once without `--yes`: it prints exactly what would be sent and starred, and stops
    with exit code 1. Show that. Wait for a clear yes to exactly that.
-5. **Send**: the same command with `--yes`. Put the message in single quotes, so that the shell runs nothing in it.
+5. **Send**: the same command with `--yes`. Put the message in single quotes, so that the shell runs nothing in it;
+   an apostrophe inside it is written `'\''`.
    - Star, with or without a message: `haszno star '<message>' --yes --json`. The report goes out by itself after the stars.
    - Message only: `haszno feedback '<message>' --kind hiba --yes --json` (or `otlet`, `dicseret`). Add `--email <address>` only
      if the user wants an answer and gave the address.
    - No CLI, message only: `haszno_api_call` with `POST /api/support/conversations`, `confirm: true` and the body
      `{"body": "<message>", "topic": "egyeb", "locale": "hu"}`, plus `"email"` as above. This **only queues** the message: give the
-     user the `approvalUrl`, where the shop owner lets it go.
+     user the `approvalUrl`, where the shop owner lets it go. Here the body is the preview, it holds no versions, and the request
+     goes through their own Haszno account: say so.
 
 ## Verification
 
-- CLI: `feedback.sent` or `sent` must be `true`. `false` means it was refused, with the reason in `error`; `failed` lists the
+- CLI: `feedback.sent` or `sent` must be `true`. `false` means it was not sent; `error` has the reason if it was tried; `failed` lists the
   repositories that got no star.
 - `feedback.sent: null` or the code `uncertain` means it may have arrived. Do not send it again.
 - `haszno_api_call`: say that it was sent only after `haszno_api_call_status` reports the call as executed. Until then it waits.
