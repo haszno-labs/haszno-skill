@@ -40,6 +40,7 @@ tool (Claude Code on the web, claude.ai/code), or only some areas, for example
 | `haszno_google_text_results` | `GET /api/shop-connections/{id}/products/text-results` |
 | `haszno_list_restock` | `GET /api/restock` |
 | `haszno_create_purchase_draft` | `POST /api/restock/purchase-orders`, `body` `{ "items": [{ "id": "p12", "quantity": 40 }] }`: makes the draft at once |
+| `haszno_webshop_template_list`, `haszno_webshop_design_list` | `GET /api/webshop/templates`, `GET /api/webshop/designs`. To change them connect with `areas=webshop,site`: there the tools show a preview first |
 | `haszno_watchers_list` | `GET /api/watchers` |
 | `haszno_watchers_set` | `PUT /api/watchers/settings`, `body` `{ "off": ["elfekvo"] }`: `off` is the whole list, a kind left out is switched on. Read it first |
 | `haszno_watchers_request_action` | `POST /api/watchers/{kind}/act` (queued for the owner) |

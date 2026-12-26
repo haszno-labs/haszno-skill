@@ -18,7 +18,7 @@ A watcher looks through the shop's own data once a day. It only finds and sugges
 | Need | MCP (hosted) | CLI (0.30.0+) |
 |---|---|---|
 | What they found, which are on | `haszno_watchers_list` | `haszno watchers --json` |
-| One watcher only | the same with `kind` | `haszno watchers list --kind elfekvo --json` |
+| One watcher only (the six kinds from `kozel` to `kepleiras`: CLI 0.31.0+) | the same with `kind` | `haszno watchers list --kind elfekvo --json` |
 
 In the answer: `watchers` (`on`, `open` findings, `mayAct`, `failed`), `findings` with their `id`, `total`, `costs`, `checkedAt`. `page`
 is the address for the owner. A watcher that is off shows no findings, and a `failed` one could not look: neither means „minden rendben”.

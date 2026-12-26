@@ -57,9 +57,9 @@ Undo: `haszno webshop undo --base-version <n>` steps the draft back. The live sh
 - Save a look, menu, checkout or extra only after a yes; the buyers see it when the owner publishes.
 - `freeShippingFrom` is the shop's real limit. Ask for it; without it the free shipping bar shows nothing.
 
-## Bring something in: picture, template, own HTML design (hosted)
+## Bring something in: picture, template, own HTML design
 
-„Töltsd fel ezt a képet”, „ezt a Claude-ban készült oldalt tedd a webshopomba”. Take the first row that fits:
+„Töltsd fel ezt a képet”, „ezt a Claude-ban készült oldalt tedd a webshopomba”. From the command line too (CLI 0.31.0+). Take the first row that fits:
 
 | The user has | Use | Can the owner edit the text in the editor? |
 |---|---|---|
@@ -67,6 +67,9 @@ Undo: `haszno webshop undo --base-version <n>` steps the draft back. The live sh
 | A wish, a sketch or a design that Haszno's widgets can show | Widgets: `haszno_webshop_page_batch` | Yes, and Google reads it |
 | A ready page of Haszno, or a page to use again in another webshop | `haszno_webshop_template_list`, then `haszno_webshop_template_apply`; to put pages aside `haszno_webshop_template_save` | Yes |
 | Finished HTML and CSS that must look exactly so | `haszno_webshop_design_upload`, then `add_widget` with the `widget` it gives | No, and Google reads only its `title` and `alt` |
+
+Command line: `haszno upload <file>` and `haszno webshop templates save` save at once; `haszno webshop templates apply` and
+`haszno webshop own-designs upload <file.html>` only with `--yes`.
 
 Prefer the widgets also when the user hands you HTML: offer to rebuild its headings, texts, products and forms from them, and keep the own design for the decorative part.
 
@@ -76,7 +79,7 @@ Prefer the widgets also when the user hands you HTML: offer to rebuild its headi
 - Never rebuild another shop's page or take its pictures or texts. The user has to have the right to what you upload.
 - No pages in bulk: not one per town, synonym or filter. Google can push the whole domain back for it.
 
-Parameters, limits, file sizes and errors: [uploads, designs and templates](../haszno/references/tools/webshop-uploads.md).
+Parameters, limits, file sizes and errors: [uploads, designs and templates](../haszno/references/tools/webshop-uploads.md); [commands](../haszno/references/commands/haszno-webshop-edit-the-hosted.md).
 
 ## Messages from the Haszno editors (hosted)
 

@@ -1,6 +1,6 @@
 {
   "versions": {
-    "cli": "0.30.0",
+    "cli": "0.31.0",
     "mcp": "0.16.1"
   },
   "cli": [
@@ -348,6 +348,7 @@
     "update enable",
     "update help",
     "update status",
+    "upload",
     "vaszon",
     "video create",
     "video help",
@@ -367,10 +368,14 @@
     "webshop help",
     "webshop inspect",
     "webshop list",
+    "webshop mintak",
+    "webshop own-designs",
     "webshop pages",
     "webshop preview",
     "webshop publish",
+    "webshop sajat-dizajnok",
     "webshop studio",
+    "webshop templates",
     "webshop tool",
     "webshop undo",
     "webshop validate",
@@ -1603,6 +1608,9 @@
     "update disable": [],
     "update enable": [],
     "update status": [],
+    "upload": [
+      "--purpose"
+    ],
     "vaszon": [
       "--allow-origin",
       "--open",

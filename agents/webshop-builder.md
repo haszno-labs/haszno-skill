@@ -35,7 +35,7 @@ Use the hosted `haszno_webshop_*` tools if your tool list has them, else the CLI
 ## Hard limits
 
 - No write without explicit approval from the main conversation, quoting the user's yes to this change.
-  `batch`, `brand` and `undo` save at once, without a question.
+  `batch`, `brand`, `undo`, `haszno upload` and a new template save at once, without a question.
 - Never publish. The owner publishes in Haszno (Webshop → Ügynökök), where the approval code is made. It sends the
   whole draft, including other people's changes: list them.
 - `haszno webshop tool <name>` can call a tool that publishes. Treat it with the same care.

@@ -45,7 +45,7 @@ For „csinálj egy üdvözlő e-mail sablont”, „írd át a sablon tárgyát
 
 1. Read `haszno_email_template_skill`. Then `haszno_email_template_get`, or `haszno_email_template_create`: a new letter can begin from a ready `starter` (`welcome`, `order-confirmation`, `shipped`, `cart`, `newsletter`, `sale`, …; the list answers with all of them), as a copy (`copy_of`), or empty.
 2. `haszno_email_template_edit` with `base_version` and `ops`. It saves the draft at once, and letters already in use stay as they are: show the old and the new text and ask the user first. „Mutass több változatot”: `haszno_email_template_variants`, the owner chooses. Take a change back: `haszno_email_template_undo`.
-   A picture from the user's machine: `haszno_upload_url` with `purpose: "mail_image"`, then the `url` it gives into the letter. Not `image`: that one is often stored as WebP, which Outlook does not show. [How to upload](../haszno/references/tools/webshop-uploads.md).
+   A picture from the user's machine: `haszno_upload_url` with `purpose: "mail_image"`, then the `url` it gives into the letter. From the command line: `haszno upload <file> --purpose mail_image` (CLI 0.31.0+). Not `image`: that one is often stored as WebP, which Outlook does not show. [How to upload](../haszno/references/tools/webshop-uploads.md).
 3. `haszno_email_template_check` finds missing pictures, texts and links; a `blocking` one stops publishing. Once, at the end, with `links: true`: only then does it open the links and find dead ones.
 4. Show the letter (`haszno_email_template_preview`). `haszno_email_template_publish` without `confirm`, and after a yes with `version` and `confirm: true`. It only asks: the owner publishes at the `approvalUrl`.
 
