@@ -10,6 +10,8 @@ Read only for the shop; step 7 may switch on this plugin's updates, after a yes.
 
 1. Look at your tool list for `haszno_*` tools from the hosted server (`https://haszno.com/api/mcp`).
 2. If they are missing or answer 401, the user signs in: `/mcp`, then the Haszno server, in the browser.
+   In Claude Code on the web (claude.ai/code) the tools come from the user's claude.ai connectors instead: claude.ai → Settings → Connectors →
+   Add custom connector, address `https://haszno.com/api/mcp?tools=all`, sign in, then a new session. An older Haszno connector is removed first.
 3. Without MCP, check the CLI: `haszno account doctor --json`. If `haszno` is not installed, offer
    `npm install -g @haszno/cli@0.27.0` and wait for a yes.
 

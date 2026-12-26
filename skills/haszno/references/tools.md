@@ -42,6 +42,7 @@ Open only the file you need. To find a tool by name, search the folder `referenc
 - [Napi piaci menedzser (`haszno_daily_report`, `haszno_research_brief`, `haszno_post_findings`, `haszno_list_actions`, `haszno_propose_action`, `haszno_withdraw_action`)](tools/napi-piaci-menedzser.md) (5 KB)
 - [Booking (`haszno_booking_*`) _(shop token)_](tools/booking.md) (2 KB)
 - [Products and texts of a connected store (`haszno_store_*`) _(hosted)_](tools/store-products.md) (2 KB)
+- [Watchers (`haszno_watchers_*`) _(hosted)_](tools/watchers.md) (2 KB)
 - [Generic API tools _(hosted, shop token)_](tools/generic-api-tools.md) (2 KB)
 - [Typed orders, returns, coupons, and shop settings _(shop token)_](tools/typed-orders-returns-coupons-and.md) (4 KB)
 - [Typed catalog tools — products, import-list, rules, proposals, pricing _(shop token)_](tools/typed-catalog-tools-products-import.md) (4 KB)

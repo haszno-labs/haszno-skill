@@ -18,7 +18,7 @@ A plugin that makes your coding agent know Haszno, like the Vercel plugin does f
 |---|---|
 | Hosted MCP server | Your products, prices, orders, market data and webshop as tools. You sign in in the browser, no key to copy |
 | `haszno` skill | The whole platform: how your shops are doing, orders, stock, product texts, marketplace. One page of safety rules and step-by-step recipes |
-| Topic skills | `haszno-api`, `haszno-pricing`, `haszno-market-data`, `haszno-webshop`, `haszno-connect-shop`, `haszno-booking`, `haszno-orders`, `haszno-marketing`, `haszno-restaurant-gym`, `haszno-supplier`: the agent loads only what the task needs |
+| Topic skills | `haszno-api`, `haszno-pricing`, `haszno-market-data`, `haszno-webshop`, `haszno-connect-shop`, `haszno-booking`, `haszno-orders`, `haszno-marketing`, `haszno-restaurant-gym`, `haszno-supplier`, `haszno-watchers`: the agent loads only what the task needs |
 | Commands | `/haszno:setup`, `/haszno:status`, `/haszno:prices`, `/haszno:google`, `/haszno:webshop`, `/haszno:orders`, `/haszno:texts`, `/haszno:restock`, `/haszno:feedback` |
 | Specialist agents | `pricing-advisor`, `order-advisor`, `google-advisor`, `webshop-builder`, `integration-engineer` |
 | Session start | A few lines of context, only in a folder that uses Haszno |
@@ -59,6 +59,20 @@ Used the script below before? Remove what it installed, or you get the skill and
 
 Only the skills, for any other agent: `npx skills add haszno-labs/haszno-skill`. Install all of them: the topic skills link to
 the `haszno` skill.
+
+---
+
+## Use it in Claude Code on the web
+
+[claude.ai/code](https://claude.ai/code) takes its tools from your claude.ai connectors:
+
+1. In claude.ai open Settings → Connectors ([claude.ai/customize/connectors](https://claude.ai/customize/connectors)). If Haszno is already there, remove
+   it first, so that it is not connected twice.
+2. Add custom connector, with the address `https://haszno.com/api/mcp?tools=all`. Without `?tools=all` a claude.ai connector lists only the core tools.
+3. Sign in to Haszno, and allow writing if the agent should also change things.
+4. Start a new session in Claude Code: the tools are there.
+
+On your own computer the plugin above is enough, or only the server: `claude mcp add --transport http haszno https://haszno.com/api/mcp`.
 
 ---
 
@@ -206,7 +220,7 @@ A change that people install needs a new `version` in `package.json` (and in `.c
 `scripts/changes.json`; `node scripts/release.mjs check` tells you, and `node scripts/release.mjs accepted` whether the copies of the last
 release would take it. They never take a new allowance in `scripts/scan-allow.json` for a page of the skill: if the scan stops a page, change the page. After the merge the release workflow makes the tag and the release.
 
-Does an agent finish everyday tasks with this skill? `node scripts/eval-tasks.mjs <model>` gives it 37 tasks in Hungarian
+Does an agent finish everyday tasks with this skill? `node scripts/eval-tasks.mjs <model>` gives it 39 tasks in Hungarian
 in a made-up shop behind a pretend server, never in a real one, and checks facts: the tools called, nothing written before
 the owner's yes, the right figures. It uses your signed-in `claude` command and spends its quota. For a few tasks only, add
 their names from `evals/tasks.json`.

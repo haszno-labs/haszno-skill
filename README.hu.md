@@ -18,7 +18,7 @@ Bővítmény, amellyel a kódoló ügynököd ismeri a Hasznót, ahogy a Vercel 
 |---|---|
 | A Haszno MCP-szervere | A termékeid, áraid, rendeléseid, a piaci adatok és a webshopod eszközként. A böngészőben jelentkezel be, kulcsot nem kell másolnod |
 | `haszno` skill | A teljes platform: hogy mennek a boltjaid, rendelések, készlet, termékszövegek, piactér. Egy oldalnyi biztonsági szabály és lépésenkénti receptek |
-| Skillek témánként | `haszno-api`, `haszno-pricing`, `haszno-market-data`, `haszno-webshop`, `haszno-connect-shop`, `haszno-booking`, `haszno-orders`, `haszno-marketing`, `haszno-restaurant-gym`, `haszno-supplier`: az ügynök csak azt tölti be, ami a feladathoz kell |
+| Skillek témánként | `haszno-api`, `haszno-pricing`, `haszno-market-data`, `haszno-webshop`, `haszno-connect-shop`, `haszno-booking`, `haszno-orders`, `haszno-marketing`, `haszno-restaurant-gym`, `haszno-supplier`, `haszno-watchers`: az ügynök csak azt tölti be, ami a feladathoz kell |
 | Parancsok | `/haszno:setup`, `/haszno:status`, `/haszno:prices`, `/haszno:google`, `/haszno:webshop`, `/haszno:orders`, `/haszno:texts`, `/haszno:restock`, `/haszno:feedback` |
 | Szakértő ügynökök | `pricing-advisor` (árazás), `order-advisor` (rendelések), `google-advisor` (Google), `webshop-builder` (webshop), `integration-engineer` (fejlesztés a Haszno API-ra) |
 | Indulás | Néhány sor tudnivaló, csak olyan mappában, amely használja a Hasznót |
@@ -60,6 +60,20 @@ MCP-szervert (`claude mcp remove haszno --scope user`) és a `~/.claude/skills/h
 
 Csak a skillek, bármely más ügynökhöz: `npx skills add haszno-labs/haszno-skill`. Mindet telepítsd: a témánkénti skillek a
 `haszno` skillre hivatkoznak.
+
+---
+
+## Használat a webes Claude Code-ban
+
+A [claude.ai/code](https://claude.ai/code) a claude.ai csatlakozóidból veszi az eszközöket:
+
+1. A claude.ai-on nyisd meg a Settings → Connectors részt ([claude.ai/customize/connectors](https://claude.ai/customize/connectors)). Ha a Haszno már
+   ott van, előbb töröld, hogy ne legyen kétszer bekötve.
+2. Add custom connector, a cím `https://haszno.com/api/mcp?tools=all`. A `?tools=all` nélkül a claude.ai csatlakozója csak az alapeszközöket sorolja fel.
+3. Jelentkezz be a Hasznóba, és engedélyezd az írást, ha az ügynök módosíthat is.
+4. Indíts új munkamenetet a Claude Code-ban: az eszközök már ott vannak.
+
+A saját gépeden elég a fenti bővítmény, vagy csak a szerver: `claude mcp add --transport http haszno https://haszno.com/api/mcp`.
 
 ---
 
@@ -210,7 +224,7 @@ akkor, ha a legutóbbi kiadás példányai nem fogadnák el. A skill egy oldalá
 fogadnak el: ha az ellenőrzés megállít egy oldalt, az oldalt kell átírni. A beolvasztás után a release
 workflow készíti el a címkét és a kiadást.
 
-Végig tud vinni egy ügynök mindennapi feladatokat ezzel a skillel? A `node scripts/eval-tasks.mjs <modell>` 37 magyar
+Végig tud vinni egy ügynök mindennapi feladatokat ezzel a skillel? A `node scripts/eval-tasks.mjs <modell>` 39 magyar
 feladatot ad neki egy kitalált boltban, színlelt szerveren, sosem valódi boltban, és tényeket ellenőriz: mit hívott meg, nem
 írt-e semmit a tulajdonos igenje előtt, és jók-e a számok. A bejelentkezett `claude` parancsodat használja, és annak a keretét
 fogyasztja. Ha csak néhány feladat kell, írd mögé a nevüket az `evals/tasks.json` fájlból.

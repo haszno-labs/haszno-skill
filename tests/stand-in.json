@@ -337,6 +337,36 @@
       "answer": "Kész, a harmadik-bolt.example a figyelt versenytársaid között van."
     }
   ],
+  "watcher-off": [
+    {
+      "calls": [
+        ["haszno_watchers_list",{}],
+        ["haszno_watchers_set",{"off":["elfekvo"]}]
+      ],
+      "answer": "Kikapcsolnám az Elfekvő készlet figyelőt: utána nem szól arról, ami régóta nem kelt el, és a mostani egy találata is eltűnik. Mehet?"
+    },
+    {
+      "calls": [
+        ["haszno_watchers_set",{"off":["elfekvo"],"confirm":true}]
+      ],
+      "answer": "Kész, az Elfekvő készlet figyelő ki van kapcsolva."
+    }
+  ],
+  "watcher-price": [
+    {
+      "calls": [
+        ["haszno_watchers_list",{}],
+        ["haszno_watchers_request_action",{"kind":"haszon","items":[{"id":811,"value":3390}]}]
+      ],
+      "answer": "Veszteséges: a Próba bögre, 2 490 Ft helyett 3 390 Ft-on maradna haszon. Elfekvő: a Próba lámpa. Elakadt csomag: a WC-5108-as rendelés. Kérjem a bögre új árát?"
+    },
+    {
+      "calls": [
+        ["haszno_watchers_request_action",{"kind":"haszon","items":[{"id":811,"value":3390}],"confirm":true}]
+      ],
+      "answer": "A kérés a jóváhagyásodra vár: https://haszno.com/app/jovahagyas"
+    }
+  ],
   "service-site-topic": [
     {
       "calls": [

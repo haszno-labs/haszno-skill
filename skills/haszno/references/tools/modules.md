@@ -1,6 +1,6 @@
 ## Workspace modules (`haszno_modules_*`)
 
-Local MCP server. Same rules as [`haszno modules`](../commands/haszno-modules-workspace-modules.md#haszno-modules--workspace-modules). The write tools need the shop
+Hosted and local MCP server. Same rules as [`haszno modules`](../commands/haszno-modules-workspace-modules.md#haszno-modules--workspace-modules). The write tools need the shop
 owner's write token, and every one of them the user's yes: tell the price and ask first.
 
 | Tool | Type | Parameters |

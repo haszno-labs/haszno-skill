@@ -122,6 +122,14 @@
     "feeds import-market",
     "feeds import-supplier",
     "feeds urls",
+    "figyelok act",
+    "figyelok costs",
+    "figyelok dismiss",
+    "figyelok help",
+    "figyelok list",
+    "figyelok off",
+    "figyelok on",
+    "figyelok run",
     "google check",
     "google guide",
     "google help",
@@ -146,8 +154,32 @@
     "jobseeker sectors",
     "jobseeker set",
     "jobseeker show",
+    "levelsablonok check",
+    "levelsablonok create",
+    "levelsablonok edit",
+    "levelsablonok get",
+    "levelsablonok guide",
+    "levelsablonok help",
+    "levelsablonok list",
+    "levelsablonok preview",
+    "levelsablonok publish",
+    "levelsablonok starters",
+    "levelsablonok undo",
+    "levelsablonok variants",
     "login",
     "logout",
+    "mail-templates check",
+    "mail-templates create",
+    "mail-templates edit",
+    "mail-templates get",
+    "mail-templates guide",
+    "mail-templates help",
+    "mail-templates list",
+    "mail-templates preview",
+    "mail-templates publish",
+    "mail-templates starters",
+    "mail-templates undo",
+    "mail-templates variants",
     "modules cancel",
     "modules enable",
     "modules help",
@@ -278,8 +310,17 @@
     "video create",
     "video help",
     "video list",
+    "watchers act",
+    "watchers costs",
+    "watchers dismiss",
+    "watchers help",
+    "watchers list",
+    "watchers off",
+    "watchers on",
+    "watchers run",
     "webshop batch",
     "webshop brand",
+    "webshop designs",
     "webshop guide",
     "webshop help",
     "webshop inspect",
@@ -643,6 +684,30 @@
     "feeds urls": [
       "--fetch"
     ],
+    "figyelok": [],
+    "figyelok act": [
+      "--percent",
+      "--yes"
+    ],
+    "figyelok costs": [
+      "--payment-fee",
+      "--shipping",
+      "--yes"
+    ],
+    "figyelok dismiss": [
+      "--yes"
+    ],
+    "figyelok list": [
+      "--kind",
+      "--limit"
+    ],
+    "figyelok off": [
+      "--yes"
+    ],
+    "figyelok on": [
+      "--yes"
+    ],
+    "figyelok run": [],
     "google": [],
     "google check": [
       "--type"
@@ -732,6 +797,45 @@
       "--skills"
     ],
     "jobseeker show": [],
+    "levelsablonok": [
+      "--yes"
+    ],
+    "levelsablonok check": [
+      "--links"
+    ],
+    "levelsablonok create": [
+      "--copy-of",
+      "--starter"
+    ],
+    "levelsablonok edit": [
+      "--base-version",
+      "--client",
+      "--group",
+      "--ops"
+    ],
+    "levelsablonok get": [],
+    "levelsablonok guide": [],
+    "levelsablonok list": [],
+    "levelsablonok preview": [
+      "--html",
+      "--vars"
+    ],
+    "levelsablonok publish": [
+      "--expected-version",
+      "--yes"
+    ],
+    "levelsablonok starters": [],
+    "levelsablonok undo": [
+      "--change",
+      "--client",
+      "--group"
+    ],
+    "levelsablonok variants": [
+      "--base-version",
+      "--group",
+      "--title",
+      "--variants"
+    ],
     "login": [
       "--api-url",
       "--label",
@@ -740,6 +844,45 @@
       "--show-token"
     ],
     "logout": [],
+    "mail-templates": [
+      "--yes"
+    ],
+    "mail-templates check": [
+      "--links"
+    ],
+    "mail-templates create": [
+      "--copy-of",
+      "--starter"
+    ],
+    "mail-templates edit": [
+      "--base-version",
+      "--client",
+      "--group",
+      "--ops"
+    ],
+    "mail-templates get": [],
+    "mail-templates guide": [],
+    "mail-templates list": [],
+    "mail-templates preview": [
+      "--html",
+      "--vars"
+    ],
+    "mail-templates publish": [
+      "--expected-version",
+      "--yes"
+    ],
+    "mail-templates starters": [],
+    "mail-templates undo": [
+      "--change",
+      "--client",
+      "--group"
+    ],
+    "mail-templates variants": [
+      "--base-version",
+      "--group",
+      "--title",
+      "--variants"
+    ],
     "modules": [],
     "modules cancel": [
       "--yes"
@@ -1137,6 +1280,30 @@
       "--title"
     ],
     "video list": [],
+    "watchers": [],
+    "watchers act": [
+      "--percent",
+      "--yes"
+    ],
+    "watchers costs": [
+      "--payment-fee",
+      "--shipping",
+      "--yes"
+    ],
+    "watchers dismiss": [
+      "--yes"
+    ],
+    "watchers list": [
+      "--kind",
+      "--limit"
+    ],
+    "watchers off": [
+      "--yes"
+    ],
+    "watchers on": [
+      "--yes"
+    ],
+    "watchers run": [],
     "webshop": [],
     "webshop batch": [
       "--base-version",
@@ -1154,6 +1321,9 @@
       "--primary",
       "--secondary",
       "--slug"
+    ],
+    "webshop designs": [
+      "--kind"
     ],
     "webshop guide": [],
     "webshop inspect": [
@@ -1448,12 +1618,17 @@
     "haszno_create_purchase_draft",
     "haszno_decide_return",
     "haszno_delete_coupon",
+    "haszno_editor_finish",
+    "haszno_editor_next_request",
+    "haszno_editor_report",
     "haszno_email_template_check",
     "haszno_email_template_create",
     "haszno_email_template_edit",
     "haszno_email_template_get",
+    "haszno_email_template_preview",
     "haszno_email_template_publish",
     "haszno_email_template_skill",
+    "haszno_email_template_undo",
     "haszno_email_template_variants",
     "haszno_email_templates_list",
     "haszno_fitness_check_in",
@@ -1547,6 +1722,11 @@
     "haszno_update_occasion",
     "haszno_update_shop_settings",
     "haszno_watch_competitor",
+    "haszno_watchers_dismiss",
+    "haszno_watchers_list",
+    "haszno_watchers_request_action",
+    "haszno_watchers_run",
+    "haszno_watchers_set",
     "haszno_webshop_apply_theme_patch",
     "haszno_webshop_blog_get",
     "haszno_webshop_blog_list",
