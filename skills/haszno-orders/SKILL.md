@@ -31,7 +31,7 @@ A list with `next` goes on: make that call before you say „minden”. Buyers' 
 - Late or stuck: [Recipe 34](../haszno/references/recipes/34-late-dispatches.md) and [Recipe 6](../haszno/references/recipes/06-catch-and-retry-stuck-orders.md).
 - Note: `haszno_set_order_note` adds a line only the shop sees. `replace: true` deletes the old text: show it first.
 - Label: `haszno_create_order_shipping_label` uses the shop's own carrier account, which may charge for it.
-- Invoice: `haszno_create_order_invoice` makes a legal document that cannot be withdrawn here. Check buyer, items and total first.
+- Invoice: `haszno_create_order_invoice` makes a legal document that cannot be withdrawn here. Check buyer, items and total first. An invoice without an order, a pro forma or a reversal in the shop's own Számlázz.hu account: `haszno-szamlazzhu` skill.
 - `mockMode: true` in the answer means practice: no real invoice or label was made. Say so.
 - Haszno számlázó (https://haszno.com/app/fejlesztoknek/szamlazo) makes only test invoices today: never give one to a buyer. Orders are invoiced through the shop's own provider with the tool above. Test invoices from a program: `haszno_docs_read` `invoicing-api`.
 

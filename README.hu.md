@@ -18,7 +18,7 @@ Bővítmény, amellyel a kódoló ügynököd ismeri a Hasznót, ahogy a Vercel 
 |---|---|
 | A Haszno MCP-szervere | A termékeid, áraid, rendeléseid, a piaci adatok és a webshopod eszközként. A böngészőben jelentkezel be, kulcsot nem kell másolnod |
 | `haszno` skill | A teljes platform: hogy mennek a boltjaid, rendelések, készlet, termékszövegek, piactér. Egy oldalnyi biztonsági szabály és lépésenkénti receptek |
-| Skillek témánként | `haszno-api`, `haszno-pricing`, `haszno-market-data`, `haszno-webshop`, `haszno-connect-shop`, `haszno-booking`, `haszno-orders`, `haszno-marketing`, `haszno-restaurant-gym`, `haszno-supplier`, `haszno-watchers`: az ügynök csak azt tölti be, ami a feladathoz kell |
+| Skillek témánként | `haszno-api`, `haszno-pricing`, `haszno-market-data`, `haszno-webshop`, `haszno-connect-shop`, `haszno-booking`, `haszno-orders`, `haszno-marketing`, `haszno-restaurant-gym`, `haszno-supplier`, `haszno-szamlazzhu`, `haszno-watchers`: az ügynök csak azt tölti be, ami a feladathoz kell |
 | Parancsok | `/haszno:setup`, `/haszno:status`, `/haszno:prices`, `/haszno:google`, `/haszno:webshop`, `/haszno:orders`, `/haszno:texts`, `/haszno:restock`, `/haszno:feedback` |
 | Szakértő ügynökök | `pricing-advisor` (árazás), `order-advisor` (rendelések), `google-advisor` (Google), `webshop-builder` (webshop), `integration-engineer` (fejlesztés a Haszno API-ra) |
 | Indulás | Néhány sor tudnivaló, csak olyan mappában, amely használja a Hasznót |
@@ -224,7 +224,7 @@ akkor, ha a legutóbbi kiadás példányai nem fogadnák el. A skill egy oldalá
 fogadnak el: ha az ellenőrzés megállít egy oldalt, az oldalt kell átírni. A beolvasztás után a release
 workflow készíti el a címkét és a kiadást.
 
-Végig tud vinni egy ügynök mindennapi feladatokat ezzel a skillel? A `node scripts/eval-tasks.mjs <modell>` 39 magyar
+Végig tud vinni egy ügynök mindennapi feladatokat ezzel a skillel? A `node scripts/eval-tasks.mjs <modell>` 41 magyar
 feladatot ad neki egy kitalált boltban, színlelt szerveren, sosem valódi boltban, és tényeket ellenőriz: mit hívott meg, nem
 írt-e semmit a tulajdonos igenje előtt, és jók-e a számok. A bejelentkezett `claude` parancsodat használja, és annak a keretét
 fogyasztja. Ha csak néhány feladat kell, írd mögé a nevüket az `evals/tasks.json` fájlból.

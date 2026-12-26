@@ -38,7 +38,7 @@ GITHUB_BASE="https://github.com/${GITHUB_ORG}"
 OWNER_FILE=".haszno-installer-owned"
 # Pinned releases: change them together with a new release of this installer.
 HASZNO_CLI_REF="${HASZNO_CLI_REF:-v0.30.0}"
-HASZNO_MCP_REF="${HASZNO_MCP_REF:-v0.16.0}"
+HASZNO_MCP_REF="${HASZNO_MCP_REF:-v0.16.1}"
 # The skill: empty means its newest release on main (a tag vX.Y.Z), so nothing has to be changed here for a new one.
 HASZNO_SKILL_REF="${HASZNO_SKILL_REF:-}"
 # Never older than this commit of main: the releases before it are from before the skill had its present form.

@@ -45,6 +45,7 @@ Open only the file you need. To find a tool by name, search the folder `referenc
 - [Watchers (`haszno_watchers_*`) _(hosted)_](tools/watchers.md) (2 KB)
 - [Generic API tools _(hosted, shop token)_](tools/generic-api-tools.md) (2 KB)
 - [Typed orders, returns, coupons, and shop settings _(shop token)_](tools/typed-orders-returns-coupons-and.md) (4 KB)
+- [Számlázz.hu (`haszno_szamlazzhu_*`) _(hosted, shop token)_](tools/szamlazzhu.md) (2 KB)
 - [Typed catalog tools — products, import-list, rules, proposals, pricing _(shop token)_](tools/typed-catalog-tools-products-import.md) (4 KB)
 - [Linked GitHub repositories (`haszno_repo_*`)](tools/repo.md) (1 KB)
 - [Workspace modules (`haszno_modules_*`)](tools/modules.md) (1 KB)
