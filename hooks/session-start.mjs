@@ -13,7 +13,7 @@ const MCP_URL = /^https:\/\/haszno\.com\/api\/mcp\/?(?:[?#].*)?$/;
 const HASZNO_COMMAND = /(?:^|[;&|(\n])\s*(?:\w+=\S*\s+)*(?:(?:npx|bunx|(?:npm|pnpm|yarn|bun)\s+(?:exec|dlx|x))\s+(?:-\S+\s+)*)?(?:haszno|@haszno\/[\w.-]+(?:@\S+)?)(?=\s|$|[;&|)])/;
 
 const NOTE = [
-  'This folder uses Haszno (haszno.com, Hungarian webshop and dropshipping platform).',
+  'This folder uses Haszno (haszno.com, webshop and dropshipping platform for businesses worldwide).',
   'Skill haszno: any shop task (how the shops are doing, orders, late dispatches, low stock, product texts, marketplace).',
   'Topic skills: haszno-api, haszno-pricing, haszno-market-data, haszno-webshop, haszno-connect-shop, haszno-booking, haszno-orders, haszno-marketing, haszno-restaurant-gym, haszno-supplier.',
   'Commands: /haszno:setup, /haszno:status, /haszno:prices, /haszno:google, /haszno:webshop, /haszno:orders, /haszno:texts, /haszno:restock, /haszno:feedback (report to the team).',

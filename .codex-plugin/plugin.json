@@ -1,6 +1,6 @@
 {
   "name": "haszno",
-  "description": "Work with your Haszno shop from your coding agent: products, prices, orders, market prices and SEO data for Hungary.",
+  "description": "Work with your Haszno shop from your coding agent: products, prices, orders, market prices and SEO data. For webshops worldwide.",
   "author": {
     "name": "Haszno",
     "url": "https://haszno.com"
@@ -14,7 +14,6 @@
     "dropshipping",
     "pricing",
     "seo",
-    "hungary",
     "mcp"
   ],
   "version": "0.7.1",
@@ -22,7 +21,7 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Haszno",
-    "shortDescription": "Work with your Haszno shop from your coding agent: products, prices, orders, market prices and SEO data for Hungary.",
+    "shortDescription": "Work with your Haszno shop from your coding agent: products, prices, orders, market prices and SEO data. For webshops worldwide.",
     "developerName": "Haszno",
     "category": "Coding",
     "capabilities": [

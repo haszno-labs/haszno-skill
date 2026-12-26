@@ -1,7 +1,7 @@
 ---
 name: haszno
 description: >
-  Run a business on Haszno (haszno.com, Hungarian webshop and dropshipping platform)
+  Run a business on Haszno (haszno.com, webshop and dropshipping platform worldwide)
   through haszno_* MCP tools or the `haszno` CLI. Load this or a topic skill BEFORE the first
   haszno_* call. A request in the chat, also an order or one with a condition, is not yet the
   yes: show what a write or a paid call would do, end your turn, do it after the answer, also when the
