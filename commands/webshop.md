@@ -21,7 +21,8 @@ and that is the owner's step.
 ## Steps
 
 1. **Read.** `haszno webshop pages` (note `draftVersion`), then `haszno webshop inspect <page>`.
-2. **New widget?** `haszno webshop widgets`, then `haszno webshop widget <type>`. Do not guess settings.
+2. **A picture, template or own HTML design to bring in?** The table in the `haszno-webshop` skill says which way fits. Haszno's own widgets first.
+   **New widget?** `haszno webshop widgets`, then `haszno webshop widget <type>`. Do not guess settings.
 3. **Show the change** (page, old, new) and wait for a yes. `batch`, `brand` and `undo` save at once.
 4. **Save the draft.** `haszno webshop batch --ops @ops.json --base-version <n> --dry-run`, then the same
    without `--dry-run`. Colours, fonts and logo: `haszno webshop brand --base-version <n>`.

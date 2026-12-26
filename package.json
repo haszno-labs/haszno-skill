@@ -1,6 +1,6 @@
 {
   "name": "haszno-skill",
-  "version": "0.9.1",
+  "version": "0.10.0",
   "description": "Haszno Claude-skill és egységes telepítő / Claude agent skill and unified installer for Haszno",
   "private": true,
   "publishConfig": {

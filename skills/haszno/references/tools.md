@@ -43,6 +43,7 @@ Open only the file you need. To find a tool by name, search the folder `referenc
 - [Booking (`haszno_booking_*`) _(shop token)_](tools/booking.md) (2 KB)
 - [Products and texts of a connected store (`haszno_store_*`) _(hosted)_](tools/store-products.md) (2 KB)
 - [Watchers (`haszno_watchers_*`) _(hosted)_](tools/watchers.md) (2 KB)
+- [Own pictures, designs and page templates for the webshop (`haszno_upload_url`, `haszno_webshop_design_*`, `haszno_webshop_template_*`) _(hosted)_](tools/webshop-uploads.md) (5 KB)
 - [Generic API tools _(hosted, shop token)_](tools/generic-api-tools.md) (2 KB)
 - [Typed orders, returns, coupons, and shop settings _(shop token)_](tools/typed-orders-returns-coupons-and.md) (4 KB)
 - [Számlázz.hu (`haszno_szamlazzhu_*`) _(hosted, shop token)_](tools/szamlazzhu.md) (2 KB)

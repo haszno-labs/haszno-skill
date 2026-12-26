@@ -220,7 +220,7 @@ A change that people install needs a new `version` in `package.json` (and in `.c
 `scripts/changes.json`; `node scripts/release.mjs check` tells you, and `node scripts/release.mjs accepted` whether the copies of the last
 release would take it. They never take a new allowance in `scripts/scan-allow.json` for a page of the skill: if the scan stops a page, change the page. After the merge the release workflow makes the tag and the release.
 
-Does an agent finish everyday tasks with this skill? `node scripts/eval-tasks.mjs <model>` gives it 41 tasks in Hungarian
+Does an agent finish everyday tasks with this skill? `node scripts/eval-tasks.mjs <model>` gives it 42 tasks in Hungarian
 in a made-up shop behind a pretend server, never in a real one, and checks facts: the tools called, nothing written before
 the owner's yes, the right figures. It uses your signed-in `claude` command and spends its quota. For a few tasks only, add
 their names from `evals/tasks.json`.

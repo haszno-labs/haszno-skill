@@ -49,7 +49,7 @@ Teljes szöveg: [biztonsági szabályok](references/safety.md). Mindig érvénye
 | Új termék a beszállítói katalógusból | [Recipe 4](references/recipes/04-pick-new-products-to-list.md) |
 | „Beszállító vagyok”: jelentkezés, kereslet, viszonteladók | `haszno-supplier` skill |
 | Bolt bekötése, termékek kiküldése | `haszno-connect-shop` skill, vagy https://haszno.com/app/bekotesek |
-| Haszno-webshop szerkesztése, dizájnok, ingyenes extrák; blogcikk | `haszno-webshop` skill, vagy [Recipe 29](references/recipes/29-edit-and-publish-the-hosted.md); [cikkírás](references/blog.md) |
+| Haszno-webshop szerkesztése, dizájnok, ingyenes extrák; saját kép, HTML-dizájn vagy sablon feltöltése; blogcikk | `haszno-webshop` skill, vagy [Recipe 29](references/recipes/29-edit-and-publish-the-hosted.md); [cikkírás](references/blog.md) |
 | Telefonos app a webshopból (App Store, Google Play) | `haszno_mobile_app_list`, majd a `haszno_mobile_app_skill` útmutatója |
 | Étterem: étlap, konyha. Edzőterem: bérlet, óra, beléptetés | `haszno-restaurant-gym` skill |
 | Számla, díjbekérő, nyugta, sztornó a saját Számlázz.hu-fiókban | `haszno-szamlazzhu` skill, vagy [eszközök](references/tools/szamlazzhu.md) |

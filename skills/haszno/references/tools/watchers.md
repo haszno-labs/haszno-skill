@@ -1,8 +1,8 @@
 ## Watchers (`haszno_watchers_*`) _(hosted, shop token)_
 
-Eleven daily checks of the shop's own data. What each finds and how the work goes: `haszno-watchers` skill. All but the list need a `write` key.
+Seventeen daily checks of the shop's own data. What each finds and how the work goes: `haszno-watchers` skill. All but the list need a `write` key.
 
-Kinds: `csomag`, `utanrendeles`, `hirdetes`, `haszon`, `dragulas`, `google`, `kulcsszo`, `szezon`, `visszakuldes`, `kifogyott_masnal`, `elfekvo`.
+Kinds: `csomag`, `utanrendeles`, `hirdetes`, `haszon`, `dragulas`, `google`, `kulcsszo`, `kozel`, `kategoria`, `hianyzo`, `bolti_kereses`, `eredmeny`, `kepleiras`, `szezon`, `visszakuldes`, `kifogyott_masnal`, `elfekvo`.
 
 | Tool | Parameters | Note |
 |---|---|---|
@@ -14,5 +14,6 @@ Kinds: `csomag`, `utanrendeles`, `hirdetes`, `haszon`, `dragulas`, `google`, `ku
 
 - **confirm** means a preview without `confirm: true`: show it, ask the user first, then repeat with `confirm: true`.
 - `value`: the quantity for `utanrendeles` (left out: the suggested one); for `haszon` and `dragulas` required, exactly the `neededGross` of the finding.
+- The other kinds only tell: no tool acts on them (a route answers 403 `watch_person_only`), the signed-in person presses the button on the `page`.
 - `elfekvo` needs `percent`: 10, 15, 20 or 30.
 - A request answers `pending: true`, `approvalUrl`, `expiresAt` and an `actionId` for `haszno_api_call_status`. Do not send it again.

@@ -1,8 +1,8 @@
 ---
 name: haszno-watchers
 description: >
-  The watchers (figyelők) of a shop on Haszno: eleven daily checks for a stuck parcel, a product about to run out, an ad or product
-  that loses money, a purchase price that went up, lost Google clicks, a coming season, frequent returns, dead stock. Read what
+  The watchers (figyelők) of a shop on Haszno: seventeen daily checks for a stuck parcel, a product about to run out, an ad or product
+  that loses money, a purchase price that went up, lost Google clicks, almost first page, missing category texts or picture descriptions, a coming season, frequent returns, dead stock. Read what
   they found, switch each on or off, set the payment fee and shipping cost they count with, look again now, put a finding aside,
   ask the owner to act on it. Use for: "what did the watchers find", "turn off the dead stock watcher"; Hungarian: „mit találtak a
   figyelők?”, „kapcsold ki az elfekvő figyelőt”, „melyik figyelő van bekapcsolva?”, „futtasd le most a figyelőket”, „ezt most
@@ -23,7 +23,7 @@ A watcher looks through the shop's own data once a day. It only finds and sugges
 In the answer: `watchers` (`on`, `open` findings, `mayAct`, `failed`), `findings` with their `id`, `total`, `costs`, `checkedAt`. `page`
 is the address for the owner. A watcher that is off shows no findings, and a `failed` one could not look: neither means „minden rendben”.
 
-## The eleven kinds
+## The seventeen kinds
 
 | `kind` | Finds | What can follow |
 |---|---|---|
@@ -34,10 +34,19 @@ is the address for the owner. A watcher that is off shows no findings, and a `fa
 | `dragulas` | The purchase price went up and the profit shrank | Request: the new price. `value`: its `neededGross` |
 | `google` | A product of a connected store lost at least 30% of its Google clicks in 4 weeks | Tells only: better texts, main `haszno` skill |
 | `kulcsszo` | A product of a connected store whose page does not say the words people search for it with | Tells only: the owner has the text written on the page, or better texts, main `haszno` skill |
+| `kozel` | A product of a connected store at places 11–20 in Google, shown at least 100 times in 28 days | Tells only: the owner has new texts written on the page. Never promise a place |
+| `kategoria` | A category of a WooCommerce or Medusa store that many search for, with no proper introduction | Tells only: the owner has it written on the page, and can undo it |
+| `hianyzo` | Often searched, fits the range, not in the shop, in stock at a partner | Tells only: the owner puts it on the import list on the page |
+| `bolti_kereses` | Searched at least 3 times in 14 days in the shop's Haszno webshop, with no result | Tells only: the owner ties a product to the word on the page |
+| `eredmeny` | Four weeks after a product text was rewritten in Haszno: more or fewer visitors from Google | Tells only: where it got worse, the owner can put the old text back on the page |
+| `kepleiras` | A product of a WooCommerce or Shopify store whose pictures have no description (alt text) | Tells only: the owner has them written on the page, for at most 10 products at once |
 | `szezon` | A holiday or season within six weeks, with at least 3 products for it | Tells only: the owner prepares the sale on the page; newsletter: `haszno-marketing` skill |
 | `visszakuldes` | At least 3 returns, and at least 10% came back | Tells only: the most frequent reason |
 | `kifogyott_masnal` | In stock here, sold out in other shops | Tells only |
 | `elfekvo` | Not sold for 90 days, still in stock | Request: a sale that starts the next day. `percent`: 10, 15, 20 or 30 |
+
+„On the page” is https://haszno.com/app/figyelok: the signed-in person presses the button there, no tool does it. `haszno_watchers_request_action`
+does not take a kind that tells only, and its route answers 403 `watch_person_only`: give the address and stop.
 
 ## Changes
 
