@@ -1,6 +1,7 @@
 ## Recipe 4: Pick new products to list from a supplier
 
-Hosted server: `haszno_catalog_search_catalogue` (`partner`, `minMarginPct`, `inStock`), after the user's choice
+Hosted server: `haszno_catalog_search_catalogue` (`partner`, `minMarginPct`, `inStock`). Show what you found and end your turn, also
+when the request said „tedd a listámra”: the user has not seen the products. After the user's choice
 `haszno_catalog_add_to_import_list`, then `haszno_catalog_push_to_shop`. The steps below are for the local server and the CLI.
 
 ### Step 1 — list suppliers

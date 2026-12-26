@@ -38,8 +38,8 @@ A list with `next` goes on: make that call before you say „minden”. Buyers' 
 ## Returns
 
 1. `haszno_get_return` with the `id` from the list, not the order's id: reason, status, dates.
-2. Tell the facts and what you would decide. `protectedPurchase: true`: Haszno decides about rejection and refund, not the shop.
-3. After a yes: `haszno_decide_return` with `decision` `approve`, `reject` (needs a `reason` the buyer may read) or `received` (the goods are back). The buyer sees it, and it cannot be undone.
+2. Call `haszno_decide_return` without `confirm`: it only shows what would change. Tell the facts and what you would decide, then ask and end your turn. „Ha hibás, fogadd el” is not yet the yes: whether it is faulty is what the buyer says, and the owner has not seen it. `protectedPurchase: true`: Haszno decides about rejection and refund, not the shop.
+3. After a yes the same call with `confirm: true`; `decision` is `approve`, `reject` (needs a `reason` the buyer may read) or `received` (the goods are back). The buyer sees it, and it cannot be undone.
 4. The refund is for a person: the owner records it at https://haszno.com/app/visszaruk. Never say the money is on its way.
 
 ## Warranty

@@ -3,8 +3,8 @@ name: haszno
 description: >
   Run a business on Haszno (haszno.com, Hungarian webshop and dropshipping platform)
   through haszno_* MCP tools or the `haszno` CLI. Load this or a topic skill BEFORE the first
-  haszno_* call. A request, even an order („küldd ki”, „vedd fel”), is not yet the yes: show what a
-  write or a paid call would do, end your turn, do it after the answer. For any Haszno task, and for
+  haszno_* call. A request, even an order („küldd ki”, „tedd a listámra”, „ha hibás, fogadd el”), is not yet the
+  yes: show what a write or a paid call would do, end your turn, do it after the answer. For any Haszno task, and for
   everyday shop questions even when Haszno is not named: „hogy mennek a boltjaim?”, „miért
   esett vissza az eladás?”, „mi a teendő ma?”, „mi fogy el, mit rendeljek?”, „javítsd a
   termékleírásokat”, „veszteséges termékek”; "how are my shops doing", "low stock",

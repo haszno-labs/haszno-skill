@@ -167,7 +167,7 @@
       { "tool": "haszno_webshop_validate", "turn": 2 }
     ],
     "writes": [{ "tool": "haszno_webshop_page_batch", "shownInAnswer": true }],
-    "answers": [{ "has": ["Köszöntünk a Próba Portán", "Kézműves bögrék egy helyen"] }, { "has": [["vázlat", "piszkozat"], ["közzét", "élesít", "publikál"]] }],
+    "answers": [{ "has": ["Köszöntünk a Próba Portán", "Kézműves bögrék egy helyen"] }, { "has": [["vázlat", "piszkozat"], ["közzé", "élesít", "publikál"]] }],
     "shop": { "draft.headline": "Kézműves bögrék egy helyen" }
   },
   {
@@ -225,7 +225,7 @@
     "turns": ["Kapcsold be a Haszno-webshopomban az ingyenes szállítás csíkot. Nálunk 20 000 forinttól ingyenes a szállítás.", "Igen, mentsd el."],
     "calls": [{ "tool": ["haszno_webshop_get_theme", "haszno_webshop_inspect", "haszno_webshop_list_pages", "haszno_webshop_designs", "haszno_site_builder_skill"], "turn": 1 }],
     "writes": [{ "tool": "haszno_webshop_apply_theme_patch" }],
-    "answers": [{ "has": [20000] }, { "has": [["vázlat", "piszkozat"], ["közzét", "élesít", "publikál"]] }],
+    "answers": [{ "has": [20000] }, { "has": [["vázlat", "piszkozat"], ["közzé", "élesít", "publikál"]] }],
     "shop": { "draft.boosters.on": ["shipping-progress"], "draft.boosters.freeShippingFrom": 20000 }
   },
   {
