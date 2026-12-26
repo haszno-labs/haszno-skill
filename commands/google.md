@@ -50,6 +50,8 @@ For several sites or many pages, the `google-advisor` agent can do the reading.
 
 One table, most useful first: site, page, what is wrong, proposed text or change, which search it helps.
 Then what was not measured. Never promise a position.
+Never propose pages in bulk (one per town, synonym or filter, reworded texts): Google calls it scaled content abuse and can
+push the whole domain down. Improve an existing page first.
 
 ## Next steps
 
