@@ -29,7 +29,7 @@ jobs:
           node-version: 22
       - run: node --test tests/*.test.mjs
       - run: bash tests/install-uninstall.sh
-      - run: node scripts/check-skill.mjs && node scripts/scan-skill.mjs && node scripts/scan-skill.mjs standalone
+      - run: node scripts/check-skill.mjs && node scripts/scan-skill.mjs && node scripts/scan-skill.mjs standalone && node scripts/scan-skill.mjs scripts/scan-skill.mjs
       - name: Describe the version, unless it is released already
         id: describe
         run: |

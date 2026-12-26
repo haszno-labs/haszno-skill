@@ -3,20 +3,24 @@
 // those tools update a plugin themselves.
 //
 // What is trusted, all of it or nothing is installed:
-// - a published release of haszno-labs/haszno-skill, at least a day old, over HTTPS; never a branch, never an older version
-// - its tag, which must point to a commit that is on main, with that version in package.json; a tag that moved is refused
+// - a published release of haszno-labs/haszno-skill over HTTPS; never a branch, never an older version
+// - its age, twice: GitHub says that the release and its haszno-skill.json are at least a day old, and this computer saw the same
+//   commit and the same haszno-skill.json at least a day ago. A date can be old while the content is new, so any change starts the day again
+// - its tag, which must point to a commit that is on main, with that version in package.json; a main that was rewritten is refused
 // - haszno-skill.json, which the release carries: the same version and commit, and the SHA-256 of every file
 // - the security scan (scan-skill.mjs) of the version that is installed now, run on the new files
 // The files come from Git, so the commit id covers them too. Nothing of the new version is run here.
 // The new version gets a folder of its own next to the old one, and the skill's link moves over in one step.
+// `now` is the user's own wish: it skips the day and says how old the release is. Everything else is checked.
 //
 // Usage: node update.mjs status | now [--replace-changed] | back | on | off
-//   for the installer and the session: hook | check | verify | install --from <checkout> --link <path> [--no-auto] [--replace]
+//   for the installer and the session: hook | check | verify [folder] | install --from <checkout> --link <path> [--no-auto] [--replace]
 // Off switch: `off`, or HASZNO_SKILL_AUTO_UPDATE=0. Claude Code's own switches against updates count too.
 // Exit: 0 fine, 1 not done (the reason is printed), 2 wrong use
 import { execFileSync, spawn } from 'node:child_process';
 import { createHash, randomBytes } from 'node:crypto';
-import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, realpathSync, renameSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
+import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, readlinkSync, realpathSync, renameSync, rmSync, statSync, symlinkSync, utimesSync, writeFileSync } from 'node:fs';
+import { hostname } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -27,13 +31,21 @@ const RECORD = '.haszno-release.json'; // ASSET of the installed version, kept w
 const DAY = 24 * 60 * 60 * 1000;
 const LOCK_IS_OLD = 15 * 60 * 1000;
 const IGNORED = new Set([RECORD, '.DS_Store']); // written by us or by Finder, not by the user
-const SCANNER = new Set(['update/scan-skill.mjs', 'update/scan-allow.json']); // full of samples of what it looks for
+const ALLOWANCES = 'update/scan-allow.json';
+const NEEDED = ['SKILL.md', 'update/update.mjs', 'update/scan-skill.mjs', ALLOWANCES];
+const MOST_BYTES = 20_000_000; // of all files of a version; the skill has less than one million
+const MOST_DOWNLOAD = 64_000_000; // of Git in one go; the whole repository has two million
+const LOOK_AT = 5; // releases that are new to this computer, per look
 
 const self = fileURLToPath(import.meta.url);
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const isObject = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
 const json = (path) => { try { return JSON.parse(readFileSync(path, 'utf8')); } catch { return undefined; } };
 const numbers = (version) => /^(\d{1,6})\.(\d{1,6})\.(\d{1,6})$/.exec(version)?.slice(1).map(Number);
+
+const parse = (text, what) => { try { return JSON.parse(text); } catch { throw new Error(`${what} cannot be read`); } };
+/** Plain text on one line: no line breaks, no terminal codes, nothing that turns the direction of the text. */
+const line = (text, most = 200) => (typeof text === 'string' ? text.replace(/[^\p{L}\p{M}\p{N}\p{P}\p{Zs}+=<>|~^$€→]/gu, ' ').slice(0, most).trim() : '');
 
 /** < 0 when version a comes before b. */
 export function compare(a, b) {
@@ -42,7 +54,9 @@ export function compare(a, b) {
   return at < 0 ? 0 : left[at] - right[at];
 }
 
-/** Something that must stop the update and that the user should hear about. */
+class SwitchedOff extends Error {}
+
+/** Something that must stop the update and that the user should hear about. Never with a text out of the release in it. */
 class Refused extends Error {}
 
 // ---------------------------------------------------------------- the files of a version
@@ -53,24 +67,31 @@ function placeOf(path) {
   return /^scripts\/scan-(?:skill\.mjs|allow\.json)$/.test(path) ? path.replace('scripts/', 'update/') : undefined;
 }
 
-const git = (dir, args, options) => execFileSync('git', ['-C', dir, ...args], { maxBuffer: 50_000_000, stdio: ['ignore', 'pipe', 'pipe'], timeout: 60_000, ...options });
+/** Without the GIT_ variables of the session: GIT_DIR and its like would lead a command into the user's own project. */
+function gitEnv() {
+  const env = Object.fromEntries(Object.entries(process.env).filter(([name]) => !/^GIT_/i.test(name) || /^GIT_SSL_CA(?:INFO|PATH)$/.test(name)));
+  return { ...env, GIT_TERMINAL_PROMPT: '0', LC_ALL: 'C' };
+}
+export const git = (dir, args, options) => execFileSync('git', ['-C', dir, ...args], { maxBuffer: 50_000_000, stdio: ['ignore', 'pipe', 'pipe'], timeout: 60_000, env: gitEnv(), ...options });
 
 /** @returns {{ version: string, commit: string, haszno: object, files: Map<string, Buffer> }} the skill as it is in a commit */
 export function readCommit(dir, commit) {
-  const { version, haszno } = JSON.parse(git(dir, ['cat-file', 'blob', `${commit}:package.json`]).toString());
+  const { version, haszno } = parse(git(dir, ['cat-file', 'blob', `${commit}:package.json`]).toString(), 'package.json') ?? {};
   if (!numbers(version)) throw new Refused(`no version in package.json of ${commit}`);
   const files = new Map();
   const seen = new Set();
-  for (const entry of git(dir, ['ls-tree', '-r', '-z', commit]).toString().split('\0').filter(Boolean)) {
-    const [, mode, id, path] = entry.match(/^(\d+) \w+ ([0-9a-f]+)\t([^]*)$/);
+  let bytes = 0;
+  for (const entry of git(dir, ['ls-tree', '-r', '-l', '-z', commit]).toString().split('\0').filter(Boolean)) {
+    const [, mode, id, size, path] = entry.match(/^(\d+) \w+ ([0-9a-f]+) +(\d+|-)\t([^]*)$/);
     const place = placeOf(path);
     if (place === undefined) continue;
     // No links, no odd names, and no two names that are one file on a Mac.
-    if (!/^100(?:644|755)$/.test(mode) || !/^(?:[\w-][\w.-]*|\.claude-plugin)(?:\/[\w-][\w.-]*)*$/.test(place) || seen.has(place.toLowerCase())) throw new Refused(`unexpected file: ${place}`);
+    if (!/^100(?:644|755)$/.test(mode) || !/^(?:[\w-][\w.-]*|\.claude-plugin)(?:\/[\w-][\w.-]*)*$/.test(place) || seen.has(place.toLowerCase())) throw new Refused('a link, or a file with an unexpected name');
+    if ((bytes += Number(size)) > MOST_BYTES) throw new Refused('it is far too large');
     seen.add(place.toLowerCase());
     files.set(place, git(dir, ['cat-file', 'blob', id]));
   }
-  for (const needed of ['SKILL.md', 'update/update.mjs']) if (!files.has(needed)) throw new Refused(`${needed} is missing from ${version}`);
+  for (const needed of NEEDED) if (!files.has(needed)) throw new Refused(`${needed} is missing from ${version}`);
   return { version, commit, haszno, files };
 }
 
@@ -100,7 +121,16 @@ export function changedFiles(dir) {
 
 // ---------------------------------------------------------------- the place on this computer
 
-/** <HASZNO_HOME>/skill: versions/<version>-<commit>, state.json, repo.git, lock. */
+function isGone(pid) {
+  if (!Number.isInteger(pid) || pid <= 0) return false;
+  try { process.kill(pid, 0); return false; } catch (error) { return error.code === 'ESRCH'; }
+}
+
+/**
+ * <HASZNO_HOME>/skill: versions/<version>-<commit>, state.json, repo.git, lock. In state.json:
+ * link, auto; previous: { folder: the folder before it }; seen: { version: { commit, hash, since } or { refused } }; held, leftBehind, told,
+ * lastCheck, lastError, messages.
+ */
 class Place {
   constructor(root) { this.root = root; this.versions = join(root, 'versions'); this.stateFile = join(root, 'state.json'); }
 
@@ -125,31 +155,70 @@ class Place {
   /** Runs `work` unless another session is at it. */
   async locked(work) {
     const lock = join(this.root, 'lock');
-    try { mkdirSync(lock); } catch (error) {
+    const owner = (dir) => { try { return readFileSync(join(dir, 'owner'), 'utf8'); } catch { return ''; } };
+    const take = () => { mkdirSync(lock); writeFileSync(join(lock, 'owner'), `${process.pid} ${hostname()}`); };
+    try { take(); } catch (error) {
       if (error.code !== 'EEXIST') throw error;
-      // Left behind by a run that was killed. Only one session can move it away.
+      // Left behind by a run that was killed: its process is gone, or it is too old.
       const old = `${lock}.${randomBytes(4).toString('hex')}`;
       try {
-        if (Date.now() - statSync(lock).mtimeMs < LOCK_IS_OLD) return false;
+        const left = owner(lock);
+        const [pid, host] = left.split(' ');
+        if (Date.now() - statSync(lock).mtimeMs < LOCK_IS_OLD && !(host === hostname() && isGone(Number(pid)))) return false;
         renameSync(lock, old);
+        if (owner(old) !== left) { renameSync(old, lock); return false; } // another session was faster, this is its lock
         rmSync(old, { recursive: true, force: true });
-        mkdirSync(lock);
+        take();
       } catch { return false; }
     }
-    try { await work(); } finally { rmSync(lock, { recursive: true, force: true }); }
+    try { this.sweep(); await work(); } finally { rmSync(lock, { recursive: true, force: true }); }
     return true;
   }
 
-  /** Moves the skill's link in one step: a session sees the old version or the new one, never a mix. */
-  point(dir) {
+  /** Still at work: a slow download must not look like a run that was killed. */
+  alive() { utimesSync(join(this.root, 'lock'), new Date(), new Date()); }
+
+  /** What a killed run left half-done. Only with the lock. */
+  sweep() {
+    for (const name of readdirSync(this.root)) if (/^stage\.[0-9a-f]{8}$/.test(name)) rmSync(join(this.root, name), { recursive: true, force: true });
+    const { link } = this.state;
+    if (typeof link !== 'string' || !existsSync(dirname(link))) return;
+    for (const name of readdirSync(dirname(link))) {
+      const path = join(dirname(link), name);
+      if (name.startsWith(`${basename(link)}.`) && /^[0-9a-f]{8}$/.test(name.slice(basename(link).length + 1)) && lstatSync(path).isSymbolicLink()
+        && dirname(readlinkSync(path)) === this.versions) rmSync(path);
+    }
+  }
+
+  /**
+   * Moves the skill's link in one step: whoever opens the skill after it gets the new version. A session that has read some pages of the
+   * old one goes on with the pages of the new one. `folder`: a plain folder is there and may go, once the link is in its place.
+   */
+  point(dir, folder = false) {
     const { link } = this.state;
     const next = `${link}.${randomBytes(4).toString('hex')}`;
+    const aside = join(dirname(link), `.${basename(next)}`);
     symlinkSync(dir, next);
-    try { renameSync(next, link); } catch (error) { rmSync(next, { force: true }); throw error; }
+    try {
+      if (folder) renameSync(link, aside);
+      renameSync(next, link);
+    } catch (error) {
+      if (folder && existsSync(aside) && !lstatSync(link, { throwIfNoEntry: false })) renameSync(aside, link);
+      rmSync(next, { force: true });
+      throw error;
+    }
+    if (folder) rmSync(aside, { recursive: true });
+  }
+
+  /** The folder before the one in use. */
+  previous() {
+    const { previous } = this.state;
+    const name = isObject(previous) ? previous[basename(this.current() ?? '')] : undefined;
+    return typeof name === 'string' && basename(name) === name && existsSync(join(this.versions, name, RECORD)) ? join(this.versions, name) : undefined;
   }
 
   /** Writes the files into a new folder, lets `accept` look at them, then switches over. */
-  put(release, record, accept = () => {}) {
+  put(release, record, { accept = () => {}, folder = false } = {}) {
     const old = this.current();
     const dir = join(this.versions, `${release.version}-${release.commit.slice(0, 12)}`);
     const stage = join(this.root, `stage.${randomBytes(4).toString('hex')}`);
@@ -165,10 +234,11 @@ class Place {
       if (existsSync(dir)) renameSync(dir, `${dir}.${randomBytes(4).toString('hex')}`);
       renameSync(stage, dir);
     } finally { rmSync(stage, { recursive: true, force: true }); }
-    const previous = old ? basename(old) : null;
-    this.save({ previous });
-    this.point(dir);
-    this.tidy([basename(dir), previous]);
+    // Per folder, so that `back` is right too when this is killed before or after the switch.
+    if (old) this.save({ previous: { ...this.state.previous, [basename(dir)]: basename(old) } });
+    this.point(dir, folder);
+    this.save({ previous: old ? { [basename(dir)]: basename(old) } : {} });
+    this.tidy([basename(dir), old && basename(old)]);
     return dir;
   }
 
@@ -186,31 +256,41 @@ class Place {
 function download(url, most) {
   // -q: a personal .curlrc could switch the certificate check off. A proxy from the environment still works.
   return execFileSync('curl', ['-q', '--silent', '--show-error', '--fail', '--location', '--max-redirs', '3', '--proto', '=https', '--proto-redir', '=https',
-    '--max-time', '30', '--max-filesize', String(most), '--user-agent', 'haszno-skill-update', url], { maxBuffer: most, timeout: 40_000, stdio: ['ignore', 'pipe', 'pipe'] }).toString();
+    '--max-time', '30', '--max-filesize', String(most), '--user-agent', 'haszno-skill-update', url], { maxBuffer: most, timeout: 40_000, stdio: ['ignore', 'pipe', 'pipe'] });
 }
 
-/** The newest published version that is old enough; undefined: none. */
-export function newest(releases, now, wait = DAY) {
-  if (!Array.isArray(releases)) return undefined;
-  return releases.filter((release) => isObject(release) && release.draft === false && release.prerelease === false
-      && typeof release.tag_name === 'string' && release.tag_name.startsWith('v') && numbers(release.tag_name.slice(1))
-      && now - Date.parse(release.published_at) >= wait)
-    .map((release) => release.tag_name.slice(1)).sort(compare).at(-1);
+/** The published versions, oldest first. `at`: when the release or its ASSET was last put there; the release's own date alone says little. */
+export function published(releases) {
+  if (!Array.isArray(releases)) return [];
+  return releases.flatMap((release) => {
+    if (!isObject(release) || release.draft !== false || release.prerelease !== false || typeof release.tag_name !== 'string') return [];
+    const version = release.tag_name.startsWith('v') ? release.tag_name.slice(1) : '';
+    const assets = Array.isArray(release.assets) ? release.assets.filter((asset) => asset?.name === ASSET) : [];
+    if (!numbers(version) || assets.length !== 1) return [];
+    const at = Math.max(...[release.published_at, assets[0].created_at, assets[0].updated_at].map((date) => Date.parse(date)));
+    return Number.isNaN(at) ? [] : [{ version, at }];
+  }).sort((a, b) => compare(a.version, b.version));
 }
 
 function fetchRelease(place, version) {
   const tag = `v${version}`;
-  const claim = JSON.parse(download(`https://github.com/${REPO}/releases/download/${tag}/${ASSET}`, 1_000_000));
+  const bytes = download(`https://github.com/${REPO}/releases/download/${tag}/${ASSET}`, 1_000_000);
+  const claim = parse(bytes.toString(), ASSET);
   const repo = join(place.root, 'repo.git');
-  if (!existsSync(join(repo, 'HEAD'))) execFileSync('git', ['init', '--quiet', '--bare', repo], { stdio: 'ignore' });
+  if (!existsSync(join(repo, 'HEAD'))) git(place.root, ['init', '--quiet', '--bare', repo]);
   try {
-    // HTTPS only, no sign-in, no hooks. Without "+" Git refuses a tag or a main that was rewritten since the last look.
-    git(repo, ['-c', 'protocol.allow=never', '-c', 'protocol.https.allow=always', '-c', 'credential.helper=', '-c', 'core.hooksPath=/dev/null', '-c', 'fetch.fsckObjects=true',
-      'fetch', '--no-tags', REMOTE, 'refs/heads/main:refs/heads/main', `refs/tags/${tag}:refs/tags/${tag}`],
-    { timeout: 120_000, env: { ...process.env, GIT_TERMINAL_PROMPT: '0', LC_ALL: 'C' } });
+    // HTTPS only, no sign-in, no hooks, nothing left running. Without "+" Git refuses a main that was rewritten since the last look. A tag
+    // that moved is taken as it is now: update() compares its commit with the one it saw. Git has no size limit, the shell has one for every
+    // file that is written (in blocks of 512 or 1024 bytes).
+    execFileSync('sh', ['-c', `ulimit -f ${MOST_DOWNLOAD / 1024}; exec git "$@"`, 'sh', '-C', repo, '-c', 'protocol.allow=never', '-c', 'protocol.https.allow=always', '-c', 'http.sslVerify=true',
+      '-c', 'credential.helper=', '-c', 'core.hooksPath=/dev/null', '-c', 'fetch.fsckObjects=true', '-c', 'gc.auto=0',
+      'fetch', '--no-tags', REMOTE, 'refs/heads/main:refs/heads/main', `+refs/tags/${tag}:refs/tags/${tag}`],
+    { env: gitEnv(), timeout: 120_000, maxBuffer: 50_000_000, stdio: ['ignore', 'pipe', 'pipe'] });
   } catch (error) {
-    if (/\[rejected\]|fsck|bad object/.test(String(error.stderr))) throw new Refused(`the tag ${tag} or main was rewritten, or the download is damaged`);
-    throw error; // no network
+    const packs = join(repo, 'objects', 'pack');
+    for (const name of existsSync(packs) ? readdirSync(packs) : []) if (name.startsWith('tmp_')) rmSync(join(packs, name), { force: true });
+    if (/\[rejected\]|fsck|bad object/.test(String(error.stderr))) throw new Refused(`main was rewritten, or the download of ${tag} is damaged`);
+    throw new Error(`the download of ${tag} did not work or was too large`);
   }
   const commit = git(repo, ['rev-parse', '--verify', `refs/tags/${tag}^{commit}`]).toString().trim();
   try { git(repo, ['merge-base', '--is-ancestor', commit, 'refs/heads/main']); } catch { throw new Refused(`the commit of ${tag} is not on main`); }
@@ -222,14 +302,33 @@ function fetchRelease(place, version) {
   if (!isObject(claim.files) || Object.keys(claim.files).length !== paths.length || paths.some((path) => claim.files[path] !== own.files[path])) {
     throw new Refused(`the files of ${tag} are not the ones the release describes`);
   }
-  // Only plain text from the release is ever shown.
-  const line = (text) => (typeof text === 'string' ? text.replace(/[^\p{L}\p{N}\p{P}\p{Zs}+=<>|~^$€]/gu, ' ').slice(0, 200).trim() : '');
-  return { release, record: { ...own, changes: { hu: line(claim.changes?.hu), en: line(claim.changes?.en) } } };
+  return { version, commit, hash: sha256(bytes), release, record: { ...own, changes: { hu: line(claim.changes?.hu), en: line(claim.changes?.en) } } };
+}
+
+/** The scan of the installed version, for the files of a new one. */
+async function scanner() {
+  const { scanSkill, scanText } = await import('./scan-skill.mjs');
+  const known = json(join(dirname(self), 'scan-allow.json'));
+  return (stage) => {
+    const allow = known.flatMap((entry) => { const file = placeOf(entry.file); return file ? [{ ...entry, file }] : []; });
+    // The new list of allowances quotes what it allows, and the look after this one goes by it. The quotes that are known are left out,
+    // the rest is read like any file, and nothing new may be allowed in a file of the skill.
+    const text = readFileSync(join(stage, ALLOWANCES), 'utf8');
+    const next = parse(text, 'scan-allow.json');
+    const same = (a, b) => a.rule === b.rule && a.file === b.file && a.match === b.match;
+    if (!Array.isArray(next) || !next.every((entry) => typeof entry?.file === 'string' && (!placeOf(entry.file) || known.some((one) => same(one, entry))))) {
+      throw new Refused('it would let the next security scan pass over something');
+    }
+    const rest = known.reduce((left, { match }) => left.replaceAll(JSON.stringify(match), '""'), text);
+    const findings = [...scanSkill(stage, allow).findings.filter(({ file }) => file !== ALLOWANCES), ...scanText(rest, ALLOWANCES)];
+    const bad = findings.find(({ severity }) => /^(?:critical|high)$/.test(severity));
+    if (bad) throw new Refused(`the security scan stopped it: ${bad.rule}`);
+  };
 }
 
 // ---------------------------------------------------------------- the update
 
-const say = (hu, en) => ({ hu, en });
+const say = (hu, en) => ({ hu: line(hu, 2000), en: line(en, 2000) });
 const inUserLanguage = (text) => (/^hu/i.test(process.env.LC_ALL || process.env.LC_MESSAGES || process.env.LANG || '') ? text.hu : text.en);
 const command = (place, what) => `node "${join(place.state.link, 'update', 'update.mjs')}" ${what}`;
 
@@ -251,41 +350,93 @@ function olderTools(place, dir) {
   return [say(`Van újabb Haszno-eszköz a gépedre: ${old}. Frissítés: futtasd újra a telepítőt.`, `A newer Haszno tool is out for this computer: ${old}. To update it, run the installer again.`)];
 }
 
-/** @returns {Promise<{hu: string, en: string}|undefined>} what the user should hear */
-async function update(place, { wait = DAY, replaceChanged = false } = {}) {
+function age(at) {
+  const hours = Math.floor((Date.now() - at) / (60 * 60 * 1000));
+  if (hours < 1) return say('Kevesebb mint egy órája került ki.', 'It was put there less than an hour ago.');
+  if (hours < 48) return say(`${hours} órája került ki.`, `It was put there ${hours} hours ago.`);
+  return say(`${Math.floor(hours / 24)} napja került ki.`, `It was put there ${Math.floor(hours / 24)} days ago.`);
+}
+
+/** Looks for a new version and installs it. `asked`: the user wants it now, so no waiting. `tell` gets what the user should hear. */
+async function update(place, tell, { asked = false, replaceChanged = false } = {}) {
   const dir = place.current();
-  if (!dir) return undefined;
+  if (!dir) return;
   const { version: installed } = json(join(dir, RECORD));
-  const version = newest(JSON.parse(download(`https://api.github.com/repos/${REPO}/releases?per_page=30`, 5_000_000)), Date.now(), wait);
-  // After `back` only a version newer than the one that was left.
+  // After `back` only a version newer than the one that was left, unless the user asks.
   const { leftBehind } = place.state;
-  if (!version || compare(version, installed) <= 0 || (wait && leftBehind && compare(version, leftBehind) <= 0)) return undefined;
-  const changed = changedFiles(dir);
-  if (changed.length && !replaceChanged) {
-    if (wait && place.state.held === version) return undefined; // said once per version
-    place.save({ held: version });
-    const names = `${changed.slice(0, 3).join(', ')}${changed.length > 3 ? ', …' : ''}`;
-    return say(`A Haszno skill ${version} verziója megjelent, de nem írtam felül, mert ezeken változtattál: ${names}. Átállás (a mostani mappa megmarad): ${command(place, 'now --replace-changed')}`,
-      `Haszno skill ${version} is out. It was not installed because you changed: ${names}. To switch (your folder is kept): ${command(place, 'now --replace-changed')}`);
+  const floor = !asked && numbers(leftBehind) && compare(leftBehind, installed) > 0 ? leftBehind : installed;
+  const newer = published(parse(download(`https://api.github.com/repos/${REPO}/releases?per_page=30`, 5_000_000).toString(), 'the list of releases'))
+    .filter(({ version }) => compare(version, floor) > 0);
+  // Kept as long as the version is not installed, also when it is gone from the list: it could come back with something else in it.
+  const seen = Object.fromEntries(Object.entries(isObject(place.state.seen) ? place.state.seen : {}).filter(([version, one]) => numbers(version) && isObject(one) && compare(version, installed) > 0));
+  const looked = asked ? newer.slice(-1) : newer.filter(({ version }, i) => i >= newer.length - LOOK_AT || Object.hasOwn(seen, version));
+
+  const refuse = (version, reason, entry) => {
+    const heard = seen[version]?.refused === reason;
+    seen[version] = { ...entry, refused: reason };
+    if (asked || !heard) {
+      tell(say(`A Haszno skill ${version} verzióját nem telepítettem, mert nem ment át az ellenőrzésen (${reason}). Maradt a ${installed}.`,
+        `Haszno skill ${version} was not installed because it did not pass the checks (${reason}). ${installed} stays.`));
+    }
+    place.save({ seen });
+  };
+
+  const found = [];
+  let failed;
+  for (const { version, at } of looked) {
+    try {
+      place.alive();
+      const one = fetchRelease(place, version);
+      const before = seen[version];
+      const same = before?.commit === one.commit && before.hash === one.hash;
+      if (before?.commit && !same) {
+        tell(asked ? say(`Figyelem: a Haszno skill ${version} verzióját kicserélték a GitHubon, mióta ez a gép először látta.`, `Careful: Haszno skill ${version} was replaced on GitHub after this computer first saw it.`)
+          : say(`A Haszno skill ${version} verzióját kicserélték a GitHubon, mióta ez a gép először látta. Nem telepítettem, az egynapos várakozás újraindul.`,
+            `Haszno skill ${version} was replaced on GitHub after this computer first saw it. It was not installed, and the wait of one day starts again.`));
+      }
+      if (!same || !(before.since <= Date.now())) seen[version] = { commit: one.commit, hash: one.hash, since: Date.now() };
+      place.save({ seen });
+      found.unshift({ ...one, at });
+    } catch (error) {
+      if (error instanceof Refused) refuse(version, error.message);
+      else if (asked) throw error;
+      else failed = error; // the other versions still get their look
+    }
   }
-  try {
-    const { release, record } = fetchRelease(place, version);
-    const { scanSkill } = await import('./scan-skill.mjs'); // of the version that is installed now
-    const allow = json(join(dirname(self), 'scan-allow.json')).filter(({ file }) => file.startsWith('skills/haszno/')).map((entry) => ({ ...entry, file: placeOf(entry.file) }));
-    place.put(release, record, (stage) => {
-      const bad = scanSkill(stage, allow).findings.filter(({ severity, file }) => /^(?:critical|high)$/.test(severity) && !SCANNER.has(file));
-      if (bad.length) throw new Refused(`the security scan stopped it: ${bad[0].rule} in ${bad[0].file}`);
-    });
-    place.save({ leftBehind: null, refused: null, held: null });
+  // The next look is a day after this moment, so that what was first seen now is a day old by then.
+  if (!asked) place.save({ lastCheck: Date.now() });
+
+  const old = (since) => Date.now() - since >= DAY;
+  for (const { version, at, release, record } of found.filter((one) => asked || (old(one.at) && old(seen[one.version].since)))) {
+    const changed = changedFiles(dir);
+    if (changed.length && !replaceChanged) {
+      if (!asked && place.state.held === version) return; // said once per version
+      place.save({ held: version });
+      const names = `${changed.slice(0, 3).join(', ')}${changed.length > 3 ? ', …' : ''}`;
+      tell(say(`A Haszno skill ${version} verziója megjelent, de nem írtam felül, mert ezeken változtattál: ${names}. Átállás (a mostani mappa megmarad): ${command(place, 'now --replace-changed')}`,
+        `Haszno skill ${version} is out. It was not installed because you changed: ${names}. To switch (your folder is kept): ${command(place, 'now --replace-changed')}`));
+      return;
+    }
+    try {
+      const scan = await scanner();
+      place.put(release, record, { accept: (stage) => {
+        scan(stage);
+        if (!asked && switchedOff(place)) throw new SwitchedOff(); // while this was running
+      } });
+    } catch (error) {
+      if (error instanceof SwitchedOff) return;
+      if (!(error instanceof Refused)) throw error;
+      const { commit, hash, since } = seen[version];
+      refuse(version, error.message, { commit, hash, since });
+      continue; // an older one that is new here too may be fine
+    }
+    place.save({ leftBehind: null, held: null, seen: Object.fromEntries(Object.entries(seen).filter(([one]) => compare(one, version) > 0)) });
     const undo = command(place, 'back');
-    return say(`A Haszno skill frissült: ${installed} → ${version}. ${record.changes.hu} Vissza az előzőre: ${undo}`, `The Haszno skill was updated: ${installed} → ${version}. ${record.changes.en} To go back: ${undo}`);
-  } catch (error) {
-    if (!(error instanceof Refused)) throw error;
-    if (wait && place.state.refused === version) return undefined;
-    place.save({ refused: version });
-    return say(`A Haszno skill ${version} verzióját nem telepítettem, mert nem ment át az ellenőrzésen (${error.message}). Maradt a ${installed}.`,
-      `Haszno skill ${version} was not installed because it did not pass the checks (${error.message}). ${installed} stays.`);
+    const [hu, en] = asked ? [` ${age(at).hu}`, ` ${age(at).en}`] : ['', ''];
+    tell(say(`A Haszno skill frissült: ${installed} → ${version}.${hu} ${record.changes.hu} Vissza az előzőre: ${undo}`, `The Haszno skill was updated: ${installed} → ${version}.${en} ${record.changes.en} To go back: ${undo}`));
+    break;
   }
+  if (failed) throw failed;
 }
 
 // ---------------------------------------------------------------- commands
@@ -307,20 +458,22 @@ async function check(place) {
     if (switchedOff(place) || !place.current() || Math.abs(Date.now() - place.state.lastCheck) < DAY) return;
     // Written before the look: without network, too, the next one is tomorrow.
     place.save({ lastCheck: Date.now() });
-    const heard = await update(place);
-    const messages = [heard, ...olderTools(place, place.current())].filter(Boolean);
-    if (messages.length) place.save({ messages: [...(place.state.messages ?? []), ...messages].slice(-3) });
+    const tell = (text) => place.save({ messages: [...(place.state.messages ?? []), text].slice(-5) });
+    let lastError = null;
+    try { await update(place, tell); } catch (error) { lastError = `${new Date().toISOString()} ${line(error.message)}`; }
+    place.save({ lastError });
+    olderTools(place, place.current()).forEach(tell);
   });
 }
 
 function back(place) {
-  const { previous } = place.state;
   const from = place.current();
-  const to = previous && join(place.versions, previous);
-  if (!from || !to || !existsSync(join(to, RECORD))) throw new Error('there is no earlier version to go back to');
+  const to = place.previous();
+  if (!from || !to) throw new Error('there is no earlier version to go back to');
   const [left, now] = [from, to].map((dir) => json(join(dir, RECORD)).version);
+  place.save({ previous: { ...place.state.previous, [basename(to)]: basename(from) } });
   place.point(to);
-  place.save({ previous: basename(from), leftBehind: compare(left, now) > 0 ? left : null, messages: [] });
+  place.save({ previous: { [basename(to)]: basename(from) }, leftBehind: compare(left, now) > 0 ? left : null, messages: [] });
   console.log(inUserLanguage(say(`Visszaállítva: ${left} → ${now}. Magától csak a ${left} utáni verzió jön. Új munkamenettől él.`,
     `Back: ${left} → ${now}. Only a version after ${left} will be installed by itself. It counts from the next session.`)));
 }
@@ -329,18 +482,27 @@ function status(place) {
   const dir = place.current();
   if (!dir) throw new Error('the skill in use is not one that the installer put in place');
   const { version, commit } = json(join(dir, RECORD));
-  const { previous, lastCheck } = place.state;
-  console.log(JSON.stringify({ version, commit, automatic: switchedOff(place) ? `off (${switchedOff(place)})` : 'on', previous,
-    lastCheck: lastCheck ? new Date(lastCheck).toISOString() : null, changedByUser: changedFiles(dir) }, null, 2));
+  const { lastCheck, lastError, seen } = place.state;
+  const previous = place.previous();
+  // The versions that wait for their day, or did not pass.
+  const waiting = Object.entries(isObject(seen) ? seen : {}).filter(([one]) => numbers(one) && compare(one, version) > 0)
+    .map(([one, { since, refused }]) => `${one}: ${refused ? `refused, ${line(refused)}` : `first seen ${new Date(since).toISOString()}`}`);
+  console.log(JSON.stringify({ version, commit, automatic: switchedOff(place) ? `off (${switchedOff(place)})` : 'on', previous: previous ? basename(previous) : null,
+    lastCheck: lastCheck ? new Date(lastCheck).toISOString() : null, lastError: lastError ? line(lastError, 300) : null, waiting,
+    changedByUser: changedFiles(dir).map((path) => line(path)) }, null, 2));
 }
 
 /** From install.sh: the version in the checkout goes into its own folder, and the skill's link leads there. */
-function install({ from, link, noAuto, replace }) {
+async function install({ from, ...options }) {
   const place = new Place(join(resolve(from), '..', 'skill'));
+  mkdirSync(place.root, { recursive: true });
+  if (!await place.locked(() => installFrom(place, from, options))) throw new Error(BUSY);
+}
+
+function installFrom(place, from, { link, noAuto, replace }) {
   const commit = git(from, ['rev-parse', 'HEAD']).toString().trim();
   const release = readCommit(from, commit);
   const target = resolve(link);
-  mkdirSync(place.root, { recursive: true });
   const known = place.state.link;
   if (known && known !== target && place.current()) throw new Error(`the skill is already installed at ${known}`);
   // The user starts over with what GitHub has now, also after a history that was rewritten.
@@ -355,35 +517,36 @@ function install({ from, link, noAuto, replace }) {
     const changed = changedFiles(dir);
     if (changed.length) throw new Error(`you changed ${changed.slice(0, 3).join(', ')} in the skill, so ${release.version} was not installed. To switch (your folder is kept): ${command(place, 'now --replace-changed')}`);
   }
-  // A plain copy of an earlier installer, which it found unchanged: a link cannot be put over a folder.
-  if (there?.isDirectory()) rmSync(target, { recursive: true });
   mkdirSync(dirname(target), { recursive: true });
   const changes = JSON.parse(git(from, ['cat-file', 'blob', `${commit}:scripts/changes.json`]).toString())[release.version];
-  place.put(release, describe(release, changes));
-  place.save({ leftBehind: null, refused: null, held: null });
+  // A folder is a plain copy of an earlier installer, which it found unchanged. It goes when the new version is in its place.
+  place.put(release, describe(release, changes), { folder: there?.isDirectory() === true });
+  place.save({ leftBehind: null, held: null });
   console.log(`skill ${release.version}`);
 }
+
+const BUSY = 'another session is updating the skill, try again in a minute';
 
 async function main([what, ...args]) {
   if (what === 'install') {
     const value = (name) => args[args.indexOf(name) + 1];
     if (!args.includes('--from') || !args.includes('--link')) return 2;
-    install({ from: value('--from'), link: value('--link'), noAuto: args.includes('--no-auto'), replace: args.includes('--replace') });
+    await install({ from: value('--from'), link: value('--link'), noAuto: args.includes('--no-auto'), replace: args.includes('--replace') });
     return 0;
   }
   const place = new Place(join(dirname(self), '..', '..', '..'));
   if (basename(resolve(dirname(self), '..', '..')) !== 'versions' || !existsSync(place.stateFile)) throw new Error('this copy was not put in place by the installer');
   if (what === 'hook') hook(place);
   else if (what === 'check') await check(place);
-  else if (what === 'verify') return changedFiles(join(dirname(self), '..')).length ? 1 : 0;
+  else if (what === 'verify') return changedFiles(args[0] ? resolve(args[0]) : join(dirname(self), '..')).length ? 1 : 0;
   else if (what === 'status') status(place);
-  else if (what === 'back') { if (!await place.locked(() => back(place))) throw new Error('another session is updating the skill, try again in a minute'); }
+  else if (what === 'back') { if (!await place.locked(() => back(place))) throw new Error(BUSY); }
   else if (what === 'on' || what === 'off') { place.save({ auto: what === 'on' }); console.log(`automatic: ${what}`); }
   else if (what === 'now') {
-    let heard;
-    // The user asked for it: no waiting day, and the version left with `back` counts too.
-    if (!await place.locked(async () => { heard = await update(place, { wait: 0, replaceChanged: args.includes('--replace-changed') }); })) throw new Error('another session is updating the skill, try again in a minute');
-    console.log(heard ? inUserLanguage(heard) : inUserLanguage(say('Nincs újabb verzió.', 'There is no newer version.')));
+    const heard = [];
+    const options = { asked: true, replaceChanged: args.includes('--replace-changed') };
+    try { if (!await place.locked(() => update(place, (text) => heard.push(text), options))) throw new Error(BUSY); } finally { heard.forEach((text) => console.log(inUserLanguage(text))); }
+    if (!heard.length) console.log(inUserLanguage(say('Nincs újabb verzió.', 'There is no newer version.')));
   } else {
     console.error('usage: node update.mjs status | now [--replace-changed] | back | on | off');
     return 2;
@@ -395,6 +558,6 @@ if (process.argv[1] && realpathSync(process.argv[1]) === self) {
   // The session and its background look never fail and never say why: no network is not the user's problem.
   const quiet = ['hook', 'check'].includes(process.argv[2]);
   try { process.exitCode = await main(process.argv.slice(2)); } catch (error) {
-    if (!quiet) { console.error(`Haszno skill: ${error.message}`); process.exitCode = 1; }
+    if (!quiet) { console.error(`Haszno skill: ${line(error.message, 500)}`); process.exitCode = 1; }
   }
 }

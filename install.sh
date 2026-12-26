@@ -15,7 +15,9 @@
 # Kiadott verziók települnek, nem a legfrissebb main. Felülírás / override (tag, ág vagy commit):
 #   HASZNO_CLI_REF=… HASZNO_MCP_REF=… HASZNO_SKILL_REF=…
 #
-# A skill ezután magától frissül (naponta egyszer néz új kiadás után). Kikapcsolás / no automatic updates of the skill:
+# A skill ezután magától frissül (naponta egyszer néz új kiadás után, és egy napot vár vele). A telepítő maga nem vár: a legújabb
+# kiadást teszi fel. / The skill then updates itself, a day after it first saw a release. This installer does not wait.
+# Kikapcsolás / no automatic updates of the skill:
 #   HASZNO_SKILL_AUTO_UPDATE=0 bash install.sh
 #
 # Lokális fejlesztési override:
@@ -42,6 +44,14 @@ HASZNO_SKILL_REF="${HASZNO_SKILL_REF:-}"
 # Never older than this commit of main: the releases before it are from before the skill had its present form.
 HASZNO_SKILL_OLDEST=509010d434fbf5af47a47b70a0572b58f9626830
 DRY_RUN=false
+
+# Started from a Git hook or with GIT_DIR set, every git command below would work in the user's own project.
+for name in ${!GIT_@}; do
+  case "$name" in
+    GIT_SSL_CAINFO|GIT_SSL_CAPATH|GIT_SSH|GIT_SSH_COMMAND|GIT_ASKPASS|GIT_TERMINAL_PROMPT) ;;
+    *) unset "$name" ;;
+  esac
+done
 
 # ---------------------------------------------------------------------------
 # Segédfüggvények / Helpers
@@ -369,9 +379,15 @@ install_skill() {
     [ -z "$HASZNO_SKILL_REF" ] || set -- "$@" --no-auto
     node "$updater" "$@" || return 1
     log "  Skill: $skill_dest"
-    log "  A skill naponta egyszer új kiadást keres, és magától frissül. Állapot, kikapcsolás, vissza az előzőre:"
-    log "  The skill looks for a new release once a day and updates itself. State, switching it off, going back:"
-    log "    node \"$skill_dest/update/update.mjs\" status | off | back"
+    if [[ "$(node "$skill_dest/update/update.mjs" status)" == *'"automatic": "on"'* ]]; then
+      log "  A skill naponta egyszer új kiadást keres, és magától frissül. Állapot, kikapcsolás, vissza az előzőre:"
+      log "  The skill looks for a new release once a day and updates itself. State, switching it off, going back:"
+      log "    node \"$skill_dest/update/update.mjs\" status | off | back"
+    else
+      log "  Az automatikus frissítés ki van kapcsolva. Kézi frissítés, visszakapcsolás:"
+      log "  Automatic updates are off. Updating by hand, switching them on:"
+      log "    node \"$skill_dest/update/update.mjs\" now | on"
+    fi
     return 0
   fi
 
@@ -399,11 +415,12 @@ self_updating_skill() {
 # ---------------------------------------------------------------------------
 # Eltávolítás / Uninstall
 # ---------------------------------------------------------------------------
-# The downloaded versions, except a folder in which the user changed something.
+# The downloaded versions, unless the user changed something in one of them. The version in use judges them all: a changed one may
+# have lost its own update.mjs.
 remove_skill_versions() {
-  local version
+  local updater="$1" version
   for version in "$HASZNO_HOME"/skill/versions/*; do
-    if [ -f "$version/update/update.mjs" ] && ! node "$version/update/update.mjs" verify; then
+    if ! node "$updater" verify "$version"; then
       warn "Megmarad: módosított skill / Keeping a modified skill: $version"
       return 0
     fi
@@ -414,13 +431,14 @@ remove_skill_versions() {
 uninstall() {
   step "Eltávolítás / Uninstalling..."
 
-  local repo dest changes npm_root npm_prefix npm_cli keep_cli=false
+  local repo dest changes updater npm_root npm_prefix npm_cli keep_cli=false
   local cli_bin="$HASZNO_HOME/haszno-cli/dist/index.js"
   local skill_dest="$CLAUDE_SKILL_DIR/haszno"
   local skill_src="$HASZNO_HOME/haszno-skill/skills/haszno"
   if self_updating_skill && node "$skill_dest/update/update.mjs" verify; then
+    updater="$(cd -P "$skill_dest" && pwd)/update/update.mjs"
     remove_owned "$skill_dest"
-    remove_skill_versions
+    remove_skill_versions "$updater"
   elif owned_by_installer "$skill_dest" skill &&
     diff -qr -x "$OWNER_FILE" "$skill_src" "$skill_dest" >/dev/null 2>&1; then
     remove_owned "$skill_dest"

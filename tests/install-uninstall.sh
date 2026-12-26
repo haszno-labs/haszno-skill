@@ -264,7 +264,9 @@ grep -Fq 'magától frissül' "$tmp/self-log"
 test -L "$skill"
 grep -Fxq release "$skill/SKILL.md"
 [[ "$(node "$skill/update/update.mjs" status)" == *'"automatic": "on"'* ]]
-HASZNO_SKILL_AUTO_UPDATE=0 bash "$tmp/install.sh" >/dev/null
+HASZNO_SKILL_AUTO_UPDATE=0 bash "$tmp/install.sh" > "$tmp/self-off"
+if grep -Fq 'magától frissül' "$tmp/self-off"; then exit 1; fi # nothing is promised that will not happen
+grep -Fq 'Automatic updates are off' "$tmp/self-off"
 bash "$tmp/install.sh" >/dev/null # the choice stays
 [[ "$(node "$skill/update/update.mjs" status)" == *'"automatic": "off (off)"'* ]]
 bash "$tmp/install.sh" --uninstall --dry-run > "$tmp/self-plan"
@@ -274,6 +276,21 @@ printf 'mine\n' > "$skill/mine.md"
 bash "$tmp/install.sh" --uninstall >/dev/null 2>&1
 test -f "$skill/mine.md"
 rm -- "$skill/mine.md"
+# A changed older version stays, also when its own update.mjs is gone.
+older="$HASZNO_HOME/skill/versions/0.9.0-aaaaaaaaaaaa"
+cp -R "$(cd -P "$skill" && pwd)" "$older"
+rm -r -- "$older/update"
+printf 'mine\n' > "$older/mine.md"
+bash "$tmp/install.sh" --uninstall >/dev/null 2>&1
+test ! -L "$skill"
+grep -Fxq mine "$older/mine.md"
+rm -r -- "$HASZNO_HOME/skill"
+# A GIT_DIR of the session does not lead the installer into the project of the user.
+git init -q "$tmp/users-project"
+find "$tmp/users-project" -type f | sort > "$tmp/before"
+GIT_DIR="$tmp/users-project/.git" GIT_WORK_TREE="$tmp/users-project" GIT_INDEX_FILE="$tmp/users-project/index" bash "$tmp/install.sh" >/dev/null
+find "$tmp/users-project" -type f | sort | diff - "$tmp/before"
+test -L "$skill"
 bash "$tmp/install.sh" --uninstall >/dev/null
 test ! -L "$skill"
 test ! -e "$HASZNO_HOME/skill"
@@ -288,7 +305,8 @@ bash "$tmp/install.sh" >/dev/null 2>&1
 test "$(readlink "$skill")" = "$tmp/project"
 rm -- "$skill"
 # A version that was asked for stays.
-HASZNO_SKILL_REF=v1.0.0 bash "$tmp/install.sh" >/dev/null
+HASZNO_SKILL_REF=v1.0.0 bash "$tmp/install.sh" > "$tmp/self-pinned"
+if grep -Fq 'magától frissül' "$tmp/self-pinned"; then exit 1; fi
 [[ "$(node "$skill/update/update.mjs" status)" == *'"automatic": "off (off)"'* ]]
 
 # macOS has bash 3.2: nothing of a later one.

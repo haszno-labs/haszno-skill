@@ -7,7 +7,7 @@
 //   on     only when it is unset or on: a choice the user made before stays. `off` can be undone in /plugin → Marketplaces
 // Exit: 0 done, 1 not done (the reason is printed), 2 wrong use
 import { randomBytes } from 'node:crypto';
-import { readFileSync, realpathSync, renameSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, lstatSync, readFileSync, realpathSync, renameSync, statSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 
@@ -17,16 +17,19 @@ const settingsPath = join(config, 'settings.json');
 const read = (path) => { try { return JSON.parse(readFileSync(path, 'utf8')); } catch (error) { return error.code === 'ENOENT' ? {} : undefined; } };
 const isObject = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
 
-const settings = read(settingsPath);
+// A link that leads nowhere (a dotfiles folder that is not there now): writing would put a file in the place of the link.
+const dangling = lstatSync(settingsPath, { throwIfNoEntry: false })?.isSymbolicLink() && !existsSync(settingsPath);
+const settings = dangling ? undefined : read(settingsPath);
 const known = read(join(config, 'plugins', 'known_marketplaces.json'))?.haszno;
 const declared = settings?.extraKnownMarketplaces?.haszno;
 const source = (declared ?? known)?.source;
 const ours = source?.source === 'github' ? source.repo === REPO : /^https:\/\/github\.com\/haszno-labs\/haszno-skill(?:\.git)?$/.test(source?.url ?? '');
 
+const isOn = (name) => /^(?:1|true|yes|on)$/i.test(process.env[name]?.trim() ?? '');
+
 function status() {
   if (!isObject(settings) || !ours) return 'unknown';
-  if (['DISABLE_AUTOUPDATER', 'DISABLE_UPDATES', 'CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC'].some((name) => process.env[name] === '1')
-    && process.env.FORCE_AUTOUPDATE_PLUGINS !== '1') return 'off';
+  if (['DISABLE_AUTOUPDATER', 'DISABLE_UPDATES', 'CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC'].some(isOn) && !isOn('FORCE_AUTOUPDATE_PLUGINS')) return 'off';
   const value = declared?.autoUpdate ?? known?.autoUpdate; // the order Claude Code uses
   return value === undefined ? 'unset' : value ? 'on' : 'off';
 }

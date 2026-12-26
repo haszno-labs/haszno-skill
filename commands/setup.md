@@ -4,7 +4,7 @@ description: Connect to Haszno, show the active shop and what this sign-in may d
 
 # /haszno:setup
 
-Read only for the shop; step 7 may switch on this plugin's updates. Reply in the user's language. Never ask for a key, a token or a password.
+Read only for the shop; step 7 may switch on this plugin's updates, after a yes. Reply in the user's language. Never ask for a key, a token or a password.
 
 ## Preflight
 
@@ -37,8 +37,9 @@ Check the connection, identify the shop, list what is allowed, read one thing, s
    then a new session. The CLI: `npm install -g @haszno/cli@0.27.0`. No output, or no Node.js: do not mention it.
    Never update them yourself.
 7. **Updates by themselves** (Claude Code only). `node "${CLAUDE_PLUGIN_ROOT}/scripts/auto-update.mjs" status`:
-   - `unset`: say that you now switch on Claude Code's own updates for this plugin, that they follow the newest state on GitHub, and
-     that `/plugin` → Marketplaces → haszno switches them off. Then run the same script with `on`.
+   - `unset`: ask one question: may Claude Code update this plugin by itself? Say what a yes means: every change on the project's
+     `main` branch on GitHub arrives directly, without waiting for a release, and `/plugin` → Marketplaces → haszno switches it off.
+     Only after a clear yes run the same script with `on`. A no, or no answer: change nothing.
    - `off`: the user decided so. Leave it and do not offer it again. `on` or `unknown`: do not mention it.
 
 For a new user who asks what Haszno can do, use `haszno_onboarding_skill`.

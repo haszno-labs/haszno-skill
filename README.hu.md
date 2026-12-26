@@ -128,15 +128,15 @@ Régi, jelöletlen `HASZNO_SRC_DIR` fejlesztői másolat frissítéséhez válas
 | Hogyan telepítetted | Mi történik |
 |---|---|
 | Claude Code, `npx plugins add` | A Claude Code magától frissíti: a parancs ezt bekapcsolja, hacsak nemet nem mondasz |
-| Claude Code, `/plugin marketplace add` | Kikapcsolva indul. Futtasd egyszer a `/haszno:setup` parancsot (szól, és bekapcsolja), vagy: `/plugin` → Marketplaces → haszno |
+| Claude Code, `/plugin marketplace add` | Kikapcsolva indul. Futtasd egyszer a `/haszno:setup` parancsot (megkérdezi, és az igened után bekapcsolja), vagy: `/plugin` → Marketplaces → haszno |
 | Codex | A Codex magától frissíti, amikor a terminálban elindítod. Ha az indulási szkriptünk változott, újra jóváhagyást kér rá |
-| `install.sh` | A skill naponta egyszer új kiadást keres, és magától frissül, lásd lent. A `haszno` parancs és a helyi MCP-szerver nem: egy sorban szólunk, ha van újabb |
+| `install.sh` | A skill naponta egyszer új kiadást keres, és egy nappal azután, hogy először látta, magától frissül, lásd lent. A `haszno` parancs és a helyi MCP-szerver nem: egy sorban szólunk, ha van újabb |
 | Feltöltve a claude.ai-ra vagy az asztali Claude appba | Magától nem tud frissülni. Töltsd fel az új fájlt |
 | `npx skills add` | Kézzel: `npx skills update` |
 | Saját `git clone` vagy másolat | Kézzel: `git pull`, majd másold át újra |
 
-A Claude Code az első üzeneted után nagyjából tíz percen belül néz utána, és az új változat a következő munkamenetben él. A tároló
-legfrissebb állapotát követi, nem a kiadásokat. Kézzel, vagy más eszközben: `claude plugin marketplace update haszno && claude plugin
+A Claude Code az első üzeneted után nagyjából tíz percen belül néz utána, és az új változat a következő munkamenetben él. Közvetlenül
+a `main` ág legfrissebb állapotát követi: nem vár kiadásra, sem egy napot. Kézzel, vagy más eszközben: `claude plugin marketplace update haszno && claude plugin
 update haszno@haszno`, illetve futtasd újra a telepítő parancsot.
 
 ### Az `install.sh` által telepített skill
@@ -146,19 +146,26 @@ semmi. Frissítés után a következő munkamenet elején egy sor mondja meg, me
 indítja el, ott a `now` parancsot te futtatod.
 
 ```bash
-node ~/.claude/skills/haszno/update/update.mjs status   # verzió, be van-e kapcsolva, mikor nézte utoljára
+node ~/.claude/skills/haszno/update/update.mjs status   # verzió, be van-e kapcsolva, utolsó ellenőrzés és hiba, mi vár
 node ~/.claude/skills/haszno/update/update.mjs back     # vissza az előző verzióra
 node ~/.claude/skills/haszno/update/update.mjs off      # ne frissüljön magától; az „on” visszakapcsolja
-node ~/.claude/skills/haszno/update/update.mjs now      # nézze meg és frissítsen most
+node ~/.claude/skills/haszno/update/update.mjs now      # frissítsen most, várakozás nélkül; megmondja, milyen régi a kiadás
 ```
 
 A `HASZNO_SKILL_AUTO_UPDATE=0` változó is kikapcsolja, a telepítő futtatásakor is.
 
-- Csak ennek a tárolónak a legalább egynapos, közzétett kiadását telepíti, és a tiédnél régebbit soha.
+- Csak ennek a tárolónak a közzétett kiadását telepíti, és a tiédnél régebbit soha.
+- Kétszeresen is vár egy napot: a GitHub szerint a kiadás és a fájlja legalább 24 órás, és a te géped is legalább 24 órával korábban
+  látta pontosan ugyanezt a tartalmat. Az új verzió tehát leghamarabb egy nappal azután jön, hogy a géped először látta, a Claude Code
+  következő indításakor. Ha közben változik a tartalom, a nap újraindul, és szólunk.
+- Maga a telepítő nem vár: az `install.sh` azonnal a legújabb kiadást teszi fel, bármilyen friss is.
+- Ha a Haszno bővítmény is telepítve van a Claude Code-ban, ez a példány nem frissül: a Claude Code ilyenkor a bővítményét használja. A
+  kettőből egyet tarts meg.
+- A frissítéskor nyitva lévő munkamenet onnantól az új oldalakat olvassa. Ha csak az újakat szeretnéd, indíts új munkamenetet.
 - A kiadásnak egyeznie kell a címkéjével, a `main` ág egy commitjával és minden fájl ujjlenyomatával. Utána a már nálad lévő verzió
   biztonsági ellenőrzése átnézi az új fájlokat. Ha bármi nem stimmel, a mostani marad, és szólunk.
 - Változtattál a skillen? Akkor nem írjuk felül: megmondjuk, min változtattál, és hogyan válthatsz át.
-- Amitől nem véd meg: ha valaki átveszi a GitHub-fiókunkat, és ez egy napig nem tűnik fel.
+- Amitől nem véd meg: ha valaki átveszi a GitHub-fiókunkat, és ez egy napig nem tűnik fel. Az ellenőrzés ismert mintákat talál meg, nem minden rossz szándékot.
 
 **A 0.7.0 előtt telepítettél a szkripttel?** Az a példány még nem tud magától frissülni. Futtasd le még egyszer a telepítőt, onnantól
 tud. Windowson a szkript csak WSL-ben működik; anélkül a bővítményt használd.

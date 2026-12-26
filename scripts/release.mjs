@@ -4,9 +4,8 @@
 //   node scripts/release.mjs describe [commit]     prints haszno-skill.json, the file every release carries (update.mjs checks it)
 //   node scripts/release.mjs check [base]          was the version raised when a part that people install changed since `base` (default origin/main)?
 // Exit: 0 fine, 1 the version is missing or too old, 2 could not run
-import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { compare, describe, readCommit } from '../standalone/update/update.mjs';
+import { compare, describe, git as gitIn, readCommit } from '../standalone/update/update.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 // The files of the plugin and of the installer. The rest (tests, evals, build scripts, README) can change without a new version.
@@ -15,7 +14,7 @@ const PARTS = ['skills', 'standalone', 'commands', 'agents', 'hooks', '.mcp.json
 
 /** @returns {string[]} what is wrong */
 export function problems(dir, base) {
-  const git = (...args) => execFileSync('git', ['-C', dir, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+  const git = (...args) => gitIn(dir, args).toString();
   const at = (commit, path) => JSON.parse(git('show', `${commit}:${path}`));
   const { version } = at('HEAD', 'package.json');
   const found = [];
@@ -29,9 +28,9 @@ export function problems(dir, base) {
 
 function main([what, value]) {
   if (what === 'describe') {
-    const commit = execFileSync('git', ['-C', root, 'rev-parse', '--verify', `${value ?? 'HEAD'}^{commit}`], { encoding: 'utf8' }).trim();
+    const commit = gitIn(root, ['rev-parse', '--verify', `${value ?? 'HEAD'}^{commit}`]).toString().trim();
     const release = readCommit(root, commit);
-    const changes = JSON.parse(execFileSync('git', ['-C', root, 'show', `${commit}:scripts/changes.json`], { encoding: 'utf8' }))[release.version];
+    const changes = JSON.parse(gitIn(root, ['show', `${commit}:scripts/changes.json`]).toString())[release.version];
     if (!changes) throw new Error(`no line for ${release.version} in scripts/changes.json`);
     console.log(JSON.stringify(describe(release, changes), null, 2));
     return 0;

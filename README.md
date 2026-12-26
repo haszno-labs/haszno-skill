@@ -128,15 +128,15 @@ choose a new `HASZNO_HOME`; the installer will not overwrite the old copy.
 | How you installed it | What happens |
 |---|---|
 | Claude Code, `npx plugins add` | Claude Code updates it itself: the command above switches that on, unless you say no |
-| Claude Code, `/plugin marketplace add` | Off until somebody switches it on. Run `/haszno:setup` once (it tells you and switches it on), or use `/plugin` → Marketplaces → haszno |
+| Claude Code, `/plugin marketplace add` | Off until somebody switches it on. Run `/haszno:setup` once (it asks, and switches it on after your yes), or use `/plugin` → Marketplaces → haszno |
 | Codex | Codex updates it itself when you start it in the terminal. If the update changed our start-up script, Codex asks you to approve it again |
-| `install.sh` | The skill looks for a new release once a day and updates itself. More below. The `haszno` command and the local MCP server do not: you get one line when there is a newer one |
+| `install.sh` | The skill looks for a new release once a day and updates itself a day after it first saw one. More below. The `haszno` command and the local MCP server do not: you get one line when there is a newer one |
 | Uploaded to claude.ai or the Claude desktop app | Cannot update itself. Upload the new file |
 | `npx skills add` | By hand: `npx skills update` |
 | Your own `git clone` or copy | By hand: `git pull`, and copy it again |
 
 Claude Code looks within about ten minutes of your first message, and the new version is there in the next session. It follows
-the newest state of this repository, not the releases. By hand, or in another tool: `claude plugin marketplace update haszno &&
+the newest state of the `main` branch directly: no release, no waiting day. By hand, or in another tool: `claude plugin marketplace update haszno &&
 claude plugin update haszno@haszno`, or the install command again.
 
 ### The copy that `install.sh` makes
@@ -145,19 +145,25 @@ It looks when you start Claude Code, in the background, at most once a day. No n
 the next session says which version came and what changed. Other agents do not start this look, so there you run `now` yourself.
 
 ```bash
-node ~/.claude/skills/haszno/update/update.mjs status   # version, on or off, last look
+node ~/.claude/skills/haszno/update/update.mjs status   # version, on or off, last look, last error, what waits
 node ~/.claude/skills/haszno/update/update.mjs back     # back to the version before
 node ~/.claude/skills/haszno/update/update.mjs off      # no updates by itself; "on" switches it back
-node ~/.claude/skills/haszno/update/update.mjs now      # look and update now
+node ~/.claude/skills/haszno/update/update.mjs now      # update now, without the waiting day; says how old the release is
 ```
 
 `HASZNO_SKILL_AUTO_UPDATE=0` switches it off too, also when you run the installer.
 
-- It installs only a published release of this repository that is at least a day old, never an older version than yours.
+- It installs only a published release of this repository, never an older version than yours.
+- It waits a day, twice over: GitHub has to say that the release and its file are at least 24 hours old, and your computer has to have
+  seen exactly the same content at least 24 hours before. So a new version comes at the earliest a day after your computer first saw it,
+  with the next start of Claude Code. If the content changes meanwhile, the day starts again and you are told.
+- The installer itself does not wait: `install.sh` puts the newest release in place at once, however new it is.
+- If the Haszno plugin is installed in Claude Code too, this copy does not update: Claude Code then uses the plugin's. Keep one of the two.
+- A session that is open during an update reads the new pages from then on. To have only the new ones, start a new session.
 - The release has to match its tag, a commit on `main`, and the fingerprint of every file. Then the security check of the version you
   already have reads the new files. If anything is wrong, your version stays and you are told.
 - Did you change something in the skill? Then it is not overwritten: you are told what you changed and how to switch.
-- What it cannot protect you from: somebody who takes over our GitHub account and is not noticed for a day.
+- What it cannot protect you from: somebody who takes over our GitHub account and is not noticed for a day. The scan finds known patterns, not every bad intention.
 
 **Installed with the script before version 0.7.0?** That copy cannot update itself yet. Run the installer once more, then it can.
 On Windows the script works only inside WSL; without it, use the plugin.
