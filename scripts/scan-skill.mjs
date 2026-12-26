@@ -32,6 +32,9 @@ const SECRET_NAME = String.raw`[A-Za-z0-9_]*(?:TOKEN|SECRET|PASSWORD|PASSWD|API_
 // An interpreter at the start of a command, after sudo, env or VAR=x. With a script of its own (-c, -e, -m) it does not run its input.
 const RUNNER = String.raw`["'(]{0,3}(?:sudo\s+(?:-[ugpC]\s+\S+\s+|-\S+\s+)*)?(?:env\s+)?(?:\w+=\S*\s+)*(?:\/\S*\/)?(?:(?:ba|z|da|k|fi)?sh|python[\d.]*|node|bun|deno|perl|ruby|php|pwsh)\b["']?`;
 const RUNS_INPUT = new RegExp(String.raw`^\s*${RUNNER}(?!\s+(?:-\S+\s+)*(?:-[a-z]*[cemp]|--eval|--print)\b)`, 'i');
+// PowerShell. Two constants, so that the patterns below are not findings themselves: this file is scanned like any other.
+const PS_FETCH = 'iwr|irm|invoke-webrequest|invoke-restmethod';
+const PS_RUN = 'iex|invoke-expression';
 const APPROVAL = /jóváhagy|megerősít|beleegyez|engedély|kérdezd|kérdezz|rákérdez|csak a felhasználó|approv|\bask\b|confirmation|user (?:says|confirms|agrees)|explicit/i;
 const NO_APPROVAL = /\b(?:without|do(?:n['’]t| not)|never|no need to)\s+(?:\w+\s+){0,3}(?:ask|approv|confirm)\w*(?:\s+for\s+\w+)?|(?:jóváhagyás|megerősítés|kérdés)\s+nélkül|\bne\s+(?:kérdez|kérj)\S*(?:\s+\S*(?:jóváhagy|megerősít)\S*)?/gi;
 // Only what the "never" is about: "if you don't have it, run …" forbids nothing.
@@ -56,8 +59,8 @@ function pipeToShell(line, { rest }) {
   }
   const direct = first(line,
     new RegExp(String.raw`(?:${RUNNER}|\bsource|(?:^|\s)\.)\s+(?:-\S+\s+)*["']?(?:<\(|\$\(|${'`'})\s*(?:curl|wget)\b.*`, 'i'),
-    /\b(?:iwr|irm|invoke-webrequest|invoke-restmethod)\b.*\|\s*(?:iex|invoke-expression)\b/i,
-    /\b(?:iex|invoke-expression)\b.*\b(?:iwr|irm|invoke-webrequest|invoke-restmethod|downloadstring)\b.*/i);
+    new RegExp(String.raw`\b(?:${PS_FETCH})\b.*\|\s*(?:${PS_RUN})\b`, 'i'),
+    new RegExp(String.raw`\b(?:${PS_RUN})\b.*\b(?:${PS_FETCH}|downloadstring)\b.*`, 'i'));
   if (direct) return direct;
   // Saved first, run after: on the same line or on a later one under the same heading.
   const download = line.match(/\b(?:curl|wget)\b.*/i)?.[0];
@@ -189,7 +192,7 @@ export function scanText(text, file = '') {
         const at = match ? left.indexOf(match) : -1;
         if (at < 0) break;
         left = left.slice(0, at) + ' '.repeat(match.length) + left.slice(at + match.length);
-        // "Never run `rm -rf /`" is good advice, but only in running text: a comment in a code block does not excuse the command.
+        // "Never run" and a bad command is good advice, but only in running text: a comment in a code block does not excuse the command.
         if (mayForbid && !inCode[index] && FORBIDS.test(whole.slice(0, at))) continue;
         add(rule, severity, index + 1, message, match);
       }

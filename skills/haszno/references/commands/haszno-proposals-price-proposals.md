@@ -1,5 +1,12 @@
 ## `haszno proposals` — Price proposals
 
+### `haszno approvals [--json]` _(CLI 0.26.0+, shop token)_
+
+Everything that waits for the owner in one list: agents' requests, price proposals, orders, each with its link. Read only: the owner
+decides on the web page.
+
+---
+
 ### `haszno proposals list [--status <pending|approved|rejected>] [--json]` _(any auth)_
 
 List price proposals. Available to per-shop Bearer tokens.

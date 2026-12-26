@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { createServer } from 'node:http';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -44,5 +46,30 @@ test('quiet when offline', async () => {
 test('/haszno:setup runs it and leaves the update to the user', () => {
   const setup = readFileSync(new URL('../commands/setup.md', import.meta.url), 'utf8');
   assert.match(setup, /node "\$\{CLAUDE_PLUGIN_ROOT\}\/scripts\/plugin-version\.mjs"/);
-  assert.match(setup, /Never update it yourself/);
+  assert.match(setup, /Never update them yourself/);
+});
+
+test('names an older haszno command too, and nothing when there is none', async (t) => {
+  const dir = mkdtempSync(join(tmpdir(), 'plugin-version-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const server = createServer((_, response) => response.end(JSON.stringify({ version, haszno: { cli: '0.26.0' } })));
+  await new Promise((done) => server.listen(0, '127.0.0.1', done));
+  t.after(() => server.close());
+  const run = async () => (await promisify(execFile)(process.execPath, [script, `http://127.0.0.1:${server.address().port}/`], { env: { PATH: dir } })).stdout;
+  assert.equal(await run(), '');
+  for (const [installed, said] of [['0.25.1', 'Haszno CLI: 0.25.1 is installed, 0.26.0 is the newest.\n'], ['0.26.0', '']]) {
+    writeFileSync(join(dir, 'haszno'), `#!/bin/sh\necho ${installed}\n`, { mode: 0o755 });
+    assert.equal(await run(), said);
+  }
+});
+
+test('the newest CLI and MCP server are the same everywhere', () => {
+  const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
+  const { haszno } = JSON.parse(read('package.json'));
+  assert.deepEqual(JSON.parse(read('scripts/truth.json')).versions, haszno);
+  assert.match(read('install.sh'), new RegExp(`HASZNO_CLI_REF:-v${haszno.cli}}`));
+  assert.match(read('install.sh'), new RegExp(`HASZNO_MCP_REF:-v${haszno.mcp}}`));
+  for (const file of ['skills/haszno/AGENTS.md', 'skills/haszno/references/commands.md', 'commands/setup.md']) {
+    assert.deepEqual([...new Set(read(file).match(/@haszno\/cli@[\d.]+/g))], [`@haszno/cli@${haszno.cli}`], file);
+  }
 });

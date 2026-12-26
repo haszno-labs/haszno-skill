@@ -29,6 +29,11 @@ test('the head is what the upload accepts', () => {
   assert.ok(head.replace(/^[^]*description: >\n/, '').replace(/\s+/g, ' ').trim().length <= 1024);
 });
 
+test('it says which version it is, for a skill that cannot update itself', () => {
+  const { version } = JSON.parse(readFileSync(path('../package.json'), 'utf8'));
+  assert.ok(pages.get('haszno/SKILL.md').includes(`Ez a feltöltött skill a ${version} verzió`));
+});
+
 test('the safety rules are all there', () => {
   const rules = (page) => page.match(/^\d+\. \*\*.+?\*\*/gm);
   const source = rules(readFileSync(path('../skills/haszno/references/safety.md'), 'utf8'));

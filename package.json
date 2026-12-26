@@ -1,6 +1,6 @@
 {
   "name": "haszno-skill",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Haszno Claude-skill és egységes telepítő / Claude agent skill and unified installer for Haszno",
   "private": true,
   "publishConfig": {
@@ -14,6 +14,10 @@
     "url": "https://github.com/haszno-labs/haszno-skill.git"
   },
   "license": "MIT",
+  "haszno": {
+    "cli": "0.27.0",
+    "mcp": "0.16.0"
+  },
   "files": [
     ".claude-plugin/",
     ".cursor-plugin/",
@@ -24,8 +28,12 @@
     "agents/",
     "commands/",
     "hooks/",
+    "scripts/auto-update.mjs",
     "scripts/plugin-version.mjs",
+    "scripts/scan-allow.json",
+    "scripts/scan-skill.mjs",
     "skills/",
+    "standalone/",
     "install.sh",
     "README.md",
     "README.hu.md",

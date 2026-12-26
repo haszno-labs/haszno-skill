@@ -26,7 +26,7 @@ curl -fsSL https://raw.githubusercontent.com/haszno-labs/haszno-skill/main/insta
 
 | Command | Shop token |
 |---|---|
-| `stores`, `restock`, `orders late`, `shop`, `jobs`, `booking`, `webshop`, `repo`, `data`, `google`, `docs`, `api`, `modules` | ✅ |
+| `today`, `approvals`, `returns`, `reviews` _(CLI 0.26.0+)_, `stores`, `restock`, `orders late`, `shop`, `jobs`, `booking`, `webshop`, `repo`, `data`, `google`, `docs`, `api`, `modules` | ✅ |
 | `products list`, `show`, `price-plan`, `price-apply`, `price-status`; `orders list`; `proposals list`, `propose`; `account settings`, `rules list`, `rules automation`, `catalogue search`, `import list`, `connections list`, `blog` | ✅ |
 | `proposals approve`, `reject`, `rollback` | ❌ The owner decides in the web UI |
 | `account stats`, `impact`, `suppliers`, `settings update`; `products update`, `listing`, `apply-prices`, `describe`; other `rules` commands; `orders ship`; `import add`, `push`; `ideas`, `peers`, `feeds import-*` | ❌ Legacy key. With a shop token use the hosted MCP tools |
@@ -45,12 +45,12 @@ Open only the file you need. To find a command by name, search the folder `refer
 - [`haszno account` — Account & settings](commands/haszno-account-account-settings.md) (1 KB)
 - [`haszno products` — Own shop products](commands/haszno-products-own-shop-products.md) (2 KB)
 - [Network suppliers (no typed command)](commands/network-suppliers.md) (1 KB)
-- [`haszno proposals` — Price proposals](commands/haszno-proposals-price-proposals.md) (2 KB)
+- [`haszno proposals`, `haszno approvals` — Price proposals, what waits for the owner](commands/haszno-proposals-price-proposals.md) (2 KB)
 - [`haszno rules` — Automation rules](commands/haszno-rules-automation-rules.md) (2 KB)
 - [`haszno stores` — all connected shops and their product texts _(CLI 0.25.0+)_](commands/haszno-stores-connected-shops.md) (2 KB)
 - [`haszno restock` — what runs out, what to order _(CLI 0.25.0+)_](commands/haszno-restock-low-stock.md) (2 KB)
 - [`haszno feedback`, `haszno star` — a word to the Haszno team _(CLI 0.27.0+)_](commands/haszno-feedback-and-star.md) (2 KB)
-- [`haszno orders` — Orders](commands/haszno-orders-orders.md) (1 KB)
+- [`haszno orders`, `haszno returns`, `haszno reviews` — Orders and what comes after](commands/haszno-orders-orders.md) (1 KB)
 - [`haszno ideas` — Product ideas](commands/haszno-ideas-product-ideas.md) (1 KB)
 - [`haszno feeds` — Import/export feeds](commands/haszno-feeds-import-export-feeds.md) (1 KB)
 - [Catalogue search (`haszno catalogue`)](commands/catalogue-search.md) (1 KB)
@@ -60,7 +60,7 @@ Open only the file you need. To find a command by name, search the folder `refer
 - [Blog / market insights (`haszno blog`)](commands/blog-market-insights.md) (1 KB)
 - [`haszno data` — SEO and market data _(READ, uses Data API credits, CLI 0.19.0+)_](commands/haszno-data-seo-and-market.md) (1 KB)
 - [`haszno google` — Google ranking of the shop _(read-only, no credits, CLI 0.24.0+)_](commands/haszno-google-google-ranking.md) (1 KB)
-- [Setup and monitoring _(CLI 0.19.0+)_](commands/setup-and-monitoring.md) (1 KB)
+- [Setup and monitoring, `haszno today` _(CLI 0.19.0+)_](commands/setup-and-monitoring.md) (1 KB)
 - [Napi piaci menedzser (`haszno report`, `haszno research`, `haszno actions`)](commands/napi-piaci-menedzser.md) (3 KB)
 - [haszno booking — Időpontfoglaló (appointment booking)](commands/haszno-booking-idopontfoglalo.md) (3 KB)
 - [`haszno docs` — Documentation _(read-only, no API key)_](commands/haszno-docs-documentation.md) (1 KB)
