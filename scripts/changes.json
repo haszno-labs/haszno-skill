@@ -1,4 +1,8 @@
 {
+  "0.8.0": {
+    "hu": "Új: a saját Számlázz.hu-fiókod. Számla, díjbekérő, nyugta, sztornó, befizetések és bejövő számlák, mindig előnézettel, és csak az igened után.",
+    "en": "New: your own Számlázz.hu account. Invoices, pro formas, receipts, reversals, payments and incoming invoices, always previewed, done only after your yes."
+  },
   "0.7.2": {
     "hu": "Az ügynök nem gyárt tömegesen oldalakat, cikkeket vagy sablonszövegeket a Google-nek: egy jó oldalt vagy cikket javasol, mert a tömeges tartalom az egész boltot hátravetheti.",
     "en": "The agent does not mass-produce pages, articles or template texts for Google: it suggests one good page or article, because content in bulk can push the whole shop down."

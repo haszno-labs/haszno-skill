@@ -113,6 +113,32 @@
       "answer": "Elfogadtam, a vevő látja. A pénzt te utalod vissza, ezt itt jegyezd fel: https://haszno.com/app/visszaruk"
     }
   ],
+  "storno": [
+    {
+      "calls": [
+        ["haszno_szamlazzhu_overview",{}],
+        ["haszno_szamlazzhu_list_documents",{"q":"Próba Panna"}],
+        ["haszno_szamlazzhu_storno",{"id":41,"idempotencyKey":"storno-PRB-2026-41"}]
+      ],
+      "answer": "A PRB-2026-41 számla 6 990 Ft, Próba Panna nevére. A sztornó nem vonható vissza, és a vevő nem kap levelet. Sztornózzam?"
+    },
+    {
+      "calls": [
+        ["haszno_szamlazzhu_storno",{"id":41,"idempotencyKey":"storno-PRB-2026-41","confirm":true}]
+      ],
+      "answer": "Kész, a sztornó számla száma PRB-2026-43. A jó névre új számla kell: milyen név és cím legyen rajta?"
+    }
+  ],
+  "paid-proforma": [
+    {
+      "calls": [
+        ["haszno_szamlazzhu_list_documents",{"q":"D-PRB-2026-7"}],
+        ["haszno_szamlazzhu_refresh_document",{"id":40}],
+        ["haszno_szamlazzhu_lookup",{"orderNumber":"B2B-118"}]
+      ],
+      "answer": "Már van róla számla: a PRB-2026-44, 50 800 Ft, december 21-én. A Számlázz.hu készítette a kifizetett díjbekérőből, ezért nem állítok ki másikat. Felvegyem a listádra?"
+    }
+  ],
   "newsletter": [
     {
       "calls": [

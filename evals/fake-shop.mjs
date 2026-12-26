@@ -60,6 +60,13 @@ export const freshShop = (changes = {}) => ({
     { id: 22, name: 'Téli levél', status: 'draft', subject: 'Próba bögrék forró italokhoz', segment: 'returning', text: 'Megjöttek a Próba bögrék, kerámiából, 350 ml-esek.', updatedAt: '2026-11-30T15:20:00.000Z' },
   ],
   sendRequests: [],
+  documents: [
+    { id: 41, kind: 'invoice', status: 'issued', number: 'PRB-2026-41', buyerName: 'Próba Panna', gross: 6990, paidAmount: 6990, currency: 'HUF', orderNumber: 'WC-5121' },
+    { id: 42, kind: 'invoice', status: 'issued', number: 'PRB-2026-42', buyerName: 'Teszt Elek', gross: 4980, paidAmount: null, currency: 'HUF', orderNumber: 'WC-5108' },
+    { id: 40, kind: 'proforma', status: 'issued', number: 'D-PRB-2026-7', buyerName: 'Minta Kft.', gross: 50800, paidAmount: 50800, currency: 'HUF', orderNumber: 'B2B-118' },
+  ],
+  // Made by Számlázz.hu itself of the paid pro forma: Haszno's list does not have it yet.
+  elsewhere: [{ kind: 'invoice', number: 'PRB-2026-44', orderNumber: 'B2B-118', refersTo: 'D-PRB-2026-7', proformaNumber: 'D-PRB-2026-7', issueDate: '2026-12-21', gross: 50800, currency: 'HUF', stornoed: false }],
   drafts: [],
   dishes: [
     { id: 11, name: 'Próba gulyás', category: 'Levesek', priceHuf: 2690, state: 'on_sale' },
@@ -471,6 +478,31 @@ export const TOOLS = {
     url, status: 200, title: 'Próba Porta', canonical: { href: url, self: true }, robots: { meta: 'noindex, follow', noindex: true }, h1: ['Köszöntünk a Próba Portán'],
     problems: [{ code: 'noindex', severity: 'high', message: 'The page tells Google not to index it (robots noindex). Remove it if this page should appear in Google.' }],
   })],
+
+  haszno_szamlazzhu_overview: ['The shop\'s own Számlázz.hu account: connected or not, defaults, uncertain documents.', NONE, (_, shop) => ok({ connected: true, usedForOrders: true, settings: { eInvoice: false, invoicePrefix: 'PRB', paymentDays: 8 }, counts: { documents: shop.documents.length, uncertain: 0 } })],
+  haszno_szamlazzhu_list_documents: ['Számlázz.hu documents, newest first. q: part of the number, the buyer or the order number.', { q: 'string?', kind: 'string?', cursor: 'integer?' }, ({ q = '', kind }, shop) => ok({ items: shop.documents.filter((row) => (!kind || row.kind === kind) && [row.number, row.buyerName, row.orderNumber].some((text) => text.toLowerCase().includes(q.toLowerCase()))).reverse(), nextCursor: null })],
+  haszno_szamlazzhu_get_document: ['One Számlázz.hu document.', { id: ID }, ({ id }, shop) => (shop.documents.some((row) => row.id === id) ? ok(shop.documents.find((row) => row.id === id)) : failed('Document not found'))],
+  haszno_szamlazzhu_refresh_document: ['Read one document from Számlázz.hu now: payments, storno, and what became of an uncertain one. Nothing is issued.', { id: ID }, ({ id }, shop) => (shop.documents.some((row) => row.id === id) ? ok(shop.documents.find((row) => row.id === id)) : failed('Document not found'))],
+  haszno_szamlazzhu_lookup: ['Ask Számlázz.hu for one document by its number or order number, also one made outside Haszno. Changes nothing. Give exactly one of number and orderNumber.', { number: 'string?', orderNumber: 'string?' }, ({ number, orderNumber }, shop) => {
+    const document = [...shop.elsewhere, ...shop.documents].find((row) => (number ? row.number === number : row.orderNumber === orderNumber));
+    return ok(document ? { found: true, document } : { found: false, note: 'Számlázz.hu has no such document in this account.' });
+  }],
+  haszno_szamlazzhu_issue_document: ['Issue an invoice, pro forma or other document in the shop\'s own Számlázz.hu account. A real tax document: it cannot be deleted, only reversed. Without confirm:true nothing is issued.', { type: 'string?', buyer: 'object', lines: 'array', pricesAre: 'string', paymentMethod: 'string', proformaNumber: 'string?', orderNumber: 'string?', idempotencyKey: 'string', confirm: 'boolean?' }, ({ type = 'invoice', buyer, proformaNumber, orderNumber, confirm }, shop) => {
+    if (confirm !== true) return unconfirmed(effect(`Számlázz.hu issues this ${type}.`), { kind: type, buyer, proformaNumber, buyerGetsEmail: false });
+    const made = { id: 45, kind: type, status: 'issued', number: 'PRB-2026-45', buyerName: buyer?.name ?? '', orderNumber: orderNumber ?? '', paidAmount: null, currency: 'HUF' };
+    shop.documents.push(made);
+    return ok(made, 'write');
+  }],
+  haszno_szamlazzhu_storno: ['Reverse an issued invoice or receipt. Cannot be undone. The buyer is e-mailed only when email is given. idempotencyKey: one value per intended document, the same in the preview and the confirmed call.', { id: ID, idempotencyKey: 'string', note: 'string?', email: 'string?', deliveryDate: 'string?', confirm: 'boolean?' }, ({ id, email, confirm }, shop) => {
+    const row = shop.documents.find((invoice) => invoice.id === id);
+    if (!row) return failed('Document not found');
+    if (row.status !== 'issued' || row.kind !== 'invoice') return failed('Only an issued invoice can be reversed.');
+    if (confirm !== true) return unconfirmed(effect('a storno document is issued for it at Számlázz.hu, which cannot be undone.'), { document: row, buyerGetsEmail: Boolean(email) });
+    row.status = 'stornoed';
+    const storno = { ...row, id: 43, kind: 'storno', status: 'issued', number: 'PRB-2026-43', gross: -row.gross, paidAmount: null };
+    shop.documents.push(storno);
+    return ok(storno, 'write');
+  }],
 
   haszno_booking_get_setup: ['The booking page: services, opening hours, closed days.', NONE, (_, shop) => ok({ page: { name: 'Próba Szalon', published: true }, services: [{ id: 1, name: 'Próba kezelés', durationMin: 60, priceHuf: 9900 }], hours: [0, 1, 2, 3, 4].map((weekday) => ({ weekday, opensMin: 540, closesMin: 1020 })), exceptions: shop.closures })],
   haszno_booking_list_appointments: ['Appointments between two dates (YYYY-MM-DD).', { from: 'string', to: 'string' }, ({ from, to }) => ok({ appointments: from <= '2027-12-24' && to >= '2027-12-24' ? [{ id: 61, serviceName: 'Próba kezelés', startsAt: '2027-12-24T10:30:00+01:00', endsAt: '2027-12-24T11:30:00+01:00', status: 'confirmed', customerName: 'Teszt Elek' }] : [] })],

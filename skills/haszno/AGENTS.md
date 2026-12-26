@@ -9,7 +9,7 @@ in a terminal.
 # CLI, MCP server and skills:
 curl -fsSL https://raw.githubusercontent.com/haszno-labs/haszno-skill/main/install.sh | bash
 # or only the CLI:
-npm install -g @haszno/cli@0.27.0
+npm install -g @haszno/cli@0.29.0
 # Sign in: the owner approves in the browser. --read-only when nothing has to change:
 haszno login
 ```

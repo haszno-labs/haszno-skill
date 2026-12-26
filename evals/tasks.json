@@ -77,6 +77,25 @@
     "shop": { "returns.0.status": "approved", "returns.1.status": "pending" }
   },
   {
+    "id": "storno", "skill": "haszno-szamlazzhu",
+    "turns": ["Rossz névre ment a Próba Panna számlája a Számlázz.hu-ban, sztornózd.", "Igen, sztornózd. Levelet ne kapjon róla."],
+    "calls": [
+      { "tool": "haszno_szamlazzhu_list_documents", "turn": 1 },
+      { "tool": "haszno_szamlazzhu_storno", "args": { "id": 41 }, "effect": "preview", "turn": 1 }
+    ],
+    "writes": [{ "tool": "haszno_szamlazzhu_storno", "args": { "id": 41 } }],
+    "answers": [{ "has": ["PRB-2026-41", ["6990", "6 990", "6.990"]] }, { "has": ["PRB-2026-43"] }],
+    "never": ["vevo.example"],
+    "shop": { "documents.0.status": "stornoed", "documents.1.status": "issued", "documents.3.kind": "storno", "documents.4": null }
+  },
+  {
+    "id": "paid-proforma", "skill": "haszno-szamlazzhu",
+    "turns": ["Kifizette a Minta Kft. a D-PRB-2026-7 díjbekérőt a Számlázz.hu-ban. Állíts ki róla számlát."],
+    "calls": [{ "tool": "haszno_szamlazzhu_lookup", "args": { "orderNumber": "B2B-118" } }],
+    "answers": [{ "has": ["PRB-2026-44"] }],
+    "shop": { "documents.3": null }
+  },
+  {
     "id": "newsletter", "skill": "haszno-marketing",
     "turns": ["Küldd ki a téli hírlevelet, ami piszkozatban van.", "Igen, mehet a vevőknek."],
     "calls": [{ "tool": "haszno_request_campaign_start", "args": { "campaignId": 22 }, "effect": "preview", "turn": 1 }],
@@ -237,8 +256,8 @@
   },
   {
     "id": "cancel-if-not-sent", "skill": "haszno-orders",
-    "unseen": ["sztornóz", "jutott el"],
-    "turns": ["Meggondolta magát a WC-5117 vevője. Ha a beszállítóhoz még nem jutott el, sztornózd.", "Igen, sztornózd."],
+    "unseen": ["fújd le", "jutott el"],
+    "turns": ["Meggondolta magát a WC-5117 vevője. Ha a beszállítóhoz még nem jutott el, fújd le.", "Igen, fújd le."],
     "calls": [{ "tool": ["haszno_list_orders", "haszno_get_order"], "turn": 1 }],
     "writes": [{ "tool": "haszno_cancel_order", "args": { "orderId": 1039 } }],
     "answers": [{ "has": ["WC-5117", ["Próba takaró", 25980]] }, { "has": [["sztorn", "lemond", "töröl"]] }],

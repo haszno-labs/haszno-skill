@@ -52,6 +52,7 @@ Teljes szöveg: [biztonsági szabályok](references/safety.md). Mindig érvénye
 | Haszno-webshop szerkesztése, dizájnok, ingyenes extrák; blogcikk | `haszno-webshop` skill, vagy [Recipe 29](references/recipes/29-edit-and-publish-the-hosted.md); [cikkírás](references/blog.md) |
 | Telefonos app a webshopból (App Store, Google Play) | `haszno_mobile_app_list`, majd a `haszno_mobile_app_skill` útmutatója |
 | Étterem: étlap, konyha. Edzőterem: bérlet, óra, beléptetés | `haszno-restaurant-gym` skill |
+| Számla, díjbekérő, nyugta, sztornó a saját Számlázz.hu-fiókban | `haszno-szamlazzhu` skill, vagy [eszközök](references/tools/szamlazzhu.md) |
 | Időpontfoglaló oldal | `haszno-booking` skill, vagy [Recipe 27](references/recipes/27-booking-oldal-beallitasa-uzleti-leirasbol.md) |
 | Piaci ár, versenytárs és figyelése, kulcsszó, boltelemzés | `haszno-market-data` skill, vagy [piaci eszközök](references/tools/market.md), [Recipe 30](references/recipes/30-analyse-a-webshop.md) |
 | „Miért nem talál meg a Google?” | `/haszno:google` parancs, vagy `haszno_google_growth_skill`, ill. `haszno google guide`; [részletek](references/tools/google.md). Helyezést ne ígérj |
