@@ -15,7 +15,7 @@ A watcher looks through the shop's own data once a day. It only finds and sugges
 
 ## First calls (read only)
 
-| Need | MCP (hosted) | CLI (0.29.0+) |
+| Need | MCP (hosted) | CLI (0.30.0+) |
 |---|---|---|
 | What they found, which are on | `haszno_watchers_list` | `haszno watchers --json` |
 | One watcher only | the same with `kind` | `haszno watchers list --kind elfekvo --json` |
@@ -44,7 +44,7 @@ is the address for the owner. A watcher that is off shows no findings, and a `fa
 Show it, ask, and write only after the yes. MCP: the call without `confirm` is the preview, then the same with `confirm: true`. CLI: without
 `--yes` a preview, then the same with `--yes`.
 
-| Task | MCP (hosted) | CLI (0.29.0+) |
+| Task | MCP (hosted) | CLI (0.30.0+) |
 |---|---|---|
 | Switch on or off | `haszno_watchers_set` with `on`, `off`: lists of kinds | `haszno watchers on <kind...>`, `haszno watchers off <kind...>` |
 | Costs that `haszon` counts with | `haszno_watchers_set` with `costs`: `paymentFeePct` (0–20), `shippingCostNetPerUnit` (net Ft, 0–50 000) | `haszno watchers costs --payment-fee <pct> --shipping <Ft>` |

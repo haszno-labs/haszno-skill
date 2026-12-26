@@ -1,4 +1,4 @@
-## `haszno watchers` — the shop's watchers (figyelők) _(CLI 0.29.0+)_
+## `haszno watchers` — the shop's watchers (figyelők) _(CLI 0.30.0+)_
 
 Needs a shop token; everything but the list needs `write` scope. What each kind finds: `haszno-watchers` skill.
 

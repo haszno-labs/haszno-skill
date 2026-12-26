@@ -17,7 +17,7 @@ description: >
 |---|---|
 | Newsletters, what they brought | `haszno_list_campaigns`, one with `campaignId` |
 | Letters that go out by themselves | `haszno_list_auto_emails`, the whole text with `key` |
-| Letter templates of Haszno Mail, sent by the owner's own system | `haszno_email_templates_list`, or `haszno mail-templates list` (CLI 0.29.0+) |
+| Letter templates of Haszno Mail, sent by the owner's own system | `haszno_email_templates_list`, or `haszno mail-templates list` (CLI 0.30.0+) |
 | Abandoned carts | `haszno_list_abandoned_carts` |
 | Posts and connected accounts | `haszno_social_list_posts` |
 | Reviews | `haszno_list_reviews` |
@@ -41,7 +41,7 @@ Show the text first, then `haszno_switch_auto_email` after a yes. An agent can s
 
 ## Letter templates (Haszno Mail)
 
-For „csinálj egy üdvözlő e-mail sablont”, „írd át a sablon tárgyát”. A newsletter or an automatic letter is not one of these. Command line (CLI 0.29.0+): [`haszno mail-templates`](../haszno/references/commands/haszno-mail-templates-levelsablonok.md).
+For „csinálj egy üdvözlő e-mail sablont”, „írd át a sablon tárgyát”. A newsletter or an automatic letter is not one of these. Command line (CLI 0.30.0+): [`haszno mail-templates`](../haszno/references/commands/haszno-mail-templates-levelsablonok.md).
 
 1. Read `haszno_email_template_skill`. Then `haszno_email_template_get`, or `haszno_email_template_create`: a new letter can begin from a ready `starter` (`welcome`, `order-confirmation`, `shipped`, `cart`, `newsletter`, `sale`, …; the list answers with all of them), as a copy (`copy_of`), or empty.
 2. `haszno_email_template_edit` with `base_version` and `ops`. It saves the draft at once, and letters already in use stay as they are: show the old and the new text and ask the user first. „Mutass több változatot”: `haszno_email_template_variants`, the owner chooses. Take a change back: `haszno_email_template_undo`.

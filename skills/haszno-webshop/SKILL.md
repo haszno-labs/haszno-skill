@@ -46,7 +46,7 @@ Undo: `haszno webshop undo --base-version <n>` steps the draft back. The live sh
 
 ## Design, menu, checkout and free extras
 
-„Milyen dizájnok vannak?”, „legyen ingyenes szállítás csík”: `haszno_webshop_designs`, with `kind` `templates`, `looks`, `menus`, `checkouts` or `extras`, or `haszno webshop designs` (CLI 0.29.0+). Show the picture and the sample shop of the one or two that fit.
+„Milyen dizájnok vannak?”, „legyen ingyenes szállítás csík”: `haszno_webshop_designs`, with `kind` `templates`, `looks`, `menus`, `checkouts` or `extras`, or `haszno webshop designs` (CLI 0.30.0+). Show the picture and the sample shop of the one or two that fit.
 
 - **Look** (`looks`): an agent can set it in the draft: `haszno_webshop_set_brand` with `design`, or `haszno webshop brand --design <id> --base-version <n>`.
   The `id` from the list plus `-ios` (`elegans-ios`) is the current version, the bare `id` the classic one. An id that is not in the list
