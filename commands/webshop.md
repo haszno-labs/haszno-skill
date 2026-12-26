@@ -20,8 +20,6 @@ and that is the owner's step.
 
 ## Steps
 
-Full recipe: `${CLAUDE_PLUGIN_ROOT}/skills/haszno/references/recipes/29-edit-and-publish-the-hosted.md`.
-
 1. **Read.** `haszno webshop pages` (note `draftVersion`), then `haszno webshop inspect <page>`.
 2. **New widget?** `haszno webshop widgets`, then `haszno webshop widget <type>`. Do not guess settings.
 3. **Show the change** (page, old, new) and wait for a yes. `batch`, `brand` and `undo` save at once.

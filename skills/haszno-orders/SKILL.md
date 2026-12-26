@@ -11,10 +11,6 @@ description: >
 
 # Haszno orders
 
-## When to use
-
-A buyer, a parcel or money is waiting: an order is late or stuck, something comes back, a claim is open, or a cash-on-delivery sum is missing.
-
 ## First calls (read only)
 
 | Need | MCP | CLI |
@@ -37,6 +33,7 @@ A list with `next` goes on: make that call before you say „minden”. Buyers' 
 - Label: `haszno_create_order_shipping_label` uses the shop's own carrier account, which may charge for it.
 - Invoice: `haszno_create_order_invoice` makes a legal document that cannot be withdrawn here. Check buyer, items and total first.
 - `mockMode: true` in the answer means practice: no real invoice or label was made. Say so.
+- Haszno számlázó (https://haszno.com/app/fejlesztoknek/szamlazo) makes only test invoices today: never give one to a buyer. Orders are invoiced through the shop's own provider with the tool above. Test invoices from a program: `haszno_docs_read` `invoicing-api`.
 
 ## Returns
 
@@ -80,5 +77,4 @@ Read the thread with `haszno_get_conversation_messages`, write the reply, show i
 
 ## More
 
-- Rules for every Haszno task: [safety](../haszno/references/safety.md)
 - [Order, return and warranty tools](../haszno/references/tools/typed-orders-returns-coupons-and.md)

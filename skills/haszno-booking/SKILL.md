@@ -11,10 +11,6 @@ description: >
 
 # Haszno Booking
 
-## When to use
-
-The owner wants an online appointment page on Haszno, wants to change it, or asks about booked appointments. Not for reserving a marketplace item.
-
 ## First calls (read only)
 
 | Need | MCP | CLI |
@@ -34,8 +30,7 @@ Booking is a module that can be switched on separately. If it is off, tell the p
 3. Dry run: `haszno_booking_apply_setup` with `dryRun: true`, or `haszno booking apply setup.json --dry-run`. Show the change list.
 4. After a yes: the same call with `confirm: true`, or `haszno booking apply setup.json --yes`.
 5. Read the setup again and compare prices and hours. `hasPage`, `hasService`, `hasResource` and `hasHours` must be true.
-6. Ask the user first if you may publish.
-7. After a clear yes: `haszno_booking_publish` with `published: true` and `confirm: true`, or `haszno booking publish --yes`. Give the `publicUrl` of the answer.
+6. Ask the user first if you may publish: a yes to the draft is not a yes to publish. Then `haszno_booking_publish` with `published: true` and `confirm: true`, or `haszno booking publish --yes`. Give the `publicUrl` of the answer.
 
 Full example with JSON: [Recipe 27](../haszno/references/recipes/27-booking-oldal-beallitasa-uzleti-leirasbol.md).
 
@@ -52,13 +47,11 @@ Each is a write: show it and ask the user first.
 
 ## Needs a yes
 
-[Safety rules](../haszno/references/safety.md) apply: every write needs a yes. That is apply, service, resource, hours, closure, theme, delete, publish, unpublish. Show the change first. Ask the user first; a yes to the draft is not a yes to publish.
+[Safety rules](../haszno/references/safety.md) apply: show it and ask the user first before every apply, service, resource, hours, closure, theme, delete, publish and unpublish.
 
 ## Common mistakes
 
 - Publishing with an incomplete checklist. The server answers 422.
-- Sending only one day to `set_hours`, which closes the others.
-- Counting the week from Sunday, or sending `09:00` instead of 540.
 - Copying customer names, phones or e-mails into files or texts without a request.
 
 ## Model answer
@@ -73,5 +66,4 @@ Each is a write: show it and ask the user first.
 
 ## More
 
-- Rules for every Haszno task: [safety](../haszno/references/safety.md)
 - [Booking tools](../haszno/references/tools/booking.md), [booking commands](../haszno/references/commands/haszno-booking-idopontfoglalo.md)

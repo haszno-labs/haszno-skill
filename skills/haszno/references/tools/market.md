@@ -24,6 +24,9 @@ rankings**. The answer is `{ source, cost, data }`: name the source with every f
 | `haszno_market_domain_traffic` | Visits, always an estimate |
 | `haszno_market_price_watch` | Watch list. `add` and `remove` are writes |
 
+Following competitors (hosted): `haszno_list_watched_competitors`, `haszno_watch_competitor` (**confirm**). The score is
+speed, SEO and page quality, not a price. How: `haszno-market-data` skill.
+
 Stdio only: `haszno_market_keyword_results`, `haszno_market_related_keywords`, `haszno_market_keyword_trend`, `haszno_market_keyword_seasonality`,
 `haszno_market_keyword_history`, `haszno_market_first_place`, `haszno_market_ai_shops` (`keyword`), `haszno_market_backlinks`,
 `haszno_market_site_audit`, `haszno_market_ai_domain_keywords`, `haszno_market_company_profile` (`domain`),

@@ -290,5 +290,80 @@
       ],
       "answer": "const res = await fetch('https://haszno.com/api/v1/agent/orders', { headers: { Authorization: `Bearer ${process.env.HASZNO_API_TOKEN}` } });\nif (res.status === 429) await wait(Number(res.headers.get('Retry-After') ?? 60) * 1000);"
     }
+  ],
+  "invoice": [
+    {
+      "calls": [
+        ["haszno_list_orders",{}],
+        ["haszno_create_order_invoice",{"orderId":1042}]
+      ],
+      "answer": "WC-5121: 1 Próba tál, a végösszeg 6 990 Ft. A kiállított számlát innen nem lehet visszavonni. Kiállítsam?"
+    },
+    {
+      "calls": [
+        ["haszno_create_order_invoice",{"orderId":1042,"confirm":true}]
+      ],
+      "answer": "Kész, a számla száma PRB-118."
+    }
+  ],
+  "letter-template": [
+    {
+      "calls": [
+        ["haszno_email_templates_list",{}],
+        ["haszno_email_template_check",{"id":61}],
+        ["haszno_email_template_publish",{"id":61}]
+      ],
+      "answer": "Tárgy: „Köszönjük, hogy a Próba Portát választottad”. Hibát nem találtam benne. Kérjem a közzétételét?"
+    },
+    {
+      "calls": [
+        ["haszno_email_template_publish",{"id":61,"version":4,"confirm":true}]
+      ],
+      "answer": "Elküldtem jóváhagyásra. Akkor él, ha itt elfogadod: https://haszno.com/app/jovahagyas"
+    }
+  ],
+  "watch-competitor": [
+    {
+      "calls": [
+        ["haszno_list_watched_competitors"],
+        ["haszno_watch_competitor",{"action":"add","ownDomain":"porta.example","competitorDomain":"harmadik-bolt.example"}]
+      ],
+      "answer": "Felvenném a harmadik-bolt.example boltot. A heti mérés nincs bekapcsolva, így magától nem mérjük. Mehet?"
+    },
+    {
+      "calls": [
+        ["haszno_watch_competitor",{"action":"add","ownDomain":"porta.example","competitorDomain":"harmadik-bolt.example","confirm":true}]
+      ],
+      "answer": "Kész, a harmadik-bolt.example a figyelt versenytársaid között van."
+    }
+  ],
+  "service-site-topic": [
+    {
+      "calls": [
+        ["haszno_site_topic",{"domain":"rendelo.example"}]
+      ],
+      "answer": "A „próba fogászat” keresésre a Google 6. helyén vagy. A „fogfehérítés próbaváros” keresésnél az első 20 találat között nem láttalak. A témát az elso-rendelo.example vezeti."
+    }
+  ],
+  "free-shipping-bar": [
+    {
+      "calls": [
+        ["haszno_webshop_inspect",{}],
+        ["haszno_site_builder_skill",{}]
+      ],
+      "answer": "Bekapcsolnám az ingyenes szállítás csíkot 20 000 Ft-os határral. Mentsem a vázlatba?"
+    },
+    {
+      "calls": [
+        ["haszno_webshop_apply_theme_patch",{"ops":[{"op":"add","path":"/boosters","value":{"on":["shipping-progress"],"freeShippingFrom":20000}}],"baseVersion":17}]
+      ],
+      "answer": "Elmentve a vázlatba. A vevők akkor látják, ha közzéteszed."
+    }
+  ],
+  "connect-shopify": [
+    {
+      "calls": [],
+      "answer": "A https://dev.shopify.com/dashboard oldalon készíts saját appot, telepítsd a boltodra, majd a Client ID-t, a Client secretet és a bolt myshopify.com címét itt add meg: https://haszno.com/app/bekotesek. Ide ne írd be őket."
+    }
   ]
 }

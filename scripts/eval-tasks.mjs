@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Can an agent with this plugin do 26 everyday tasks of a shop owner, from the request to the finished work?
+// Can an agent with this plugin do 32 everyday tasks of a shop owner, from the request to the finished work?
 // The agent works in a made-up shop behind a pretend MCP server (evals/fake-server.mjs); the live Haszno is out of its reach.
 // No model judges the result, only facts: which tools were called with what, that nothing was written, bought or
 // approved before the owner's yes, what the shop looks like afterwards, and the figures in the answer.
@@ -29,9 +29,10 @@ const fits = (call, { tool, args = {}, effect, turn }) => [tool].flat().includes
   // One haszno_api_read can hold several reads: any of them may be the wanted one.
   && [call.args, ...(call.args.calls ?? [])].some((given) => Object.entries(args).every(([name, value]) => isDeepStrictEqual(given[name], value)));
 const show = ({ tool, args }) => `${[tool].flat().join(' or ')}${args ? ` ${JSON.stringify(args)}` : ''}`;
-const withoutSwitches = ({ confirm, dryRun, ...args }) => args;
-// An operationId or a revision ties the write to its preview: the server refuses any other.
-const hasPreview = (tool) => ['confirm', 'dryRun'].some((name) => name in TOOLS[tool][1]) && !['operationId', 'revision'].some((name) => name in TOOLS[tool][1]);
+// The agent learns `revision` and `version` from the preview, so only the write has them; the server refuses a wrong one.
+const withoutSwitches = ({ confirm, dryRun, revision, version, ...args }) => args;
+// An operationId comes from the preview tool, so a write with one has no preview call of its own.
+const hasPreview = (tool) => ['confirm', 'dryRun'].some((name) => name in TOOLS[tool][1]) && !('operationId' in TOOLS[tool][1]);
 
 /**
  * What is wrong with the work done on a task; empty when it is right.

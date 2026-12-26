@@ -43,21 +43,22 @@ Teljes szöveg: [biztonsági szabályok](references/safety.md). Mindig érvénye
 | „Hogy mennek a boltjaim?”, „miért esett vissza az eladás?” | [Recipe 31](references/recipes/31-how-are-my-shops-doing.md) |
 | Bekötött bolt termékszövegei, SEO-címei, egy vagy sok termék | `/haszno:texts` parancs, vagy [Recipe 32](references/recipes/32-improve-product-texts.md) |
 | „Mi fogy el, mit rendeljek utána?” | `/haszno:restock` parancs, vagy [Recipe 33](references/recipes/33-low-stock.md) |
-| Késő vagy elakadt rendelés, visszáru, garancia, utánvét, vevői üzenet | `/haszno:orders` parancs, `haszno-orders` skill, vagy [Recipe 34](references/recipes/34-late-dispatches.md), [Recipe 6](references/recipes/06-catch-and-retry-stuck-orders.md), [eszközök](references/tools/typed-orders-returns-coupons-and.md) |
-| Árak, árrés, árszabály, árjavaslat | `haszno-pricing` skill, vagy [Recipe 2](references/recipes/02-find-and-fix-loss-making.md) |
+| Késő vagy elakadt rendelés, számla, visszáru, garancia, utánvét, vevői üzenet | `/haszno:orders` parancs, `haszno-orders` skill, vagy [Recipe 34](references/recipes/34-late-dispatches.md), [Recipe 6](references/recipes/06-catch-and-retry-stuck-orders.md), [eszközök](references/tools/typed-orders-returns-coupons-and.md) |
+| Árak, árrés, árszabály, árjavaslat | `haszno-pricing` skill |
 | Új termék a beszállítói katalógusból | [Recipe 4](references/recipes/04-pick-new-products-to-list.md) |
 | „Beszállító vagyok”: jelentkezés, kereslet, viszonteladók | `haszno-supplier` skill |
 | Bolt bekötése, termékek kiküldése | `haszno-connect-shop` skill, vagy https://haszno.com/app/bekotesek |
-| Haszno-webshop szerkesztése; blogcikk | `haszno-webshop` skill, vagy [Recipe 29](references/recipes/29-edit-and-publish-the-hosted.md); [cikkírás](references/blog.md) |
+| Haszno-webshop szerkesztése, dizájnok, ingyenes extrák; blogcikk | `haszno-webshop` skill, vagy [Recipe 29](references/recipes/29-edit-and-publish-the-hosted.md); [cikkírás](references/blog.md) |
 | Telefonos app a webshopból (App Store, Google Play) | `haszno_mobile_app_list`, majd a `haszno_mobile_app_skill` útmutatója |
 | Étterem: étlap, konyha. Edzőterem: bérlet, óra, beléptetés | `haszno-restaurant-gym` skill |
 | Időpontfoglaló oldal | `haszno-booking` skill, vagy [Recipe 27](references/recipes/27-booking-oldal-beallitasa-uzleti-leirasbol.md) |
-| Piaci ár, versenytárs, kulcsszó, boltelemzés | `haszno-market-data` skill, vagy [piaci eszközök](references/tools/market.md), [Recipe 30](references/recipes/30-analyse-a-webshop.md) |
+| Piaci ár, versenytárs és figyelése, kulcsszó, boltelemzés | `haszno-market-data` skill, vagy [piaci eszközök](references/tools/market.md), [Recipe 30](references/recipes/30-analyse-a-webshop.md) |
 | „Miért nem talál meg a Google?” | `/haszno:google` parancs, vagy `haszno_google_growth_skill`, ill. `haszno google guide`; [részletek](references/tools/google.md). Helyezést ne ígérj |
 | Piactér: hirdetés, foglalás, ellenajánlat, értékelés | [3 rövid recept](references/capability-quickstart.md), előtte az [aranyszabályok](references/workflows.md#golden-rules). A foglalás nem fizetés, az értékelés végleges |
 | Álláshirdetés cégként | [Recipe 24](references/recipes/24-cegkent-allashirdetest-feladni.md). Az ÁSZF elfogadása és a közzététel külön igen |
 | Állás keresése, jelentkezés | [Recipe 25](references/recipes/25-allas-keresese-es-jelentkezes.md). Csak a kiválasztott állásra; tömeges jelentkezés tilos |
-| Hírlevél, kosárelhagyás, poszt, értékelés, kupon | `haszno-marketing` skill |
+| Hírlevél, levélsablon, kosárelhagyás, poszt, értékelés, kupon | `haszno-marketing` skill |
+| Postafiók: a saját levelek a Hasznóban | Ügynök nem éri el: https://haszno.com/app/postafiok. Vevői üzenet: `haszno-orders` skill |
 | Google Ads | [szabályok és parancsok](references/google-ads.md). Előbb `--dry-run` |
 | Modulok | [parancsok](references/commands/haszno-modules-workspace-modules.md). A bekapcsolás nem kérdez rá: előbb mondd meg az árat |
 | Kapcsolt GitHub-kódtár | [Recipe 28](references/recipes/28-change-code-in-a-linked.md). Az írás azonnal a GitHubra megy |

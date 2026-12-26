@@ -1,7 +1,7 @@
 ---
 name: haszno-marketing
 description: >
-  Bring buyers to a Haszno shop and win them back: newsletters, automatic letters, abandoned carts, coupons,
+  Bring buyers to a Haszno shop and win them back: newsletters, automatic letters, letter templates, abandoned carts, coupons,
   reviews, Facebook, Instagram and X posts, occasions such as Black Friday, product titles in ads, Google Ads.
   Use for: "send a newsletter to my buyers", "who left their cart", "schedule a post"; Hungarian: „írj
   hírlevelet az akcióról”, „ki hagyta ott a kosarát?”, „milyen automatikus levelek mennek ki?”, „írj posztot a
@@ -11,16 +11,13 @@ description: >
 
 # Haszno marketing
 
-## When to use
-
-The owner wants to write to buyers, post something, ask for reviews, prepare for an occasion or look after paid ads.
-
 ## First calls (read only)
 
 | Need | MCP |
 |---|---|
 | Newsletters, what they brought | `haszno_list_campaigns`, one with `campaignId` |
 | Letters that go out by themselves | `haszno_list_auto_emails`, the whole text with `key` |
+| Letter templates of Haszno Mail, sent by the owner's own system | `haszno_email_templates_list` |
 | Abandoned carts | `haszno_list_abandoned_carts` |
 | Posts and connected accounts | `haszno_social_list_posts` |
 | Reviews | `haszno_list_reviews` |
@@ -41,6 +38,17 @@ A control group (`controlGroupPct`) gets no letter: without it the report cannot
 ## Automatic letters
 
 Show the text first, then `haszno_switch_auto_email` after a yes. An agent can switch letters off; switching one on may answer with a page where the signed-in owner does it. The cart reminder is one of them (`key: "cart"`): `reminded` with „practice only” means no letter went out.
+
+## Letter templates (Haszno Mail)
+
+For „csinálj egy üdvözlő e-mail sablont”, „írd át a sablon tárgyát”. Hosted only. A newsletter or an automatic letter is not one of these.
+
+1. Read `haszno_email_template_skill`. Then `haszno_email_template_get`, or `haszno_email_template_create` with a ready `starter`.
+2. `haszno_email_template_edit` with `base_version` and `ops`. It saves the draft at once, and letters already in use stay as they are: ask the user first, unless they asked for exactly this change. „Mutass több változatot”: `haszno_email_template_variants`, the owner chooses.
+3. `haszno_email_template_check` finds missing pictures, texts and links; a `blocking` one stops publishing. Once, at the end, with `links: true`: only then does it open the links and find dead ones.
+4. Show the letter. `haszno_email_template_publish` without `confirm`, and after a yes with `version` and `confirm: true`. It only asks: the owner publishes at the `approvalUrl`.
+
+Page: https://haszno.com/app/mailer/sablonok. Sending is done by a program with `POST /api/mailer/emails`, and that goes to real people at once: do not call it to try something out.
 
 ## Posts
 
@@ -65,9 +73,8 @@ Show the text first, then `haszno_switch_auto_email` after a yes. An agent can s
 
 ## Common mistakes
 
-- Reporting a queued newsletter as sent.
-- Taking product claims from nowhere: use the product's own data.
 - Listing buyers by name or e-mail. The tools give counts; that is enough.
+- Writing product claims that are not in the product's own data.
 
 ## Model answer
 
@@ -81,5 +88,4 @@ Show the text first, then `haszno_switch_auto_email` after a yes. An agent can s
 
 ## More
 
-- Rules for every Haszno task: [safety](../haszno/references/safety.md)
 - Blog articles and the webshop's pages: `haszno-webshop` skill

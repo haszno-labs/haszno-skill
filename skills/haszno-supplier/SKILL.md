@@ -11,9 +11,7 @@ description: >
 
 # Haszno for suppliers
 
-## When to use
-
-The user supplies goods to other shops. They ask from the other side: who sells my products, what do I have to send, what is missing from my range. If it is not clear which side they are on, ask.
+The user asks from the other side: who sells my products, what do I have to send. If it is not clear which side they are on, ask.
 
 ## Start
 
@@ -66,7 +64,3 @@ Haszno e-mails the resellers' orders to the supplier; no tool lists them. Say so
 > **Ami hiányzik a kínálatodból:** konyhai tároló, ezt keresik a boltok.
 >
 > Megnézzem, melyik termékednél a legsürgősebb a készlet?
-
-## More
-
-- Rules for every Haszno task: [safety](../haszno/references/safety.md)
