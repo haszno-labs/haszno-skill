@@ -148,6 +148,14 @@
     "jobseeker show",
     "login",
     "logout",
+    "mailer domains",
+    "mailer emails",
+    "mailer env",
+    "mailer help",
+    "mailer send",
+    "mailer stats",
+    "mailer status",
+    "mailer webhooks",
     "modules cancel",
     "modules enable",
     "modules help",
@@ -774,6 +782,29 @@
       "--show-token"
     ],
     "logout": [],
+    "mailer": [],
+    "mailer env": [
+      "--write"
+    ],
+    "mailer send": [
+      "--at",
+      "--attach",
+      "--bcc",
+      "--cc",
+      "--dry-run",
+      "--from",
+      "--html",
+      "--idempotency-key",
+      "--reply-to",
+      "--subject",
+      "--text",
+      "--to",
+      "--yes"
+    ],
+    "mailer stats": [
+      "--days"
+    ],
+    "mailer status": [],
     "modules": [],
     "modules cancel": [
       "--yes"
