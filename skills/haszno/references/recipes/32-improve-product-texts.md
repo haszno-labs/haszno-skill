@@ -13,6 +13,7 @@ owner paste it. You write the texts yourself. **Saving changes the live shop at 
    cannot be saved, for example `no_write_scope`: the Shopify key lacks `write_products`. Tell the owner.
 4. Write only from facts the store gives. No invented size, material, price, rating or promise. Keep the format (text or html)
    and the SEO plugin's variables. SEO title up to 60 characters, meta description 120–160. In Shopify only the main language changes.
+   No template text with only the name swapped: many such pages can push the whole shop down in Google (scaled content abuse).
 
 ### One product
 

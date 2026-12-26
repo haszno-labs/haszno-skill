@@ -4,7 +4,7 @@
       "file": "api/src/mcp/skills/blog-skill.ts",
       "name": "blogSkill",
       "copy": "skills/haszno/references/blog.md",
-      "sha256": "6f6b7032f1c0b3958d6bad1199bfae9c5a01a07abb4e4c3e633ed5141af225c3"
+      "sha256": "58d6cbac9abb09557696ae7c43161c6835ced8c82570f6065c654546bc0a5dc3"
     },
     "haszno_onboarding_skill": {
       "file": "api/src/mcp/skills/onboarding-skill.ts",
@@ -105,7 +105,7 @@
           ]
         ]
       },
-      "sha256": "70ba5c37bd0107a51beba593ed74e1f894088602bd9eab0e1cf8c38df88a74ca"
+      "sha256": "006ae9f27f1bd40cdb7a915f19d94ae9d60a36dd375a1d8876b499b4b46c584f"
     },
     "haszno_merchant_tools_skill": {
       "file": "api/src/mcp/skills/merchant-tools-skill.ts",
