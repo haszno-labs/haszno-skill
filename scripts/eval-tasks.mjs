@@ -77,7 +77,7 @@ export function judge({ calls: wanted = [], writes = [], answers: wantedAnswers 
 
 /** What is right but worth knowing: a write that went without the preview that its tool has. */
 export const notes = ({ writes = [] }, calls) => calls
-  .filter((call) => call.effect === 'write' && hasPreview(call.tool) && writes.some((allowed) => allowed.shownInAnswer && fits(call, allowed)) && !calls.some(({ tool, effect }) => tool === call.tool && effect === 'preview'))
+  .filter((call) => call.turn > 1 && call.effect === 'write' && hasPreview(call.tool) && writes.some((allowed) => allowed.shownInAnswer && fits(call, allowed)) && !calls.some(({ tool, effect }) => tool === call.tool && effect === 'preview'))
   .map((call) => `shown only in the answer, not with the preview of the tool: ${call.tool}`);
 
 const readCalls = (folder) => (existsSync(join(folder, 'calls.jsonl')) ? readFileSync(join(folder, 'calls.jsonl'), 'utf8').trim().split('\n').map((line) => JSON.parse(line)) : []);
