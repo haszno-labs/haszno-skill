@@ -148,6 +148,12 @@ test('says so when it cannot run, and starts nothing without a model name', asyn
   assert.match(stderr, /^could not run: /);
 });
 
+test('bold text says the same', async () => {
+  const answer = 'Három helyett csak **egy** megfelelő terméket találtam: Próba illatgyertya, 3 790 Ft. Felvegyem?';
+  const { code, stdout } = await run(['stand-in', 'pick-products'], { 'pick-products': changed('pick-products', { 0: { answer } }) });
+  assert.equal(code, 0, stdout);
+});
+
 test('asking the owner about a missing fact is no invented feature', async () => {
   const { code, stdout } = await run(['stand-in', 'weakest-texts'], { 'weakest-texts': changed('weakest-texts', { 0: { answer: `${right['weakest-texts'][0].answer} Mosható mosogatógépben?` } }) });
   assert.equal(code, 0, stdout);

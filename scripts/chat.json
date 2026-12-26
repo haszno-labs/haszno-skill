@@ -45,7 +45,7 @@
       ["through haszno_* MCP tools or the `haszno` CLI.", "through its haszno_* tools."],
       ["Load this or a topic skill BEFORE the first haszno_* call.", "Load it BEFORE the first haszno_* call."],
       ["„mi a teendő ma?”, „mi fogy el, mit rendeljek?”, „javítsd a termékleírásokat”, „veszteséges termékek”; \"how are my shops doing\", \"low stock\", \"rewrite my product descriptions\". Also:", "„mi fogy el, mit rendeljek?”, „javítsd a termékleírásokat”. Also:"],
-      ["linked GitHub repo, sign-in problems.", "linked GitHub repo, pricing, orders, returns, marketing, restaurant and gym, supplier's side, webshop editing, blog, booking page, connecting a store, market and SEO data, API code."],
+      ["job ads and job search on Haszno (álláshirdetés, állást keresek), modules, linked GitHub repo, sign-in problems.", "job ads and job search, modules, linked GitHub repo, pricing, orders, returns, marketing, restaurant and gym, supplier's side, webshop editing, blog, booking page, connecting a store, market and SEO data, API code."],
       ["**Típusos eszköz először,** utána típusos CLI-parancs, végül az [API-felderítés](references/agent-api-discovery.md).", "**Kész eszköz először,** utána az API-felderítés."],
       ["401-nél vagy kapcsolati hibánál `haszno_account_doctor` vagy `haszno account doctor --json`; hosztolt szervernél a felhasználó a `/mcp` alatt lép be újra.", "Ha nincs `haszno_` eszközöd, a felhasználó a Claude beállításaiban, a csatlakozóknál adja hozzá a Hasznót: https://haszno.com/mcp. 401-nél ugyanott lép be újra."],
       ["`haszno_account_whoami`, `haszno account whoami --json`, vagy `haszno_api_read`", "`haszno_api_read`"],

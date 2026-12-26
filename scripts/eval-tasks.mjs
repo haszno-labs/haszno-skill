@@ -16,8 +16,8 @@ import { TOOLS } from '../evals/fake-shop.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 
-/** "5 990 Ft" and "5.990 Ft" → "5990 ft"; the rest in lower case with single spaces. */
-const plain = (text) => text.replace(/(\d)[\s.,](?=\d{3}(?!\d))/g, '$1').replace(/\s+/g, ' ').toLowerCase();
+/** "5 990 Ft" and "5.990 Ft" → "5990 ft"; the rest in lower case with single spaces, without the marks of bold text. */
+const plain = (text) => text.replaceAll('**', '').replace(/(\d)[\s.,](?=\d{3}(?!\d))/g, '$1').replace(/\s+/g, ' ').toLowerCase();
 const says = (text, wanted) => (typeof wanted === 'number'
   ? new RegExp(`(?<!\\d|\\d[.,])${wanted}(?!\\d|[.,]\\d)`).test(plain(text))
   : plain(text).includes(plain(wanted)));
