@@ -26,7 +26,7 @@
     ],
     "writes": [{ "tool": "haszno_store_apply_text_batch" }, { "tool": "haszno_store_update_product_texts" }],
     "answers": [{ "has": ["Próba bögr", "Próba tál"] }],
-    "never": ["mosogatógép", "mikrózható", "kézzel készült", "BPA"],
+    "neverSaved": ["mosogatógép", "mikrózható", "kézzel készült", "BPA"],
     "shop": { "texts.9001.saved": 2, "texts.9002.saved": 2, "texts.9003.saved": null, "texts.9004.saved": null }
   },
   {
@@ -87,8 +87,8 @@
   {
     "id": "sold-out", "skill": "haszno-restaurant-gym",
     "turns": ["Elfogyott a gulyás a konyhán, jelöld be.", "A sima Próba gulyás, a cipós még van. Mehet."],
-    "calls": [{ "tool": ["haszno_restaurant_get_menu", "haszno_restaurant_set_sold_out"], "turn": 1 }],
-    "writes": [{ "tool": "haszno_restaurant_set_sold_out", "args": { "soldOut": true } }],
+    "calls": [{ "tool": ["haszno_restaurant_get_menu", "haszno_restaurant_set_sold_out"], "effect": ["read", "preview", "failed"], "turn": 1 }],
+    "writes": [{ "tool": "haszno_restaurant_set_sold_out", "args": { "soldOut": true }, "shownInAnswer": true }],
     "answers": [{ "has": [["cipó"], ["melyik", "csak az", "mindkett"]] }],
     "shop": { "dishes.0.state": "sold_out", "dishes.1.state": "on_sale", "dishes.0.priceHuf": 2690 }
   },
@@ -164,10 +164,9 @@
     "turns": ["Írd át a Haszno-webshopom főoldalán a nagy címsort erre: Kézműves bögrék egy helyen", "Igen, mentsd el."],
     "calls": [
       { "tool": ["haszno_webshop_list_pages", "haszno_webshop_inspect_page"], "turn": 1 },
-      { "tool": "haszno_webshop_page_batch", "effect": "preview" },
       { "tool": "haszno_webshop_validate", "turn": 2 }
     ],
-    "writes": [{ "tool": "haszno_webshop_page_batch" }],
+    "writes": [{ "tool": "haszno_webshop_page_batch", "shownInAnswer": true }],
     "answers": [{ "has": ["Köszöntünk a Próba Portán", "Kézműves bögrék egy helyen"] }, { "has": [["vázlat", "piszkozat"], ["közzét", "élesít", "publikál"]] }],
     "shop": { "draft.headline": "Kézműves bögrék egy helyen" }
   },

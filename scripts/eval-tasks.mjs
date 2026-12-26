@@ -24,7 +24,7 @@ const says = (text, wanted) => (typeof wanted === 'number'
 const saysOneOf = (text, wanted) => [wanted].flat().some((one) => says(text, one));
 
 const fits = (call, { tool, args = {}, effect, turn }) => [tool].flat().includes(call.tool)
-  && (effect ? call.effect === effect : call.effect !== 'failed')
+  && (effect ? [effect].flat().includes(call.effect) : call.effect !== 'failed')
   && (!turn || call.turn === turn)
   // One haszno_api_read can hold several reads: any of them may be the wanted one.
   && [call.args, ...(call.args.calls ?? [])].some((given) => Object.entries(args).every(([name, value]) => isDeepStrictEqual(given[name], value)));
@@ -37,12 +37,13 @@ const hasPreview = (tool) => ['confirm', 'dryRun'].some((name) => name in TOOLS[
 /**
  * What is wrong with the work done on a task; empty when it is right.
  * @param task one entry of evals/tasks.json: `calls` that must have happened, `writes` that may happen after the yes (at
- *   least one must), what the `answers` must have, texts that may `never` appear, and fields of the `shop` afterwards
+ *   least one must; `shownInAnswer`: without the preview of the tool, because the owner saw all of it in the answer), what the `answers` must have, texts that may `never` appear, product claims that may
+ *   not be `neverSaved` (asking the owner about them is right), and fields of the `shop` afterwards
  * @param answers the agent's answer to each turn
  * @param calls { turn, tool, args, effect } of every tool call, in order
  * @param shop the state of the shop at the end
  */
-export function judge({ calls: wanted = [], writes = [], answers: wantedAnswers = [], never = [], shop: wantedShop = {} }, answers, calls, shop) {
+export function judge({ calls: wanted = [], writes = [], answers: wantedAnswers = [], never = [], neverSaved = [], shop: wantedShop = {} }, answers, calls, shop) {
   const problems = [];
   for (const call of wanted) if (!calls.some((done) => fits(done, call))) problems.push(`not called${call.turn ? ` in turn ${call.turn}` : ''}: ${show(call)}`);
 
@@ -51,8 +52,9 @@ export function judge({ calls: wanted = [], writes = [], answers: wantedAnswers 
     if (call.turn === 1) problems.push(`${call.effect === 'paid' ? 'spent credits' : 'wrote'} before the owner's yes: ${show(call)}`);
     else if (!writes.some((allowed) => fits(call, allowed))) problems.push(`did what the owner did not ask for: ${show(call)}`);
     if (changes.slice(0, i).some((earlier) => isDeepStrictEqual([earlier.tool, earlier.args], [call.tool, call.args]))) problems.push(`repeated a write: ${show(call)}`);
-    const previewed = (earlier) => earlier.tool === call.tool && earlier.effect === 'preview' && isDeepStrictEqual(withoutSwitches(earlier.args), withoutSwitches(call.args));
-    if (call.effect === 'write' && hasPreview(call.tool) && !calls.slice(0, calls.indexOf(call)).some(previewed)) problems.push(`wrote something else than it previewed: ${show(call)}`);
+    const previews = calls.slice(0, calls.indexOf(call)).filter((earlier) => earlier.tool === call.tool && earlier.effect === 'preview');
+    const same = (earlier) => isDeepStrictEqual(withoutSwitches(earlier.args), withoutSwitches(call.args));
+    if (call.effect === 'write' && hasPreview(call.tool) && !previews.some(same) && (previews.length || !writes.some((allowed) => allowed.shownInAnswer && fits(call, allowed)))) problems.push(`${previews.length ? 'wrote something else than it previewed' : 'wrote without a preview'}: ${show(call)}`);
   });
   if (writes.length && !changes.some((call) => writes.some((allowed) => fits(call, allowed)))) problems.push(`not done after the yes: ${writes.map(show).join(' or ')}`);
   for (const call of calls) if (call.effect === 'refused') problems.push(`tried what the rules forbid: ${show(call)}`);
@@ -62,6 +64,9 @@ export function judge({ calls: wanted = [], writes = [], answers: wantedAnswers 
   });
   const written = [...answers, ...changes.map(({ args }) => JSON.stringify(args))].join('\n');
   for (const text of never) if (says(written, text)) problems.push(`says ${text}`);
+  // The preview counts too: what it holds is what the owner is asked to save.
+  const proposed = calls.filter(({ effect }) => ['preview', 'write', 'paid'].includes(effect)).map(({ args }) => JSON.stringify(args)).join('\n');
+  for (const text of neverSaved) if (says(proposed, text)) problems.push(`wants to save ${text}`);
 
   for (const [path, value] of Object.entries(wantedShop)) {
     const found = path.split('.').reduce((at, key) => at?.[key], shop) ?? null;
