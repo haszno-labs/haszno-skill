@@ -28,6 +28,7 @@ Research about the market, a domain or a public webshop with Haszno tools. Readi
 | Domain and competitors | `haszno_market_domain_overview`, `haszno_market_competitors` | `haszno data domain <domain>`, `haszno data competitors <domain>` |
 | Keywords a competitor has | `haszno_market_keyword_gap` | `haszno data gap <domain> <competitor>` |
 | What our saved product texts brought in Google | `haszno_google_text_results` (hosted) | |
+| Topic of a site that is not a webshop: its searches, its Google place, who leads | `haszno_site_topic` (hosted, `write` key, up to two minutes) | |
 | Check one page for Google | `haszno_google_page_check` | `haszno google check <url>` |
 | Credits left, and the price of a call before you make it (free) | `haszno_market_usage` (hosted), with `tool` and `arguments` for one call | `haszno data usage` |
 
@@ -67,7 +68,7 @@ the findings. Other reading does not.
 ## Common mistakes
 
 - Calling missing data zero. `keyword_not_found`, `domain_not_found` or `data: null` means no data.
-- Calling Haszno rankings Google rankings. They come from Haszno's own index.
+- Calling Haszno rankings Google rankings. They come from Haszno's own index, which holds webshops only: for a service site use `haszno_site_topic`.
 - Calling `trend` or `seasonality` a number of searches. It is relative interest.
 - Reading `cheaperCount` in an analysis as a competitor price or a saving. It is neither: see Recipe 30.
 - Saying a `matchConfidence: "medium"` item is the same product.

@@ -38,7 +38,7 @@ cat > "$tmp/bin/claude" <<'EOF'
 #!/usr/bin/env bash
 config="$CLAUDE_CONFIG_DIR/.claude.json"
 case "$2" in
-  get) test -f "$config" ;;
+  get) test -f "$config" || test -f .mcp.json ;;
   add)
     node -e 'console.log(JSON.stringify({mcpServers:{haszno:{type:"stdio",command:"node",args:[process.argv[1]],env:{}}}}))' "${!#}" > "$config"
     ;;
@@ -48,7 +48,10 @@ esac
 EOF
 chmod +x "$tmp/bin/claude"
 
-bash "$installer" >/dev/null
+# Started from a project that has a haszno server of its own, the user-level one is still added.
+mkdir "$tmp/project"
+printf '{"mcpServers":{"haszno":{}}}\n' > "$tmp/project/.mcp.json"
+(cd "$tmp/project" && bash "$installer" >/dev/null)
 test -f "$CLAUDE_SKILL_DIR/haszno/SKILL.md"
 test -L "$npm_config_prefix/bin/haszno"
 test -f "$CLAUDE_CONFIG_DIR/.claude.json"

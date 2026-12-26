@@ -1483,6 +1483,7 @@
     "haszno_set_order_note",
     "haszno_set_shipping_rules",
     "haszno_ship_order",
+    "haszno_site_topic",
     "haszno_social_list_posts",
     "haszno_social_retry_post",
     "haszno_social_save_post",
