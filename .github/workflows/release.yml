@@ -30,6 +30,8 @@ jobs:
       - run: node --test tests/*.test.mjs
       - run: bash tests/install-uninstall.sh
       - run: node scripts/check-skill.mjs && node scripts/scan-skill.mjs && node scripts/scan-skill.mjs standalone && node scripts/scan-skill.mjs scripts/scan-skill.mjs
+      - name: The copies of the last release take this version
+        run: node scripts/release.mjs accepted
       - name: Describe the version, unless it is released already
         id: describe
         run: |

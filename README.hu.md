@@ -158,12 +158,14 @@ A `HASZNO_SKILL_AUTO_UPDATE=0` változó is kikapcsolja, a telepítő futtatása
 - Kétszeresen is vár egy napot: a GitHub szerint a kiadás és a fájlja legalább 24 órás, és a te géped is legalább 24 órával korábban
   látta pontosan ugyanezt a tartalmat. Az új verzió tehát leghamarabb egy nappal azután jön, hogy a géped először látta, a Claude Code
   következő indításakor. Ha közben változik a tartalom, a nap újraindul, és szólunk.
+  A napnak a géped órája és a GitHub órája szerint is le kell telnie.
 - Maga a telepítő nem vár: az `install.sh` azonnal a legújabb kiadást teszi fel, bármilyen friss is.
 - Ha a Haszno bővítmény is telepítve van a Claude Code-ban, ez a példány nem frissül: a Claude Code ilyenkor a bővítményét használja. A
   kettőből egyet tarts meg.
 - A frissítéskor nyitva lévő munkamenet onnantól az új oldalakat olvassa. Ha csak az újakat szeretnéd, indíts új munkamenetet.
 - A kiadásnak egyeznie kell a címkéjével, a `main` ág egy commitjával és minden fájl ujjlenyomatával. Utána a már nálad lévő verzió
-  biztonsági ellenőrzése átnézi az új fájlokat. Ha bármi nem stimmel, a mostani marad, és szólunk.
+  biztonsági ellenőrzése átnézi az új fájlokat. Ha bármi nem stimmel, a mostani marad, és szólunk. Ha csak a te
+  verziód egyik szabálya állít meg egy rendes kiadást, a következő átmehet, vagy futtasd újra a telepítőt: az ezeket nem ellenőrzi.
 - Változtattál a skillen? Akkor nem írjuk felül: megmondjuk, min változtattál, és hogyan válthatsz át.
 - Amitől nem véd meg: ha valaki átveszi a GitHub-fiókunkat, és ez egy napig nem tűnik fel. Az ellenőrzés ismert mintákat talál meg, nem minden rossz szándékot.
 
@@ -203,7 +205,9 @@ A repó ellenőrzései: `npm test`, `npm run check`, `npm run scan`, `bash tests
 `bash tests/references.sh` (linkek, horgonyok, a leírás hossza).
 
 Ha olyasmi változik, amit az emberek telepítenek, kell egy új `version` a `package.json`-ba (és a `.codex-plugin/plugin.json`-ba), és egy
-sor a felhasználóknak a `scripts/changes.json`-ba; a `node scripts/release.mjs check` szól, ha hiányzik. A beolvasztás után a release
+sor a felhasználóknak a `scripts/changes.json`-ba; a `node scripts/release.mjs check` szól, ha hiányzik, a `node scripts/release.mjs accepted` pedig
+akkor, ha a legutóbbi kiadás példányai nem fogadnák el. A skill egy oldalára új kivételt a `scripts/scan-allow.json`-ban soha nem
+fogadnak el: ha az ellenőrzés megállít egy oldalt, az oldalt kell átírni. A beolvasztás után a release
 workflow készíti el a címkét és a kiadást.
 
 Végig tud vinni egy ügynök mindennapi feladatokat ezzel a skillel? A `node scripts/eval-tasks.mjs <modell>` 37 magyar

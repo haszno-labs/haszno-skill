@@ -37,6 +37,8 @@ jobs:
           for part in commands agents hooks standalone scripts/auto-update.mjs scripts/plugin-version.mjs scripts/scan-skill.mjs .mcp.json .cursor-plugin .codex-plugin .kimi-plugin .plugin; do
             node scripts/scan-skill.mjs "$part"
           done
+      - name: The copies of the last release take this version
+        run: node scripts/release.mjs accepted
       - name: Claude plugin validates and installs
         run: |
           export CLAUDE_CONFIG_DIR="$RUNNER_TEMP/claude"
