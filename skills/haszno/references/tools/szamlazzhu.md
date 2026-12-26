@@ -22,5 +22,5 @@ The shop's own Számlázz.hu account. Steps, which document to choose, and error
 | `haszno_szamlazzhu_send_receipt` | `id`, `email` | **confirm.** The buyer gets a letter |
 
 **confirm.** means: without `confirm: true` only a preview comes back. Show it, ask the user, then repeat the same call. Keep the
-`idempotencyKey` for that document, also after a lost answer. A tool cannot hand over the PDF. The user opens it at
+`idempotencyKey` for that document. `done: false` with status `uncertain` or `pending` is not a success: refresh the document. A tool cannot hand over the PDF. The user opens it at
 https://haszno.com/app/fejlesztoknek/szamlazzhu. On the command line `haszno szamlazzhu pdf <id>` saves it.

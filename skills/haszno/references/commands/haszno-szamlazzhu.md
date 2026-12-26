@@ -28,7 +28,8 @@ haszno szamlazzhu issue --file invoice.json --key <key> --yes
 
 - `--line` is `name;quantity;unit price;VAT[;unit]`. Prices without thousands separators, with a decimal point.
 - `--type proforma`, `prepayment`, `final`, `corrective`, `delivery_note`. Every other field: `--file` with the [JSON fields](../szamlazzhu-fields.md).
-- After a lost answer run the same command with the same `--key`: no second document is made. After a lost `pay` run `refresh` first.
+- `uncertain` or `pending` is no success (`"certain": false` in the JSON): run `haszno szamlazzhu refresh <id>`, never `issue` with a new key.
+- After a lost answer look at the list first. Not there: the same command with the same `--key`. After an unclear `pay` always `refresh` first.
 - The buyer is e-mailed only with `--send-email` (`issue`) or `--email` (`storno`).
 
 Exit codes: 0 done or preview, 1 API error, or the document was refused or is uncertain (it is still printed), 2 bad value.

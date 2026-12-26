@@ -40,7 +40,7 @@ Not connected: the owner does it in the browser at https://haszno.com/app/fejles
 4. **Amounts.** `haszno_szamlazzhu_amounts` computes the totals by the rounding rules of Számlázz.hu. Do not add them up yourself.
 5. **Preview.** `haszno_szamlazzhu_issue_document` without `confirm`, with a new `idempotencyKey`. Show the kind, the buyer, the totals and whether the buyer gets an e-mail. Ask the user first.
 6. **After a clear yes:** the same call, same `idempotencyKey`, with `confirm: true`.
-7. **Check.** `status` must be `issued`. Say the number and where the PDF is.
+7. **Check.** `status` must be `issued`; `uncertain` or `pending` is not done yet. Say the number and where the PDF is.
 
 On the command line `haszno szamlazzhu issue` gives the preview and a key; the same command with `--key <key> --yes` issues it, only after the yes: [commands](../haszno/references/commands/haszno-szamlazzhu.md).
 
@@ -63,7 +63,9 @@ Paid later: `haszno_szamlazzhu_record_payments`. It is added to the earlier ones
 
 | What you see | What to do |
 |---|---|
-| `uncertain`, `pending` or no answer | The document may exist. `haszno_szamlazzhu_refresh_document`, or the same call with the **same** key. Never a new key |
+| `uncertain` or `pending` (HTTP 202) | **Not a success:** the document may exist. Say so, and call `haszno_szamlazzhu_refresh_document`. Never a new key |
+| No answer at all | Look for it in the list, then refresh it. Not there: the same call with the **same** key |
+| `szamlazzhu_payment_unclear` | Refresh and look at the payments. Record it again only if it is not there: sent twice, it counts twice |
 | `refused` | It was surely not made. Correct what the error names, show a new preview with a new key |
 | 71, 152: the order number is used | Look it up: the invoice is probably there. Otherwise ask the owner, who can change the setting at Számlázz.hu |
 | 54: no e-invoice in the package | Ask the owner: a paper invoice (`eInvoice: false`) or another package |
