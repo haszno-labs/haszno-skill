@@ -12,8 +12,11 @@
 # Egysoros telepítés / one-liner:
 #   curl -fsSL https://raw.githubusercontent.com/haszno-labs/haszno-skill/main/install.sh | bash
 #
-# Rögzített kiadások települnek, nem a legfrissebb main. Felülírás / override (tag, ág vagy commit):
+# Kiadott verziók települnek, nem a legfrissebb main. Felülírás / override (tag, ág vagy commit):
 #   HASZNO_CLI_REF=… HASZNO_MCP_REF=… HASZNO_SKILL_REF=…
+#
+# A skill ezután magától frissül (naponta egyszer néz új kiadás után). Kikapcsolás / no automatic updates of the skill:
+#   HASZNO_SKILL_AUTO_UPDATE=0 bash install.sh
 #
 # Lokális fejlesztési override:
 #   HASZNO_SRC_DIR=~/Documents/medusa-shops/haszno-labs bash install.sh
@@ -32,10 +35,12 @@ GITHUB_ORG="haszno-labs"
 GITHUB_BASE="https://github.com/${GITHUB_ORG}"
 OWNER_FILE=".haszno-installer-owned"
 # Pinned releases: change them together with a new release of this installer.
-HASZNO_CLI_REF="${HASZNO_CLI_REF:-v0.25.1}"
-HASZNO_MCP_REF="${HASZNO_MCP_REF:-v0.15.0}"
-# No tag after v0.4.0 yet: a commit of main. Put the tag here once the next skill version is tagged.
-HASZNO_SKILL_REF="${HASZNO_SKILL_REF:-d61f23979b0ed9e9ebda1b2b5b9e15a39193be9a}"
+HASZNO_CLI_REF="${HASZNO_CLI_REF:-v0.26.0}"
+HASZNO_MCP_REF="${HASZNO_MCP_REF:-v0.16.0}"
+# The skill: empty means its newest release on main (a tag vX.Y.Z), so nothing has to be changed here for a new one.
+HASZNO_SKILL_REF="${HASZNO_SKILL_REF:-}"
+# Never older than this commit of main: the releases before it are from before the skill had its present form.
+HASZNO_SKILL_OLDEST=509010d434fbf5af47a47b70a0572b58f9626830
 DRY_RUN=false
 
 # ---------------------------------------------------------------------------
@@ -79,11 +84,30 @@ resolve_ref() {
   return 1
 }
 
-# Moves an existing checkout forward to the pinned release, never back.
+# The newest release tag of the skill that is on main and not older than HASZNO_SKILL_OLDEST; without one, that commit.
+newest_skill_release() {
+  local dir="$1" tag
+  while read -r tag; do
+    if [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] &&
+      git -C "$dir" merge-base --is-ancestor "$HASZNO_SKILL_OLDEST" "refs/tags/$tag^{commit}" 2>/dev/null &&
+      git -C "$dir" merge-base --is-ancestor "refs/tags/$tag^{commit}" refs/remotes/origin/main 2>/dev/null; then
+      printf '%s' "$tag"
+      return 0
+    fi
+  done < <(git -C "$dir" tag --list 'v*' --sort=-v:refname)
+  printf '%s' "$HASZNO_SKILL_OLDEST"
+}
+
+# What to install in a checkout that has the newest tags.
+wanted_ref() {
+  if [ "$2" = haszno-skill ] && [ -z "$HASZNO_SKILL_REF" ]; then newest_skill_release "$1"; else pinned_ref "$2"; fi
+}
+
+# Moves an existing checkout forward to the wanted release, never back.
 update_checkout() {
   local dir="$1" repo="$2" commit
   { git -C "$dir" fetch --quiet --tags origin &&
-    commit=$(resolve_ref "$dir" "$(pinned_ref "$repo")") &&
+    commit=$(resolve_ref "$dir" "$(wanted_ref "$dir" "$repo")") &&
     git -C "$dir" merge --ff-only --quiet "$commit"; } ||
     warn "  A frissítés nem sikerült, folytatás a meglévő verzióval."
 }
@@ -173,7 +197,7 @@ ensure_repo() {
     err "A cél egy helyi másolat; Git-klónhoz használj másik HASZNO_HOME könyvtárat: $dest"
   fi
   if [ -d "$dest/.git" ] && [ ! -L "$dest/.git" ]; then
-    log "  Már megvan, frissítés: $(pinned_ref "$repo")"
+    log "  Már megvan, frissítés."
     update_checkout "$dest" "$repo"
     return 0
   fi
@@ -213,7 +237,7 @@ clone_repo() (
   fi
 
   # Stay on the default branch (uninstall compares it with its upstream), at the pinned release.
-  ref=$(pinned_ref "$repo")
+  ref=$(wanted_ref "$checkout" "$repo")
   commit=$(resolve_ref "$checkout" "$ref") && git -C "$checkout" reset --quiet --keep "$commit" \
     || err "A rögzített verzió nem található / Pinned version not found: $repo $ref"
 
@@ -331,6 +355,26 @@ install_skill() {
     return 1
   fi
 
+  # A release that can update itself gets a folder of its own under $HASZNO_HOME/skill, and the skill is a link to it.
+  local refresh="$1" updater="$HASZNO_HOME/haszno-skill/standalone/update/update.mjs"
+  if [ -z "$HASZNO_SRC_DIR" ] && [ -f "$updater" ]; then
+    if { [ -e "$skill_dest" ] || [ -L "$skill_dest" ]; } && [ "$refresh" != true ] && ! self_updating_skill; then
+      warn "  Meglévő skill, nincs felülírás, és magától sem frissül / Existing skill, not replaced and not updated: $skill_dest"
+      return 0
+    fi
+    set -- install --from "$HASZNO_HOME/haszno-skill" --link "$skill_dest"
+    [ ! "$refresh" = true ] || set -- "$@" --replace
+    # Somebody who asks for a certain version wants to stay on it.
+    case "${HASZNO_SKILL_AUTO_UPDATE:-}" in 0|off|OFF|false|no) set -- "$@" --no-auto ;; esac
+    [ -z "$HASZNO_SKILL_REF" ] || set -- "$@" --no-auto
+    node "$updater" "$@" || return 1
+    log "  Skill: $skill_dest"
+    log "  A skill naponta egyszer új kiadást keres, és magától frissül. Állapot, kikapcsolás, vissza az előzőre:"
+    log "  The skill looks for a new release once a day and updates itself. State, switching it off, going back:"
+    log "    node \"$skill_dest/update/update.mjs\" status | off | back"
+    return 0
+  fi
+
   if [ "$1" = true ] && [ ! -L "$skill_dest" ]; then
     rsync -a --delete --exclude="$OWNER_FILE" "$skill_src/" "$skill_dest/" || return 1
     log "  Skill frissítve: $skill_dest"
@@ -345,9 +389,28 @@ install_skill() {
   log "  Skill másolva: $skill_dest"
 }
 
+# Is the skill a link to a folder that this installer made?
+self_updating_skill() {
+  local dest="$CLAUDE_SKILL_DIR/haszno" target
+  [ -L "$dest" ] && target=$(cd -P "$dest" 2>/dev/null && pwd) && [ -f "$target/.haszno-release.json" ] &&
+    [ "$(dirname "$target")" = "$(cd -P "$HASZNO_HOME/skill/versions" 2>/dev/null && pwd)" ]
+}
+
 # ---------------------------------------------------------------------------
 # Eltávolítás / Uninstall
 # ---------------------------------------------------------------------------
+# The downloaded versions, except a folder in which the user changed something.
+remove_skill_versions() {
+  local version
+  for version in "$HASZNO_HOME"/skill/versions/*; do
+    if [ -f "$version/update/update.mjs" ] && ! node "$version/update/update.mjs" verify; then
+      warn "Megmarad: módosított skill / Keeping a modified skill: $version"
+      return 0
+    fi
+  done
+  remove_owned "$HASZNO_HOME/skill"
+}
+
 uninstall() {
   step "Eltávolítás / Uninstalling..."
 
@@ -355,7 +418,10 @@ uninstall() {
   local cli_bin="$HASZNO_HOME/haszno-cli/dist/index.js"
   local skill_dest="$CLAUDE_SKILL_DIR/haszno"
   local skill_src="$HASZNO_HOME/haszno-skill/skills/haszno"
-  if owned_by_installer "$skill_dest" skill &&
+  if self_updating_skill && node "$skill_dest/update/update.mjs" verify; then
+    remove_owned "$skill_dest"
+    remove_skill_versions
+  elif owned_by_installer "$skill_dest" skill &&
     diff -qr -x "$OWNER_FILE" "$skill_src" "$skill_dest" >/dev/null 2>&1; then
     remove_owned "$skill_dest"
   elif [ -e "$skill_dest" ] || [ -L "$skill_dest" ]; then

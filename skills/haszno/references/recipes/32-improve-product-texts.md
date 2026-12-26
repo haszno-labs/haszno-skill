@@ -24,7 +24,10 @@ owner paste it. You write the texts yourself. **Saving changes the live shop at 
 
 CLI: `haszno stores texts list`, `show` and `save` ([commands](../commands/haszno-stores-connected-shops.md)).
 
-### Many products, up to 50 at once (hosted)
+### Many products, up to 50 at once
+
+Without the hosted tools the same steps work with `haszno stores texts bulk preview`, `save`, `status` and `undo` (CLI 0.26.0+,
+[commands](../commands/haszno-stores-connected-shops.md)): `save` gets its `--yes` only after the owner's yes to that preview.
 
 5. **Preview:** `haszno_store_preview_text_batch` with `connectionId` and `items` (`productId`, `textsVersion` and the new texts).
    Nothing changes in the store. Show the owner every old and new text, and the products left out (`problems`). Read shortened ones

@@ -1,7 +1,7 @@
 {
   "versions": {
-    "cli": "0.25.1",
-    "mcp": "0.15.0"
+    "cli": "0.26.0",
+    "mcp": "0.16.0"
   },
   "cli": [
     "account doctor",
@@ -58,6 +58,7 @@
     "api patch",
     "api post",
     "api put",
+    "approvals",
     "blog help",
     "blog latest",
     "booking apply",
@@ -123,6 +124,7 @@
     "google check",
     "google guide",
     "google help",
+    "google topic",
     "help",
     "ideas fill-keywords",
     "ideas help",
@@ -208,6 +210,8 @@
     "restaurant site",
     "restock draft",
     "restock orders",
+    "returns",
+    "reviews",
     "rules automation",
     "rules create",
     "rules delete",
@@ -253,11 +257,13 @@
     "shop unwatch",
     "shop watch",
     "signup",
+    "stores diagnose",
     "stores show",
     "stores texts",
     "supplier help",
     "supplier image",
     "supplier upload",
+    "today",
     "tokens create",
     "tokens help",
     "tokens list",
@@ -446,6 +452,7 @@
       "--query",
       "--yes"
     ],
+    "approvals": [],
     "blog": [],
     "blog latest": [
       "--limit",
@@ -634,6 +641,9 @@
       "--type"
     ],
     "google guide": [],
+    "google topic": [
+      "--part"
+    ],
     "ideas": [],
     "ideas fill-keywords": [
       "--yes"
@@ -902,6 +912,15 @@
     "restock orders": [
       "--status"
     ],
+    "returns": [
+      "--limit",
+      "--status"
+    ],
+    "reviews": [
+      "--limit",
+      "--max-rating",
+      "--status"
+    ],
     "rules": [],
     "rules create": [
       "--action",
@@ -1064,6 +1083,9 @@
     "stores": [
       "--period"
     ],
+    "stores diagnose": [
+      "--period"
+    ],
     "stores show": [
       "--period"
     ],
@@ -1076,6 +1098,7 @@
       "--target",
       "--yes"
     ],
+    "today": [],
     "tokens": [],
     "tokens create": [
       "--api-url",

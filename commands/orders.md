@@ -23,7 +23,7 @@ can do the reading.
    Skip to step 5.
 2. **Orders.** `haszno_list_pending_orders` (wait for the owner), `haszno_list_orders` with `status: "error"` (stuck),
    `haszno_list_dispatch_delay_alerts`, or `haszno orders late --json` (late at the supplier).
-3. **After the sale.** `haszno_list_returns` (`pending`), `haszno_list_warranty_claims` with `status: "nyitott"`,
+3. **After the sale.** `haszno_list_returns` (`pending`), or `haszno returns --status pending --json` (CLI 0.26.0+), `haszno_list_warranty_claims` with `status: "nyitott"`,
    `haszno_list_unpaid_cod`, `haszno_incoming_messages` with `unreadOnly: true`.
 4. **Show the list,** oldest promise to a buyer first: order number, what waits, since when, what you would do. At most ten rows,
    then how many are left.

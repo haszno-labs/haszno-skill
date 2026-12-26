@@ -29,7 +29,7 @@ For several sites or many pages, the `google-advisor` agent can do the reading.
    Haszno; name this as the first fix, because clicks cannot be measured without it.
 4. **Pick at most three searches per site.** First the ones at places 4–20 that people really search for, then the
    ones with demand where the site is not found.
-   A service site, not a webshop: section 7 of the guide. `haszno_site_topic` with its domain gives up to ten searches of its
+   A service site, not a webshop: section 7 of the guide. `haszno_site_topic` with its domain, or `haszno google topic <domain>` (CLI 0.26.0+), gives up to ten searches of its
    topic, its place and who leads (up to two minutes; it needs a `write` key but changes nothing). Do not look the site up in the
    Haszno index: that holds webshops only.
 5. **Check pages.** `haszno_google_page_check`, or `haszno google check <url>`: home, one category or service page,

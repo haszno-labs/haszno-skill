@@ -1,0 +1,7 @@
+{
+  "name": "haszno",
+  "description": "The Haszno skill as install.sh puts it in place. This file lets Claude Code run its update check.",
+  "homepage": "https://haszno.com/ai-agent",
+  "repository": "https://github.com/haszno-labs/haszno-skill",
+  "license": "MIT"
+}

@@ -49,9 +49,7 @@ Or inside Claude Code, without Node.js for the installation:
 Then start a new session and sign in: in Claude Code run `/mcp` and choose the Haszno server, or run `/haszno:setup`. If you have
 more than one shop, you pick one there. The shop's owner also decides whether the agent may write; everyone else gives read access.
 
-Update in Claude Code: `claude plugin marketplace update haszno && claude plugin update haszno@haszno`, then start a new session.
-In other tools run the install command again. `/haszno:setup` tells you when your plugin is older than the newest version on
-GitHub; it never updates by itself.
+How it stays up to date: [Updates](#updates).
 
 No session start text wanted? Set `HASZNO_PLUGIN_CONTEXT=off` where you start your agent.
 
@@ -76,7 +74,7 @@ same pages:
 3. Connect your shop: [claude.ai/customize/connectors](https://claude.ai/customize/connectors) → Add → Add custom connector, with
    the address `https://haszno.com/api/mcp`, then sign in. Pictures: [haszno.com/mcp](https://haszno.com/mcp).
 
-The uploaded skill does not update itself: build and upload it again after a new version. The build stops when a command would
+The uploaded skill cannot update itself: build and upload it again after a new version. It knows its own version. The build stops when a command would
 stay in the text. What is left out or worded differently is listed in `scripts/chat.json`; after changing a skill, read
 `node scripts/build-chat.mjs --dropped`.
 
@@ -125,6 +123,47 @@ choose a new `HASZNO_HOME`; the installer will not overwrite the old copy.
 
 ---
 
+## Updates
+
+| How you installed it | What happens |
+|---|---|
+| Claude Code, `npx plugins add` | Claude Code updates it itself: the command above switches that on, unless you say no |
+| Claude Code, `/plugin marketplace add` | Off until somebody switches it on. Run `/haszno:setup` once (it tells you and switches it on), or use `/plugin` → Marketplaces → haszno |
+| Codex | Codex updates it itself when you start it in the terminal. If the update changed our start-up script, Codex asks you to approve it again |
+| `install.sh` | The skill looks for a new release once a day and updates itself. More below. The `haszno` command and the local MCP server do not: you get one line when there is a newer one |
+| Uploaded to claude.ai or the Claude desktop app | Cannot update itself. Upload the new file |
+| `npx skills add` | By hand: `npx skills update` |
+| Your own `git clone` or copy | By hand: `git pull`, and copy it again |
+
+Claude Code looks within about ten minutes of your first message, and the new version is there in the next session. It follows
+the newest state of this repository, not the releases. By hand, or in another tool: `claude plugin marketplace update haszno &&
+claude plugin update haszno@haszno`, or the install command again.
+
+### The copy that `install.sh` makes
+
+It looks when you start Claude Code, in the background, at most once a day. No network: nothing happens. After an update, one line in
+the next session says which version came and what changed. Other agents do not start this look, so there you run `now` yourself.
+
+```bash
+node ~/.claude/skills/haszno/update/update.mjs status   # version, on or off, last look
+node ~/.claude/skills/haszno/update/update.mjs back     # back to the version before
+node ~/.claude/skills/haszno/update/update.mjs off      # no updates by itself; "on" switches it back
+node ~/.claude/skills/haszno/update/update.mjs now      # look and update now
+```
+
+`HASZNO_SKILL_AUTO_UPDATE=0` switches it off too, also when you run the installer.
+
+- It installs only a published release of this repository that is at least a day old, never an older version than yours.
+- The release has to match its tag, a commit on `main`, and the fingerprint of every file. Then the security check of the version you
+  already have reads the new files. If anything is wrong, your version stays and you are told.
+- Did you change something in the skill? Then it is not overwritten: you are told what you changed and how to switch.
+- What it cannot protect you from: somebody who takes over our GitHub account and is not noticed for a day.
+
+**Installed with the script before version 0.7.0?** That copy cannot update itself yet. Run the installer once more, then it can.
+On Windows the script works only inside WSL; without it, use the plugin.
+
+---
+
 ## Configuration
 
 Sign in once; you approve the key in the browser:
@@ -133,7 +172,7 @@ Sign in once; you approve the key in the browser:
 haszno login
 ```
 
-The installer installs pinned releases, not the newest `main`. See the top of `install.sh` to override them.
+The installer installs released versions, not the newest `main`. See the top of `install.sh` to override them.
 How to handle keys: [key safety](skills/haszno/references/key-safety.md).
 
 The legacy `ARFUTAR_API_URL` / `ARFUTAR_API_KEY` env vars and the `~/.config/arfutar`
@@ -154,6 +193,9 @@ your version offers.
 
 Repo checks: `npm test`, `npm run check`, `npm run scan`, `bash tests/agent-guidance.sh` and
 `bash tests/references.sh` (links, anchors, description length).
+
+A change that people install needs a new `version` in `package.json` (and in `.codex-plugin/plugin.json`) and one line for the users in
+`scripts/changes.json`; `node scripts/release.mjs check` tells you. After the merge the release workflow makes the tag and the release.
 
 Does an agent finish everyday tasks with this skill? `node scripts/eval-tasks.mjs <model>` gives it 37 tasks in Hungarian
 in a made-up shop behind a pretend server, never in a real one, and checks facts: the tools called, nothing written before

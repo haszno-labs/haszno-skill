@@ -9,7 +9,7 @@ in a terminal.
 # CLI, MCP server and skills:
 curl -fsSL https://raw.githubusercontent.com/haszno-labs/haszno-skill/main/install.sh | bash
 # or only the CLI:
-npm install -g @haszno/cli@0.25.1
+npm install -g @haszno/cli@0.26.0
 # Sign in: the owner approves in the browser. --read-only when nothing has to change:
 haszno login
 ```
@@ -38,7 +38,7 @@ MCP server by hand (skip it when the Haszno plugin is installed): `claude mcp ad
 - Never approve price proposals or promotions. The owner decides at https://haszno.com/app/jovahagyas.
 - `--dry-run` first for `haszno jobs post`, `haszno shop post` and `haszno shop post-bulk`; an ad is public.
 - `haszno signup --accept-terms` only after the user agreed to the terms. The password comes from `HASZNO_SIGNUP_PASSWORD`, not the chat.
-- A scheduled job only reads: `haszno orders list --json` (the newest 20, `status` `error` is stuck), `haszno orders late --json`, `haszno proposals list --status pending --json`.
+- A scheduled job only reads: `haszno today --json` and `haszno approvals --json` (CLI 0.26.0+), `haszno orders list --json` (the newest 20, `status` `error` is stuck), `haszno orders late --json`, `haszno proposals list --status pending --json`.
 - 429 is retried by the CLI; network errors, timeouts and 5xx only for reads. A write that failed that way is uncertain: read first.
 
 Marketplace commands: [`haszno shop`](references/commands/haszno-shop-marketplace.md) and its [golden rules](references/workflows.md#golden-rules).

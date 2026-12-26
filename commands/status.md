@@ -12,7 +12,7 @@ Haszno tools or the `haszno` CLI must answer and be signed in. If not, point to 
 
 ## Plan
 
-Start with `haszno_today` if you have it: it covers waiting orders, late dispatches, sales, stock and proposals, and
+Start with `haszno_today`, or `haszno today --json` (CLI 0.26.0+), if you have it: it covers waiting orders, late dispatches, sales, stock and proposals, and
 `notChecked` says what it could not read. Then do only the reads below that it does not answer.
 
 Seven reads. If one fails or has no tool, mark it „nincs adat” with the reason and go on. A 403 ends that

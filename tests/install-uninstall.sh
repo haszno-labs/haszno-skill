@@ -231,4 +231,69 @@ if HASZNO_CLI_REF=v999.0.0 HASZNO_HOME="$HOME/missing-ref" bash "$installer" >"$
 fi
 grep -Fq 'Pinned version not found' "$tmp/ref-log"
 test ! -e "$HOME/missing-ref/haszno-cli"
+
+# The skill's newest release on main is installed, in a folder of its own that can update itself.
+repo="$(cd "$(dirname "$0")/.." && pwd)"
+skill_src="$tmp/src/haszno-skill"
+commit() { git -C "$skill_src" add -A && git -C "$skill_src" -c user.name=Test -c user.email=test@example.invalid commit -qm "$1"; }
+oldest=$(git -C "$skill_src" rev-parse HEAD)
+sed "s/^HASZNO_SKILL_OLDEST=.*/HASZNO_SKILL_OLDEST=$oldest/" "$installer" > "$tmp/install.sh"
+unset DISABLE_AUTOUPDATER DISABLE_UPDATES CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC HASZNO_SKILL_AUTO_UPDATE
+export HASZNO_SKILL_REF='' HASZNO_HOME="$HOME/self-update" CLAUDE_SKILL_DIR="$HOME/self-update-skills"
+skill="$CLAUDE_SKILL_DIR/haszno"
+git -C "$skill_src" tag v9.0.0 "$oldest~1"
+bash "$tmp/install.sh" >/dev/null
+test ! -L "$skill" # no release yet: a plain copy, as before
+cp -R "$repo/standalone" "$skill_src/"
+mkdir -p "$skill_src/scripts"
+cp "$repo/scripts/scan-skill.mjs" "$repo/scripts/scan-allow.json" "$skill_src/scripts/"
+printf '{"version":"1.0.0"}\n' > "$skill_src/package.json"
+printf '{"1.0.0":{"hu":"a","en":"a"}}\n' > "$skill_src/scripts/changes.json"
+printf 'release\n' > "$skill_src/skills/haszno/SKILL.md"
+commit release
+git -C "$skill_src" tag v1.0.0
+printf 'not released\n' > "$skill_src/skills/haszno/SKILL.md"
+commit later
+git -C "$skill_src" checkout -q -b side
+commit_side=$(git -C "$skill_src" -c user.name=Test -c user.email=test@example.invalid commit-tree -p HEAD -m side 'HEAD^{tree}')
+git -C "$skill_src" tag v2.0.0 "$commit_side" # not on main
+git -C "$skill_src" checkout -q main
+
+bash "$tmp/install.sh" > "$tmp/self-log" # an unchanged copy of the earlier installer is replaced
+grep -Fq 'magától frissül' "$tmp/self-log"
+test -L "$skill"
+grep -Fxq release "$skill/SKILL.md"
+[[ "$(node "$skill/update/update.mjs" status)" == *'"automatic": "on"'* ]]
+HASZNO_SKILL_AUTO_UPDATE=0 bash "$tmp/install.sh" >/dev/null
+bash "$tmp/install.sh" >/dev/null # the choice stays
+[[ "$(node "$skill/update/update.mjs" status)" == *'"automatic": "off (off)"'* ]]
+bash "$tmp/install.sh" --uninstall --dry-run > "$tmp/self-plan"
+grep -Fq "Would remove: $skill" "$tmp/self-plan"
+test -L "$skill"
+printf 'mine\n' > "$skill/mine.md"
+bash "$tmp/install.sh" --uninstall >/dev/null 2>&1
+test -f "$skill/mine.md"
+rm -- "$skill/mine.md"
+bash "$tmp/install.sh" --uninstall >/dev/null
+test ! -L "$skill"
+test ! -e "$HASZNO_HOME/skill"
+# Somebody's own folder or link is not taken over.
+mkdir -p "$skill"
+printf 'mine\n' > "$skill/SKILL.md"
+bash "$tmp/install.sh" >/dev/null 2>&1
+grep -Fxq mine "$skill/SKILL.md"
+rm -r -- "$skill"
+ln -s "$tmp/project" "$skill"
+bash "$tmp/install.sh" >/dev/null 2>&1
+test "$(readlink "$skill")" = "$tmp/project"
+rm -- "$skill"
+# A version that was asked for stays.
+HASZNO_SKILL_REF=v1.0.0 bash "$tmp/install.sh" >/dev/null
+[[ "$(node "$skill/update/update.mjs" status)" == *'"automatic": "off (off)"'* ]]
+
+# macOS has bash 3.2: nothing of a later one.
+if grep -nE '\b(declare|local) -[A-Za-z]*[Ang]|\bmapfile\b|\breadarray\b|\bcoproc\b|\$\{[^}]*(\^|,,|@[QEPAa])\}|&>>|\|&|\bwait -n\b|\[\[? -v ' "$installer"; then
+  printf 'install.sh uses something that bash 3.2 does not have.\n' >&2
+  exit 1
+fi
 printf 'Installer/uninstaller checks passed.\n'

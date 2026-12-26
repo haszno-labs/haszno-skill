@@ -14,6 +14,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -21,6 +23,9 @@ jobs:
         run: bash -n install.sh
       - name: Checker tests
         run: node --test tests/*.test.mjs
+      - name: A change that people install has a new version
+        if: github.event_name == 'pull_request'
+        run: node scripts/release.mjs check "origin/$GITHUB_BASE_REF"
       - name: Skill matches the CLI and MCP server
         run: node scripts/check-skill.mjs
       - name: Pages that follow a built-in guide of the server
@@ -29,7 +34,7 @@ jobs:
         run: node scripts/scan-skill.mjs
       - name: Security scan of the rest of the plugin
         run: |
-          for part in commands agents hooks scripts/plugin-version.mjs .mcp.json .cursor-plugin .codex-plugin .kimi-plugin .plugin; do
+          for part in commands agents hooks standalone scripts/auto-update.mjs scripts/plugin-version.mjs .mcp.json .cursor-plugin .codex-plugin .kimi-plugin .plugin; do
             node scripts/scan-skill.mjs "$part"
           done
       - name: Claude plugin validates and installs
