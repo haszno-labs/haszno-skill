@@ -184,7 +184,7 @@ const readRoute = (path, shop) => {
 
 /** What the hosted server tells every client when it connects, word for word. */
 export const INSTRUCTIONS = [
-  'Haszno (haszno.com) helps webshops and small businesses in Hungary: pricing and margins, supplier catalogue (dropshipping), orders, market prices and SEO data, a webshop builder, iOS and Android apps for webshops, appointment booking, restaurant ordering, a marketplace, jobs, blog and video.',
+  'Haszno (haszno.com) helps webshops and small businesses worldwide: pricing and margins, supplier catalogue (dropshipping), orders, market prices and SEO data, a webshop builder, iOS and Android apps for webshops, appointment booking, restaurant ordering, a marketplace, jobs, blog and video.',
   '- "What can Haszno do?", a new user, or no clear task: call haszno_onboarding_skill and follow it.',
   '- To find the tool for a task: haszno_capabilities with a short query (Hungarian or English). Without a query it lists every area.',
   '- How-to questions and error codes: haszno_docs_search, then haszno_docs_read.',
