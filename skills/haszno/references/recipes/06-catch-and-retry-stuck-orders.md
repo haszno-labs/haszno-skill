@@ -11,7 +11,7 @@ Hosted: `haszno_order_diagnostics_skill`, then `haszno_get_order`. Show the even
 
 ### Step 3 — only after the user's yes to that order
 
-Ask the user first, for each order by its number. „Küldd el újra” in the request is not that yes: show the reason of the failure,
+Ask the user first, for each order by its number. The request to send it again is not that yes: show the reason of the failure,
 the items and the total (`haszno_forward_order` without `confirm`), and end your turn.
 
 - Send it to the supplier again: `haszno_forward_order` with `confirm: true` (hosted). It is a purchase.

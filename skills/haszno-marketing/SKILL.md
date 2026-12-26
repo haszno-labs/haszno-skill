@@ -44,7 +44,7 @@ Show the text first, then `haszno_switch_auto_email` after a yes. An agent can s
 For „csinálj egy üdvözlő e-mail sablont”, „írd át a sablon tárgyát”. Hosted only. A newsletter or an automatic letter is not one of these.
 
 1. Read `haszno_email_template_skill`. Then `haszno_email_template_get`, or `haszno_email_template_create` with a ready `starter`.
-2. `haszno_email_template_edit` with `base_version` and `ops`. It saves the draft at once, and letters already in use stay as they are: ask the user first, unless they asked for exactly this change. „Mutass több változatot”: `haszno_email_template_variants`, the owner chooses.
+2. `haszno_email_template_edit` with `base_version` and `ops`. It saves the draft at once, and letters already in use stay as they are: show the old and the new text and ask the user first. „Mutass több változatot”: `haszno_email_template_variants`, the owner chooses.
 3. `haszno_email_template_check` finds missing pictures, texts and links; a `blocking` one stops publishing. Once, at the end, with `links: true`: only then does it open the links and find dead ones.
 4. Show the letter. `haszno_email_template_publish` without `confirm`, and after a yes with `version` and `confirm: true`. It only asks: the owner publishes at the `approvalUrl`.
 
