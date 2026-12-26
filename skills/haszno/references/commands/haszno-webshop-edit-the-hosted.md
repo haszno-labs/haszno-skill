@@ -20,7 +20,7 @@ it for that. The owner publishes in Haszno, under Webshop → Ügynökök; a yes
 | `haszno webshop undo --base-version <n>` | write (draft) | Step the draft back one version |
 | `haszno webshop publish --webshop-id <id> --expected-version <n> --approval-code - --yes` | write (**live**) | Make the approved draft live. The owner makes the five-minute code in Haszno and types it into the hidden prompt: never ask for it in the chat. Usually the owner publishes in Haszno |
 | `haszno webshop tool <name> [--args <json>]` | depends | Call any hosted `haszno_webshop_*` tool |
-| `haszno webshop templates [list\|get <id>]` | read | The shop's own page templates and the ready ones of Haszno (alias `mintak`) _(CLI 0.31.0+)_ |
+| `haszno webshop templates [list\|get <id>]` | read | The shop's own page templates and the ready ones of Haszno, by number or by name such as `coffee` (alias `mintak`) _(CLI 0.31.0+)_ |
 | `haszno webshop templates save <name> --from-draft [--pages <pages>] [--look]` | write | Puts pages of the draft aside as a template, at once. Or `--content @template.json`. An old one: `--id <id> --base-version <n>`, preview without `--yes` |
 | `haszno webshop templates apply <id> [--pages <pages>] [--no-look] [--copy]` | write (draft) | Preview; saves with its `--base-version <n> --plan-hash <hash> --yes` |
 | `haszno webshop templates delete <id>` | write | Preview; deletes with `--base-version <n> --yes` |
@@ -29,7 +29,7 @@ it for that. The owner publishes in Haszno, under Webshop → Ügynökök; a yes
 | `haszno webshop own-designs delete <id> [--yes]` | write | Refused while a published page or the draft shows it |
 | `haszno webshop studio` | write (draft) | Interactive terminal studio, for people |
 
-- `--slug <slug>` picks the webshop when the account has more than one.
+- `--slug <slug>` picks the webshop when the account has more than one. `own-designs` and `templates list|get|delete` have no `--slug`: they belong to the account.
 - JSON values can be given inline, as `@file.json`, or as `-` for standard input.
 - `batch`, `brand`, `undo` and a new template (`templates save`) save at once, without a confirmation question.
 - A saved own design is on no page yet: `batch` puts it into the draft with `add_widget`. `designs` lists the ready looks of Haszno, `own-designs` the shop's own files.

@@ -99,7 +99,7 @@ test('no specialist agent can write to a buyer, buy, approve or publish', () => 
     'decide_return', 'create_order_invoice', 'create_order_shipping_label', 'reply_to_conversation', 'request_campaign_start', 'switch_auto_email',
     'social_save_post', 'social_retry_post', 'webshop_publish', 'email_template_publish', 'email_template_edit', 'watch_competitor',
     'watchers_set', 'watchers_run', 'watchers_dismiss', 'watchers_request_action',
-    'webshop_design_delete', 'webshop_template_delete'];
+    'webshop_design_delete', 'webshop_template_delete', 'mail_send', 'mail_save_draft'];
   for (const file of readdirSync(at('agents'))) {
     const [, list] = readFileSync(at(`agents/${file}`), 'utf8').match(/^disallowedTools: (.*)$/m);
     const blocked = list.split(', ');

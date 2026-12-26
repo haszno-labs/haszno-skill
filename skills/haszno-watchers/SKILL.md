@@ -35,7 +35,7 @@ is the address for the owner. A watcher that is off shows no findings, and a `fa
 | `google` | A product of a connected store lost at least 30% of its Google clicks in 4 weeks | Tells only: better texts, main `haszno` skill |
 | `kulcsszo` | A product of a connected store whose page does not say the words people search for it with | Tells only: the owner has the text written on the page, or better texts, main `haszno` skill |
 | `kozel` | A product of a connected store at places 11–20 in Google, shown at least 100 times in 28 days | Tells only: the owner has new texts written on the page. Never promise a place |
-| `kategoria` | A category of a WooCommerce or Medusa store that many search for, with no proper introduction | Tells only: the owner has it written on the page, and can undo it |
+| `kategoria` | A category of a WooCommerce or Medusa store that many search for, with no proper introduction, or without the searched word in its Google title or short description | Tells only: the owner has it written on the page, and can undo it |
 | `hianyzo` | Often searched, fits the range, not in the shop, in stock at a partner | Tells only: the owner puts it on the import list on the page |
 | `bolti_kereses` | Searched at least 3 times in 14 days in the shop's Haszno webshop, with no result | Tells only: the owner ties a product to the word on the page |
 | `eredmeny` | Four weeks after a product text was rewritten in Haszno: more or fewer visitors from Google | Tells only: where it got worse, the owner can put the old text back on the page |

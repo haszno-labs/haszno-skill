@@ -44,7 +44,7 @@ This way needs a shell on the machine that has the file; without one see below.
 |---|---|---|
 | `haszno_webshop_template_list` | none | Read only. The shop's own templates and the ready ones of Haszno (`kit`) |
 | `haszno_webshop_template_get` | `id` or `kit`, `page?` | Read only |
-| `haszno_webshop_template_save` | `name`, `description?`, `fromDraft` (pages of the draft) or `home`, `pages`, `look`; with `id` also `baseVersion` | A new one is saved at once, without a preview: ask the user first. Over an old one: **confirm** |
+| `haszno_webshop_template_save` | `name`, `description?`, `fromDraft` (pages of the draft) or `home`, `pages`, `look`; `previewUrl?`; `slug?` (which webshop's draft); with `id` also `baseVersion` | A new one is saved at once, without a preview: ask the user first. Over an old one: **confirm** |
 | `haszno_webshop_template_apply` | `id` or `kit`, `pages?`, `look?`, `existing` (`replace` or `copy`), `slug?` | **confirm**, with the `baseVersion` and `planHash` of the preview. Only into the draft |
 | `haszno_webshop_template_delete` | `id`, `baseVersion` (from the preview) | **confirm.** Pages made from it stay |
 
