@@ -67,6 +67,8 @@ Shopify step by step, with every menu name: `haszno_docs_read` `connect-store`, 
 
 ## Needs a yes
 
+The request itself is not the yes, also when it sounds like an order: show what would happen, end your turn with the question, and write only after the answer.
+
 [Safety rules](../haszno/references/safety.md) apply: ask the user first before every push and every switch. After a timeout read the import list first.
 
 ## Common mistakes

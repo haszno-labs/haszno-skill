@@ -64,6 +64,8 @@ The webshop's own blog is separate: hosted `haszno_webshop_blog_list`, `haszno_w
 
 ## Needs a yes
 
+The request itself is not the yes, also when it sounds like an order: show what would happen, end your turn with the question, and write only after the answer.
+
 [Safety rules](../haszno/references/safety.md) apply: ask the user first before every draft save, brand change, undo, publish, unpublish,
 blog save, image upload and submit. `haszno webshop tool <name>` can call any hosted tool, also a publishing one: same rules.
 

@@ -38,8 +38,8 @@ A list with `next` goes on: make that call before you say „minden”. Buyers' 
 ## Returns
 
 1. `haszno_get_return` with the `id` from the list, not the order's id: reason, status, dates.
-2. Tell the facts and what you would decide. `protectedPurchase: true`: Haszno decides about rejection and refund, not the shop.
-3. After a yes: `haszno_decide_return` with `decision` `approve`, `reject` (needs a `reason` the buyer may read) or `received` (the goods are back). The buyer sees it, and it cannot be undone.
+2. Call `haszno_decide_return` without `confirm`: it only shows what would change. Tell the facts and what you would decide, then ask and end your turn. A condition in the request is not yet the yes: the reason is what the buyer says, and the owner has not seen it. `protectedPurchase: true`: Haszno decides about rejection and refund, not the shop.
+3. After a yes the same call with `confirm: true`; `decision` is `approve`, `reject` (needs a `reason` the buyer may read) or `received` (the goods are back). The buyer sees it, and it cannot be undone.
 4. The refund is for a person: the owner records it at https://haszno.com/app/visszaruk. Never say the money is on its way.
 
 ## Warranty
@@ -55,6 +55,8 @@ Read with `haszno_get_warranty_claim`. A new claim, handing it to the supplier o
 Read the thread with `haszno_get_conversation_messages`, write the reply, show it, and send it with `haszno_reply_to_conversation` after a yes. Promise no date, refund or replacement the owner did not state.
 
 ## Needs a yes
+
+The request itself is not the yes, also when it sounds like an order: show what would happen, end your turn with the question, and write only after the answer.
 
 [Safety rules](../haszno/references/safety.md) apply: ask the user first, order by order. That is approve, reject, forward (a purchase), ship, cancel, label, invoice, note, return decision, refused parcel, reply. A yes to one order is not a yes to the next.
 
