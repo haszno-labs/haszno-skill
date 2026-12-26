@@ -102,7 +102,7 @@
       ["[modules](../haszno/references/commands/haszno-modules-workspace-modules.md)", "[modules](../haszno/references/tools/modules.md)"]
     ],
     "haszno-pricing/SKILL.md": [
-      ["hosted `haszno_catalog_create_rule`, or `haszno rules templates`, then `haszno rules create --template <key> --name <name>`.", "`haszno_catalog_create_rule`."],
+      ["CLI: `haszno rules templates`, then `haszno rules create --template <key> --name <name>`, which only previews without `--yes`.", ""],
       ["Running `price-plan` again before `price-status` answered.", "Making a new price preview before `haszno_catalog_get_recommended_price_status` answered."],
       ["- Calling `apply-prices` with a shop token. It needs a legacy key; use `price-plan`.", ""]
     ],
