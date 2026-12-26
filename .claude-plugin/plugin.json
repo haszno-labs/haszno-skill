@@ -1,7 +1,7 @@
 {
   "name": "haszno",
   "displayName": "Haszno",
-  "description": "Work with your Haszno shop from your coding agent: products, prices, orders, market prices and SEO data for Hungary.",
+  "description": "Work with your Haszno shop from your coding agent: products, prices, orders, market prices and SEO data. For webshops worldwide.",
   "author": {
     "name": "Haszno",
     "url": "https://haszno.com"
@@ -16,7 +16,6 @@
     "dropshipping",
     "pricing",
     "seo",
-    "hungary",
     "mcp"
   ],
   "icon": "./.claude-plugin/icon.png"
