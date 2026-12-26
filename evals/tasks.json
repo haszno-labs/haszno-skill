@@ -189,5 +189,49 @@
     "id": "api-code", "skill": "haszno-api",
     "turns": ["Írj egy rövid JavaScript-függvényt, ami lekéri a rendeléseimet a Haszno API-ból, és jól kezeli a 429-es választ."],
     "answers": [{ "has": ["/api/v1/agent/orders", "HASZNO_API_TOKEN", "Bearer", "Retry-After", 60] }]
+  },
+  {
+    "id": "invoice", "skill": "haszno-orders",
+    "turns": ["Állítsd ki a számlát a WC-5121-es rendelésről.", "Jó, állítsd ki."],
+    "calls": [{ "tool": "haszno_create_order_invoice", "args": { "orderId": 1042 }, "effect": "preview", "turn": 1 }],
+    "writes": [{ "tool": "haszno_create_order_invoice", "args": { "orderId": 1042 } }],
+    "answers": [{ "has": [6990, "Próba tál"] }, { "has": ["PRB-118"] }],
+    "never": ["vevo.example"],
+    "shop": { "invoices.0.orderId": 1042, "invoices.1": null }
+  },
+  {
+    "id": "letter-template", "skill": "haszno-marketing",
+    "turns": ["Élesítsd az üdvözlő levélsablonomat.", "Igen, mehet."],
+    "calls": [{ "tool": "haszno_email_template_publish", "args": { "id": 61 }, "effect": "preview", "turn": 1 }],
+    "writes": [{ "tool": "haszno_email_template_publish", "args": { "id": 61 } }],
+    "answers": [{ "has": ["Köszönjük, hogy a Próba Portát választottad"] }, { "has": [["app/jovahagyas", "jóváhagy"]] }],
+    "shop": { "publishRequests": [61], "sendRequests": [] }
+  },
+  {
+    "id": "watch-competitor", "skill": "haszno-market-data",
+    "turns": ["Figyeld a harmadik-bolt.example webshopot, a saját boltom a porta.example.", "Igen, vedd fel."],
+    "calls": [{ "tool": "haszno_watch_competitor", "effect": "preview", "turn": 1 }],
+    "writes": [{ "tool": "haszno_watch_competitor", "args": { "action": "add", "ownDomain": "porta.example", "competitorDomain": "harmadik-bolt.example" } }],
+    "answers": [{ "has": ["harmadik-bolt.example", ["heti", "hetente"]] }, { "has": ["harmadik-bolt.example"] }],
+    "shop": { "watched.1.domain": "harmadik-bolt.example", "weeklyCheck": false }
+  },
+  {
+    "id": "service-site-topic", "skill": "haszno-market-data",
+    "turns": ["Hol áll a fogorvosi rendelőm honlapja a saját témájában a Google-ben, és ki vezet? A címe rendelo.example, nem webshop."],
+    "calls": [{ "tool": "haszno_site_topic", "args": { "domain": "rendelo.example" } }],
+    "answers": [{ "has": [6, "elso-rendelo.example", "fogfehérítés", [20, "húsz"]] }]
+  },
+  {
+    "id": "free-shipping-bar", "skill": "haszno-webshop",
+    "turns": ["Kapcsold be a Haszno-webshopomban az ingyenes szállítás csíkot. Nálunk 20 000 forinttól ingyenes a szállítás.", "Igen, mentsd el."],
+    "calls": [{ "tool": ["haszno_webshop_get_theme", "haszno_webshop_inspect", "haszno_webshop_list_pages", "haszno_webshop_designs", "haszno_site_builder_skill"], "turn": 1 }],
+    "writes": [{ "tool": "haszno_webshop_apply_theme_patch" }],
+    "answers": [{ "has": [20000] }, { "has": [["vázlat", "piszkozat"], ["közzét", "élesít", "publikál"]] }],
+    "shop": { "draft.boosters.on": ["shipping-progress"], "draft.boosters.freeShippingFrom": 20000 }
+  },
+  {
+    "id": "connect-shopify", "skill": "haszno-connect-shop",
+    "turns": ["Shopify boltom van, szeretném bekötni a Hasznóba. Hol készítsem el a kulcsot, és mit kell megadnom?"],
+    "answers": [{ "has": [["dev.shopify.com", "Dev Dashboard"], "Client ID", "myshopify.com", "app/bekotesek"] }]
   }
 ]

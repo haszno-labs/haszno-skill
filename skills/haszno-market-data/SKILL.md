@@ -1,13 +1,15 @@
 ---
 name: haszno-market-data
 description: >
-  Outside data through Haszno: public market prices by barcode, competitors, what a rival
-  shop sells or changed, SEO keywords, domain data, analysis of a public webshop, Google page
-  check, Google clicks before and after a text change, Data API credits. Use for: "Haszno
+  Outside data through Haszno: public market prices by barcode, competitors and following
+  them, what a rival shop sells or changed, SEO keywords, domain data, analysis of a public
+  webshop, where a service site stands in its topic, Google page check, Google updates,
+  Google clicks before and after a text change, Data API credits. Use for: "Haszno
   market price of this EAN", "who are my competitors, check with Haszno", "Haszno keyword
   data", "why does Google not find my shop", "did the new texts bring Google clicks";
   Hungarian: „mennyiért adják mások?”, „versenytárs-elemzés a Hasznóval”, „milyen
-  kulcsszavakra keresnek?”, „Haszno boltelemzés”, „miért nem talál meg a Google?”. Not for
+  kulcsszavakra keresnek?”, „Haszno boltelemzés”, „figyeld a konkurens boltot”, „miért nem
+  talál meg a Google?”. Not for
   changing the shop's own prices or texts.
 ---
 

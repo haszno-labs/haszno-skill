@@ -155,7 +155,7 @@ https://docs.haszno.com/llms.txt.
 A repó ellenőrzései: `npm test`, `npm run check`, `npm run scan`, `bash tests/agent-guidance.sh` és
 `bash tests/references.sh` (linkek, horgonyok, a leírás hossza).
 
-Végig tud vinni egy ügynök mindennapi feladatokat ezzel a skillel? A `node scripts/eval-tasks.mjs <modell>` 26 magyar
+Végig tud vinni egy ügynök mindennapi feladatokat ezzel a skillel? A `node scripts/eval-tasks.mjs <modell>` 32 magyar
 feladatot ad neki egy kitalált boltban, színlelt szerveren, sosem valódi boltban, és tényeket ellenőriz: mit hívott meg, nem
 írt-e semmit a tulajdonos igenje előtt, és jók-e a számok. A bejelentkezett `claude` parancsodat használja, és annak a keretét
 fogyasztja. Ha csak néhány feladat kell, írd mögé a nevüket az `evals/tasks.json` fájlból.

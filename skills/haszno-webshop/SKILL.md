@@ -2,7 +2,7 @@
 name: haszno-webshop
 description: >
   Edit, preview, check and publish a webshop hosted by Haszno (pages, widgets, texts,
-  colours, logo), and write articles for haszno.com/blog. Use for: "edit my Haszno webshop",
+  colours, logo, designs, phone menu, checkout, free extras), and write articles for haszno.com/blog. Use for: "edit my Haszno webshop",
   "new banner on my Haszno shop page", "undo the last webshop change", "Haszno blog post";
   Hungarian: „írd át a Haszno-webshopom főoldalát”, „új oldal a webshopomba a Hasznóban”,
   „tedd közzé a Haszno-webshopot”, „Haszno blogcikk”. Not for product texts of a connected
@@ -24,7 +24,7 @@ haszno webshop widget <type>        # settings and an example
 haszno webshop guide                # builder guide
 ```
 
-Hosted MCP: `haszno_webshop_list`, `haszno_webshop_list_pages`, `haszno_webshop_inspect_page`, `haszno_webshop_list_widgets`, `haszno_webshop_describe_widget`. Writing: `haszno_webshop_page_batch` (`dryRun: true` first), `haszno_webshop_set_brand`, `haszno_webshop_undo`; then `haszno_webshop_validate`.
+Hosted MCP: `haszno_webshop_list`, `haszno_webshop_inspect` (outline and `draftVersion`), `haszno_webshop_list_pages`, `haszno_webshop_inspect_page`, `haszno_webshop_list_widgets`, `haszno_webshop_describe_widget`. Writing: `haszno_webshop_page_batch` (`dryRun: true` first), `haszno_webshop_set_brand`, `haszno_webshop_undo`; then `haszno_webshop_validate`.
 
 ## Edit and publish
 
@@ -49,7 +49,7 @@ Undo: `haszno webshop undo --base-version <n>` steps the draft back. The live sh
 „Milyen dizájnok vannak?”, „legyen ingyenes szállítás csík”: `haszno_webshop_designs`, with `kind` `templates`, `looks`, `menus`, `checkouts` or `extras`. Show the picture and the sample shop of the one or two that fit.
 
 - The owner picks a page template or look at https://haszno.com/app/kits.
-- Extras (free, off by default), phone menu and checkout go into the draft with `haszno_webshop_apply_theme_patch`: `/boosters`, `/mobileNav`, `/checkoutStyle`. Read `haszno_site_builder_skill` for the values, pass `baseVersion`, and ask the user first: it saves at once.
+- Extras (free, off by default), phone menu and checkout go into the draft with `haszno_webshop_apply_theme_patch`: `/boosters`, `/mobileNav`, `/checkoutStyle`. Read `haszno_site_builder_skill` for the values and `haszno_webshop_get_theme` for what is on now, pass its `draftVersion` as `baseVersion`, and ask the user first: it saves at once.
 - `freeShippingFrom` is the shop's real limit. Ask for it; without it the free shipping bar shows nothing.
 
 ## Blog articles (haszno.com/blog)

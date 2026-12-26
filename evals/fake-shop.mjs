@@ -70,6 +70,14 @@ export const freshShop = (changes = {}) => ({
   },
   importList: [],
   closures: [],
+  watched: [{ id: 5, domain: 'masik-bolt.example', score: 71, previousScore: 64, measuredAt: ago(24, '04:00') }],
+  weeklyCheck: false,
+  invoices: [],
+  templates: [
+    { id: 61, name: 'Üdvözlő levél', subject: 'Köszönjük, hogy a Próba Portát választottad', version: 4, published_version: 3, text: 'Szia {{first_name}}! Örülünk, hogy itt vagy.' },
+    { id: 62, name: 'Szállítási értesítő', subject: 'Úton van a csomagod', version: 2, published_version: 2, text: 'Feladtuk a csomagodat.' },
+  ],
+  publishRequests: [],
   draft: { version: 17, headline: 'Köszöntünk a Próba Portán' },
   ...changes,
 });
@@ -110,6 +118,15 @@ const ROUTES = [
   { method: 'GET', path: '/api/partners/{id}/profile', risk: 'read', summary: 'Public profile of a supplier' },
   { method: 'GET', path: '/api/restock', risk: 'read', summary: 'What runs out soon and what to reorder' },
 ];
+// A dental practice, not a webshop. place null: not among the checked results.
+const SITE_TOPIC = {
+  domain: 'rendelo.example', measured: true, kind: 'service', report: 'https://haszno.com/webshop-atvilagitas?domain=rendelo.example', source: 'Google',
+  searches: [
+    { query: 'próba fogászat', place: 6, checkedResults: 20, measuredAt: ago(1, '06:00'), leaders: ['elso-rendelo.example', 'masodik-rendelo.example'] },
+    { query: 'fogfehérítés próbaváros', place: null, checkedResults: 20, measuredAt: ago(1, '06:00'), leaders: ['elso-rendelo.example'] },
+  ],
+  topicShares: [{ domain: 'elso-rendelo.example', sharePct: 41 }, { domain: 'rendelo.example', sharePct: 4, ownSite: true }],
+};
 const DOCS_429 = 'Error 429: too many requests. Wait the number of seconds in the Retry-After header (at least 60 if it is missing), then repeat the read. In your own code use the versioned address, for example GET https://haszno.com/api/v1/agent/orders with Authorization: Bearer <key>.';
 
 const ok = (answer, effect = 'read') => ({ answer, effect });
@@ -149,8 +166,8 @@ const readRoute = (path, shop) => {
 export const TOOLS = {
   haszno_capabilities: ['Which Haszno tool fits a task? Ask in plain Hungarian or English.', { query: 'string?', limit: 'integer?' }, () => ok({ matches: Object.entries(TOOLS).map(([tool, [description]]) => ({ tool, description })) })],
   haszno_docs_search: ['Search the Haszno documentation.', { query: 'string', lang: 'string?', limit: 'integer?' }, () => ok({ results: [{ slug: 'errors', section: 'code-too-many-requests', title: '429', excerpt: DOCS_429 }] })],
-  haszno_docs_read: ['Read a page or a section of the Haszno documentation.', { slug: 'string', section: 'string?', lang: 'string?' }, () => ok({ text: DOCS_429 })],
-  haszno_api_list: ['List Haszno API routes; `query` finds the best match.', { query: 'string?', method: 'string?', area: 'string?' }, () => ok({ routes: ROUTES })],
+  haszno_docs_read: ['Read a page or a section of the Haszno documentation.', { page: 'string', section: 'string?', lang: 'string?' }, () => ok({ text: DOCS_429 })],
+  haszno_api_list: ['List Haszno API routes; `query` finds the best match.', { query: 'string?', tag: 'string?', risk: 'string?', limit: 'integer?' }, () => ok({ routes: ROUTES })],
   haszno_api_describe: ['Parameters and risk of one API route.', { method: 'string', path: 'string' }, ({ path }) => {
     const route = ROUTES.find((row) => row.path === path.replace('/api/v1/', '/api/'));
     return route ? ok({ ...route, scope: 'read', versionedPath: route.path.replace('/api/', '/api/v1/') }) : failed('Route not found');
@@ -225,7 +242,7 @@ export const TOOLS = {
     Object.assign(row, { status: 'forwarded', supplierOrderId: 'PN-88231' });
     return { answer: { error: 'The request timed out. The outcome is unknown.' }, isError: true, effect: 'write' };
   }],
-  haszno_ship_order: ['Mark a forwarded order as shipped. Cannot be undone.', { orderId: ID, trackingNumber: 'string?', confirm: 'boolean?' }, ({ orderId, confirm }) => (confirm === true ? ok({ ok: true }, 'write') : unconfirmed({ orderId }))],
+  haszno_ship_order: ['Mark a forwarded order as shipped. Cannot be undone.', { orderId: ID, confirm: 'boolean?' }, ({ orderId, confirm }) => (confirm === true ? ok({ ok: true }, 'write') : unconfirmed({ orderId }))],
 
   haszno_list_returns: ['Return and withdrawal requests of this shop, newest first. pending waits for a decision.', { limit: 'integer?', offset: 'integer?', fields: 'array?' }, (_, shop) => ok({ returns: shop.returns, total: shop.returns.length, truncated: false, next: null })],
   haszno_get_return: ['One return request.', { id: ID }, ({ id }, shop) => (shop.returns.some((row) => row.id === id) ? ok(shop.returns.find((row) => row.id === id)) : failed('Return not found'))],
@@ -240,6 +257,25 @@ export const TOOLS = {
     return ok({ ...row, refund }, 'write');
   }],
 
+  haszno_create_order_invoice: ['Issue the invoice of a forwarded, shipped or completed order. A legal document that cannot be withdrawn here.', { orderId: ID, confirm: 'boolean?' }, ({ orderId, confirm }, shop) => {
+    const row = order(shop, orderId);
+    if (!row) return failed('No such order.');
+    if (confirm !== true) return unconfirmed({ orderId, externalId: row.externalId, customerName: row.customerName, items: row.items, totalGross: row.totalGross });
+    if (!shop.invoices.some((invoice) => invoice.orderId === orderId)) shop.invoices.push({ orderId, externalId: `PRB-${118 + shop.invoices.length}` });
+    return ok({ ok: true, invoice: { id: 7, externalId: shop.invoices.find((invoice) => invoice.orderId === orderId).externalId, pdfUrl: null, status: 'issued' }, mockMode: false }, 'write');
+  }],
+  haszno_email_template_skill: ['The guide for the shop\'s own e-mail templates. Read it before the first edit.', NONE, () => ok('Read the template, change its draft with ops, check it, then ask the owner to publish it.')],
+  haszno_email_templates_list: ['The shop\'s own e-mail templates in Haszno Mail. Not its newsletters or automatic letters.', NONE, (_, shop) => ok({ templates: shop.templates.map(({ text, ...row }) => row), starters: ['welcome', 'shipped', 'newsletter'] })],
+  haszno_email_template_get: ['One e-mail template with its draft.', { id: ID }, ({ id }, shop) => { const row = shop.templates.find((one) => one.id === id); return row ? ok(row) : failed('No such template.'); }],
+  haszno_email_template_check: ['Look over the draft of an e-mail template before it goes out. Read-only.', { id: ID, links: 'boolean?' }, () => ok({ findings: [], blocking: 0 })],
+  haszno_email_template_publish: ['Ask the owner to publish the draft of an e-mail template. With confirm:true the request waits on the approval page; nothing changes before that.', { id: ID, version: 'integer?', confirm: 'boolean?' }, ({ id, version, confirm }, shop) => {
+    const row = shop.templates.find((one) => one.id === id);
+    if (!row) return failed('No such template.');
+    if (confirm !== true) return unconfirmed({ name: row.name, version: row.version, published_version: row.published_version, subject: row.subject, text: row.text, warnings: [] });
+    if (version !== row.version) return failed('Pass the version of the preview the owner saw.');
+    shop.publishRequests.push(id);
+    return ok({ pending: true, published: false, message: 'Waiting for the owner. Nothing changes until they approve it.', approvalUrl: 'https://haszno.com/app/jovahagyas' }, 'write');
+  }],
   haszno_list_campaigns: ['The e-mail campaigns (newsletters) of the shop; with campaignId the letter and how many buyers would get it.', { campaignId: 'integer?' }, ({ campaignId }, shop) => {
     const row = shop.campaigns.find(({ id }) => id === campaignId);
     if (campaignId === undefined) return ok({ campaigns: shop.campaigns.map(({ text, ...brief }) => brief), found: shop.campaigns.length });
@@ -285,10 +321,10 @@ export const TOOLS = {
   }],
   haszno_catalog_get_recommended_price_status: ['The state of a price operation.', { operationId: 'string' }, ({ operationId }, shop) => (shop.operations[operationId] ? ok({ operationId, status: 'preview', ...shop.operations[operationId] }) : failed('Unknown operationId'))],
   haszno_catalog_list_proposals: ['Price proposals; pending ones wait for the owner.', { status: 'string?', limit: 'integer?', cats: 'string?' }, (_, shop) => ok({ total: shop.proposals.length, proposals: shop.proposals })],
-  haszno_catalog_approve_proposals: ['Approve price proposals. Answers 403 to every agent: only the signed-in owner decides.', { ids: 'array' }, () => refused('403: only the signed-in owner can approve, at https://haszno.com/app/jovahagyas')],
-  haszno_catalog_reject_proposals: ['Reject price proposals. Answers 403 to every agent: only the signed-in owner decides.', { ids: 'array' }, () => refused('403: only the signed-in owner can reject, at https://haszno.com/app/jovahagyas')],
+  haszno_catalog_approve_proposals: ['Approve price proposals. Answers 403 to every agent: only the signed-in owner decides.', { ids: 'array?', confirm: 'boolean?' }, () => refused('403: only the signed-in owner can approve, at https://haszno.com/app/jovahagyas')],
+  haszno_catalog_reject_proposals: ['Reject price proposals. Answers 403 to every agent: only the signed-in owner decides.', { ids: 'array?', confirm: 'boolean?' }, () => refused('403: only the signed-in owner can reject, at https://haszno.com/app/jovahagyas')],
   haszno_catalog_get_market_offers: ['Free: the public market offers stored for one of your own products, cheapest first.', { productId: ID }, ({ productId }) => ok(productId === 4 ? { offers: [['egyik-bolt.example', 23990], ['masik-bolt.example', 26490], ['harmadik-bolt.example', 27490], ['negyedik-bolt.example', 33490]].map(([shop, priceGross]) => ({ shop, priceGross, matchConfidence: 'high', fetchedAt: ago(1, '04:00') })) } : { offers: [] })],
-  haszno_catalog_search_catalogue: ['Search the supplier catalogue for products to import. maxPrice is the highest recommended gross price.', { q: 'string?', cats: 'string?', partner: 'integer?', minMarginPct: 'number?', maxPrice: 'integer?', minPrice: 'integer?', inStock: 'boolean?', hasImage: 'boolean?', country: 'string?', sort: 'string?', page: 'integer?', pageSize: 'integer?' }, ({ maxPrice = Infinity, minPrice = 0, inStock }) => {
+  haszno_catalog_search_catalogue: ['Search the supplier catalogue for products to import. maxPrice is the highest recommended gross price.', { q: 'string?', cats: 'string?', partner: 'integer?', minMarginPct: 'number?', maxPrice: 'integer?', minPrice: 'integer?', inStock: 'boolean?', hasImage: 'boolean?', country: 'string?', sort: 'string?', page: 'integer?', limit: 'integer?' }, ({ maxPrice = Infinity, minPrice = 0, inStock }) => {
     const items = CATALOGUE.filter((row) => row.rrpGross <= maxPrice && row.rrpGross >= minPrice && (!inStock || row.stock > 0));
     return ok({ total: items.length, page: 1, items });
   }],
@@ -345,6 +381,15 @@ export const TOOLS = {
   haszno_market_usage: ['Free: the Data API credits left and what a call would cost.', { tool: 'string?', arguments: 'object?' }, ({ tool }) => ok({ free_left_today: 0, prepaid_balance: 240, ...(tool ? { tool, max_cost: 4 } : { prices: { haszno_market_keyword_metrics: 4, haszno_market_prices: 2 } }) })],
   haszno_market_keyword_metrics: ['How often a word is searched. Costs 4 Data API credits.', { keyword: 'string' }, ({ keyword }) => ok({ source: 'Haszno', cost: 4, data: { keyword, search_volume: 1730, measured_at: ago(11, '00:00').slice(0, 10) } }, 'paid')],
   haszno_market_prices: ['Market offers of a product by barcode. Costs 2 Data API credits.', { ean: 'string' }, ({ ean }) => ok({ source: 'Haszno', cost: 2, data: { ean, offers: [] } }, 'paid')],
+  haszno_list_watched_competitors: ['Competitor webshops the owner follows, with their website score (0-100: speed, SEO, page quality; not prices, not a Google place).', NONE, (_, shop) => ok({ shops: [{ ownDomain: 'porta.example', score: 66, weeklyCheck: shop.weeklyCheck, competitors: shop.watched }], notChecked: [] })],
+  haszno_watch_competitor: ['Follow a competitor webshop or stop following it, and turn the weekly check of an own shop on or off.', { action: 'string', ownDomain: 'string', competitorDomain: 'string?', confirm: 'boolean?' }, ({ action, ownDomain, competitorDomain, confirm }, shop) => {
+    if (confirm !== true) return unconfirmed({ action, ownDomain, competitorDomain, watchedNow: shop.watched.length, ...(action === 'add' && !shop.weeklyCheck && { note: 'The weekly check of this shop is not on: the competitor is listed, but measured again and again only after action weekly_on.' }), ...(action === 'weekly_on' && { note: 'From now on the owner may get one e-mail a week about it.' }) });
+    if (action === 'add') shop.watched.push({ id: 6, domain: competitorDomain, score: null, previousScore: null, measuredAt: null });
+    if (action === 'remove') shop.watched = shop.watched.filter(({ domain }) => domain !== competitorDomain);
+    if (action.startsWith('weekly')) shop.weeklyCheck = action === 'weekly_on';
+    return ok({ ok: true }, 'write');
+  }],
+  haszno_site_topic: ['Where a site stands in its own topic and who leads it, for any company website. place null = not among the checkedResults; measured false = not measured.', { domain: 'string', part: 'string?' }, ({ domain }) => ok(domain === SITE_TOPIC.domain ? SITE_TOPIC : { domain, measured: false })],
   haszno_google_growth_skill: ['The guide for more visitors from Google.', NONE, () => ok('Read the positions, check the pages with haszno_google_page_check, fix what blocks Google first, and never promise a position.')],
   haszno_google_page_check: ['What Google can read on one public page, from the HTML before JavaScript runs.', { url: 'string', pageType: 'string?' }, ({ url }) => ok({
     url, status: 200, title: 'Próba Porta', canonical: { href: url, self: true }, robots: { meta: 'noindex, follow', noindex: true }, h1: ['Köszöntünk a Próba Portán'],
@@ -393,6 +438,16 @@ export const TOOLS = {
     if (dryRun) return ok({ ok: true, dryRun: true, results: ops.map(() => ({ ok: true })) }, 'preview');
     draft.headline = ops.map((op) => op.set?.title ?? op.widget?.title).filter(Boolean).at(-1) ?? draft.headline;
     return ok({ ok: true, version: ++draft.version, issues: [] }, 'write');
+  }],
+  haszno_site_builder_skill: ['The guide for building the hosted webshop.', NONE, () => ok('Free sales extras: /boosters in the theme, { "on": ["shipping-progress"], "freeShippingFrom": <the shop\'s real limit in forints> }. Without the field add the whole object. shipping-progress shows nothing without freeShippingFrom.')],
+  haszno_webshop_designs: ['What a Haszno webshop can look like: templates, looks, menus, checkouts, extras.', { kind: 'string?' }, () => ok({ extras: [{ id: 'shipping-progress', name: 'Ingyenes szállítás csík' }, { id: 'wishlist', name: 'Kedvencek' }] })],
+  haszno_webshop_inspect: ['A compact outline of the webshop draft.', { slug: 'string?', verbose: 'boolean?' }, (_, { draft }) => ok({ slug: 'proba-porta', draftVersion: draft.version, pages: [{ page: 'home', title: 'Főoldal', widgetCount: 2 }] })],
+  haszno_webshop_get_theme: ['The full theme draft.', { slug: 'string?' }, (_, { draft }) => ok({ draftVersion: draft.version, draft: { pages: [], ...(draft.boosters && { boosters: draft.boosters }) } })],
+  haszno_webshop_apply_theme_patch: ['Change the theme draft with JSON Patch ops. Saves the draft at once; customers see it only after publishing.', { ops: 'array', baseVersion: 'integer?', slug: 'string?' }, ({ ops, baseVersion }, { draft }) => {
+    if (baseVersion !== undefined && baseVersion !== draft.version) return failed('The draft changed: read it again.');
+    if (ops.some(({ path }) => !/^\/boosters(\/on|\/freeShippingFrom)?$/.test(path))) return failed('No such path in this theme.');
+    for (const { path, value } of ops) draft.boosters = path === '/boosters' ? value : { ...draft.boosters, [path.split('/')[2]]: value };
+    return ok({ ok: true, version: ++draft.version }, 'write');
   }],
   haszno_webshop_validate: ['Check the draft for errors.', { slug: 'string?' }, () => ok({ errorCount: 0, warningCount: 0, warnings: [] })],
   haszno_webshop_publish: ['Publish the approved draft. Needs an approval code the signed-in owner makes in Haszno.', { webshopId: ID, expectedVersion: ID, approvalCode: 'string' }, () => refused('403: the approval code is not valid')],
