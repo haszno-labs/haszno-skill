@@ -105,7 +105,7 @@
           ]
         ]
       },
-      "sha256": "83b7331e924a26c8ff7dcc411309e3803f3600da4ddcaf81a5d1994c4c05bd4c"
+      "sha256": "70ba5c37bd0107a51beba593ed74e1f894088602bd9eab0e1cf8c38df88a74ca"
     },
     "haszno_merchant_tools_skill": {
       "file": "api/src/mcp/skills/merchant-tools-skill.ts",
@@ -132,7 +132,7 @@
           ]
         ]
       },
-      "sha256": "87cd980f2d31881abf4001d3ef7208ac5a2b750d431aadcfa1d971228168cc2e"
+      "sha256": "80cfeb971870014ebf90aa9c94d9c476fb15869c43b4cbab26f276c2894ea25b"
     },
     "haszno_site_builder_skill/workflow": {
       "file": "api/src/mcp/skills/site-builder-skill.ts",
