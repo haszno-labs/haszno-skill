@@ -368,6 +368,74 @@ test('a copy that is far behind gets through step by step: past the versions tha
   }
 });
 
+test('releases whose file cannot be downloaded do not keep the older ones from being looked at', (t) => {
+  const pc = computer(t);
+  pc.release('1.1.0');
+  for (let minor = 2; minor <= 14; minor++) {
+    pc.release(`1.${minor}.0`);
+    rmSync(pc.at(`web/v1.${minor}.0-haszno-skill.json`));
+  }
+  for (let day = 0; day < 3; day++) pc.look();
+  stays(pc, '1.1.0');
+  assert.match(json2(pc.run(['status'])).waiting.join(), /1\.14\.0: could not be downloaded/);
+  // Each one gets another try in turn, so one that is repaired comes.
+  const [release] = pc.releases.filter(({ tag_name }) => tag_name === 'v1.3.0');
+  pc.git('checkout', '-q', 'v1.3.0');
+  const claim = execFileSync(process.execPath, [join(pc.origin, 'scripts/release.mjs'), 'describe'], { encoding: 'utf8', env: pc.env });
+  writeFileSync(pc.at(`web/${release.tag_name}-haszno-skill.json`), claim);
+  for (let day = 0; day < 5; day++) pc.look();
+  stays(pc, '1.3.0');
+});
+
+test('GitHub gives whole seconds: a second look within the same second does not start the day again', (t) => {
+  const pc = computer(t);
+  pc.release('1.1.0', {}, { days: 5 });
+  writeFileSync(pc.at('date'), `date: ${new Date().toUTCString()}\r\n`);
+  pc.look();
+  const first = pc.state().seen['1.1.0'];
+  // Saved a little ahead of what GitHub says next.
+  pc.state({ lastCheck: 0, seen: { '1.1.0': { ...first, there: first.there + 30_000 } } });
+  pc.run(['check']);
+  assert.equal(pc.state().seen['1.1.0'].since, first.since);
+  assert.equal(readFileSync(pc.at('fetches'), 'utf8'), 'fetch\n');
+});
+
+test('an old copy that cannot be read or removed stops nothing: not the installer, not `back`, not a look', (t) => {
+  const pc = computer(t);
+  // Root may do everything, so this runs as nobody.
+  const user = process.getuid() === 0 ? { uid: 65534, gid: 65534 } : {};
+  const checkout = pc.at('home/.haszno/haszno-skill');
+  const skills = dirname(pc.link);
+  const skill = pc.at('home/.haszno/skill');
+  rmSync(pc.link);
+  rmSync(skill, { recursive: true });
+  mkdirSync(join(pc.link, 'locked'), { recursive: true });
+  writeFileSync(join(pc.link, 'locked/a.md'), 'old\n');
+  if (user.uid) execFileSync('chown', ['-R', '65534:65534', pc.at('.')]);
+  chmodSync(join(pc.link, 'locked'), 0);
+  const run = (file, ...args) => spawnSync(process.execPath, [file, ...args], { encoding: 'utf8', env: pc.env, ...user });
+  const installed = run(join(checkout, 'standalone/update/update.mjs'), 'install', '--from', checkout, '--link', pc.link, '--replace');
+  const [aside] = readdirSync(skills).filter((name) => name.startsWith('.haszno.'));
+  try {
+    assert.equal(installed.status, 0, installed.stderr);
+    assert.match(installed.stderr, /the old copy could not be removed: .*\.haszno\.[0-9a-f]{8}$/m);
+    assert.equal(pc.state().aside, null);
+    stays(pc);
+    // Left by an installer that was killed.
+    const again = () => { pc.state({ lastCheck: 0, aside: { name: aside, was: 'x' } }); if (user.uid) execFileSync('chown', ['65534:65534', join(skill, 'state.json')]); };
+    const updater = join(pc.link, 'update/update.mjs');
+    again();
+    assert.equal(run(updater, 'check').status, 0);
+    assert.equal(pc.state().aside, null);
+    assert.ok(pc.state().lastCheck > 0, 'the look did not run');
+    again();
+    assert.match(run(updater, 'back').stderr, /no earlier version/);
+    again();
+    assert.equal(run(join(checkout, 'standalone/update/update.mjs'), 'install', '--from', checkout, '--link', pc.link).status, 0);
+    assert.ok(existsSync(join(skills, aside)));
+  } finally { for (const name of [aside, 'haszno']) if (name && existsSync(join(skills, name, 'locked'))) chmodSync(join(skills, name, 'locked'), 0o755); }
+});
+
 test('`now` does not wait, and says how old the release is', (t) => {
   const pc = computer(t);
   pc.release('1.1.0', {}, { days: 9, fileDays: 0.13 });

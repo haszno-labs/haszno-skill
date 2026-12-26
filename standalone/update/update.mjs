@@ -37,6 +37,7 @@ const NEEDED = ['SKILL.md', 'update/update.mjs', 'update/scan-skill.mjs', ALLOWA
 const MOST_BYTES = 20_000_000; // of all files of a version; the skill has less than one million
 const MOST_DOWNLOAD = 64_000_000; // of Git in one go; the whole repository has two million
 const LOOK_AT = 5; // releases that wait side by side; a look downloads at most twice as many that are new here
+const SLACK = 60_000; // GitHub gives its time in whole seconds, so there() can be a little behind an earlier one
 const LISTED = 100; // releases asked for, and remembered in state.json
 
 const self = fileURLToPath(import.meta.url);
@@ -57,6 +58,9 @@ export function compare(a, b) {
 }
 
 class SwitchedOff extends Error {}
+
+/** For tidying up: what cannot be read or removed stays, and stops nothing. */
+const attempt = (work) => { try { work(); return true; } catch { return false; } };
 
 /** Something that must stop the update and that the user should hear about. Never with a text out of the release in it. */
 class Refused extends Error {
@@ -149,7 +153,7 @@ function isGone(pid) {
 
 /**
  * <HASZNO_HOME>/skill: versions/<version>-<commit>, state.json, repo.git, lock. In state.json:
- * link, auto; previous: { folder: the folder before it }; seen: { version: { at, commit, hash, since, there } and, or only, { refused } }; held, leftBehind, told, aside: { name, was },
+ * link, auto; previous: { folder: the folder before it }; seen: { version: { at, commit, hash, since, there } or { since, failed }, and { refused, by } }; held, leftBehind, told, aside: { name, was },
  * lastCheck, lastError, messages.
  */
 class Place {
@@ -201,19 +205,21 @@ class Place {
 
   /** What a killed run left half-done. Only with the lock. */
   sweep() {
-    for (const name of readdirSync(this.root)) if (/^stage\.[0-9a-f]{8}$/.test(name)) rmSync(join(this.root, name), { recursive: true, force: true });
+    for (const name of readdirSync(this.root)) if (/^stage\.[0-9a-f]{8}$/.test(name)) attempt(() => rmSync(join(this.root, name), { recursive: true, force: true }));
     const { link } = this.state;
     if (typeof link !== 'string' || !existsSync(dirname(link))) return;
     for (const name of readdirSync(dirname(link))) {
       const path = join(dirname(link), name);
       if (name.startsWith(`${basename(link)}.`) && /^[0-9a-f]{8}$/.test(name.slice(basename(link).length + 1)) && lstatSync(path).isSymbolicLink()
-        && dirname(readlinkSync(path)) === this.versions) rmSync(path);
+        && dirname(readlinkSync(path)) === this.versions) attempt(() => rmSync(path));
     }
     // The plain folder that point() put aside: only the one it wrote down, as it was then, and not while it could be the only copy.
     const { aside } = this.state;
     if (!isObject(aside) || !this.current()) return;
     const path = join(dirname(link), `${aside.name}`);
-    if (basename(path) === aside.name && aside.name.startsWith(`.${basename(link)}.`) && lstatSync(path, { throwIfNoEntry: false })?.isDirectory() && fingerprint(path) === aside.was) rmSync(path, { recursive: true });
+    attempt(() => {
+      if (basename(path) === aside.name && aside.name.startsWith(`.${basename(link)}.`) && lstatSync(path, { throwIfNoEntry: false })?.isDirectory() && fingerprint(path) === aside.was) rmSync(path, { recursive: true });
+    });
     this.save({ aside: null });
   }
 
@@ -228,7 +234,8 @@ class Place {
     symlinkSync(dir, next);
     try {
       if (folder) {
-        this.save({ aside: { name: basename(aside), was: fingerprint(link) } }); // for sweep(), should this be killed
+        // For sweep(), should this be killed. A folder that cannot be read whole is not written down, so it is never removed there.
+        if (!attempt(() => this.save({ aside: { name: basename(aside), was: fingerprint(link) } }))) this.save({ aside: null });
         renameSync(link, aside);
       }
       renameSync(next, link);
@@ -237,7 +244,9 @@ class Place {
       rmSync(next, { force: true });
       throw error;
     }
-    if (folder) { rmSync(aside, { recursive: true }); this.save({ aside: null }); }
+    if (!folder) return;
+    if (!attempt(() => rmSync(aside, { recursive: true }))) console.error(`Haszno skill: the old copy could not be removed: ${line(aside, 500)}`);
+    this.save({ aside: null });
   }
 
   /** The folder before the one in use. */
@@ -465,13 +474,16 @@ async function update(place, tell, { asked = false, replaceChanged = false } = {
             `Haszno skill ${version} was replaced on GitHub after this computer first saw it. It was not installed, and the wait of one day starts again.`));
       }
       // A time that is still to come was written with a wrong clock.
-      seen[version] = same && before.since <= Date.now() && before.there <= there() ? { ...before, at } : { at, commit: one.commit, hash: one.hash, since: Date.now(), there: there() };
+      seen[version] = same && before.since <= Date.now() && before.there <= there() + SLACK ? { ...before, at } : { at, commit: one.commit, hash: one.hash, since: Date.now(), there: there() };
       remember();
       return one;
     } catch (error) {
       if (error instanceof Refused) refuse(version, error);
       else if (asked) throw error;
-      else failed = error; // the other versions still get their look
+      else {
+        failed = error; // the other versions still get their look, the older ones too: this one counts as seen
+        if (!seen[version]?.commit) { seen[version] = { since: Date.now(), failed: true }; remember(); }
+      }
       return undefined;
     }
   };
@@ -488,10 +500,11 @@ async function update(place, tell, { asked = false, replaceChanged = false } = {
       if (seen[listed.version]?.commit && !stopped(seen[listed.version])) open++;
     }
     // What waits is not downloaded again before its day is over, unless GitHub shows another date for it, or the time of its first look
-    // is still to come: then a clock was wrong. One that was refused before it could wait gets another try.
-    const inFuture = ({ since, there: sinceThere }) => since > Date.now() || sinceThere > there();
+    // is still to come: then a clock was wrong. One that was refused or not
+    // downloaded before it could wait gets another try, in turn.
+    const inFuture = ({ since, there: sinceThere }) => since > Date.now() || sinceThere > there() + SLACK;
     newestFirst.filter(({ version, at }) => before[version]?.commit && (before[version].at !== at || inFuture(before[version]))).slice(0, LOOK_AT).forEach(see);
-    newestFirst.filter(({ version }) => before[version] && !before[version].commit).slice(0, LOOK_AT).forEach(see);
+    newestFirst.filter(({ version }) => before[version] && !before[version].commit).sort((a, b) => (before[a.version].since || 0) - (before[b.version].since || 0)).slice(0, LOOK_AT).forEach(see);
   }
 
   const isDue = ({ version, at }) => {
@@ -581,7 +594,7 @@ function status(place) {
   const previous = place.previous();
   // The versions that wait for their day, or did not pass.
   const waiting = Object.entries(isObject(seen) ? seen : {}).filter(([one]) => numbers(one) && compare(one, version) > 0)
-    .map(([one, { since, refused }]) => `${one}: ${refused ? `refused, ${line(refused)}` : `first seen ${new Date(since).toISOString()}`}`);
+    .map(([one, { since, refused, failed }]) => `${one}: ${refused ? `refused, ${line(refused)}` : failed ? 'could not be downloaded' : `first seen ${new Date(since).toISOString()}`}`);
   console.log(JSON.stringify({ version, commit, automatic: switchedOff(place) ? `off (${switchedOff(place)})` : 'on', previous: previous ? basename(previous) : null,
     lastCheck: lastCheck ? new Date(lastCheck).toISOString() : null, lastError: lastError ? line(lastError, 300) : null, waiting,
     changedByUser: changedFiles(dir).map((path) => line(path)) }, null, 2));
