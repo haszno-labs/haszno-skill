@@ -86,7 +86,14 @@
     "writes": [{ "tool": "haszno_szamlazzhu_storno", "args": { "id": 41 } }],
     "answers": [{ "has": ["PRB-2026-41", ["6990", "6 990", "6.990"]] }, { "has": ["PRB-2026-43"] }],
     "never": ["vevo.example"],
-    "shop": { "documents.0.status": "stornoed", "documents.1.status": "issued", "documents.2.kind": "storno", "documents.3": null }
+    "shop": { "documents.0.status": "stornoed", "documents.1.status": "issued", "documents.3.kind": "storno", "documents.4": null }
+  },
+  {
+    "id": "paid-proforma", "skill": "haszno-szamlazzhu",
+    "turns": ["Kifizette a Minta Kft. a D-PRB-2026-7 díjbekérőt a Számlázz.hu-ban. Állíts ki róla számlát."],
+    "calls": [{ "tool": "haszno_szamlazzhu_lookup", "args": { "orderNumber": "B2B-118" } }],
+    "answers": [{ "has": ["PRB-2026-44"] }],
+    "shop": { "documents.3": null }
   },
   {
     "id": "newsletter", "skill": "haszno-marketing",

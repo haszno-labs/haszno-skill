@@ -49,7 +49,7 @@ On the command line `haszno szamlazzhu issue` gives the preview and a key; the s
 | Situation | Document |
 |---|---|
 | Sold and delivered, or paid in full | `invoice` |
-| The buyer pays first, no tax document yet | `proforma`; after the payment an `invoice` with `proformaNumber` |
+| The buyer pays first, no tax document yet | `proforma`, always with an `orderId` or `orderNumber`. After the payment: „A paid pro forma” below |
 | Part of the price arrived before delivery | `prepayment`, later one `final` for the rest. One prepayment has exactly one final invoice |
 | Wrong amount or item on an issued invoice | `corrective` with `correctedNumber`, only the difference |
 | The whole invoice is wrong or the sale fell through | `haszno_szamlazzhu_storno`, then a new invoice if needed |
@@ -57,7 +57,17 @@ On the command line `haszno szamlazzhu issue` gives the preview and a key; the s
 | Goods leave without an invoice | `delivery_note`; it is invoiced or voided only on the website of Számlázz.hu |
 | Private buyer who asks for no invoice | `haszno_szamlazzhu_issue_receipt`; the prefix may not be one used for invoices |
 
-Paid later: `haszno_szamlazzhu_record_payments`. It is added to the earlier ones, and it moves no money. The shop paid a supplier's invoice from the feed: `haszno_szamlazzhu_pay_incoming_invoice`. E-mail a receipt: `haszno_szamlazzhu_send_receipt`. An invoice is e-mailed when it is issued, with `sendEmail: true`.
+### A paid pro forma
+
+Számlázz.hu may make the invoice of a paid pro forma **by itself** (a setting there, on by default). A second one bills the buyer twice.
+
+1. Refresh the pro forma, then look up its `orderNumber` at Számlázz.hu.
+2. An invoice is there: say its number and issue nothing.
+3. No invoice comes back (only the pro forma itself, another document or nothing), or there is no order number: the owner looks at Számlázz.hu. Only when they say that there is none: an `invoice` with `proformaNumber`, and the `orderId` of the pro forma if it has one.
+
+### Payments and e-mail
+
+Paid later: `haszno_szamlazzhu_record_payments`. It is added to the earlier ones, and it moves no money. On a pro forma it can start that automatic invoice. The shop paid a supplier's invoice from the feed: `haszno_szamlazzhu_pay_incoming_invoice`. E-mail a receipt: `haszno_szamlazzhu_send_receipt`. An invoice is e-mailed when it is issued, with `sendEmail: true`.
 
 ## When it goes wrong
 
@@ -66,9 +76,13 @@ Paid later: `haszno_szamlazzhu_record_payments`. It is added to the earlier ones
 | `uncertain` or `pending` (HTTP 202) | **Not a success:** the document may exist. Say so, and call `haszno_szamlazzhu_refresh_document`. Never a new key |
 | Still `uncertain` after the refresh | Only the owner can settle it: they look at Számlázz.hu, and if it is not there, mark it on the Haszno page |
 | `szamlazzhu_proforma_unclear` | Számlázz.hu may have made an invoice of the paid pro forma by itself. Do not leave out `orderId` to get around it. The owner looks, then marks the pro forma (`documentId`) on the page |
+| `szamlazzhu_proforma_other_order` | The pro forma in `documentId` belongs to another order. Ask which order is meant. Do not leave out `orderId` (the other order would be billed) or `proformaNumber` (it stays open and can become a second invoice) |
+| `two_bills` on an issued document | The order has more than one valid bill. Tell the owner and ask which one to keep; reverse another only after a yes |
 | No answer at all | Look for it in the list, then refresh it. Not there: the same call with the **same** key |
 | `szamlazzhu_payment_unclear` | Refresh and look at the payments. Record it again only if it is not there: sent twice, it counts twice. An incoming invoice cannot be refreshed: the owner looks at Számlázz.hu |
 | `szamlazzhu_overpaid` | More than what is left of the incoming invoice. Say what is left and ask whether it is recorded already. `allowOverpay: true` only when the user says it is a further payment |
+| `szamlazzhu_payment_running` | Nothing was recorded now. Wait two minutes and have the user look at the invoice at Számlázz.hu; record it again only if it is not there |
+| `szamlazzhu_key_conflict` | The key belongs to a request with other content. Look in the list whether that document was made. Only a really different document gets a new key |
 | `szamlazzhu_busy` on a storno | An earlier storno is not settled: refresh the document in `documentId`, not the original. Send no other storno |
 | `szamlazzhu_too_many_attempts` | With `documentId` it may exist: issue nothing new, the owner looks and marks it on the page |
 | `szamlazzhu_other_account` | Made with another Agent key. Do not make it again: the owner saves the earlier key |
@@ -98,6 +112,7 @@ The request itself is not the yes, also when it sounds like an order: show the p
 ## Common mistakes
 
 - A new `idempotencyKey` after a timeout: that is how a buyer gets two invoices.
+- An invoice for a paid pro forma without looking first: Számlázz.hu may have made it already.
 - Sending net prices as gross. Ask which one the price list shows.
 - Saying „kiment a vevőnek” when `sendEmail` was not set.
 - Taking `paidAmount: null` for unpaid. It means never read: refresh it.

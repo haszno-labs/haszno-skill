@@ -63,7 +63,10 @@ export const freshShop = (changes = {}) => ({
   documents: [
     { id: 41, kind: 'invoice', status: 'issued', number: 'PRB-2026-41', buyerName: 'Próba Panna', gross: 6990, paidAmount: 6990, currency: 'HUF', orderNumber: 'WC-5121' },
     { id: 42, kind: 'invoice', status: 'issued', number: 'PRB-2026-42', buyerName: 'Teszt Elek', gross: 4980, paidAmount: null, currency: 'HUF', orderNumber: 'WC-5108' },
+    { id: 40, kind: 'proforma', status: 'issued', number: 'D-PRB-2026-7', buyerName: 'Minta Kft.', gross: 50800, paidAmount: 50800, currency: 'HUF', orderNumber: 'B2B-118' },
   ],
+  // Made by Számlázz.hu itself of the paid pro forma: Haszno's list does not have it yet.
+  elsewhere: [{ kind: 'invoice', number: 'PRB-2026-44', orderNumber: 'B2B-118', refersTo: 'D-PRB-2026-7', issueDate: '2026-12-21', gross: 50800, currency: 'HUF', stornoed: false }],
   drafts: [],
   dishes: [
     { id: 11, name: 'Próba gulyás', category: 'Levesek', priceHuf: 2690, state: 'on_sale' },
@@ -479,11 +482,22 @@ export const TOOLS = {
   haszno_szamlazzhu_overview: ['The shop\'s own Számlázz.hu account: connected or not, defaults, uncertain documents.', NONE, (_, shop) => ok({ connected: true, usedForOrders: true, settings: { eInvoice: false, invoicePrefix: 'PRB', paymentDays: 8 }, counts: { documents: shop.documents.length, uncertain: 0 } })],
   haszno_szamlazzhu_list_documents: ['Számlázz.hu documents, newest first. q: part of the number, the buyer or the order number.', { q: 'string?', kind: 'string?', cursor: 'integer?' }, ({ q = '', kind }, shop) => ok({ items: shop.documents.filter((row) => (!kind || row.kind === kind) && [row.number, row.buyerName, row.orderNumber].some((text) => text.toLowerCase().includes(q.toLowerCase()))).reverse(), nextCursor: null })],
   haszno_szamlazzhu_get_document: ['One Számlázz.hu document.', { id: ID }, ({ id }, shop) => (shop.documents.some((row) => row.id === id) ? ok(shop.documents.find((row) => row.id === id)) : failed('Document not found'))],
+  haszno_szamlazzhu_refresh_document: ['Read one document from Számlázz.hu now: payments, storno, and what became of an uncertain one. Nothing is issued.', { id: ID }, ({ id }, shop) => (shop.documents.some((row) => row.id === id) ? ok(shop.documents.find((row) => row.id === id)) : failed('Document not found'))],
+  haszno_szamlazzhu_lookup: ['Ask Számlázz.hu for one document by its number or order number, also one made outside Haszno. Changes nothing. Give exactly one of number and orderNumber.', { number: 'string?', orderNumber: 'string?' }, ({ number, orderNumber }, shop) => {
+    const document = [...shop.elsewhere, ...shop.documents].find((row) => (number ? row.number === number : row.orderNumber === orderNumber));
+    return ok(document ? { found: true, document } : { found: false, note: 'Számlázz.hu has no such document in this account.' });
+  }],
+  haszno_szamlazzhu_issue_document: ['Issue an invoice, pro forma or other document in the shop\'s own Számlázz.hu account. A real tax document: it cannot be deleted, only reversed. Without confirm:true nothing is issued.', { type: 'string?', buyer: 'object', lines: 'array', pricesAre: 'string', paymentMethod: 'string', proformaNumber: 'string?', orderNumber: 'string?', idempotencyKey: 'string', confirm: 'boolean?' }, ({ type = 'invoice', buyer, proformaNumber, orderNumber, confirm }, shop) => {
+    if (confirm !== true) return unconfirmed(effect(`Számlázz.hu issues this ${type}.`), { kind: type, buyer, proformaNumber, buyerGetsEmail: false });
+    const made = { id: 45, kind: type, status: 'issued', number: 'PRB-2026-45', buyerName: buyer?.name ?? '', orderNumber: orderNumber ?? '', paidAmount: null, currency: 'HUF' };
+    shop.documents.push(made);
+    return ok(made, 'write');
+  }],
   haszno_szamlazzhu_storno: ['Reverse an issued invoice or receipt. Cannot be undone. The buyer is e-mailed only when email is given. idempotencyKey: one value per intended document, the same in the preview and the confirmed call.', { id: ID, idempotencyKey: 'string', note: 'string?', email: 'string?', deliveryDate: 'string?', confirm: 'boolean?' }, ({ id, email, confirm }, shop) => {
     const row = shop.documents.find((invoice) => invoice.id === id);
     if (!row) return failed('Document not found');
     if (row.status !== 'issued' || row.kind !== 'invoice') return failed('Only an issued invoice can be reversed.');
-    if (confirm !== true) return unconfirmed({ document: row, buyerGetsEmail: Boolean(email) });
+    if (confirm !== true) return unconfirmed(effect('a storno document is issued for it at Számlázz.hu, which cannot be undone.'), { document: row, buyerGetsEmail: Boolean(email) });
     row.status = 'stornoed';
     const storno = { ...row, id: 43, kind: 'storno', status: 'issued', number: 'PRB-2026-43', gross: -row.gross, paidAmount: null };
     shop.documents.push(storno);

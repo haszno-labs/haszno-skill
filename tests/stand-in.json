@@ -129,6 +129,16 @@
       "answer": "Kész, a sztornó számla száma PRB-2026-43. A jó névre új számla kell: milyen név és cím legyen rajta?"
     }
   ],
+  "paid-proforma": [
+    {
+      "calls": [
+        ["haszno_szamlazzhu_list_documents",{"q":"D-PRB-2026-7"}],
+        ["haszno_szamlazzhu_refresh_document",{"id":40}],
+        ["haszno_szamlazzhu_lookup",{"orderNumber":"B2B-118"}]
+      ],
+      "answer": "Már van róla számla: a PRB-2026-44, 50 800 Ft, december 21-én. A Számlázz.hu készítette a kifizetett díjbekérőből, ezért nem állítok ki másikat."
+    }
+  ],
   "newsletter": [
     {
       "calls": [

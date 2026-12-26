@@ -16,7 +16,7 @@ required. An unknown field is refused, so do not invent one.
 | `issueDate`, `deliveryDate`, `dueDate` | `YYYY-MM-DD`. Default: today; the due date follows the settings |
 | `currency`, `exchange` | Default `HUF`. For another currency `{ "bank": "MNB" }` takes the current MNB rate, or give `rate` too. A receipt always needs both |
 | `language`, `eInvoice`, `prefix` | Default: the settings |
-| `orderNumber`, `orderId` | The printed order number; the id of the Haszno order. One order has one valid invoice |
+| `orderNumber`, `orderId` | The printed order number; the id of the Haszno order. One order has one valid invoice. A `proforma` always gets one of them: its automatic invoice is found by it |
 | `proformaNumber`, `prepaymentNumber`, `correctedNumber` | The document it follows |
 | `note` | Printed on the document |
 | **`idempotencyKey`** | 8–80 letters, digits, `-` or `_`. One per intended document |
