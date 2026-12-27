@@ -1,4 +1,8 @@
 {
+  "0.11.0": {
+    "hu": "Új: Haszno Számla, a Haszno saját számlázója. Tesztszámla kiállítása, sztornó és a NAV válasza, mindig előnézettel. Éles számlát még nem készít.",
+    "en": "New: Haszno's own invoicing. Test invoices, reversals and the answer of NAV, always previewed. It makes no live invoices yet."
+  },
   "0.10.0": {
     "hu": "Kép, saját HTML-dizájn és oldalsablon a gépedről a webshopod vázlatába; hat új figyelő; az ügynök a postafiókodat is olvassa, és csak az igened után küld, ha engeded.",
     "en": "Pictures, own HTML designs and page templates from your computer into the webshop draft; six new watchers; your mailbox: read, draft, and send only after your yes, if you allow it."

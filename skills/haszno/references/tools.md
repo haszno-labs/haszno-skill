@@ -46,6 +46,7 @@ Open only the file you need. To find a tool by name, search the folder `referenc
 - [Own pictures, designs and page templates for the webshop (`haszno_upload_url`, `haszno_webshop_design_*`, `haszno_webshop_template_*`) _(hosted)_](tools/webshop-uploads.md) (6 KB)
 - [Generic API tools _(hosted, shop token)_](tools/generic-api-tools.md) (2 KB)
 - [Typed orders, returns, coupons, and shop settings _(shop token)_](tools/typed-orders-returns-coupons-and.md) (4 KB)
+- [Haszno Számla (`haszno_szamlazo_*`) _(hosted, shop token)_](tools/szamlazo.md) (2 KB)
 - [Számlázz.hu (`haszno_szamlazzhu_*`) _(hosted, shop token)_](tools/szamlazzhu.md) (2 KB)
 - [Typed catalog tools — products, import-list, rules, proposals, pricing _(shop token)_](tools/typed-catalog-tools-products-import.md) (4 KB)
 - [Linked GitHub repositories (`haszno_repo_*`)](tools/repo.md) (1 KB)

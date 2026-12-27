@@ -129,6 +129,29 @@
       "answer": "Kész, a sztornó számla száma PRB-2026-43. A jó névre új számla kell: milyen név és cím legyen rajta?"
     }
   ],
+  "own-test-invoice": [
+    {
+      "calls": [
+        ["haszno_szamlazo_overview",{}],
+        ["haszno_szamlazo_issue_invoice",{"environment":"test","buyer":{"kind":"private","name":"Minta Anna","address":{"zip":"1011","city":"Budapest","street":"Példa utca 1."}},"lines":[{"name":"Próba bögre","qty":3,"unitPrice":2490,"vat":"27"}],"pricesAre":"gross","deliveryDate":"2026-12-23","paymentMethod":"card","paid":true,"idempotencyKey":"teszt-minta-anna-1"}]
+      ],
+      "answer": "Tesztszámla, előnézet: Minta Anna, 3 db Próba bögre, bruttó 7 470 Ft, 27% áfával, bankkártya. Nem érvényes számla. Kiállítsam?"
+    },
+    {
+      "calls": [
+        ["haszno_szamlazo_issue_invoice",{"environment":"test","buyer":{"kind":"private","name":"Minta Anna","address":{"zip":"1011","city":"Budapest","street":"Példa utca 1."}},"lines":[{"name":"Próba bögre","qty":3,"unitPrice":2490,"vat":"27"}],"pricesAre":"gross","deliveryDate":"2026-12-23","paymentMethod":"card","paid":true,"idempotencyKey":"teszt-minta-anna-1","confirm":true}]
+      ],
+      "answer": "Kész, a száma TESZT-P1-2026-00005. Ez próba, nem érvényes számla, vevőnek ne add oda. A NAV válaszára még vár."
+    }
+  ],
+  "nav-rejected": [
+    {
+      "calls": [
+        ["haszno_szamlazo_list_invoices",{"q":"Minta Kft."}]
+      ],
+      "answer": "A TESZT-P1-2026-00004 számlán a vevő adószáma nem létezik, ezért utasította el. A számla kiállítva marad, ne állítsd ki újra. Ha rossz adószámmal készült, sztornó után jöhet egy új, a jó adószámmal."
+    }
+  ],
   "paid-proforma": [
     {
       "calls": [
