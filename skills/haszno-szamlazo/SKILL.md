@@ -14,7 +14,7 @@ description: >
 
 ## When to use
 
-Haszno itself issues the invoice and reports it to NAV. **For now it makes test invoices only** (`TESZT-…`): not valid invoices, never to be given to a buyer. `liveAvailable` in the overview says when live ones are possible. If the user needs a real invoice today, say this first and offer what the shop has: Számlázz.hu (`haszno-szamlazzhu`) or the invoicing set for its orders (`haszno-orders`).
+Haszno itself issues the invoice and reports it to NAV. **For now it makes test invoices only** (`TESZT-…`): not valid invoices, never to be given to a buyer. `liveAvailable` in the overview says whether live ones are possible yet. If the user needs a real invoice today, say this first and offer what the shop has: Számlázz.hu (`haszno-szamlazzhu`) or the invoicing set for its orders (`haszno-orders`).
 
 The user says only „számla”? Ask which one, unless the shop has only one of them.
 

@@ -1,6 +1,6 @@
 ## `haszno szamlazo` — Haszno's own invoicing _(CLI 0.32.0+)_
 
-**Test invoices only for now** (`status` says when live ones are possible). Needs a shop token; writing and the preview of `issue` need `write` scope. A test key
+**Test invoices only for now** (`status` says whether live ones are possible yet). Needs a shop token; writing and the preview of `issue` need `write` scope. A test key
 (`haszno_teszt_…`) works too: its invoices are made up. Steps: `haszno-szamlazo` skill.
 
 | Command | Type | Description |

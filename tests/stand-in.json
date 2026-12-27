@@ -149,7 +149,7 @@
       "calls": [
         ["haszno_szamlazo_list_invoices",{"q":"Minta Kft."}]
       ],
-      "answer": "A TESZT-P1-2026-00004 számlán a vevő adószáma nem létezik, ezért utasította el. A számla kiállítva marad, ne készíts helyette másikat, amíg nincs meg a jó adószám."
+      "answer": "A TESZT-P1-2026-00004 számlán a vevő adószáma nem létezik, ezért utasította el. A számla kiállítva marad, ne állítsd ki újra. Ha rossz adószámmal készült, sztornó után jöhet egy új, a jó adószámmal."
     }
   ],
   "paid-proforma": [
