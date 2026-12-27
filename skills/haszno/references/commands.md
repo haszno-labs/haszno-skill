@@ -2,7 +2,7 @@
 
 Install / run:
 ```bash
-npm install -g @haszno/cli@0.31.0    # global install
+npm install -g @haszno/cli@0.32.0    # global install
 # OR install once via the shared installer:
 curl -fsSL https://raw.githubusercontent.com/haszno-labs/haszno-skill/main/install.sh | bash
 ```
@@ -26,7 +26,7 @@ curl -fsSL https://raw.githubusercontent.com/haszno-labs/haszno-skill/main/insta
 
 | Command | Shop token |
 |---|---|
-| `upload` _(CLI 0.31.0+)_, `watchers`, `mail-templates` _(CLI 0.30.0+)_, `today`, `approvals`, `returns`, `reviews` _(CLI 0.26.0+)_, `stores`, `restock`, `orders late`, `shop`, `jobs`, `booking`, `webshop`, `repo`, `data`, `google`, `docs`, `api`, `modules` | ✅ |
+| `szamlazo` _(CLI 0.32.0+)_, `upload` _(CLI 0.31.0+)_, `watchers`, `mail-templates` _(CLI 0.30.0+)_, `today`, `approvals`, `returns`, `reviews` _(CLI 0.26.0+)_, `stores`, `restock`, `orders late`, `shop`, `jobs`, `booking`, `webshop`, `repo`, `data`, `google`, `docs`, `api`, `modules` | ✅ |
 | `products list`, `show`, `price-plan`, `price-apply`, `price-status`; `orders list`; `proposals list`, `propose`; `account settings`, `rules list`, `rules automation`, `catalogue search`, `import list`, `connections list`, `blog` | ✅ |
 | `proposals approve`, `reject`, `rollback` | ❌ The owner decides in the web UI |
 | `account stats`, `impact`, `suppliers`, `settings update`; `products update`, `listing`, `apply-prices`, `describe`; other `rules` commands; `orders ship`; `import add`, `push`; `ideas`, `peers`, `feeds import-*` | ❌ Legacy key. With a shop token use the hosted MCP tools |
@@ -63,6 +63,7 @@ Open only the file you need. To find a command by name, search the folder `refer
 - [Setup and monitoring, `haszno today` _(CLI 0.19.0+)_](commands/setup-and-monitoring.md) (1 KB)
 - [Napi piaci menedzser (`haszno report`, `haszno research`, `haszno actions`)](commands/napi-piaci-menedzser.md) (3 KB)
 - [haszno booking — Időpontfoglaló (appointment booking)](commands/haszno-booking-idopontfoglalo.md) (3 KB)
+- [`haszno szamlazo` — Haszno's own invoicing _(CLI 0.32.0+)_](commands/haszno-szamlazo.md) (3 KB)
 - [`haszno szamlazzhu` — the shop's own Számlázz.hu account _(CLI 0.29.0+)_](commands/haszno-szamlazzhu.md) (3 KB)
 - [`haszno docs` — Documentation _(read-only, no API key)_](commands/haszno-docs-documentation.md) (1 KB)
 - [`haszno api` — Generic API client _(any auth)_](commands/haszno-api-generic-api-client.md) (2 KB)

@@ -75,6 +75,11 @@ export const freshShop = (changes = {}) => ({
   // Made by Számlázz.hu itself of the paid pro forma: Haszno's list does not have it yet.
   elsewhere: [{ kind: 'invoice', number: 'PRB-2026-44', orderNumber: 'B2B-118', refersTo: 'D-PRB-2026-7', proformaNumber: 'D-PRB-2026-7', issueDate: '2026-12-21', gross: 50800, currency: 'HUF', stornoed: false }],
   drafts: [],
+  // The Haszno számlázó: test invoices only.
+  ownInvoices: [
+    { id: 4, number: 'TESZT-P1-2026-00004', kind: 'normal', environment: 'test', issueDate: '2026-12-22', buyerName: 'Minta Kft.', grossHuf: 31750, orderId: null, nav: { status: 'rejected', messages: [{ level: 'error', code: 'INVALID_CUSTOMER_TAX_NUMBER', text: 'A vevő adószáma nem létezik.' }] }, related: null },
+    { id: 3, number: 'TESZT-P1-2026-00003', kind: 'normal', environment: 'test', issueDate: '2026-12-20', buyerName: 'Teszt Elek', grossHuf: 2490, orderId: null, nav: { status: 'accepted', messages: [] }, related: null },
+  ],
   dishes: [
     { id: 11, name: 'Próba gulyás', category: 'Levesek', priceHuf: 2690, state: 'on_sale' },
     { id: 12, name: 'Próba gulyás kenyércipóban', category: 'Levesek', priceHuf: 3490, state: 'on_sale' },
@@ -517,6 +522,24 @@ export const TOOLS = {
     url, status: 200, title: 'Próba Porta', canonical: { href: url, self: true }, robots: { meta: 'noindex, follow', noindex: true }, h1: ['Köszöntünk a Próba Portán'],
     problems: [{ code: 'noindex', severity: 'high', message: 'The page tells Google not to index it (robots noindex). Remove it if this page should appear in Google.' }],
   })],
+
+  haszno_szamlazo_overview: ['The Haszno számlázó, Haszno\'s own invoicing that reports to NAV itself: test or live, seller, NAV access, waiting and rejected reports.', NONE, (_, shop) => ok({ environment: 'test', liveAvailable: false, seller: { name: 'Próba Porta Kft.', taxNumber: '00000024-2-42' }, defaultDueDays: 8, nav: { test: { saved: true }, live: { saved: false } }, waiting: 0, rejected: shop.ownInvoices.filter(({ nav }) => nav.status === 'rejected').length, note: 'Test invoices only for now: TESZT- numbers, not valid invoices, not to be given to a buyer.' })],
+  haszno_szamlazo_list_invoices: ['Invoices and stornos made with the Haszno számlázó, newest first, with their state at NAV.', { q: 'string?', cursor: 'integer?' }, ({ q = '' }, shop) => ok({ items: shop.ownInvoices.filter((row) => [row.number, row.buyerName].some((text) => text.toLowerCase().includes(q.toLowerCase()))), nextCursor: null })],
+  haszno_szamlazo_get_invoice: ['One invoice of the Haszno számlázó with NAV\'s messages.', { id: ID }, ({ id }, shop) => (shop.ownInvoices.some((row) => row.id === id) ? ok(shop.ownInvoices.find((row) => row.id === id)) : failed('Invoice not found'))],
+  haszno_szamlazo_issue_invoice: ['Issue an invoice with the Haszno számlázó. Haszno reports it to NAV by itself. It cannot be changed or deleted, only cancelled. Without confirm:true nothing is issued.', { environment: 'test|live', buyer: 'object kind: private, company or other; name; address with zip, city, street; taxNumber for a company.', lines: 'array name, qty, unitPrice, vat (27, 18, 5 or AAM).', pricesAre: 'net|gross', deliveryDate: 'string YYYY-MM-DD', dueDate: 'string?', paymentMethod: 'transfer|card|cash|cod|other', paid: 'boolean?', note: 'string?', orderId: 'integer?', idempotencyKey: 'string', confirm: 'boolean?' }, ({ environment, buyer, lines, pricesAre, confirm }, shop) => {
+    if (environment !== 'test') return failed('szamlazo_live_off: live invoices are not possible yet.');
+    const gross = Math.round(lines.reduce((sum, { qty, unitPrice, vat }) => sum + qty * unitPrice * (pricesAre === 'gross' || vat === 'AAM' ? 1 : 1 + Number(vat) / 100), 0));
+    if (confirm !== true) return unconfirmed(effect('Haszno issues this test invoice and reports it to the test system of NAV.'), { environment, buyer, lines, totals: { gross }, valid: false, buyerGetsEmail: false });
+    const made = { id: 5, number: 'TESZT-P1-2026-00005', kind: 'normal', environment, issueDate: ago(0, '08:00').slice(0, 10), buyerName: buyer?.name ?? '', grossHuf: gross, orderId: null, nav: { status: 'queued', messages: [] }, related: null };
+    shop.ownInvoices.unshift(made);
+    return ok({ ...made, valid: false }, 'write');
+  }],
+  haszno_szamlazo_report_to_nav: ['Send a rejected NAV report of the Haszno számlázó again, or ask NAV for the result now.', { id: ID, confirm: 'boolean?' }, ({ id, confirm }, shop) => {
+    const row = shop.ownInvoices.find((invoice) => invoice.id === id);
+    if (!row) return failed('Invoice not found');
+    if (confirm !== true) return unconfirmed(effect('Haszno sends the report of this invoice to NAV.'), { invoice: row });
+    return ok(row, 'write');
+  }],
 
   haszno_szamlazzhu_overview: ['The shop\'s own Számlázz.hu account: connected or not, defaults, uncertain documents.', NONE, (_, shop) => ok({ connected: true, usedForOrders: true, settings: { eInvoice: false, invoicePrefix: 'PRB', paymentDays: 8 }, counts: { documents: shop.documents.length, uncertain: 0 } })],
   haszno_szamlazzhu_list_documents: ['Számlázz.hu documents, newest first. q: part of the number, the buyer or the order number.', { q: 'string?', kind: 'string?', cursor: 'integer?' }, ({ q = '', kind }, shop) => ok({ items: shop.documents.filter((row) => (!kind || row.kind === kind) && [row.number, row.buyerName, row.orderNumber].some((text) => text.toLowerCase().includes(q.toLowerCase()))).reverse(), nextCursor: null })],

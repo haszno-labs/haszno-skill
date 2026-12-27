@@ -15,7 +15,7 @@ description: >
 
 ## When to use
 
-The owner invoices with their own Számlázz.hu account. Számlázz.hu issues the document, reports it to NAV and keeps it; Haszno sends the request. In the **Haszno számlázó** (`szamlazo`) Haszno does this itself, with other numbers and another page. The user says only „számla”? Look at `usedForOrders` in the overview, and ask if it is still not clear.
+The owner invoices with their own Számlázz.hu account. Számlázz.hu issues the document, reports it to NAV and keeps it; Haszno sends the request. In the **Haszno számlázó** (`szamlazo`) Haszno does this itself, with other numbers and another page: `haszno-szamlazo` skill. The user says only „számla”? Look at `usedForOrders` in the overview, and ask if it is still not clear.
 
 An invoice and a receipt are real tax documents. They cannot be deleted, only reversed.
 

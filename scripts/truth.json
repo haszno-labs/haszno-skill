@@ -1,6 +1,6 @@
 {
   "versions": {
-    "cli": "0.31.0",
+    "cli": "0.32.0",
     "mcp": "0.16.1"
   },
   "cli": [
@@ -305,6 +305,15 @@
     "supplier help",
     "supplier image",
     "supplier upload",
+    "szamlazo help",
+    "szamlazo issue",
+    "szamlazo list",
+    "szamlazo pdf",
+    "szamlazo report",
+    "szamlazo show",
+    "szamlazo status",
+    "szamlazo storno",
+    "szamlazo taxpayer",
     "szamlazz amounts",
     "szamlazz delete-proforma",
     "szamlazz feed",
@@ -1321,6 +1330,50 @@
       "--target",
       "--yes"
     ],
+    "szamlazo": [
+      "--env",
+      "--yes"
+    ],
+    "szamlazo issue": [
+      "--city",
+      "--delivery-date",
+      "--due",
+      "--email",
+      "--env",
+      "--file",
+      "--gross",
+      "--key",
+      "--line",
+      "--name",
+      "--net",
+      "--note",
+      "--order-id",
+      "--other",
+      "--paid",
+      "--payment",
+      "--simulate",
+      "--street",
+      "--tax-number",
+      "--yes",
+      "--zip"
+    ],
+    "szamlazo list": [
+      "--cursor",
+      "--q"
+    ],
+    "szamlazo pdf": [
+      "--out"
+    ],
+    "szamlazo report": [
+      "--yes"
+    ],
+    "szamlazo show": [],
+    "szamlazo status": [],
+    "szamlazo storno": [
+      "--key",
+      "--yes"
+    ],
+    "szamlazo taxpayer": [],
     "szamlazz": [
       "--yes"
     ],
@@ -2067,6 +2120,13 @@
     "haszno_store_update_product_texts",
     "haszno_stores_overview",
     "haszno_switch_auto_email",
+    "haszno_szamlazo_get_invoice",
+    "haszno_szamlazo_get_taxpayer",
+    "haszno_szamlazo_issue_invoice",
+    "haszno_szamlazo_list_invoices",
+    "haszno_szamlazo_overview",
+    "haszno_szamlazo_report_to_nav",
+    "haszno_szamlazo_storno",
     "haszno_szamlazzhu_amounts",
     "haszno_szamlazzhu_delete_proforma",
     "haszno_szamlazzhu_get_document",
