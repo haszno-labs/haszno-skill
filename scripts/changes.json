@@ -1,6 +1,6 @@
 {
   "0.11.0": {
-    "hu": "Új: a Haszno saját számlázója. Tesztszámla kiállítása, sztornó és a NAV válasza, mindig előnézettel. Éles számlát még nem készít.",
+    "hu": "Új: Haszno Számla, a Haszno saját számlázója. Tesztszámla kiállítása, sztornó és a NAV válasza, mindig előnézettel. Éles számlát még nem készít.",
     "en": "New: Haszno's own invoicing. Test invoices, reversals and the answer of NAV, always previewed. It makes no live invoices yet."
   },
   "0.10.0": {
