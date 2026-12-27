@@ -1,16 +1,16 @@
 ---
 name: haszno-szamlazo
 description: >
-  Work with the Haszno számlázó, Haszno's own invoicing that reports to NAV by itself: read its state and
-  invoices, issue a test invoice, reverse one, and settle a rejected NAV report. For now it makes test
-  invoices only. Use for: "try the Haszno invoicing", "issue a test invoice with Haszno", "why did NAV
-  reject this Haszno invoice"; Hungarian: „Haszno számlázó”, „állíts ki egy tesztszámlát a Haszno
-  számlázóval”, „lehet már a Hasznóval éles számlát kiállítani?”, „elfogadta a NAV a számlámat?”,
+  Work with the Haszno Számla (earlier name: Haszno számlázó), Haszno's own invoicing that reports to NAV by
+  itself: read its state and invoices, issue a test invoice, reverse one, and settle a rejected NAV report.
+  For now it makes test invoices only. Use for: "try the Haszno invoicing", "issue a test invoice with
+  Haszno", "why did NAV reject this Haszno invoice"; Hungarian: „Haszno Számla”, „állíts ki egy tesztszámlát
+  a Haszno Számlával”, „lehet már a Hasznóval éles számlát kiállítani?”, „elfogadta a NAV a számlámat?”,
   „sztornózd a Haszno-számlát”. Not for the shop's own Számlázz.hu account (haszno-szamlazzhu), not for
   Billingo, and not for the invoice of a webshop order (haszno-orders).
 ---
 
-# Haszno számlázó
+# Haszno Számla
 
 ## When to use
 
@@ -75,7 +75,7 @@ The request itself is not the yes, also for a test invoice: show the preview, en
 
 ## Model answer
 
-„Állíts ki egy tesztszámlát a Haszno számlázóval” (made-up names and figures: copy the form, not the content)
+„Állíts ki egy tesztszámlát a Haszno Számlával” (made-up names and figures: copy the form, not the content)
 
 > **Tesztszámla, előnézet, még nem készült el:**
 > - Vevő: Minta Anna, 1011 Budapest, Példa utca 1.

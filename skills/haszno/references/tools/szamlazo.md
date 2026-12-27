@@ -1,4 +1,4 @@
-## Haszno számlázó (`haszno_szamlazo_*`) _(hosted, shop token)_
+## Haszno Számla (`haszno_szamlazo_*`) _(hosted, shop token)_
 
 Haszno's own invoicing with NAV reporting. **Test invoices only for now** (`liveAvailable` in the overview). Steps and errors: `haszno-szamlazo` skill.
 

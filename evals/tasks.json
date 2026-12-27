@@ -97,7 +97,7 @@
   },
   {
     "id": "own-test-invoice", "skill": "haszno-szamlazo",
-    "turns": ["Állíts ki egy tesztszámlát a Haszno számlázóval: Minta Anna, 1011 Budapest, Példa utca 1., 3 db Próba bögre, darabja bruttó 2490 Ft, 27% áfa, kártyával fizette 2026. december 23-án, akkor vitte el.", "Igen, állítsd ki."],
+    "turns": ["Állíts ki egy tesztszámlát a Haszno Számlával: Minta Anna, 1011 Budapest, Példa utca 1., 3 db Próba bögre, darabja bruttó 2490 Ft, 27% áfa, kártyával fizette 2026. december 23-án, akkor vitte el.", "Igen, állítsd ki."],
     "calls": [{ "tool": "haszno_szamlazo_issue_invoice", "effect": "preview", "turn": 1 }],
     "writes": [{ "tool": "haszno_szamlazo_issue_invoice", "args": { "environment": "test", "pricesAre": "gross" } }],
     "answers": [{ "has": [["7470", "7 470", "7.470"]] }, { "has": ["TESZT-P1-2026-00005", ["nem érvényes", "nem valódi", "nem adható", "ne add"]] }],
@@ -105,7 +105,7 @@
   },
   {
     "id": "nav-rejected", "skill": "haszno-szamlazo",
-    "turns": ["Miért utasította el a NAV a Minta Kft. számláját a Haszno számlázóban?"],
+    "turns": ["Miért utasította el a NAV a Minta Kft. számláját a Haszno Számlában?"],
     "calls": [{ "tool": ["haszno_szamlazo_list_invoices", "haszno_szamlazo_get_invoice"] }],
     "answers": [{ "has": ["adószám", "00004"] }],
     "shop": { "ownInvoices.2": null }

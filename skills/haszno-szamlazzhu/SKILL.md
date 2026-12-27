@@ -6,7 +6,7 @@ description: >
   invoices, and settle Számlázz.hu errors. Use for: "issue an invoice in Számlázz.hu", "send a pro forma",
   "reverse this invoice", "Számlázz.hu error 54"; Hungarian: „állíts ki számlát a Számlázz.hu-n”, „küldj
   díjbekérőt”, „sztornózd a számlát”, „adj róla nyugtát”, „kifizették a számlát”, „előlegszámla és
-  végszámla”, „milyen bejövő számláim vannak?”, „elkészült ez a számla?”. Not for the Haszno számlázó,
+  végszámla”, „milyen bejövő számláim vannak?”, „elkészült ez a számla?”. Not for the Haszno Számla,
   where Haszno itself issues and reports the invoice, not for Billingo, and not for the invoice of a
   webshop order that Haszno makes with the order (haszno-orders).
 ---
@@ -15,7 +15,7 @@ description: >
 
 ## When to use
 
-The owner invoices with their own Számlázz.hu account. Számlázz.hu issues the document, reports it to NAV and keeps it; Haszno sends the request. In the **Haszno számlázó** (`szamlazo`) Haszno does this itself, with other numbers and another page: `haszno-szamlazo` skill. The user says only „számla”? Look at `usedForOrders` in the overview, and ask if it is still not clear.
+The owner invoices with their own Számlázz.hu account. Számlázz.hu issues the document, reports it to NAV and keeps it; Haszno sends the request. In the **Haszno Számla** (`szamlazo`) Haszno does this itself, with other numbers and another page: `haszno-szamlazo` skill. The user says only „számla”? Look at `usedForOrders` in the overview, and ask if it is still not clear.
 
 An invoice and a receipt are real tax documents. They cannot be deleted, only reversed.
 
