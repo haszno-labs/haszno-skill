@@ -7,13 +7,15 @@ sets. Check the client's tool list; if a tool is missing, use its counterpart or
 | Server | Tools |
 |---|---|
 | Both | `haszno_capabilities`, `haszno_docs_*`, `haszno_google_*`, `haszno_shop_*` incl. jobs (hosted has no local file access), `haszno_job_*`, `haszno_jobs_search`, `haszno_booking_*` (other parameters), `haszno_modules_*`, `haszno_repo_*`, part of `haszno_market_*` ([list](market.md)) |
-| Hosted only | `haszno_api_*`, `haszno_today`, `haszno_stores_overview`, `haszno_store_diagnose`, `haszno_get_store_stats`, `haszno_compare_sales`, `haszno_google_text_results`, `haszno_site_topic`, `haszno_watch_competitor`, `haszno_watchers_*`, `haszno_email_template_*`, `haszno_editor_*`, `haszno_store_*` (texts of a connected store), orders, returns, coupons and settings (`haszno_list_orders`, …), restock, letters to buyers, posts and reviews, `haszno_restaurant_*`, `haszno_fitness_*`, `haszno_szamlazo_*`, `haszno_szamlazzhu_*`, most `haszno_catalog_*`, `haszno_webshop_*`, `haszno_upload_url`, `haszno_analysis_*`, `haszno_blog_*` except `haszno_blog_latest`, `haszno_onboarding_skill` |
+| Hosted only | `haszno_api_*`, `haszno_today`, `haszno_stores_overview`, `haszno_store_diagnose`, `haszno_get_store_stats`, `haszno_compare_sales`, `haszno_google_text_results`, `haszno_site_topic`, `haszno_watch_competitor`, `haszno_watchers_*`, `haszno_credits`, `haszno_ai_visibility_weeks`, `haszno_packing_*`, `haszno_labels_*`, `haszno_carrier_close_day`, `haszno_stock_count_*`, `haszno_shop_uptime`, `haszno_shop_security*`, `haszno_coolify_*`, `haszno_vercel_*`, `haszno_mailer_*`, `haszno_email_template_*`, `haszno_editor_*`, `haszno_store_*` (texts of a connected store), orders, returns, coupons and settings (`haszno_list_orders`, …), restock, letters to buyers, posts and reviews, `haszno_restaurant_*`, `haszno_fitness_*`, `haszno_szamlazo_*`, `haszno_szamlazzhu_*`, most `haszno_catalog_*`, `haszno_webshop_*`, `haszno_upload_url`, `haszno_analysis_*`, `haszno_blog_*` except `haszno_blog_latest`, `haszno_onboarding_skill` |
 | Stdio only | `haszno_ping`, `haszno_account_*`, `haszno_automation_get` / `_set`, `haszno_products_*`, `haszno_proposals_*`, `haszno_rules_*`, `haszno_orders_*`, `haszno_ideas_*`, `haszno_feeds_*`, `haszno_catalogue_search`, `haszno_catalog_list_suppliers` / `_supplier_products` / `_supplier_view`, `haszno_import_list_*`, `haszno_connections_list`, `haszno_peers_*`, `haszno_blog_latest`, `haszno_daily_report`, `haszno_research_brief`, `haszno_post_findings`, `haszno_list_actions`, `haszno_propose_action`, `haszno_withdraw_action` |
 
 ### A tool is missing
 
 New hosted tools appear with a Haszno release, so this skill can name one that your server does not have yet. Then ask
 `haszno_capabilities` with a short `query` and use what it offers. Do not guess a name, and tell the user what you could not check.
+
+From a terminal `haszno tool <name>` (CLI 0.35.0+) calls the hosted tools too: [how](../commands/haszno-tool-any-mcp-tool.md).
 
 ### Chat connectors (claude.ai, ChatGPT)
 

@@ -416,6 +416,46 @@
       "answer": "A kérés a jóváhagyásodra vár: https://haszno.com/app/jovahagyas"
     }
   ],
+  "pack-today": [
+    {
+      "calls": [
+        ["haszno_packing_list",{}],
+        ["haszno_labels_today",{}]
+      ],
+      "answer": "Három rendelés vár: WC-5131 (2 darab), WC-5132 (4 darab) és WC-5134 (1 darab). Az első kettő címkéje nyomtatható, a WC-5134-nek még nincs címkéje."
+    }
+  ],
+  "print-labels": [
+    {
+      "calls": [
+        ["haszno_labels_today",{}],
+        ["haszno_labels_print",{"orderIds":[1061,1062]}]
+      ],
+      "answer": "Két címke menne egy PDF-be: WC-5131 és WC-5132. A WC-5134-nek még nincs címkéje. Mehet?"
+    },
+    {
+      "calls": [
+        ["haszno_labels_print",{"orderIds":[1061,1062],"confirm":true}]
+      ],
+      "answer": "Kész, bejelentkezve itt nyílik meg: https://haszno.com/api/fulfilment/labels/download?orders=1061,1062"
+    }
+  ],
+  "vulnerable-plugin": [
+    {
+      "calls": [
+        ["haszno_shop_security",{}],
+        ["haszno_shop_security_repair_plan",{"siteId":21}],
+        ["haszno_shop_security_request_repair",{"siteId":21}]
+      ],
+      "answer": "Igen, egy: a Próba Galéria 4.1.0-s verziója, a hiba súlyos. A 4.1.7 javítja. Hat bővítményről nincs adat. Kérjem a frissítését?"
+    },
+    {
+      "calls": [
+        ["haszno_shop_security_request_repair",{"siteId":21,"confirm":true}]
+      ],
+      "answer": "A javítás a jóváhagyásodra vár: https://haszno.com/app/jovahagyas"
+    }
+  ],
   "service-site-topic": [
     {
       "calls": [

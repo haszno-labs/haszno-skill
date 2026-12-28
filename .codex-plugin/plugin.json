@@ -16,7 +16,7 @@
     "seo",
     "mcp"
   ],
-  "version": "0.11.3",
+  "version": "0.12.1",
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {

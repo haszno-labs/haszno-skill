@@ -18,8 +18,8 @@ Bővítmény, amellyel a kódoló ügynököd ismeri a Hasznót, ahogy a Vercel 
 |---|---|
 | A Haszno MCP-szervere | A termékeid, áraid, rendeléseid, a piaci adatok és a webshopod eszközként. A böngészőben jelentkezel be, kulcsot nem kell másolnod |
 | `haszno` skill | A teljes platform: hogy mennek a boltjaid, rendelések, készlet, termékszövegek, piactér. Egy oldalnyi biztonsági szabály és lépésenkénti receptek |
-| Skillek témánként | `haszno-api`, `haszno-pricing`, `haszno-market-data`, `haszno-webshop`, `haszno-connect-shop`, `haszno-booking`, `haszno-orders`, `haszno-marketing`, `haszno-restaurant-gym`, `haszno-supplier`, `haszno-szamlazo`, `haszno-szamlazzhu`, `haszno-watchers`: az ügynök csak azt tölti be, ami a feladathoz kell |
-| Parancsok | `/haszno:setup`, `/haszno:status`, `/haszno:prices`, `/haszno:google`, `/haszno:webshop`, `/haszno:orders`, `/haszno:texts`, `/haszno:restock`, `/haszno:feedback` |
+| Skillek témánként | `haszno-api`, `haszno-pricing`, `haszno-market-data`, `haszno-webshop`, `haszno-connect-shop`, `haszno-booking`, `haszno-orders`, `haszno-packing`, `haszno-shop-health`, `haszno-marketing`, `haszno-restaurant-gym`, `haszno-supplier`, `haszno-szamlazo`, `haszno-szamlazzhu`, `haszno-watchers`: az ügynök csak azt tölti be, ami a feladathoz kell |
+| Parancsok | `/haszno:setup`, `/haszno:status`, `/haszno:prices`, `/haszno:google`, `/haszno:webshop`, `/haszno:orders`, `/haszno:texts`, `/haszno:restock`, `/haszno:pack`, `/haszno:security`, `/haszno:feedback` |
 | Szakértő ügynökök | `pricing-advisor` (árazás), `order-advisor` (rendelések), `google-advisor` (Google), `webshop-builder` (webshop), `integration-engineer` (fejlesztés a Haszno API-ra) |
 | Indulás | Néhány sor tudnivaló, csak olyan mappában, amely használja a Hasznót |
 
@@ -36,7 +36,7 @@ Az `install.sh` külön út: a `haszno` parancssori eszközt, egy helyi MCP-szer
 |---|---|---|
 | Bolt és rendelések | `/haszno:status`, `/haszno:orders` | [Webshop](https://docs.haszno.com/hu/webshop.html) |
 | Termékek és árazás | `/haszno:prices`, `/haszno:texts` | [Automatizmusok](https://docs.haszno.com/hu/automations.html) |
-| Készlet és utánrendelés | `/haszno:restock` | [Utánrendelés](https://docs.haszno.com/hu/restock.html) |
+| Készlet, utánrendelés, csomagolás | `/haszno:restock`, `/haszno:pack` | [Utánrendelés](https://docs.haszno.com/hu/restock.html) |
 | Webshop-szerkesztő | `/haszno:webshop` | [Webshop](https://docs.haszno.com/hu/webshop.html) |
 | Piaci és SEO-adatok | `/haszno:google`, `haszno-market-data` | [Adat-API](https://docs.haszno.com/hu/data-api.html) |
 | Marketing és blog | `haszno-marketing`; cikkek: `haszno-webshop` | [Marketing](https://docs.haszno.com/hu/marketing.html) |
@@ -45,7 +45,7 @@ Az `install.sh` külön út: a `haszno` parancssori eszközt, egy helyi MCP-szer
 | Időpontfoglalás | `haszno-booking` | [Időpontfoglalás](https://docs.haszno.com/hu/booking.html) |
 | Étterem és edzőterem | `haszno-restaurant-gym` | [Étterem](https://docs.haszno.com/hu/restaurant.html) |
 | Számlák | `haszno-szamlazzhu`, `haszno-szamlazo` (egyelőre tesztszámlák) | [Számlák](https://docs.haszno.com/hu/invoices.html) |
-| Telepítések | kérd a saját szavaiddal, például „kint van már az új verzió?” | [Telepítések](https://docs.haszno.com/hu/deployments.html) |
+| Boltbiztonság és telepítések | `/haszno:security`; vagy kérdezd: „kint van már az új verzió?” | [Telepítések](https://docs.haszno.com/hu/deployments.html) |
 
 Parancs nem is kell: kérd a saját szavaiddal, és az ügynök kiválasztja a skillt. A teljes lista, azzal együtt, hogy mit mondj, és melyik
 eszközzel kezdi: [területek térképe](skills/haszno/references/capability-map.md). Minden, amit a Haszno tud:
@@ -247,7 +247,7 @@ akkor, ha a legutóbbi kiadás példányai nem fogadnák el. A skill egy oldalá
 fogadnak el: ha az ellenőrzés megállít egy oldalt, az oldalt kell átírni. A beolvasztás után a release
 workflow készíti el a címkét és a kiadást.
 
-Végig tud vinni egy ügynök mindennapi feladatokat ezzel a skillel? A `node scripts/eval-tasks.mjs <modell>` 44 magyar
+Végig tud vinni egy ügynök mindennapi feladatokat ezzel a skillel? A `node scripts/eval-tasks.mjs <modell>` 47 magyar
 feladatot ad neki egy kitalált boltban, színlelt szerveren, sosem valódi boltban, és tényeket ellenőriz: mit hívott meg, nem
 írt-e semmit a tulajdonos igenje előtt, és jók-e a számok. A bejelentkezett `claude` parancsodat használja, és annak a keretét
 fogyasztja. Ha csak néhány feladat kell, írd mögé a nevüket az `evals/tasks.json` fájlból.

@@ -1,7 +1,11 @@
 {
-  "0.11.3": {
+  "0.12.1": {
     "hu": "Az ügynök egy térképen látja, mit tud a Haszno: a te szavaidtól a jó skillig, az eszközig és a leírásig. A hosszabb kéréseknél is hamarabb a jó helyen kezdi.",
     "en": "The agent has a map of what Haszno can do: from your words to the right skill, tool and guide, so it starts in the right place sooner."
+  },
+  "0.12.0": {
+    "hu": "Napi csomagolás és leltár, boltbiztonság és telepítések, webshop-ellenőrzés közzététel előtt; bármelyik MCP-eszköz a terminálból: haszno tool. Új: /haszno:pack, /haszno:security.",
+    "en": "Daily packing and stocktake, shop security and deployments, a webshop check before publishing; any MCP tool from the terminal: haszno tool. New: /haszno:pack, /haszno:security."
   },
   "0.11.2": {
     "hu": "Közzététel előtt az ügynök az egész webshopot átnézi: halott linkek, mintaszövegek, hiányzó jogi adatok. A fejléc menüjét és a hírsávot is be tudja állítani.",

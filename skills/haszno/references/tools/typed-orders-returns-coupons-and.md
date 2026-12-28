@@ -32,7 +32,7 @@ only fields you want back. How the work goes: `haszno-orders` skill.
 
 | Tool | Parameters | Note |
 |---|---|---|
-| `haszno_today` | none | At most 5 to-dos over every store, most urgent first. `calm: true` only when nothing waits and everything answered; `notChecked` is unknown, not empty |
+| `haszno_today` | none | At most 5 to-dos over every store, most urgent first. `calm: true` only when nothing waits and everything answered; `notChecked` is unknown, not empty. `note` says what else it cannot tell, such as packages no vulnerability database knows |
 | `haszno_stores_overview` | `period?` (`7`, `30`, `90`, `365`) | Every connected store in one answer, with `yearEarlier`. [Recipe 31](../recipes/31-how-are-my-shops-doing.md) |
 | `haszno_get_store_stats` | `connectionId`, `period?` | One store: days, top products, Google places |
 | `haszno_store_diagnose` | `connectionId?`, `period?` (`7`, `30`) | Why one store changed: `findings` are facts, `mayMean` only a possible cause |
