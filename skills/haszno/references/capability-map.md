@@ -10,15 +10,15 @@ Is a tool of the table not in your list? See [which server has which tool](tools
 | Area | The owner says | Skill | Start with | Docs page |
 |---|---|---|---|---|
 | Today | „mi a teendő ma?”, "what should I do today" | `haszno` | `haszno_today` | `first-questions` |
-| Sales of the shops | „hogy mennek a boltjaim?”, "why did sales drop" | `haszno` | `haszno_stores_overview` | `connect-store` |
+| Sales of the shops | „hogy mennek a boltjaim?”, "why did sales drop" | `haszno` | `haszno_stores_overview` | `first-questions` |
 | Orders | „melyik rendelés késik?”, "late orders" | `haszno-orders` | `haszno_list_orders` | `webshop` |
 | Returns and warranty | „visszaküldte a vevő”, "refund" | `haszno-orders` | `haszno_list_returns` | `after-sale` |
 | Invoices | „állíts ki számlát”, "invoice" | `haszno-szamlazzhu`, `haszno-szamlazo` (test invoices for now) | `haszno_szamlazzhu_overview`, `haszno_szamlazo_overview` | `invoices` |
-| Restocking | „mi fogy el, mit rendeljek?”, "low stock" | `haszno-orders` | `haszno_list_restock` | `restock` |
+| Restocking | „mi fogy el, mit rendeljek?”, "low stock" | `haszno` | `haszno_list_restock` | `restock` |
 | Packing | „mit kell ma csomagolni?”, "print the labels" | `haszno-packing` | `haszno_packing_list`, `haszno_labels_today` | `restock` |
 | Stocktaking | „leltár”, "count the stock" | `haszno-packing` | `haszno_stock_count_get` | `stocktaking` |
 | Products and prices | „melyik termékem veszteséges?”, "reprice" | `haszno-pricing` | `haszno_catalog_list_products` | `automations` |
-| Price rules, approvals | „árszabály”, „mi vár rám?”, "pricing rule" | `haszno-pricing` | `haszno_catalog_list_rules`, `haszno_list_approvals` | `automations` |
+| Price rules, approvals | „árszabály”, „mi vár rám?”, "pricing rule" | `haszno-pricing`; what waits for a yes: `haszno-orders` | `haszno_catalog_list_rules`, `haszno_list_approvals` | `automations` |
 | Watchers | „mit találtak a figyelők?”, "daily checks" | `haszno-watchers` | `haszno_watchers_list` | `automations` |
 | Supplier catalogue | „mit áruljak?”, "find products to sell" | `haszno` | `haszno_catalog_search_catalogue` | `suppliers` |
 | Selling to other shops | „beszállító vagyok”, "I am a wholesaler" | `haszno-supplier` | the steps in the skill | `suppliers` |
@@ -31,7 +31,7 @@ Is a tool of the table not in your list? See [which server has which tool](tools
 | Newsletter, coupons, posts | „küldj hírlevelet”, "abandoned cart" | `haszno-marketing` | `haszno_email_templates_list`, `haszno_social_list_posts` | `marketing` |
 | Blog | „írj cikket”, "blog post" | `haszno-webshop` | `haszno_webshop_blog_list` | `marketing` |
 | Sending from your own domain | „levélküldés a saját címemről”, "email API" | `haszno-marketing` | `haszno_mailer_overview` | `mail` |
-| Studio | „csinálj képet, videót”, "product video" | `haszno-marketing` | `haszno_capabilities` (`stúdió`), costs credits | `studio` |
+| Studio | „csinálj képet, videót”, "product video" | `haszno` | `haszno_capabilities` (`stúdió`), costs credits | `studio` |
 | Booking | „időpontfoglalás”, "booking page" | `haszno-booking` | `haszno_booking_get_setup` | `booking` |
 | Restaurant | „étlap, konyha”, "menu" | `haszno-restaurant-gym` | `haszno_restaurant_get_menu` | `restaurant` |
 | Gym | „bérlet, beléptetés”, "gym members" | `haszno-restaurant-gym` | `haszno_fitness_search_members` | `gym` |
