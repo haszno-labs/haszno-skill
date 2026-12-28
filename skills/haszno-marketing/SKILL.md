@@ -60,7 +60,7 @@ Page: https://haszno.com/app/mailer/sablonok. Sending is done by a program with 
 
 For letters of the owner's own program, from its own domain. `haszno_mailer_overview` says what is missing (`next`).
 
-1. Ask for the domain, never guess it. `haszno_mailer_domain_add` after a yes. The first one also switches Haszno Mail on; both are free.
+1. Ask for the domain, never guess it. `haszno_mailer_domain_add` after a yes. The first one also switches Haszno Mail on; both are free. Letters above the free recipients cost credits (`usage`, `credits_per_recipient`): say it before the yes.
 2. `haszno_mailer_domain` gives the DNS records. Hand them over letter for letter: the owner adds them at the domain's provider beside the existing ones, and deletes nothing.
 3. `haszno_mailer_domain_verify`, and read the domain again a minute later. DNS can take hours: do not repeat it in a loop.
 

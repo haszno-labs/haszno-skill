@@ -6,7 +6,7 @@ When to use them: `haszno-webshop` skill. `slug` is only needed with more than o
 |---|---|---|
 | `haszno_webshop_health` | `outside?` | Read only. `findings` (`fix` or `improve`), what is ready to repair, `version`. `outside: true` also opens the links and pictures |
 | `haszno_webshop_health_fix` | `expectedVersion`, `ids?` | **confirm.** Repairs what is `fixable`, as one new draft. Publishes nothing |
-| `haszno_webshop_element_stats` | `days?` (7 or 30), `page?` | Read only. What visitors press on the published pages |
+| `haszno_webshop_element_stats` | `days?` (7 or 30), `page?` | Read only. What visitors press on the published pages. `state` `offline` (visitors cannot open the shop) or `old` (published before counting began): a zero says nothing |
 | `haszno_webshop_review_comments` | `status?` (`open`, `done`, `all`), `limit?`, `offset?` | Read only. What guests of the review link wrote |
 | `haszno_webshop_review_comment_update` | `commentId`, `status?`, `reply?` | **confirm.** The guest reads the reply: show `guestWillRead` |
 

@@ -39,6 +39,8 @@ The traps of each step: `${CLAUDE_PLUGIN_ROOT}/skills/haszno-packing/SKILL.md`.
 ## Verification
 
 - After each write read the two lists again. After a timeout read first, never send it twice.
+- The lists do not show a closing. No answer to it: `haszno_carrier_close_day` without `confirm`, or `haszno pack close mpl` without `--yes`. Tell the
+  owner how many parcels are open and when the last closing was, and close again only after a new yes.
 - Name every order that was left out, with its reason.
 - A list that did not answer is „nem tudtam megnézni”, never „nincs mit csomagolni”.
 

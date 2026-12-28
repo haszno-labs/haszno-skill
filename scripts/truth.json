@@ -2244,6 +2244,7 @@
     "haszno_store_update_product_texts",
     "haszno_stores_overview",
     "haszno_switch_auto_email",
+    "haszno_szamlazo_correct_invoice",
     "haszno_szamlazo_get_invoice",
     "haszno_szamlazo_get_taxpayer",
     "haszno_szamlazo_issue_invoice",

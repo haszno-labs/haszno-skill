@@ -12,7 +12,7 @@ description: >
 
 For a shop task with a ready tool (prices, orders, booking), use that tool, not raw HTTP. From a terminal or a script `haszno tool ls <word>`,
 `haszno tool describe <name>` and `haszno tool <name> field=value` (CLI 0.35.0+) reach every tool of the hosted server: a read runs at once, a write only with
-`--yes`, after the user's yes. [How](../haszno/references/commands/haszno-tool-any-mcp-tool.md).
+`--yes`, after the user's yes. So does one that costs credits, and `--yes` spends them: say the price first (`haszno_market_usage`). [How](../haszno/references/commands/haszno-tool-any-mcp-tool.md).
 
 ## First calls (read only)
 

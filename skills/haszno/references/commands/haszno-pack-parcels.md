@@ -18,6 +18,6 @@ haszno pack labels --print --yes    # only after the yes; the address opens wher
 
 - `<id>` is the first column of the list, not the order number of the shop.
 - Without `--yes` every write is only a preview.
-- After an unclear answer look at `haszno pack` and `haszno pack labels` before you run it again.
+- After an unclear answer look at `haszno pack` and `haszno pack labels` before you run it again. They do not show a closing: for that run `haszno pack close <carrier>` without `--yes`, show the open parcels and the last closing, and close again only after a new yes.
 
 Exit codes: 0 done or preview, 1 error or something was left out, 2 bad input.

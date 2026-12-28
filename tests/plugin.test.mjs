@@ -99,12 +99,18 @@ test('no specialist agent can write to a buyer, buy, approve or publish', () => 
     'decide_return', 'create_order_invoice', 'create_order_shipping_label', 'reply_to_conversation', 'request_campaign_start', 'switch_auto_email',
     'social_save_post', 'social_retry_post', 'webshop_publish', 'email_template_publish', 'email_template_edit', 'watch_competitor',
     'watchers_set', 'watchers_run', 'watchers_dismiss', 'watchers_request_action',
-    'webshop_design_delete', 'webshop_template_delete', 'mail_send', 'mail_save_draft'];
+    'webshop_design_delete', 'webshop_template_delete', 'mail_send', 'mail_save_draft',
+    'shop_security_request_repair', 'coolify_redeploy', 'coolify_restart', 'vercel_redeploy', 'vercel_cancel',
+    'stock_count_add', 'stock_count_remove', 'stock_count_check', 'stock_count_save', 'stock_count_undo',
+    'webshop_review_comment_update', 'mailer_domain_add', 'mailer_domain_verify', 'packing_mark', 'labels_print', 'carrier_close_day',
+    'szamlazo_issue_invoice', 'szamlazo_storno', 'szamlazo_correct_invoice', 'szamlazo_report_to_nav',
+    'szamlazzhu_refresh_document', 'szamlazzhu_import_document', 'szamlazzhu_issue_document', 'szamlazzhu_issue_receipt', 'szamlazzhu_storno',
+    'szamlazzhu_record_payments', 'szamlazzhu_pay_incoming_invoice', 'szamlazzhu_delete_proforma', 'szamlazzhu_send_receipt'];
   for (const file of readdirSync(at('agents'))) {
-    const [, list] = readFileSync(at(`agents/${file}`), 'utf8').match(/^disallowedTools: (.*)$/m);
-    const blocked = list.split(', ');
+    const [, list] = readFileSync(at(`agents/${file}`), 'utf8').match(/^disallowedTools: (.*(?:\n  .*)*)$/m);
+    const blocked = list.split(/,\s+/); // a second, indented line: the scanner does not read a line above 4000 characters
     // Saving the webshop draft after an approval, and what goes into it, is the work of the webshop builder alone.
-    const forbidden = file === 'webshop-builder.md' ? never : [...never, 'webshop_apply_theme_patch', 'upload_url', 'webshop_design_upload', 'webshop_template_save', 'webshop_template_apply'];
+    const forbidden = file === 'webshop-builder.md' ? never : [...never, 'webshop_health_fix', 'webshop_apply_theme_patch', 'upload_url', 'webshop_design_upload', 'webshop_template_save', 'webshop_template_apply'];
     assert.deepEqual(forbidden.filter((tool) => !blocked.includes(`mcp__plugin_haszno_haszno__haszno_${tool}`)), [], file);
     assert.equal(new Set(blocked).size, blocked.length, file);
   }

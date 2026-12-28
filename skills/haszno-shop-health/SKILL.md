@@ -46,7 +46,7 @@ The store is up and sales still fell: `haszno_store_diagnose`.
 
 | Exit code | Meaning |
 |---|---|
-| 0 | Everything was looked at, no such finding |
+| 0 | Everything that can be compared was compared, no such finding. `unknownPackages` and `leftOut` are not in it: name them |
 | 1, 2 | The command failed, or bad input |
 | 3 | Such a finding is open |
 | 4 | Not looked at, or not finished. Not the same as 0: do not let it pass |

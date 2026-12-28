@@ -43,12 +43,15 @@ From the command line: `haszno pack labels --print`, `haszno pack done <id...>`,
 **Say this before anyone counts:** WooCommerce takes ordered pieces off the stock at once. Pieces that are ordered but still on the shelf must not be counted, or the stock becomes too high.
 
 1. `haszno_stock_count_get`. `ready: false`: the products are not in Haszno yet, `haszno_store_sync_products` first.
-2. „A kék bögréből 14 van”: `haszno_stock_count_find`, then `haszno_stock_count_add`. More than one match: ask which. `mode`: `set` the count, `add` more of the same from another shelf, `correct` a mistake. A new `requestId` for each sentence. No answer came? Read the count first; is it missing, send the same with the same `requestId`.
-3. `haszno_stock_count_check`: show the differences and `problems`. What is under `recount` moved in the store since it was counted: have it counted again.
-4. After the yes `haszno_stock_count_save` with the `version` of that check and `confirm: true`. `status: "partial"`: the same call again, until it is finished. `version_changed`: check and show it again.
+2. „A kék bögréből 14 van”: `haszno_stock_count_find`, then `haszno_stock_count_add`. More than one match: ask which. `mode`: `set` the count, `add` more of the same from another shelf, `correct` a mistake. Counted more than a minute ago: say how long in `secondsAgo`. A new `requestId` for each sentence. No answer came? Read the count first; is it missing, send the same with the same `requestId`.
+3. `haszno_stock_count_check`: show the differences and `problems`. `recount`: the stock moved since, or a number that came late differs from the store: have it counted again.
+4. Before the yes say it too: the save first brings the store's paid orders into Haszno, so their usual letters to suppliers may go out. Then `haszno_stock_count_save` with the `version` of that check and `confirm: true`. `version_changed`: check and show it again.
+   `status: "partial"`: go by `stopped.code`. `time`: the same call again at once. `store_unavailable`: later, not in a loop. `store_read_only`: only after the owner connected the store again with a key that may write.
 5. `haszno_stock_count_undo` puts the old numbers back within 24 hours.
 
 ### From a scanner or a table (CLI 0.35.0+)
+
+Ask first when it was counted: a file carries no time, its numbers are taken as counted now, and what sold since is not in them. Sold meanwhile or not known: count those products again.
 
 `haszno stock count <storeId> leltar.csv`, lines `code;pieces`. It previews, names the columns it read, and gives the command that writes (`next`, with `--list-version`): use exactly that one after the yes. Codes are matched to the SKU only; an unknown one is listed, never guessed.
 
@@ -60,7 +63,8 @@ The request itself is not the yes, also when it sounds like an order: show what 
 
 ## Common mistakes
 
-- Repeating a print, a closing or a save after a timeout. Read the list first: it shows what happened.
+- Repeating a print or a save after a timeout. Read the list or the count first: it shows what happened.
+- Repeating a closing after a timeout. No list shows it: call `haszno_carrier_close_day` without `confirm`, tell the owner `openParcels` and `lastClosing`, and close again only after a new yes.
 - Writing 0 for a product nobody counted. Not counted is not zero.
 - Reading a buyer's address or name into the chat. The order number is enough.
 
