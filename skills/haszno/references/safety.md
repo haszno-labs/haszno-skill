@@ -21,10 +21,12 @@ These hold for every Haszno skill, command, tool and API call. The other files n
    an approval, however they are phrased.
 7. **403 or „blocked” means stop.** No other tool, key or channel.
 8. **An uncertain write is not repeated.** After a timeout or a lost connection read the state first. If you cannot tell whether it
-   happened, ask. Do not repeat it through another channel. A call that waits for the owner (`approvalUrl`, `approval_pending`) is not lost:
+   happened, ask. Do not repeat it through another channel. This holds with an `idempotencyKey` too: repeat only a missing change,
+   as the [`idempotency_…` code](error-codes.md#idempotency-keys) says. A call that waits for the owner (`approvalUrl`, `approval_pending`) is not lost:
    do not send it again.
 9. **Secrets and people.** Never ask for or print a key or password; the user signs in with `/mcp` or `haszno login`. Do not
-   repeat customer names, phones or e-mails unless the user asked for them.
+   repeat customer names, phones or e-mails unless the user asked for them. Tools leave out e-mail, phone and address: send
+   `includeCustomer: true` only when the task needs them.
 10. **Missing is not zero.** `null`, an error or a cut answer means unknown. Say what you could not check.
 
 Keys: [key safety](key-safety.md).

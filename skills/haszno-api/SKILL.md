@@ -63,7 +63,7 @@ List of codes: [error codes](../haszno/references/error-codes.md).
 
 - Read with 5xx or network error: up to 3 retries, 1 s, 2 s, 4 s.
 - Write with timeout or 5xx: the result is unknown. Read the state first. Never repeat it blindly.
-- A POST through `haszno_api_call`: send an `idempotencyKey` and reuse the same one if the answer was lost.
+- A POST through `haszno_api_call`: send an `idempotencyKey`. After an unclear result read the state first, and repeat with the same key only if the change is missing. Its [error codes](../haszno/references/error-codes.md#idempotency-keys).
 - Other 4xx: do not retry unchanged.
 - Send your own `X-Request-Id` (8 to 64 characters: letters, digits, `.`, `_`, `-`) to trace a call.
 

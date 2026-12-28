@@ -52,6 +52,23 @@ string starting with `https://docs.haszno.com/`, and fetch it without credential
 
 ---
 
+## Idempotency keys
+
+Hosted MCP: `haszno_api_call` (POST) and most write tools take an `idempotencyKey`, one new value per intended write, kept for 24 hours.
+After an unclear result read the state first; repeat only if the change is missing. `replayed: true` is the first answer again:
+nothing was done twice. The invoice tools have rules of their own in their skills.
+
+| `code` | Meaning | Action |
+|---|---|---|
+| `idempotency_in_progress` | The first call still runs | Repeat with the same key in a few seconds |
+| `idempotency_outcome_unknown` | The first call ended without an answer: it may have been done | Read the state. Only if the change is missing, call with a **new** key |
+| `idempotency_response_unavailable` | Already done, only its answer was not kept | Read the state. Do not send it again |
+| `idempotency_key_reused` | The key belongs to a call with other content; nothing was done | A new key, only for a really different write |
+| `idempotency_key_invalid` | Not 1–200 printable ASCII characters | Correct the key |
+| `idempotency_unavailable` | The key could not be checked; nothing was done | Repeat with the same key |
+
+---
+
 ## Diagnosing a 401 or 403
 
 ```

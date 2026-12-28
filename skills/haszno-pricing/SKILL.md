@@ -4,7 +4,7 @@ description: >
   Prices and margins of the user's own Haszno shop: loss-making products, recommended prices,
   bulk price plan, price rules and automation, price proposals. Use for: "which products lose
   money", "reprice my Haszno shop", "Haszno margin", "pending price proposals", "Haszno
-  pricing rule"; Hungarian: „melyik termékem veszteséges?”, „árazd át a boltomat”, „mennyi az
+  pricing rule"; Hungarian: „melyik termékem veszteséges?”, „veszteséges termékek”, „árazd át a boltomat”, „mennyi az
   árrésem?”, „függő árjavaslatok”, „Haszno árszabály, automatika”. Not for general VAT or
   price maths, and not for market research without the own shop.
 ---

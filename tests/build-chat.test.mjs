@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
@@ -91,9 +91,27 @@ test('the same source gives the same zip, with one folder that passes the securi
     return readFileSync(join(folder, name, 'haszno.zip'));
   };
   const first = zip('one');
+  assert.ok(first.equals(zip('one')), 'its own folder is built again');
   assert.ok(first.equals(zip('two')));
   assert.equal(first.subarray(0, 4).toString('latin1'), 'PK\x03\x04');
   for (const page of pages.keys()) assert.ok(page.startsWith('haszno/') && first.includes(page), page);
   // It also finds a write whose "ask the user first" went out with the command next to it.
   assert.deepEqual(scanSkill(join(folder, 'one', 'haszno')).findings, []);
+});
+
+test('a folder or zip that it did not make is never deleted', (t) => {
+  const folder = mkdtempSync(join(tmpdir(), 'haszno-chat-test-'));
+  t.after(() => rmSync(folder, { recursive: true, force: true }));
+  const build = () => spawnSync(process.execPath, [path('../scripts/build-chat.mjs'), folder], { encoding: 'utf8' });
+  for (const own of ['haszno/SKILL.md', 'haszno.zip']) {
+    mkdirSync(dirname(join(folder, own)), { recursive: true });
+    writeFileSync(join(folder, own), 'mine');
+    const { status, stderr } = build();
+    assert.equal(status, 2, own);
+    assert.match(stderr, /was not made by this script/);
+    assert.equal(readFileSync(join(folder, own), 'utf8'), 'mine');
+    rmSync(join(folder, own.split('/')[0]), { recursive: true });
+  }
+  assert.equal(build().status, 0);
+  assert.ok(existsSync(join(folder, 'haszno.zip')));
 });
