@@ -25,7 +25,7 @@ The user asks from the other side: who sells my products, what do I have to send
 | The own supplier id | `haszno_catalog_find_suppliers` with `q`: the company's name |
 | Public profile: products, stock, score, delivery hours | `haszno_api_read` `GET /api/partners/{id}/profile` |
 | Demand: how many shops took a product, units sold, how often it ran out, categories missing from the range | `haszno_api_read` `GET /api/network/supplier-insights/{id}` |
-| Messages | `haszno_incoming_messages` |
+| Messages | `haszno_incoming_messages`; resellers are `source: "company_chat"` |
 
 Read only the user's own id. A long product list comes back cut: say so and give https://haszno.com/app/beszallitoi-nezet.
 
@@ -46,7 +46,7 @@ Haszno e-mails the resellers' orders to the supplier; no tool lists them. Say so
 ## Resellers
 
 - **Invite:** `POST /api/peers/invites` with `supplierId` and `expiresAt` through `haszno_api_call`. The owner approves it; the answer has a code, which the owner passes on. Nothing is sent.
-- **Answer:** `haszno_get_conversation_messages`, then `haszno_reply_to_conversation` after a yes. Promise no stock or date the user did not state.
+- **Answer:** in `haszno_incoming_messages` a reseller is `source: "company_chat"`: only that is read with `haszno_get_conversation_messages` and answered with `haszno_reply_to_conversation`. Any other `source`: the tool or page that `openWith` names. Name the recipient (`from`), show the text, send after a yes. Promise no stock or date the user did not state.
 - **Prices:** every shop sets its own price. Never write a reseller, or suggest to the user, what a product must cost in a shop: fixing resale prices is unlawful (Tpvt. 11. §). A recommended price is only a recommendation.
 - The supplier's own purchase cost is private. Do not put it into a message or a product text.
 

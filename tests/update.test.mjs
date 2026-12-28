@@ -158,7 +158,9 @@ test('the session starts the look itself, does not wait for it, and only once a 
   const first = pc.run(['hook'], { TEST_SLOW: '0.3' });
   assert.deepEqual([first.status, first.stdout, first.stderr], [0, '', '']);
   assert.ok(Date.now() - started < 1500, 'the session waited');
-  for (let i = 0; i < 300 && !pc.state().messages; i++) await new Promise((done) => setTimeout(done, 100));
+  // The background look writes its message first and lets go of the lock after it: wait for both.
+  const busy = () => !pc.state().messages || readdirSync(pc.at('home/.haszno/skill')).includes('lock');
+  for (let i = 0; i < 300 && busy(); i++) await new Promise((done) => setTimeout(done, 100));
   stays(pc, '1.1.0');
   assert.match(pc.next(), /1\.0\.0 → 1\.1\.0/);
   const requests = () => readFileSync(pc.at('requests'), 'utf8').split('\n').length;

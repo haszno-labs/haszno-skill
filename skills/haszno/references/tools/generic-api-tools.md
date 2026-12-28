@@ -19,5 +19,6 @@ They reach every Haszno route open to your key. Prefer a typed tool when one exi
 - `haszno_api_read` answers 403 for a GET that does more than read: paid market data, a list that marks messages as read. The answer
   says what it does. Tell the user, and only after a yes use `haszno_api_call` with `method` `GET`.
 - Paid market data (`/api/data/v1/…`): `haszno_api_read` with `query` `{ "estimate": "1" }` tells the price for free.
-- For a POST that creates something send an `idempotencyKey` and reuse the same key if the answer is lost.
+- For a POST that creates something send an `idempotencyKey`. After an unclear result read the state first, and repeat with the same
+  key only if the change is missing. [Its error codes](../error-codes.md#idempotency-keys).
 - Lists are cut to 20 items and long answers to a text `preview` (`truncated: true`); the answers of `calls` share one size limit. Page or filter; never report a cut list as whole.

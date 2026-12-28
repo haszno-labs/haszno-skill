@@ -56,8 +56,7 @@ With automatic approval switched on in the shop, a rule's price proposals apply 
 
 | Tool | Parameters | Note |
 |---|---|---|
-| `haszno_catalog_list_proposals` | `status?` (`pending`, `approved`, `rejected`, `rolled_back`, `stale`), `limit?` | Read only |
-| `haszno_catalog_approve_proposals`, `haszno_catalog_reject_proposals` | | Do not call them: every agent gets 403. Only the owner approves or rejects, at https://haszno.com/app/jovahagyas |
+| `haszno_catalog_list_proposals` | `status?` (`pending`, `approved`, `rejected`, `rolled_back`, `stale`), `limit?` | Read only. No tool approves or rejects one: only the owner does, at https://haszno.com/app/jovahagyas |
 | `haszno_catalog_get_shop_pricing` | `connectionId` | |
 | `haszno_catalog_set_shop_pricing` | `connectionId`, then `strategy?` (`követő`, `stabil`, `max_haszon`), `undercutPct?`, `minProfitFt?`, `minProfitPct?`, `ceilingGross?`, `autoApply?`, `enabled?` | **confirm** when a guard gets weaker, e.g. `autoApply` on |
 | `haszno_catalog_reprice_shop` | `connectionId` | **confirm.** With `autoApply` on the new prices go live |

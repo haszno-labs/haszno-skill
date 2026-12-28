@@ -8,7 +8,7 @@ description: >
   change is small or the tool writes at once. For any Haszno task and everyday shop questions, even
   when Haszno is not named: „hogy mennek a boltjaim?”, „miért
   esett vissza az eladás?”, „mi a teendő ma?”, „mi fogy el, mit rendeljek?”, „javítsd a
-  termékleírásokat”, „veszteséges termékek”; "how are my shops doing", "low stock",
+  termékleírásokat”; "how are my shops doing", "low stock",
   "rewrite my product descriptions". Also: supplier
   catalogue and import list (partnerkatalógus, dropshipping termék), daily report, Haszno
   marketplace ads and reservations (hirdetés, foglalás, alku), job ads and job search on

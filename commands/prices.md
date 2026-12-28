@@ -15,7 +15,9 @@ Haszno must be signed in and the shop known. If not, point to `/haszno:setup` an
 ## Plan
 
 Read own products, find problems, compare with public market prices, show a table, stop.
-For a large shop, the `pricing-advisor` agent can do the reading.
+For a large shop, the `pricing-advisor` agent can do the reading, only when this session's Haszno tools start with
+`mcp__plugin_haszno_haszno__`, `mcp__haszno__` or `mcp__Haszno_MCP__`: it has no others. Otherwise (another connector name, or only the
+command line) do the reading here.
 
 ## Steps
 

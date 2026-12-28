@@ -64,9 +64,9 @@ Undo: `haszno webshop undo --base-version <n>` steps the draft back. The live sh
 - **Look** (`looks`): an agent can set it in the draft: `haszno_webshop_set_brand` with `design`, or `haszno webshop brand --design <id> --base-version <n>`.
   The `id` from the list plus `-ios` (`elegans-ios`) is the current version, the bare `id` the classic one. An id that is not in the list
   is saved without an error and shows the default look. Colours, fonts and pages stay as they are.
+- **Header menu, search titles, old addresses, product page and cards, pop-up, announcement bar**: `haszno_webshop_set_site`. Read section `site` of `haszno_site_builder_skill` first, and pass `baseVersion`. `navigation` is the whole menu, not only the new item. It saves the draft at once: ask first.
 - **Page template** (`templates`): a ready page. `haszno_webshop_template_apply` with its `id` as `kit` puts it into the draft, or the owner adds it at https://haszno.com/app/kits. Its `id` is not a `design`.
 - Extras (free, off by default), phone menu and checkout go into the draft with `haszno_webshop_apply_theme_patch`: `/boosters`, `/mobileNav`, `/checkoutStyle`. Read `haszno_site_builder_skill` for the values and `haszno_webshop_get_theme` for what is on now, pass its `draftVersion` as `baseVersion`, and ask the user first: it saves at once.
-- Header menu, search titles, old addresses, product page parts, pop-up and announcement bar: `haszno_webshop_set_site`. Send only what changes, but `navigation` is the whole menu: what you leave out is gone.
 - Save a look, menu, checkout or extra only after a yes; the buyers see it when the owner publishes.
 - `freeShippingFrom` is the shop's real limit. Ask for it; without it the free shipping bar shows nothing.
 

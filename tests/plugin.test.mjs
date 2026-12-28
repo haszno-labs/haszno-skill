@@ -94,24 +94,53 @@ test('both READMEs name every skill, command and specialist agent', () => {
   }
 });
 
+/** The list in an agent's frontmatter, or undefined. It may go on in indented lines: the scanner does not read a line above 4000 characters. */
+const header = (file, name) => readFileSync(at(`agents/${file}`), 'utf8').split('\n---\n')[0].match(new RegExp(`^${name}: (.*(?:\\n  .*)*)$`, 'm'))?.[1].split(/,\s+/);
+
 test('no specialist agent can write to a buyer, buy, approve or publish', () => {
-  const never = ['api_call', 'catalog_approve_proposals', 'catalog_reject_proposals', 'catalog_apply_recommended_prices', 'approve_order', 'forward_order',
+  const never = ['api_call', 'catalog_apply_recommended_prices', 'approve_order', 'forward_order',
     'decide_return', 'create_order_invoice', 'create_order_shipping_label', 'reply_to_conversation', 'request_campaign_start', 'switch_auto_email',
     'social_save_post', 'social_retry_post', 'webshop_publish', 'email_template_publish', 'email_template_edit', 'watch_competitor',
     'watchers_set', 'watchers_run', 'watchers_dismiss', 'watchers_request_action',
-    'webshop_design_delete', 'webshop_template_delete', 'mail_send', 'mail_save_draft',
-    'shop_security_request_repair', 'coolify_redeploy', 'coolify_restart', 'vercel_redeploy', 'vercel_cancel',
-    'stock_count_add', 'stock_count_remove', 'stock_count_check', 'stock_count_save', 'stock_count_undo',
-    'webshop_review_comment_update', 'mailer_domain_add', 'mailer_domain_verify', 'packing_mark', 'labels_print', 'carrier_close_day',
-    'szamlazo_issue_invoice', 'szamlazo_storno', 'szamlazo_correct_invoice', 'szamlazo_report_to_nav',
-    'szamlazzhu_refresh_document', 'szamlazzhu_import_document', 'szamlazzhu_issue_document', 'szamlazzhu_issue_receipt', 'szamlazzhu_storno',
-    'szamlazzhu_record_payments', 'szamlazzhu_pay_incoming_invoice', 'szamlazzhu_delete_proforma', 'szamlazzhu_send_receipt'];
-  for (const file of readdirSync(at('agents'))) {
-    const [, list] = readFileSync(at(`agents/${file}`), 'utf8').match(/^disallowedTools: (.*(?:\n  .*)*)$/m);
-    const blocked = list.split(/,\s+/); // a second, indented line: the scanner does not read a line above 4000 characters
-    // Saving the webshop draft after an approval, and what goes into it, is the work of the webshop builder alone.
-    const forbidden = file === 'webshop-builder.md' ? never : [...never, 'webshop_health_fix', 'webshop_apply_theme_patch', 'upload_url', 'webshop_design_upload', 'webshop_template_save', 'webshop_template_apply'];
+    'webshop_design_delete', 'webshop_template_delete', 'mail_send', 'mail_save_draft', 'studio_generate', 'carrier_close_day', 'stock_count_save', 'shop_security_request_repair', 'szamlazo_issue_invoice',
+    'webshop_set_site', 'webshop_health_fix', 'ads_set_budget', 'szamlazo_storno', 'szamlazzhu_issue_document', 'szamlazzhu_issue_receipt', 'szamlazzhu_storno', 'szamlazzhu_send_receipt', 'szamlazzhu_record_payments', 'szamlazzhu_pay_incoming_invoice', 'blog_publish', 'blog_unpublish', 'automation_publish_article', 'booking_publish', 'marketing_video_create', 'stock_count_undo',
+    'coolify_redeploy', 'coolify_restart', 'vercel_redeploy', 'vercel_cancel', 'stock_count_add', 'stock_count_remove',
+    'stock_count_check', 'webshop_review_comment_update', 'mailer_domain_add', 'mailer_domain_verify', 'packing_mark', 'labels_print',
+    'szamlazo_correct_invoice', 'szamlazo_report_to_nav', 'szamlazzhu_refresh_document', 'szamlazzhu_import_document', 'szamlazzhu_delete_proforma'];
+  // An agent with an allow-list is judged by the next test: what is not on its list, it does not have.
+  const listed = readdirSync(at('agents')).filter((file) => !header(file, 'tools'));
+  assert.deepEqual(listed, ['integration-engineer.md']);
+  for (const file of listed) {
+    const blocked = header(file, 'disallowedTools');
+    const forbidden = [...never, 'webshop_apply_theme_patch', 'upload_url', 'webshop_design_upload', 'webshop_template_save', 'webshop_template_apply'];
     assert.deepEqual(forbidden.filter((tool) => !blocked.includes(`mcp__plugin_haszno_haszno__haszno_${tool}`)), [], file);
     assert.equal(new Set(blocked).size, blocked.length, file);
+  }
+});
+
+test('the advisors and the webshop builder have reading tools only, and no shell', () => {
+  const readOnly = new Set(read('tests/read-only-tools.json').tools);
+  // The server calls it a write because it stores the preview; nothing changes in the shop.
+  const alsoAllowed = { 'google-advisor.md': ['haszno_store_preview_text_batch'] };
+  // Claude Code connects a server with the same address once, and one the user added as `haszno` wins over the plugin's: then the name is the short one.
+  // On the web and the phone it is a claude.ai connector, whose prefix follows the name the user gave it, such as Haszno MCP.
+  const prefixes = ['mcp__plugin_haszno_haszno__', 'mcp__haszno__', 'mcp__Haszno_MCP__'];
+  for (const file of ['google-advisor.md', 'order-advisor.md', 'pricing-advisor.md', 'webshop-builder.md']) {
+    const tools = header(file, 'tools');
+    const names = prefixes.map((prefix) => tools.filter((tool) => tool.startsWith(prefix)).map((tool) => tool.slice(prefix.length)));
+    for (const other of names.slice(1)) assert.deepEqual(other, names[0], file);
+    assert.deepEqual(tools, ['Read', ...prefixes.flatMap((prefix) => names[0].map((name) => prefix + name))], file);
+    assert.equal(new Set(tools).size, tools.length, file);
+    assert.deepEqual(names[0].filter((name) => !readOnly.has(name) && !alsoAllowed[file]?.includes(name)), [], file);
+    // Every listed tool is used in the text, and the text sends the agent to no command.
+    const body = readFileSync(at(`agents/${file}`), 'utf8').split('\n---\n').slice(1).join('');
+    assert.deepEqual(names[0].filter((name) => !body.includes(`\`${name}\``)), [], file);
+    assert.doesNotMatch(body, /`haszno [a-z]/, file);
+    assert.match(body, /No Haszno tool in your list: hand the task back/, file);
+  }
+  // Under any other prefix the agent would have Read alone: whoever delegates has to know the three.
+  for (const file of ['commands/orders.md', 'commands/prices.md', 'commands/google.md', 'agents/webshop-builder.md']) {
+    const text = readFileSync(at(file), 'utf8').replace(/^tools: .*$/m, '');
+    for (const prefix of prefixes) assert.ok(text.includes(prefix), `${file}: ${prefix}`);
   }
 });

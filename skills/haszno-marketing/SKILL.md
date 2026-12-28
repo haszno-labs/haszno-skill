@@ -40,7 +40,11 @@ A control group (`controlGroupPct`) gets no letter: without it the report cannot
 
 ## Automatic letters
 
-Show the text first, then `haszno_switch_auto_email` after a yes. An agent can switch letters off; switching one on may answer with a page where the signed-in owner does it. The cart reminder is one of them (`key: "cart"`): `reminded` with „practice only” means no letter went out.
+Show the text first, then `haszno_switch_auto_email` after a yes. An agent can switch letters off (not `shipping`); switching one on may answer with a page where the signed-in owner does it.
+
+- **Cart reminders have two keys:** `cart_first` is the first letter, `cart` the second and third. „Állítsd le a kosáremlékeztetőt”: switch both off, then read `haszno_list_auto_emails` again and say what is off. A webshop hosted by Haszno has its own: `webshop_cart_reminder`.
+- `reminded` with „practice only” means no letter went out.
+- The text of `cart_first`, `review_request` and `shipping` can be read and changed only on its page: https://haszno.com/app/kosarelhagyas, https://haszno.com/app/ertekelesek, https://haszno.com/app/rendelesek.
 
 ## Letter templates (Haszno Mail)
 
