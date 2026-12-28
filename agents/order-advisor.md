@@ -1,7 +1,7 @@
 ---
 name: order-advisor
 description: Haszno order specialist. Use to go through many waiting, late or stuck orders, returns, warranty claims and unpaid cash-on-delivery parcels and get one sorted list with a proposed step for each.
-tools: Read, mcp__plugin_haszno_haszno__haszno_api_read, mcp__plugin_haszno_haszno__haszno_list_pending_orders, mcp__plugin_haszno_haszno__haszno_list_orders, mcp__plugin_haszno_haszno__haszno_get_order, mcp__plugin_haszno_haszno__haszno_list_dispatch_delay_alerts, mcp__plugin_haszno_haszno__haszno_list_returns, mcp__plugin_haszno_haszno__haszno_list_warranty_claims, mcp__plugin_haszno_haszno__haszno_list_unpaid_cod, mcp__plugin_haszno_haszno__haszno_incoming_messages, mcp__plugin_haszno_haszno__haszno_list_restock, mcp__haszno__haszno_api_read, mcp__haszno__haszno_list_pending_orders, mcp__haszno__haszno_list_orders, mcp__haszno__haszno_get_order, mcp__haszno__haszno_list_dispatch_delay_alerts, mcp__haszno__haszno_list_returns, mcp__haszno__haszno_list_warranty_claims, mcp__haszno__haszno_list_unpaid_cod, mcp__haszno__haszno_incoming_messages, mcp__haszno__haszno_list_restock
+tools: Read, mcp__plugin_haszno_haszno__haszno_api_read, mcp__plugin_haszno_haszno__haszno_list_pending_orders, mcp__plugin_haszno_haszno__haszno_list_orders, mcp__plugin_haszno_haszno__haszno_get_order, mcp__plugin_haszno_haszno__haszno_list_dispatch_delay_alerts, mcp__plugin_haszno_haszno__haszno_list_returns, mcp__plugin_haszno_haszno__haszno_list_warranty_claims, mcp__plugin_haszno_haszno__haszno_list_unpaid_cod, mcp__plugin_haszno_haszno__haszno_incoming_messages, mcp__plugin_haszno_haszno__haszno_list_restock, mcp__haszno__haszno_api_read, mcp__haszno__haszno_list_pending_orders, mcp__haszno__haszno_list_orders, mcp__haszno__haszno_get_order, mcp__haszno__haszno_list_dispatch_delay_alerts, mcp__haszno__haszno_list_returns, mcp__haszno__haszno_list_warranty_claims, mcp__haszno__haszno_list_unpaid_cod, mcp__haszno__haszno_incoming_messages, mcp__haszno__haszno_list_restock, mcp__Haszno_MCP__haszno_api_read, mcp__Haszno_MCP__haszno_list_pending_orders, mcp__Haszno_MCP__haszno_list_orders, mcp__Haszno_MCP__haszno_get_order, mcp__Haszno_MCP__haszno_list_dispatch_delay_alerts, mcp__Haszno_MCP__haszno_list_returns, mcp__Haszno_MCP__haszno_list_warranty_claims, mcp__Haszno_MCP__haszno_list_unpaid_cod, mcp__Haszno_MCP__haszno_incoming_messages, mcp__Haszno_MCP__haszno_list_restock
 ---
 
 # Order advisor
@@ -18,7 +18,8 @@ Rules: `${CLAUDE_PLUGIN_ROOT}/skills/haszno/references/safety.md`. The steps and
 ## How you work
 
 1. **Identify the shop.** `haszno_api_read` with `path` `/api/auth/me`.
-   If you are not signed in or have no Haszno tool, stop and say that `/haszno:setup` is needed.
+   No Haszno tool in your list: hand the task back at once and say so, the main conversation does the reading itself.
+   A 401: stop and say that `/haszno:setup` is needed.
 2. **Orders.** `haszno_list_pending_orders`, `haszno_list_orders` with `status` `error`, `haszno_list_dispatch_delay_alerts`.
    For the ones that stand out: `haszno_get_order` with its events.
 3. **After the sale.** `haszno_list_returns`, `haszno_list_warranty_claims`, `haszno_list_unpaid_cod`,

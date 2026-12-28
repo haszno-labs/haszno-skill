@@ -119,11 +119,12 @@ test('the advisors and the webshop builder have reading tools only, and no shell
   // The server calls it a write because it stores the preview; nothing changes in the shop.
   const alsoAllowed = { 'google-advisor.md': ['haszno_store_preview_text_batch'] };
   // Claude Code connects a server with the same address once, and one the user added as `haszno` wins over the plugin's: then the name is the short one.
-  const prefixes = ['mcp__plugin_haszno_haszno__', 'mcp__haszno__'];
+  // On the web and the phone it is a claude.ai connector, whose prefix follows the name the user gave it, such as Haszno MCP.
+  const prefixes = ['mcp__plugin_haszno_haszno__', 'mcp__haszno__', 'mcp__Haszno_MCP__'];
   for (const file of ['google-advisor.md', 'order-advisor.md', 'pricing-advisor.md', 'webshop-builder.md']) {
     const tools = header(file, 'tools');
     const names = prefixes.map((prefix) => tools.filter((tool) => tool.startsWith(prefix)).map((tool) => tool.slice(prefix.length)));
-    assert.deepEqual(names[0], names[1], file);
+    for (const other of names.slice(1)) assert.deepEqual(other, names[0], file);
     assert.deepEqual(tools, ['Read', ...prefixes.flatMap((prefix) => names[0].map((name) => prefix + name))], file);
     assert.equal(new Set(tools).size, tools.length, file);
     assert.deepEqual(names[0].filter((name) => !readOnly.has(name) && !alsoAllowed[file]?.includes(name)), [], file);
@@ -131,5 +132,11 @@ test('the advisors and the webshop builder have reading tools only, and no shell
     const body = readFileSync(at(`agents/${file}`), 'utf8').split('\n---\n').slice(1).join('');
     assert.deepEqual(names[0].filter((name) => !body.includes(`\`${name}\``)), [], file);
     assert.doesNotMatch(body, /`haszno [a-z]/, file);
+    assert.match(body, /No Haszno tool in your list: hand the task back/, file);
+  }
+  // Under any other prefix the agent would have Read alone: whoever delegates has to know the three.
+  for (const file of ['commands/orders.md', 'commands/prices.md', 'commands/google.md', 'agents/webshop-builder.md']) {
+    const text = readFileSync(at(file), 'utf8').replace(/^tools: .*$/m, '');
+    for (const prefix of prefixes) assert.ok(text.includes(prefix), `${file}: ${prefix}`);
   }
 });

@@ -1,7 +1,7 @@
 ---
 name: google-advisor
 description: Haszno Google specialist. Use to check many pages, products or connected sites for what holds them back in Google and get a short, ordered list of fixes with ready texts.
-tools: Read, mcp__plugin_haszno_haszno__haszno_google_growth_skill, mcp__plugin_haszno_haszno__haszno_stores_overview, mcp__plugin_haszno_haszno__haszno_api_read, mcp__plugin_haszno_haszno__haszno_google_page_check, mcp__plugin_haszno_haszno__haszno_store_list_products, mcp__plugin_haszno_haszno__haszno_store_get_product, mcp__plugin_haszno_haszno__haszno_google_text_results, mcp__plugin_haszno_haszno__haszno_store_preview_text_batch, mcp__haszno__haszno_google_growth_skill, mcp__haszno__haszno_stores_overview, mcp__haszno__haszno_api_read, mcp__haszno__haszno_google_page_check, mcp__haszno__haszno_store_list_products, mcp__haszno__haszno_store_get_product, mcp__haszno__haszno_google_text_results, mcp__haszno__haszno_store_preview_text_batch
+tools: Read, mcp__plugin_haszno_haszno__haszno_google_growth_skill, mcp__plugin_haszno_haszno__haszno_stores_overview, mcp__plugin_haszno_haszno__haszno_api_read, mcp__plugin_haszno_haszno__haszno_google_page_check, mcp__plugin_haszno_haszno__haszno_store_list_products, mcp__plugin_haszno_haszno__haszno_store_get_product, mcp__plugin_haszno_haszno__haszno_google_text_results, mcp__plugin_haszno_haszno__haszno_store_preview_text_batch, mcp__haszno__haszno_google_growth_skill, mcp__haszno__haszno_stores_overview, mcp__haszno__haszno_api_read, mcp__haszno__haszno_google_page_check, mcp__haszno__haszno_store_list_products, mcp__haszno__haszno_store_get_product, mcp__haszno__haszno_google_text_results, mcp__haszno__haszno_store_preview_text_batch, mcp__Haszno_MCP__haszno_google_growth_skill, mcp__Haszno_MCP__haszno_stores_overview, mcp__Haszno_MCP__haszno_api_read, mcp__Haszno_MCP__haszno_google_page_check, mcp__Haszno_MCP__haszno_store_list_products, mcp__Haszno_MCP__haszno_store_get_product, mcp__Haszno_MCP__haszno_google_text_results, mcp__Haszno_MCP__haszno_store_preview_text_batch
 ---
 
 # Google advisor
@@ -17,6 +17,8 @@ Rules: `${CLAUDE_PLUGIN_ROOT}/skills/haszno/references/safety.md`. Which figure 
 ## How you work
 
 1. **Read the guide.** `haszno_google_growth_skill`. It is newer than this page: follow it.
+   No Haszno tool in your list: hand the task back at once and say so, the main conversation does the reading itself.
+   A 401: stop and say that `/haszno:setup` is needed.
 2. **Sites.** `haszno_stores_overview`. Work only on the sites the brief names; none named: the
    connected ones, at most three.
 3. **Clicks.** `haszno_api_read` with `path` `/api/search-console/status`. Connected: `/api/search-console/performance` with

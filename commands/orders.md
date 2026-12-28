@@ -15,7 +15,9 @@ Haszno must answer and be signed in. If not, point to `/haszno:setup` and stop.
 ## Plan
 
 Read what waits, sort it by urgency, show it, then handle what the user picks. For a long list the `order-advisor` agent
-can do the reading.
+can do the reading, only when this session's Haszno tools start with
+`mcp__plugin_haszno_haszno__`, `mcp__haszno__` or `mcp__Haszno_MCP__`: it has no others. Otherwise (another connector name, or only the
+command line) do the reading here.
 
 ## Steps
 
