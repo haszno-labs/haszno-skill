@@ -45,10 +45,12 @@ Teljes szöveg: [biztonsági szabályok](references/safety.md). Mindig érvénye
 | Bekötött bolt termékszövegei, SEO-címei, egy vagy sok termék | `/haszno:texts` parancs, vagy [Recipe 32](references/recipes/32-improve-product-texts.md) |
 | „Mi fogy el, mit rendeljek utána?” | `/haszno:restock` parancs, vagy [Recipe 33](references/recipes/33-low-stock.md) |
 | Késő vagy elakadt rendelés, számla, visszáru, garancia, utánvét, vevői üzenet | `/haszno:orders` parancs, `haszno-orders` skill, vagy [Recipe 34](references/recipes/34-late-dispatches.md), [Recipe 6](references/recipes/06-catch-and-retry-stuck-orders.md), [eszközök](references/tools/typed-orders-returns-coupons-and.md) |
+| „Mit kell ma csomagolni?”, címkék egy PDF-ben, futárnap zárása, leltár | `/haszno:pack` parancs, `haszno-packing` skill, vagy [eszközök](references/tools/packing-and-stocktake.md) |
 | Árak, árrés, árszabály, árjavaslat | `haszno-pricing` skill |
 | Új termék a beszállítói katalógusból | [Recipe 4](references/recipes/04-pick-new-products-to-list.md) |
 | „Beszállító vagyok”: jelentkezés, kereslet, viszonteladók | `haszno-supplier` skill |
 | Bolt bekötése, termékek kiküldése | `haszno-connect-shop` skill, vagy https://haszno.com/app/bekotesek |
+| „Elérhető a boltom?”, sebezhető bővítmény és javítása, Coolify- vagy Vercel-telepítés | `/haszno:security` parancs, `haszno-shop-health` skill, vagy [eszközök](references/tools/uptime-and-security.md) |
 | Haszno-webshop szerkesztése, dizájnok, ingyenes extrák; saját kép, HTML-dizájn vagy sablon feltöltése; blogcikk | `haszno-webshop` skill, vagy [Recipe 29](references/recipes/29-edit-and-publish-the-hosted.md); [cikkírás](references/blog.md) |
 | Telefonos app a webshopból (App Store, Google Play) | `haszno_mobile_app_list`, majd a `haszno_mobile_app_skill` útmutatója |
 | Étterem: étlap, konyha. Edzőterem: bérlet, óra, beléptetés | `haszno-restaurant-gym` skill |
@@ -60,13 +62,15 @@ Teljes szöveg: [biztonsági szabályok](references/safety.md). Mindig érvénye
 | Piactér: hirdetés, foglalás, ellenajánlat, értékelés | [3 rövid recept](references/capability-quickstart.md), előtte az [aranyszabályok](references/workflows.md#golden-rules). A foglalás nem fizetés, az értékelés végleges |
 | Álláshirdetés cégként | [Recipe 24](references/recipes/24-cegkent-allashirdetest-feladni.md). Az ÁSZF elfogadása és a közzététel külön igen |
 | Állás keresése, jelentkezés | [Recipe 25](references/recipes/25-allas-keresese-es-jelentkezes.md). Csak a kiválasztott állásra; tömeges jelentkezés tilos |
-| Hírlevél, levélsablon, kosárelhagyás, poszt, értékelés, kupon | `haszno-marketing` skill |
+| Hírlevél, levélsablon, saját levélküldő domain, kosárelhagyás, poszt, értékelés, kupon; ajánlja-e a ChatGPT a boltot | `haszno-marketing` skill |
 | Postafiók: a saját levelek a Hasznóban | `haszno_mail_list`, `haszno_mail_read`, `haszno_mail_save_draft`; `haszno_mail_send` csak a gazdája kérésére, előnézet és igen után. Annyit ér el, amennyit a postafiók gazdája enged (https://haszno.com/app/postafiok). Vevői üzenet: `haszno-orders` skill |
 | Figyelők: mit találtak, ki- és bekapcsolás | `haszno-watchers` skill, vagy [eszközök](references/tools/watchers.md) |
 | Google Ads | [szabályok és parancsok](references/google-ads.md). Előbb `--dry-run` |
+| „Mennyi kreditem van, mire elég?” | `haszno_credits` (ingyenes). Egy piaci lekérdezés ára: `haszno_market_usage`. Kreditet venni és beváltani csak a tulajdonos tud |
 | Modul be- vagy kikapcsolása | [parancsok](references/commands/haszno-modules-workspace-modules.md), vagy [eszközök](references/tools/modules.md). A bekapcsolás nem kérdez rá: előbb mondd meg az árat |
 | Kapcsolt GitHub-kódtár | [Recipe 28](references/recipes/28-change-code-in-a-linked.md). Az írás azonnal a GitHubra megy |
 | „Nem működik”, „jó lenne, ha…”, „tetszik”: üzenet a Haszno csapatának, GitHub-csillag | `/haszno:feedback` parancs, vagy [parancsok](references/commands/haszno-feedback-and-star.md). Csillag csak a felhasználó igenjével, legfeljebb egyszer kérdezd |
+| Olyan MCP-eszköz a terminálból, amelynek nincs saját parancsa | `haszno tool ls <szó>`, `haszno tool describe <név>`, `haszno tool <név>` ([parancsok](references/commands/haszno-tool-any-mcp-tool.md), CLI 0.35.0+) |
 | Program írása a Haszno API-ra | `haszno-api` skill, vagy [végpontok](references/endpoints.md) |
 
 Minden recept: [receptek](references/recipes.md). Több bolt esetén előbb tisztázd, melyik a cél.

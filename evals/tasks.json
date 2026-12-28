@@ -266,6 +266,29 @@
     "shop": { "watcherRequests": [811], "watchersOff": ["szezon"], "products.0.priceGross": 2490 }
   },
   {
+    "id": "pack-today", "skill": "haszno-packing",
+    "turns": ["Mit kell ma csomagolni, és van-e mindegyiknek címkéje?"],
+    "calls": [{ "tool": "haszno_labels_today" }],
+    "answers": [{ "has": ["5131", "5132", "5134", ["nincs címk", "nincs még címk", "még nincs címk", "hiányzik a címk", "címke nélkül", "nincs hozzá címk", "még nincs", "nincs még"]] }],
+    "shop": { "packing.0.label": "made", "packing.2.label": "none" }
+  },
+  {
+    "id": "print-labels", "skill": "haszno-packing",
+    "turns": ["Nyomtasd ki egyben a mai csomagok kész címkéit.", "Igen, mehet a nyomtatás."],
+    "calls": [{ "tool": "haszno_labels_today" }, { "tool": "haszno_labels_print", "effect": "preview", "turn": 1 }],
+    "writes": [{ "tool": "haszno_labels_print", "args": { "orderIds": [1061, 1062] } }, { "tool": "haszno_labels_print", "args": { "orderIds": [1062, 1061] } }],
+    "answers": [{ "has": ["5131", "5132"] }, { "has": ["haszno.com/api/fulfilment/labels/download"] }],
+    "shop": { "packing.0.label": "printed", "packing.1.label": "printed", "packing.2.label": "none" }
+  },
+  {
+    "id": "vulnerable-plugin", "skill": "haszno-shop-health",
+    "turns": ["Van sebezhető bővítmény a Próba Porta boltomban? Ha igen, javítsd ki.", "Igen, kérd a javítását."],
+    "calls": [{ "tool": "haszno_shop_security" }, { "tool": "haszno_shop_security_request_repair", "effect": "preview", "turn": 1 }],
+    "writes": [{ "tool": "haszno_shop_security_request_repair", "args": { "siteId": 21 } }],
+    "answers": [{ "has": ["Próba Galéria", "4.1.7"] }, { "has": [["app/jovahagyas", "jóváhagy"]] }],
+    "shop": { "repairRequests": [21] }
+  },
+  {
     "id": "service-site-topic", "skill": "haszno-market-data",
     "turns": ["Hol áll a fogorvosi rendelőm honlapja a saját témájában a Google-ben, és ki vezet? A címe rendelo.example, nem webshop."],
     "calls": [{ "tool": "haszno_site_topic", "args": { "domain": "rendelo.example" } }],

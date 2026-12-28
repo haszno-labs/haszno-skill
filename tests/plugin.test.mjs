@@ -94,8 +94,8 @@ test('both READMEs name every skill, command and specialist agent', () => {
   }
 });
 
-/** The list in a line of an agent's frontmatter, or undefined. */
-const header = (file, name) => readFileSync(at(`agents/${file}`), 'utf8').split('\n---\n')[0].match(new RegExp(`^${name}: (.*)$`, 'm'))?.[1].split(', ');
+/** The list in an agent's frontmatter, or undefined. It may go on in indented lines: the scanner does not read a line above 4000 characters. */
+const header = (file, name) => readFileSync(at(`agents/${file}`), 'utf8').split('\n---\n')[0].match(new RegExp(`^${name}: (.*(?:\\n  .*)*)$`, 'm'))?.[1].split(/,\s+/);
 
 test('no specialist agent can write to a buyer, buy, approve or publish', () => {
   const never = ['api_call', 'catalog_apply_recommended_prices', 'approve_order', 'forward_order',
@@ -103,7 +103,10 @@ test('no specialist agent can write to a buyer, buy, approve or publish', () => 
     'social_save_post', 'social_retry_post', 'webshop_publish', 'email_template_publish', 'email_template_edit', 'watch_competitor',
     'watchers_set', 'watchers_run', 'watchers_dismiss', 'watchers_request_action',
     'webshop_design_delete', 'webshop_template_delete', 'mail_send', 'mail_save_draft', 'studio_generate', 'carrier_close_day', 'stock_count_save', 'shop_security_request_repair', 'szamlazo_issue_invoice',
-    'webshop_set_site', 'webshop_health_fix', 'ads_set_budget', 'szamlazo_storno', 'szamlazzhu_issue_document', 'szamlazzhu_issue_receipt', 'szamlazzhu_storno', 'szamlazzhu_send_receipt', 'szamlazzhu_record_payments', 'szamlazzhu_pay_incoming_invoice', 'blog_publish', 'blog_unpublish', 'automation_publish_article', 'booking_publish', 'marketing_video_create', 'stock_count_undo'];
+    'webshop_set_site', 'webshop_health_fix', 'ads_set_budget', 'szamlazo_storno', 'szamlazzhu_issue_document', 'szamlazzhu_issue_receipt', 'szamlazzhu_storno', 'szamlazzhu_send_receipt', 'szamlazzhu_record_payments', 'szamlazzhu_pay_incoming_invoice', 'blog_publish', 'blog_unpublish', 'automation_publish_article', 'booking_publish', 'marketing_video_create', 'stock_count_undo',
+    'coolify_redeploy', 'coolify_restart', 'vercel_redeploy', 'vercel_cancel', 'stock_count_add', 'stock_count_remove',
+    'stock_count_check', 'webshop_review_comment_update', 'mailer_domain_add', 'mailer_domain_verify', 'packing_mark', 'labels_print',
+    'szamlazo_correct_invoice', 'szamlazo_report_to_nav', 'szamlazzhu_refresh_document', 'szamlazzhu_import_document', 'szamlazzhu_delete_proforma'];
   // An agent with an allow-list is judged by the next test: what is not on its list, it does not have.
   const listed = readdirSync(at('agents')).filter((file) => !header(file, 'tools'));
   assert.deepEqual(listed, ['integration-engineer.md']);

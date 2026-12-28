@@ -109,6 +109,12 @@ export const freshShop = (changes = {}) => ({
   publishRequests: [],
   watchersOff: ['szezon'],
   watcherRequests: [],
+  repairRequests: [],
+  packing: [
+    { orderId: 1061, externalId: 'WC-5131', pieces: 2, skus: ['PP-101'], takenBy: null, label: 'made' },
+    { orderId: 1062, externalId: 'WC-5132', pieces: 4, skus: ['PP-103', 'PP-105'], takenBy: null, label: 'made' },
+    { orderId: 1064, externalId: 'WC-5134', pieces: 1, skus: ['PP-105'], takenBy: null, label: 'none' },
+  ],
   findings: [
     { id: 811, kind: 'haszon', foundAt: ago(1, '02:10'), name: 'Próba bögre', sku: 'PP-101', productId: 1, priceGross: 2490, newCostNet: 2150, neededGross: 3390, units: 27, lossNet: 412, adNet: 130, shippingNet: 90, feeNet: 45, returnNet: 20 },
     { id: 812, kind: 'elfekvo', foundAt: ago(1, '02:10'), name: 'Próba lámpa', sku: 'PP-105', productId: 5, priceGross: 8990, stock: 15 },
@@ -507,6 +513,37 @@ export const TOOLS = {
     if (confirm !== true) return unconfirmed('Nothing was requested. Show this to the owner, then call again with confirm:true.', { kind, items: rows.map(({ id, name, priceGross, neededGross }) => ({ id, name, priceGross, neededGross })), percent });
     shop.watcherRequests.push(...items.map(({ id }) => id));
     return ok({ pending: true, message: 'Waiting for the owner. Nothing changes until they approve it.', approvalUrl: 'https://haszno.com/app/jovahagyas', next: { tool: 'haszno_api_call_status', actionId: 77 } }, 'write');
+  }],
+  haszno_packing_list: ['What is left to pack today („mit kell ma csomagolni?”, packing list): the orders of the last 30 days with items from the shop\'s own stock, oldest first. The usual order: this list; haszno_labels_today; haszno_create_order_shipping_label for an order without a label; haszno_labels_print; haszno_packing_mark once it is in the box; haszno_carrier_close_day at the end of the day (MPL).', { limit: 'integer?' }, (_, shop) => ok({
+    total: shop.packing.length, pieces: shop.packing.reduce((sum, { pieces }) => sum + pieces, 0),
+    waiting: shop.packing.map(({ orderId, externalId, pieces, skus, takenBy }) => ({ orderId, externalId, createdAt: ago(1, '10:00'), pieces, skus, takenBy })), packed: [],
+  })],
+  haszno_labels_today: ['The parcel labels of the day („mai címkék”, labels to print): toPrint are made and not printed yet, withoutLabel are orders the shop packs itself that have no label yet. Print before haszno_packing_mark: a packed order is not offered here any more. A label is cancelled only by a signed-in person; an API key is refused.', { limit: 'integer?' }, (_, shop) => {
+    const [toPrint, printedToday, withoutLabel] = ['made', 'printed', 'none'].map((label) => shop.packing.filter((row) => row.label === label).map(({ orderId, externalId }) => ({ orderId, externalId, ...(label !== 'none' && { carrier: 'gls', today: true }) })));
+    return ok({ totals: { toPrint: toPrint.length, printedToday: printedToday.length, withoutLabel: withoutLabel.length }, labelsInOnePrint: 50, toPrint, printedToday, withoutLabel });
+  }],
+  haszno_labels_print: ['Put labels that are already made into one PDF to print, and mark them as printed („nyomtasd ki a mai címkéket”). Take the orderIds from haszno_labels_today. It never orders a label. Returns file, the address of the PDF: it opens only in a browser where a member of this shop is signed in to Haszno, so give the owner the link. Without confirm:true it returns a preview.', { orderIds: 'array orderId values from haszno_labels_today: not the order numbers.', reprint: 'boolean?', confirm: 'boolean?' }, ({ orderIds, confirm }, shop) => {
+    const rows = shop.packing.filter(({ orderId, label }) => orderIds.includes(orderId) && label === 'made');
+    if (confirm !== true) return unconfirmed(effect('these labels go into one PDF and count as printed. No label is ordered and no carrier is told.'), { changes: rows.map(({ orderId, externalId }) => ({ id: orderId, name: externalId, field: 'printed', before: false, after: true })) });
+    if (!rows.length) return failed('Nothing was printed or marked. no_label: haszno_create_order_shipping_label.');
+    for (const row of rows) row.label = 'printed';
+    return ok({ file: 'https://haszno.com/api/fulfilment/labels/download?orders=1061,1062', printed: rows.map(({ orderId }) => orderId), next: 'Give the owner the link: it opens only where they are signed in to Haszno.' }, 'write');
+  }],
+  haszno_shop_uptime: ['Do the connected stores answer right now („elérhető a boltom?”, „leállt a webshop?”). blocked and new mean unknown, not down and not fine.', NONE, () => ok({
+    counts: { down: 0, slow: 0, blocked: 1, new: 0, up: 1 },
+    stores: [{ connectionId: 72, name: 'Teszt Kert', state: 'blocked', since: null }, { connectionId: 71, name: 'Próba Porta', state: 'up', since: ago(9, '04:00') }], notWatched: [],
+    note: 'blocked: the store turned our visit away, so nothing is known.',
+  })],
+  haszno_shop_security: ['Known vulnerabilities in what the shop runs („van sebezhető bővítményem?”). Versions are compared with public databases, the store itself is not tested: without findings say „no known vulnerability found”, never „secure”. What could be updated from here: haszno_shop_security_repair_plan.', { siteId: 'integer?', limit: 'integer?' }, () => ok({ sites: [{
+    siteId: 21, name: 'Próba Porta', kind: 'woocommerce', state: 'ok', checkedAt: ago(0, '03:00'), readAt: ago(0, '03:00'), packages: 23, unknownPackages: 6, open: 1, counts: { critical: 0, high: 1, moderate: 0, low: 0, unknown: 0 },
+    findings: [{ id: 'PRB-2026-1', package: 'proba-galeria', title: 'Próba Galéria', severity: 'high', version: '4.1.0', fixedIn: '4.1.7', summary: 'A visitor can upload a file without signing in.' }], dismissed: 0,
+  }] })],
+  haszno_shop_security_repair_plan: ['What Haszno could update in one site against its known vulnerabilities. Changes nothing. To put it before the owner: haszno_shop_security_request_repair.', { siteId: 'integer siteId from haszno_shop_security' }, () => ok({ siteId: 21, state: 'ready', updates: [{ name: 'proba-galeria', title: 'Próba Galéria', from: '4.1.0', to: '4.1.7' }], staying: [], automatic: false, last: null })],
+  haszno_shop_security_request_repair: ['Ask the owner to start the security repair of one site („javítsd ki a sebezhető bővítményeket”). An agent can never start it: with confirm:true the request waits on the owner\'s Jóváhagyás page (approvalUrl), and nothing is updated until they approve it there. Without confirm:true: what would be updated.', { siteId: 'integer siteId from haszno_shop_security', confirm: 'boolean? true puts the request before the owner.' }, ({ siteId, confirm }, shop) => {
+    if (siteId !== 21) return failed('No such site in this shop.');
+    if (confirm !== true) return unconfirmed('confirm:true puts these updates before the owner on the Jóváhagyás page; only their approval there starts them.', { siteId, changes: [{ id: 'proba-galeria', name: 'Próba Galéria', field: 'version', before: '4.1.0', after: '4.1.7' }], staying: [] });
+    shop.repairRequests.push(siteId);
+    return ok({ pending: true, message: 'Waiting for the owner. Nothing is updated until they approve it.', approvalUrl: 'https://haszno.com/app/jovahagyas', next: { tool: 'haszno_api_call_status', actionId: 78 } }, 'write');
   }],
   haszno_watch_competitor: ['Follow a competitor webshop, or stop following it („figyeld a konkurens.hu-t”, „vedd le a figyelésről”), and turn the weekly check of an own shop on or off. The weekly check measures the own domain and its watched competitors once a week, and e-mails the owner when the own score moved by 5 points or more, a competitor is ahead, or the shop hides itself from Google; without it a shop is measured only on request (POST /api/shop-analysis/measure). At most 10 competitors per own domain. Without confirm:true it only shows what would change.', { action: 'add|remove|weekly_on|weekly_off add or remove a competitor, or turn the weekly check of ownDomain on or off.', ownDomain: 'string The owner’s own webshop, e.g. sajatbolt.hu.', competitorDomain: 'string? The competitor, e.g. konkurens.hu. Needed for add and remove.', confirm: 'boolean? true carries it out, after the owner agreed.' }, ({ action, ownDomain, competitorDomain, confirm }, shop) => {
     if (confirm !== true) return unconfirmed('Nothing is changed yet. Show this to the owner, then call again with confirm:true.', { action, ownDomain, competitorDomain, watchedNow: shop.watched.length, ...(action === 'add' && !shop.weeklyCheck && { note: 'The weekly check of this shop is not on: the competitor is listed, but measured again and again only after action weekly_on.' }), ...(action === 'weekly_on' && { note: 'From now on the owner may get one e-mail a week about it.' }) });

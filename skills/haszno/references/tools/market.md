@@ -2,7 +2,7 @@
 
 Each tool's description says what a call costs (1 to 10 credits): tell the user and get a yes first. `haszno_market_usage`
 (hosted) is free: it shows the credits left and the price of every tool, and with `tool` and `arguments` the highest cost of that
-one call. Main coverage is Hungary; rankings come from Haszno's own index and are **not Google
+one call. `haszno_credits` (hosted, free): all credits, what they buy, and the separate AI budget. Main coverage is Hungary; rankings come from Haszno's own index and are **not Google
 rankings**. The answer is `{ source, cost, data }`: name the source with every figure. A missing measurement is an error (stdio) or
 `data: null` with a `code` (hosted), never zero.
 

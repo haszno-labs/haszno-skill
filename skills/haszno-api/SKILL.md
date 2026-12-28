@@ -2,7 +2,7 @@
 name: haszno-api
 description: >
   Write or debug code that calls the Haszno API: find a route, key scopes, error codes,
-  retries, idempotency. Use for: "call the Haszno API from my script", "integrate my ERP
+  retries, idempotency, or call any Haszno MCP tool from a terminal or script. Use for: "call the Haszno API from my script", "integrate my ERP
   with Haszno", "what does this Haszno error code mean", "Haszno token scope", "429 from
   Haszno"; Hungarian: „összekötöm a programomat a Hasznóval”, „Haszno API-kulcs a
   scriptemhez”, „Haszno hibakód”, „melyik Haszno végpont”. Not for running the shop itself.
@@ -10,7 +10,9 @@ description: >
 
 # Haszno API
 
-For a shop task with a ready tool (prices, orders, booking), use that tool, not raw HTTP.
+For a shop task with a ready tool (prices, orders, booking), use that tool, not raw HTTP. From a terminal or a script `haszno tool ls <word>`,
+`haszno tool describe <name>` and `haszno tool <name> field=value` (CLI 0.35.0+) reach every tool of the hosted server: a read runs at once, a write only with
+`--yes`, after the user's yes. So does one that costs credits, and `--yes` spends them: say the price first (`haszno_market_usage`). [How](../haszno/references/commands/haszno-tool-any-mcp-tool.md).
 
 ## First calls (read only)
 
