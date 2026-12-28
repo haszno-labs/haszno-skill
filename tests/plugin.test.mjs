@@ -102,7 +102,8 @@ test('no specialist agent can write to a buyer, buy, approve or publish', () => 
     'decide_return', 'create_order_invoice', 'create_order_shipping_label', 'reply_to_conversation', 'request_campaign_start', 'switch_auto_email',
     'social_save_post', 'social_retry_post', 'webshop_publish', 'email_template_publish', 'email_template_edit', 'watch_competitor',
     'watchers_set', 'watchers_run', 'watchers_dismiss', 'watchers_request_action',
-    'webshop_design_delete', 'webshop_template_delete', 'mail_send', 'mail_save_draft', 'studio_generate', 'carrier_close_day', 'stock_count_save', 'shop_security_request_repair', 'szamlazo_issue_invoice'];
+    'webshop_design_delete', 'webshop_template_delete', 'mail_send', 'mail_save_draft', 'studio_generate', 'carrier_close_day', 'stock_count_save', 'shop_security_request_repair', 'szamlazo_issue_invoice',
+    'webshop_set_site', 'webshop_health_fix', 'ads_set_budget', 'szamlazo_storno', 'szamlazzhu_issue_document', 'szamlazzhu_issue_receipt', 'szamlazzhu_storno', 'szamlazzhu_send_receipt', 'szamlazzhu_delete_proforma', 'szamlazzhu_record_payments', 'szamlazzhu_pay_incoming_invoice', 'blog_publish', 'blog_unpublish', 'automation_publish_article', 'booking_publish', 'marketing_video_create', 'webshop_page_batch', 'webshop_set_brand', 'stock_count_undo'];
   // An agent with an allow-list is judged by the next test: what is not on its list, it does not have.
   const listed = readdirSync(at('agents')).filter((file) => !header(file, 'tools'));
   assert.deepEqual(listed, ['integration-engineer.md']);
