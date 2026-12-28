@@ -39,7 +39,7 @@ haszno webshop batch --ops @ops.json --base-version 41
 ```
 
    Colours, fonts and logo: `haszno webshop brand --base-version <n> --primary <color>`.
-4. `haszno webshop validate`, and fix the errors.
+4. `haszno webshop validate`, and fix the errors. Before a publish, `haszno_webshop_health` looks at the whole shop: dead links, sample texts, missing legal data. `haszno_webshop_health_fix` puts its ready fixes into a new draft: without `confirm: true` it only shows them, and a finding with `decide: true` needs the owner's own answer first.
 5. Read `haszno webshop pages` again and ask the owner to look at the draft in the Haszno webshop editor. `haszno webshop preview` gives the address of the published site: the draft is not visible there.
 6. Publishing is the owner's step, in Haszno under Webshop → Ügynökök. A yes in the chat is not enough: the server wants a five-minute approval code made there. If the owner chooses to use `haszno_webshop_publish`, follow that tool's own description and never print the code. The whole draft goes live, also changes by others, so say what is in it.
 
@@ -52,6 +52,7 @@ Undo: `haszno webshop undo --base-version <n>` steps the draft back. The live sh
 - **Look** (`looks`): an agent can set it in the draft: `haszno_webshop_set_brand` with `design`, or `haszno webshop brand --design <id> --base-version <n>`.
   The `id` from the list plus `-ios` (`elegans-ios`) is the current version, the bare `id` the classic one. An id that is not in the list
   is saved without an error and shows the default look. Colours, fonts and pages stay as they are.
+- **Header menu, search titles, product page and cards, pop-up, announcement bar**: `haszno_webshop_set_site`. Read section `site` of `haszno_site_builder_skill` first, and pass `baseVersion`. `navigation` is the whole menu, not only the new item. It saves the draft at once: ask first.
 - **Page template** (`templates`): a ready page. `haszno_webshop_template_apply` with its `id` as `kit` puts it into the draft, or the owner adds it at https://haszno.com/app/kits. Its `id` is not a `design`.
 - Extras (free, off by default), phone menu and checkout go into the draft with `haszno_webshop_apply_theme_patch`: `/boosters`, `/mobileNav`, `/checkoutStyle`. Read `haszno_site_builder_skill` for the values and `haszno_webshop_get_theme` for what is on now, pass its `draftVersion` as `baseVersion`, and ask the user first: it saves at once.
 - Save a look, menu, checkout or extra only after a yes; the buyers see it when the owner publishes.

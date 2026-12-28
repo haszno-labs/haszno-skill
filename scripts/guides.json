@@ -139,7 +139,7 @@
           ]
         ]
       },
-      "sha256": "540d43e3e3635298a82084bcd7620203e0cf730c39f8276b13eec6d8ae027e86"
+      "sha256": "c3810959810894418c3fc8127d6a421703f97a43e7e26612f369112ae66ac500"
     },
     "haszno_site_builder_skill/workflow": {
       "file": "api/src/mcp/skills/site-builder-skill.ts",
@@ -180,7 +180,7 @@
           ]
         ]
       },
-      "sha256": "c010156aaa190a4727c920f6eea6e8e0518f09100f74a5d90125a844baf5acc7"
+      "sha256": "5a2376234be2e713f462f41b23b0742bcdd77f737b0c69329661a41a78efc9f0"
     }
   },
   "notRestated": {
