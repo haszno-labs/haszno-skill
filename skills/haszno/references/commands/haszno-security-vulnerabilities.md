@@ -14,7 +14,7 @@ haszno security --site <id> --fail-on high --json
 
 - `high` means high or critical.
 - `--json` adds a `verdict`: `pass`, `found` or `not_checked`, with the reasons.
-- A comparison or a package list that is some days old counts as not checked, and so does a list with packages left out. Packages no database knows are printed, but do not change the exit code.
+- Not checked is also: a comparison older than 3 days, a package list older than 3 days (WooCommerce) or 7 days (npm list: let the build send it before the check). Packages no database knows are printed, but do not change the exit code.
 - In a public repository leave the list out of the log: it names what is open.
 
 Exit codes: 0 read (with `--fail-on`: everything looked at, no such finding), 1 error, 2 bad input. Only with `--fail-on`: 3 such a finding is open, 4 not looked at or not finished. 4 is not a pass.

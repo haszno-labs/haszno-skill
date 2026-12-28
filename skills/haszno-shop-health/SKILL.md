@@ -38,7 +38,7 @@ The store is up and sales still fell: `haszno_store_diagnose`.
 1. `haszno_shop_security_repair_plan`: what would be updated (`updates`) and what stays open (`staying`). A `state` other than `ready` says what is missing: give its `explanation` and `link`, and stop.
 2. Show it. After the yes `haszno_shop_security_request_repair` with `confirm: true`. This only asks.
 3. Give the `approvalUrl`: the owner approves on https://haszno.com/app/jovahagyas. An agent can never start a repair: say „a jóváhagyásodra vár”, never „kijavítottam”. Follow it with `haszno_api_call_status`, do not send it again.
-4. After an approval read `haszno_shop_security` again before you call it fixed. A store gets its plugins one by one, and a plugin that breaks the shop is put back. A code repository gets a pull request that a person merges.
+4. After an approval read `haszno_shop_security` again before you call it fixed. A store gets its plugins one by one, and a plugin that breaks the shop is put back. `why: "newer"`: a newer version than the approved one came out, so it was not updated; it needs a new request. A code repository gets a pull request that a person merges.
 
 ### In CI (CLI 0.35.0+)
 

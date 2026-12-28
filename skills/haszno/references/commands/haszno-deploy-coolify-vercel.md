@@ -14,9 +14,10 @@ haszno deploy redeploy minta-bolt --yes --wait    # only after the yes
 ```
 
 - Coolify builds the newest commit of the branch. Vercel builds its last production version again, not a newer commit.
+- `ambiguous`: nothing started, because another application of that name exists or a connection could not be read. The message names the ids: show them, ask, and use the id.
 - The waiting ran out? The build goes on: look with `haszno deploy log`, do not start another.
 - Restart, stopping a deployment and the log of the running application: [tools](../tools/deployments.md), with [`haszno tool`](haszno-tool-any-mcp-tool.md).
 
 - One is already running? No second one starts, and `--wait` waits for that one.
 
-Exit codes: 0 done or preview, with `--wait`: it passed. 1 error, failed, result unknown or nothing started. 2 bad input. 3 (`--wait`) another deployment was already running and that one passed: look at its commit, it may be an older one.
+Exit codes: 0 done or preview, with `--wait`: it passed. 1 error, failed, result unknown or nothing started. 2 bad input. 3 (`--wait`, `not_started`) another deployment was already running and that one passed: look at its commit, it may be an older one.

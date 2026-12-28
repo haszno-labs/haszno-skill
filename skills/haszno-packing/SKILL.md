@@ -50,7 +50,7 @@ From the command line: `haszno pack labels --print`, `haszno pack done <id...>`,
 
 ### From a scanner or a table (CLI 0.35.0+)
 
-`haszno stock count <storeId> leltar.csv`, lines `code;pieces`. It previews and prints the command that writes. Codes are matched to the SKU only; an unknown one is listed, never guessed.
+`haszno stock count <storeId> leltar.csv`, lines `code;pieces`. It previews, names the columns it read, and gives the command that writes (`next`, with `--list-version`): use exactly that one after the yes. Codes are matched to the SKU only; an unknown one is listed, never guessed.
 
 ## Needs a yes
 

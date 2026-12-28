@@ -12,4 +12,5 @@ How to read them and what to say: `haszno-shop-health` skill.
 - **confirm** means a preview without `confirm: true`: show it, ask the user first, then repeat with `confirm: true`.
 - `demo: true`: made-up findings of the sample account.
 - `alreadyWaiting`: a request is open, give its address again. `planChanged`: read the plan and show it again. `outcome_unknown`: look at `haszno_list_approvals`.
+- `why: "newer"` on an item of the last repair: a newer version than the approved one is out, so it was left out. Show the new plan and ask again.
 - The route that starts a repair refuses every key. Do not look for another one.
