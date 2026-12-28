@@ -74,6 +74,7 @@ Teljes szöveg: [biztonsági szabályok](references/safety.md). Mindig érvénye
 | Program írása a Haszno API-ra | `haszno-api` skill, vagy [végpontok](references/endpoints.md) |
 
 Minden recept: [receptek](references/recipes.md). Több bolt esetén előbb tisztázd, melyik a cél.
+Nem tudod, melyik területé a kérés? [Területek térképe](references/capability-map.md): a tulajdonos szavaitól a skillig, az eszközig és a dokumentációig.
 
 ## Mintaválasz
 

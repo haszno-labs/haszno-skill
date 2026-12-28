@@ -30,6 +30,28 @@ the common part.
 
 ---
 
+## What can it do?
+
+| Area | Command or skill | Guide |
+|---|---|---|
+| Shop and orders | `/haszno:status`, `/haszno:orders` | [Webshop](https://docs.haszno.com/en/webshop.html) |
+| Products and pricing | `/haszno:prices`, `/haszno:texts` | [Automations](https://docs.haszno.com/en/automations.html) |
+| Stock, restock and packing | `/haszno:restock`, `/haszno:pack` | [Restocking](https://docs.haszno.com/en/restock.html) |
+| Webshop editor | `/haszno:webshop` | [Webshop](https://docs.haszno.com/en/webshop.html) |
+| Market and SEO data | `/haszno:google`, `haszno-market-data` | [Data API](https://docs.haszno.com/en/data-api.html) |
+| Marketing and blog | `haszno-marketing`; articles: `haszno-webshop` | [Marketing](https://docs.haszno.com/en/marketing.html) |
+| Studio: pictures and videos | ask in your own words; it uses credits | [Studio](https://docs.haszno.com/en/studio.html) |
+| Watchers and automations | `haszno-watchers`, `haszno-pricing` | [Automations](https://docs.haszno.com/en/automations.html) |
+| Booking | `haszno-booking` | [Booking](https://docs.haszno.com/en/booking.html) |
+| Restaurant and gym | `haszno-restaurant-gym` | [Restaurant](https://docs.haszno.com/en/restaurant.html) |
+| Invoices | `haszno-szamlazzhu`, `haszno-szamlazo` (test invoices for now) | [Invoices](https://docs.haszno.com/en/invoices.html) |
+| Shop security and deployments | `/haszno:security`; or ask "is the new version live?" | [Deployments](https://docs.haszno.com/en/deployments.html) |
+
+You need no command: ask in your own words, and the agent picks the skill. The full list, with what to say and which tool it starts with:
+[capability map](skills/haszno/references/capability-map.md). Everything Haszno does: [What Haszno can do](https://docs.haszno.com/en/capabilities.html).
+
+---
+
 ## Install the plugin
 
 For Claude Code, Codex, Cursor, GitHub Copilot CLI, Kimi Code, Grok Build and VS Code, whichever the installer finds on your
@@ -205,9 +227,9 @@ backward-compatible.
 
 ## Loading the skill in Claude Code
 
-After installation the skill is automatically available at `~/.claude/skills/haszno/`.
-Keywords such as `haszno`, `haszno.com`, `dropshipping`, `árajánlat`, `automatika`,
-`termékötlet` and similar automatically load it.
+With the plugin the skills are there in the next session. The script installs the main skill at `~/.claude/skills/haszno/`.
+The agent loads a skill by its description: anything about Haszno, and everyday shop questions such as "how are my shops doing"
+or "what should I reorder", also without the name.
 
 For how-to questions and unknown error codes the skill reads the docs: `haszno_docs_search` /
 `haszno_docs_read`, `haszno docs search|read`, or https://docs.haszno.com/llms.txt, depending on what
