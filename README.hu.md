@@ -30,6 +30,29 @@ Az `install.sh` külön út: a `haszno` parancssori eszközt, egy helyi MCP-szer
 
 ---
 
+## Mit tud?
+
+| Terület | Parancs vagy skill | Útmutató |
+|---|---|---|
+| Bolt és rendelések | `/haszno:status`, `/haszno:orders` | [Webshop](https://docs.haszno.com/hu/webshop.html) |
+| Termékek és árazás | `/haszno:prices`, `/haszno:texts` | [Automatizmusok](https://docs.haszno.com/hu/automations.html) |
+| Készlet és utánrendelés | `/haszno:restock` | [Utánrendelés](https://docs.haszno.com/hu/restock.html) |
+| Webshop-szerkesztő | `/haszno:webshop` | [Webshop](https://docs.haszno.com/hu/webshop.html) |
+| Piaci és SEO-adatok | `/haszno:google`, `haszno-market-data` | [Adat-API](https://docs.haszno.com/hu/data-api.html) |
+| Marketing és blog | `haszno-marketing`; cikkek: `haszno-webshop` | [Marketing](https://docs.haszno.com/hu/marketing.html) |
+| Stúdió: képek és videók | kérd a saját szavaiddal; kreditbe kerül | [Stúdió](https://docs.haszno.com/hu/studio.html) |
+| Figyelők és automatizmusok | `haszno-watchers`, `haszno-pricing` | [Automatizmusok](https://docs.haszno.com/hu/automations.html) |
+| Időpontfoglalás | `haszno-booking` | [Időpontfoglalás](https://docs.haszno.com/hu/booking.html) |
+| Étterem és edzőterem | `haszno-restaurant-gym` | [Étterem](https://docs.haszno.com/hu/restaurant.html) |
+| Számlák | `haszno-szamlazzhu`, `haszno-szamlazo` (egyelőre tesztszámlák) | [Számlák](https://docs.haszno.com/hu/invoices.html) |
+| Telepítések | kérd a saját szavaiddal, például „kint van már az új verzió?” | [Telepítések](https://docs.haszno.com/hu/deployments.html) |
+
+Parancs nem is kell: kérd a saját szavaiddal, és az ügynök kiválasztja a skillt. A teljes lista, azzal együtt, hogy mit mondj, és melyik
+eszközzel kezdi: [területek térképe](skills/haszno/references/capability-map.md). Minden, amit a Haszno tud:
+[Mit tud a Haszno?](https://docs.haszno.com/hu/capabilities.html).
+
+---
+
 ## A bővítmény telepítése
 
 Claude Code, Codex, Cursor, GitHub Copilot CLI, Kimi Code, Grok Build és VS Code alá, amelyiket a telepítő megtalálja a
@@ -207,9 +230,9 @@ visszafelé kompatibilis.
 
 ## Skill betöltése Claude Code-ban
 
-Telepítés után a skill automatikusan elérhető a `~/.claude/skills/haszno/` útvonalon.
-A `haszno`, `haszno.com`, `dropshipping`, `árajánlat`, `automatika`, `termékötlet`
-és hasonló kulcsszavak automatikusan betöltik.
+A bővítménnyel a skillek a következő munkamenetben már ott vannak. A szkript a fő skillt a `~/.claude/skills/haszno/` helyre telepíti.
+Az ügynök a skill leírása alapján tölti be: mindenhez, ami a Hasznóról szól, és a mindennapi bolti kérdésekhez is, például „hogy
+mennek a boltjaim?” vagy „mit rendeljek?”, akkor is, ha a Hasznót nem említed.
 
 „Hogyan…?” kérdésnél és ismeretlen hibakódnál a skill a dokumentációt olvassa: a verziótól függően
 `haszno_docs_search` / `haszno_docs_read`, `haszno docs search|read` vagy

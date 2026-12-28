@@ -1,4 +1,8 @@
 {
+  "0.11.3": {
+    "hu": "Az ügynök egy térképen látja, mit tud a Haszno: a te szavaidtól a jó skillig, az eszközig és a leírásig. A hosszabb kéréseknél is hamarabb a jó helyen kezdi.",
+    "en": "The agent has a map of what Haszno can do: from your words to the right skill, tool and guide, so it starts in the right place sooner."
+  },
   "0.11.2": {
     "hu": "Közzététel előtt az ügynök az egész webshopot átnézi: halott linkek, mintaszövegek, hiányzó jogi adatok. A fejléc menüjét és a hírsávot is be tudja állítani.",
     "en": "Before publishing, the agent checks the whole webshop: dead links, sample texts, missing legal data. It can also set the header menu and the announcement bar."
