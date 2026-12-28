@@ -1,4 +1,8 @@
 {
+  "0.11.2": {
+    "hu": "Közzététel előtt az ügynök az egész webshopot átnézi: halott linkek, mintaszövegek, hiányzó jogi adatok. A fejléc menüjét és a hírsávot is be tudja állítani.",
+    "en": "Before publishing, the agent checks the whole webshop: dead links, sample texts, missing legal data. It can also set the header menu and the announcement bar."
+  },
   "0.11.1": {
     "hu": "Biztonságosabb: az elemző ügynökök csak olvasó eszközöket kapnak, az üzenet a megfelelő csatornán megy, és a kosáremlékeztető minden levele leállítható.",
     "en": "Safer: the advisor agents have reading tools only, a reply goes through the right channel, and stopping the cart reminder stops all of its letters."
