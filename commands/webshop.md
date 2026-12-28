@@ -29,6 +29,7 @@ and that is the owner's step.
    without `--dry-run`. Colours, fonts and logo: `haszno webshop brand --base-version <n>`.
    On a version conflict, read again and rebuild. Never guess a version number.
 5. **Validate.** `haszno webshop validate`. Fix errors inside the approved change; anything more needs a new yes.
+   Going live next? `haszno_webshop_health` (hosted) as well: show what it finds, repair only after a yes.
 6. **Let the owner look** at the draft in the Haszno webshop editor, and wait for the opinion.
    `haszno webshop preview` gives the address of the published site: the draft is not visible there.
 7. **Publish: the owner does it** in Haszno, under Webshop → Ügynökök. A yes in the chat is not enough: the server

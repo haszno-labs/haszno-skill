@@ -2,11 +2,12 @@
 name: haszno-marketing
 description: >
   Bring buyers to a Haszno shop and win them back: newsletters, automatic letters, letter templates, abandoned carts, coupons,
-  reviews, Facebook, Instagram and X posts, occasions such as Black Friday, product titles in ads, Google Ads.
+  reviews, Facebook, Instagram and X posts, occasions such as Black Friday, product titles in ads, Google Ads,
+  letters from the shop's own domain, whether ChatGPT and other AI assistants recommend the shop.
   Use for: "send a newsletter to my buyers", "who left their cart", "schedule a post"; Hungarian: „írj
   hírlevelet az akcióról”, „ki hagyta ott a kosarát?”, „milyen automatikus levelek mennek ki?”, „írj posztot a
   boltnak”, „kérjünk értékelést a vevőktől”, „mire készüljek a következő hetekben?”, „állítsd le a veszteséges
-  Google Ads kampányt”. Not for blog articles (haszno-webshop) and not for marketplace ads (haszno).
+  Google Ads kampányt”, „ajánlja a ChatGPT a boltomat?”, „saját domainről menjenek a leveleim”. Not for blog articles (haszno-webshop) and not for marketplace ads (haszno).
 ---
 
 # Haszno marketing
@@ -24,6 +25,8 @@ description: >
 | Coupons | `haszno_list_coupons` |
 | What is coming up | `haszno_list_occasions` |
 | Product titles in Google and Meta ads | `haszno_catalog_list_feed_titles` |
+| Do AI assistants recommend the shop | `haszno_ai_visibility_weeks` |
+| Own domain for letters, usage and bounces | `haszno_mailer_overview`, `haszno_mailer_stats` |
 
 ## Newsletter
 
@@ -53,6 +56,22 @@ The owner can also ask for changes in the chat of the template editor: `haszno-w
 
 Page: https://haszno.com/app/mailer/sablonok. Sending is done by a program with `POST /api/mailer/emails`, and that goes to real people at once: do not call it to try something out.
 
+## Own domain for letters (Haszno Mail)
+
+For letters of the owner's own program, from its own domain. `haszno_mailer_overview` says what is missing (`next`).
+
+1. Ask for the domain, never guess it. `haszno_mailer_domain_add` after a yes. The first one also switches Haszno Mail on; both are free.
+2. `haszno_mailer_domain` gives the DNS records. Hand them over letter for letter: the owner adds them at the domain's provider beside the existing ones, and deletes nothing.
+3. `haszno_mailer_domain_verify`, and read the domain again a minute later. DNS can take hours: do not repeat it in a loop.
+
+`haszno_mailer_stats`: opened or clicked `null` means not measured. No tool sends a letter here. [Parameters](../haszno/references/tools/mailer.md).
+
+## Do AI assistants recommend the shop?
+
+`haszno_ai_visibility_weeks`: who named it last week (ChatGPT, Gemini, …), in which place, what changed. An assistant that is not in the answer is unknown, not „nem ajánlja”.
+Say when it was measured (`measuredAt`). `waiting` or `off`: nothing was measured. Switching the weekly measuring on is a yes of its own: it may e-mail the owner.
+What to repair: `haszno_webshop_aeo_check`, then `haszno_webshop_aeo_skill`. Never promise a recommendation.
+
 ## Posts
 
 1. Write one text per account: X takes 280 characters, Instagram needs a picture, which the owner adds at https://haszno.com/app/posztolj.
@@ -74,7 +93,7 @@ Page: https://haszno.com/app/mailer/sablonok. Sending is done by a program with 
 
 The request itself is not the yes, also when it sounds like an order: show what would happen, end your turn with the question, and write only after the answer.
 
-[Safety rules](../haszno/references/safety.md) apply: ask the user first for every letter, switch, post, coupon, review decision and title. A yes to the text is not a yes to sending.
+[Safety rules](../haszno/references/safety.md) apply: ask the user first for every letter, switch, post, coupon, review decision, title and domain. A yes to the text is not a yes to sending.
 
 ## Common mistakes
 

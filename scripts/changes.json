@@ -1,4 +1,8 @@
 {
+  "0.12.0": {
+    "hu": "Napi csomagolás és leltár, boltbiztonság és telepítések, webshop-ellenőrzés közzététel előtt; bármelyik MCP-eszköz a terminálból: haszno tool. Új: /haszno:pack, /haszno:security.",
+    "en": "Daily packing and stocktake, shop security and deployments, a webshop check before publishing; any MCP tool from the terminal: haszno tool. New: /haszno:pack, /haszno:security."
+  },
   "0.11.0": {
     "hu": "Új: Haszno Számla, a Haszno saját számlázója. Tesztszámla kiállítása, sztornó és a NAV válasza, mindig előnézettel. Éles számlát még nem készít.",
     "en": "New: Haszno's own invoicing. Test invoices, reversals and the answer of NAV, always previewed. It makes no live invoices yet."

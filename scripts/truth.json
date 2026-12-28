@@ -1,7 +1,7 @@
 {
   "versions": {
-    "cli": "0.32.0",
-    "mcp": "0.16.1"
+    "cli": "0.35.0",
+    "mcp": "0.16.2"
   },
   "cli": [
     "account doctor",
@@ -111,6 +111,10 @@
     "data trend",
     "data usage",
     "data watch",
+    "deploy help",
+    "deploy log",
+    "deploy redeploy",
+    "deploy status",
     "docs help",
     "docs list",
     "docs open",
@@ -188,6 +192,10 @@
     "mailer stats",
     "mailer status",
     "mailer webhooks",
+    "media create",
+    "media get",
+    "media help",
+    "media list",
     "modules cancel",
     "modules enable",
     "modules help",
@@ -208,6 +216,12 @@
     "orders ship",
     "orders show",
     "orders watch",
+    "pack close",
+    "pack done",
+    "pack help",
+    "pack labels",
+    "pack list",
+    "pack undo",
     "peers accept",
     "peers help",
     "peers invite",
@@ -266,6 +280,9 @@
     "rules templates",
     "rules trigger",
     "rules update",
+    "security help",
+    "security list",
+    "security plan",
     "shop activate",
     "shop categories",
     "shop delete",
@@ -299,6 +316,8 @@
     "shop watch",
     "signup",
     "star",
+    "stock count",
+    "stock help",
     "stores diagnose",
     "stores show",
     "stores texts",
@@ -353,6 +372,9 @@
     "tokens help",
     "tokens list",
     "tokens revoke",
+    "tool describe",
+    "tool list",
+    "tool ls",
     "update disable",
     "update enable",
     "update help",
@@ -693,6 +715,20 @@
     "data task": [],
     "data trend": [],
     "data usage": [],
+    "deploy": [],
+    "deploy log": [
+      "--lines",
+      "--on"
+    ],
+    "deploy redeploy": [
+      "--on",
+      "--timeout",
+      "--wait",
+      "--yes"
+    ],
+    "deploy status": [
+      "--on"
+    ],
     "docs": [],
     "docs list": [
       "--lang",
@@ -962,6 +998,29 @@
       "--days"
     ],
     "mailer status": [],
+    "media": [],
+    "media create": [
+      "--aspect",
+      "--count",
+      "--image",
+      "--max",
+      "--model",
+      "--no-wait",
+      "--out",
+      "--resolution",
+      "--seconds",
+      "--swap",
+      "--video",
+      "--yes"
+    ],
+    "media get": [
+      "--out",
+      "--wait"
+    ],
+    "media list": [
+      "--kind",
+      "--limit"
+    ],
     "modules": [],
     "modules cancel": [
       "--yes"
@@ -1010,6 +1069,23 @@
     "orders show": [],
     "orders watch": [
       "--interval"
+    ],
+    "pack": [
+      "--yes"
+    ],
+    "pack close": [
+      "--yes"
+    ],
+    "pack done": [
+      "--yes"
+    ],
+    "pack labels": [
+      "--print",
+      "--yes"
+    ],
+    "pack list": [],
+    "pack undo": [
+      "--yes"
     ],
     "peers": [],
     "peers accept": [
@@ -1197,6 +1273,12 @@
       "--trigger",
       "--yes"
     ],
+    "security": [],
+    "security list": [
+      "--fail-on",
+      "--site"
+    ],
+    "security plan": [],
     "shop": [],
     "shop activate": [],
     "shop categories": [],
@@ -1310,6 +1392,12 @@
       "--tax-number"
     ],
     "star": [
+      "--yes"
+    ],
+    "stock": [],
+    "stock count": [
+      "--list-version",
+      "--scan",
       "--yes"
     ],
     "stores": [
@@ -1657,6 +1745,13 @@
     ],
     "tokens list": [],
     "tokens revoke": [],
+    "tool": [
+      "--args",
+      "--yes"
+    ],
+    "tool describe": [],
+    "tool list": [],
+    "tool ls": [],
     "update": [],
     "update disable": [],
     "update enable": [],
@@ -1953,6 +2048,7 @@
     "haszno_withdraw_action"
   ],
   "hostedOnlyTools": [
+    "haszno_ai_visibility_weeks",
     "haszno_analysis_get",
     "haszno_analysis_market",
     "haszno_analysis_site_check",
@@ -1975,6 +2071,7 @@
     "haszno_blog_unpublish",
     "haszno_blog_upload_image",
     "haszno_cancel_order",
+    "haszno_carrier_close_day",
     "haszno_catalog_add_to_import_list",
     "haszno_catalog_apply_recommended_prices",
     "haszno_catalog_approve_proposals",
@@ -2012,10 +2109,17 @@
     "haszno_catalog_update_product",
     "haszno_catalog_update_rule",
     "haszno_compare_sales",
+    "haszno_coolify_app_log",
+    "haszno_coolify_deployment",
+    "haszno_coolify_deployments",
+    "haszno_coolify_overview",
+    "haszno_coolify_redeploy",
+    "haszno_coolify_restart",
     "haszno_create_coupon",
     "haszno_create_order_invoice",
     "haszno_create_order_shipping_label",
     "haszno_create_purchase_draft",
+    "haszno_credits",
     "haszno_decide_return",
     "haszno_delete_coupon",
     "haszno_editor_finish",
@@ -2047,6 +2151,8 @@
     "haszno_get_warranty_claim",
     "haszno_google_text_results",
     "haszno_incoming_messages",
+    "haszno_labels_print",
+    "haszno_labels_today",
     "haszno_list_abandoned_carts",
     "haszno_list_approvals",
     "haszno_list_auto_emails",
@@ -2068,6 +2174,11 @@
     "haszno_mail_read",
     "haszno_mail_save_draft",
     "haszno_mail_send",
+    "haszno_mailer_domain",
+    "haszno_mailer_domain_add",
+    "haszno_mailer_domain_verify",
+    "haszno_mailer_overview",
+    "haszno_mailer_stats",
     "haszno_mark_order_cod_refused",
     "haszno_market_brand",
     "haszno_market_changes",
@@ -2087,6 +2198,8 @@
     "haszno_moderate_review",
     "haszno_onboarding_skill",
     "haszno_order_diagnostics_skill",
+    "haszno_packing_list",
+    "haszno_packing_mark",
     "haszno_reject_order",
     "haszno_reply_to_conversation",
     "haszno_request_campaign_start",
@@ -2104,11 +2217,22 @@
     "haszno_set_order_note",
     "haszno_set_shipping_rules",
     "haszno_ship_order",
+    "haszno_shop_security",
+    "haszno_shop_security_repair_plan",
+    "haszno_shop_security_request_repair",
+    "haszno_shop_uptime",
     "haszno_site_builder_skill",
     "haszno_site_topic",
     "haszno_social_list_posts",
     "haszno_social_retry_post",
     "haszno_social_save_post",
+    "haszno_stock_count_add",
+    "haszno_stock_count_check",
+    "haszno_stock_count_find",
+    "haszno_stock_count_get",
+    "haszno_stock_count_remove",
+    "haszno_stock_count_save",
+    "haszno_stock_count_undo",
     "haszno_store_apply_text_batch",
     "haszno_store_diagnose",
     "haszno_store_get_product",
@@ -2149,12 +2273,19 @@
     "haszno_update_occasion",
     "haszno_update_shop_settings",
     "haszno_upload_url",
+    "haszno_vercel_cancel",
+    "haszno_vercel_deployment",
+    "haszno_vercel_deployments",
+    "haszno_vercel_overview",
+    "haszno_vercel_redeploy",
     "haszno_watch_competitor",
     "haszno_watchers_dismiss",
     "haszno_watchers_list",
     "haszno_watchers_request_action",
     "haszno_watchers_run",
     "haszno_watchers_set",
+    "haszno_webshop_aeo_check",
+    "haszno_webshop_aeo_skill",
     "haszno_webshop_apply_theme_patch",
     "haszno_webshop_blog_get",
     "haszno_webshop_blog_list",
@@ -2165,7 +2296,10 @@
     "haszno_webshop_design_list",
     "haszno_webshop_design_upload",
     "haszno_webshop_designs",
+    "haszno_webshop_element_stats",
     "haszno_webshop_get_theme",
+    "haszno_webshop_health",
+    "haszno_webshop_health_fix",
     "haszno_webshop_inspect",
     "haszno_webshop_inspect_page",
     "haszno_webshop_list",
@@ -2173,7 +2307,10 @@
     "haszno_webshop_list_widgets",
     "haszno_webshop_page_batch",
     "haszno_webshop_publish",
+    "haszno_webshop_review_comment_update",
+    "haszno_webshop_review_comments",
     "haszno_webshop_set_brand",
+    "haszno_webshop_set_site",
     "haszno_webshop_template_apply",
     "haszno_webshop_template_delete",
     "haszno_webshop_template_get",
