@@ -15,7 +15,9 @@ Haszno must answer and be signed in. If not, point to `/haszno:setup` and stop.
 ## Plan
 
 Read what waits, sort it by urgency, show it, then handle what the user picks. For a long list the `order-advisor` agent
-can do the reading.
+can do the reading, only when this session's Haszno tools start with
+`mcp__plugin_haszno_haszno__`, `mcp__haszno__` or `mcp__Haszno_MCP__`: it has no others. Otherwise (another connector name, or only the
+command line) do the reading here.
 
 ## Steps
 
@@ -30,10 +32,14 @@ can do the reading.
 5. **Ask which one to handle.** The steps and their traps are in
    `${CLAUDE_PLUGIN_ROOT}/skills/haszno-orders/SKILL.md`. Show the change and ask the user first, for each order: the request
    itself is not yet the yes.
+   **A message:** answer with the tool that `openWith` names for its `source`; `haszno_reply_to_conversation` only for `company_chat`
+   (a supplier or reseller). Name the recipient before sending. The buyer of an ordinary webshop order cannot be written to from
+   Haszno: say so, and offer a text for the owner's own mailbox.
 
 ## Verification
 
-- `next` in a list means more rows: read on, or say that the list goes on.
+- `next` in a list means more rows: read on, or say that the list goes on. `more` in `haszno_incoming_messages`: call it with a
+  higher `limit` (at most 100). `truncated`: say how many are missing.
 - A source that did not answer is „nem tudtam megnézni”, never „nincs”.
 - After a write read the order or the return again. After a timeout read first, never send it twice.
 

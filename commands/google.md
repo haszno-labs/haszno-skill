@@ -15,7 +15,10 @@ Haszno must answer and be signed in. If not, point to `/haszno:setup` and stop.
 ## Plan
 
 Read the guide, pick the site and the searches worth the work, check a few pages, propose fixes, stop.
-For several sites or many pages, the `google-advisor` agent can do the reading.
+For several sites or many pages, the `google-advisor` agent can do the reading, only when this session's Haszno tools start with
+`mcp__plugin_haszno_haszno__`, `mcp__haszno__` or `mcp__Haszno_MCP__`: it has no others. Otherwise (another connector name, or only the
+command line) do the reading here.
+For a service site run `haszno_site_topic` first (step 4) and put its answer into the brief: the agent cannot call it.
 
 ## Steps
 

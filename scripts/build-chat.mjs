@@ -5,10 +5,11 @@
 // scripts/chat.json lists the pages to leave out and the few passages that need other words in a chat; a passage that is
 // no longer in the source stops the build, so the two cannot drift apart unseen.
 // Usage: node scripts/build-chat.mjs [folder] [--dropped]   writes <folder>/haszno.zip (default dist/chat; needs `zip`);
+//   a `haszno` folder or haszno.zip there that this script did not make is never deleted: it stops instead
 //   --dropped also prints everything that was left out, for reading over after a change
 // Exit code: 0 built, 1 the text is not right for a chat (nothing is zipped), 2 it could not run
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, readdirSync, readFileSync, rmSync, utimesSync, writeFileSync } from 'node:fs';
+import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, rmSync, utimesSync, writeFileSync } from 'node:fs';
 import { dirname, join, posix, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
@@ -17,6 +18,7 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 
 /** What only makes sense in a terminal or in a coding tool. */
 export const TERMINAL = /`haszno (?:[a-z<]|`)|\bhaszno (?:[a-z-]+ )+--?[a-z]|\/haszno:|`\/mcp`|(?<![\w-])--[a-z]|\bCLI\b|\b(?:npx|npm|curl|jq|bash|cron|crontab|stdin|stdout)\b|[Tt]erminál|\b[Tt]erminal\b|install\.sh|~\/|\bhooks?\b/;
+const MADE_HERE = '.made-by-build-chat'; // in the folder this script writes, not in the zip: only such a folder is deleted
 const GONE = '\0'; // stands for a link to a page that is left out
 
 const COMMAND = '`(?:haszno [a-z]|\\/haszno:|\\/mcp|--[a-z])[^`]*`(?: parancs(?:ot|csal)?)?(?: \\([^()]*\\))?';
@@ -168,8 +170,15 @@ function main(args) {
     console.error(problems.join('\n'));
     return 1;
   }
-  rmSync(join(folder, 'haszno'), { recursive: true, force: true });
-  rmSync(join(folder, 'haszno.zip'), { force: true });
+  const [built, zip] = [join(folder, 'haszno'), join(folder, 'haszno.zip')];
+  if (!existsSync(join(built, MADE_HERE))) {
+    const foreign = [built, zip].find((path) => lstatSync(path, { throwIfNoEntry: false }));
+    if (foreign) throw new Error(`${foreign} was not made by this script (or by an older version of it): move it away, or name another folder`);
+  }
+  rmSync(built, { recursive: true, force: true });
+  rmSync(zip, { force: true });
+  mkdirSync(built, { recursive: true });
+  writeFileSync(join(built, MADE_HERE), '');
   const day = new Date('2026-01-01T00:00:00Z'); // the same source gives the same file
   for (const [path, text] of pages) {
     mkdirSync(join(folder, dirname(path)), { recursive: true });
@@ -177,7 +186,7 @@ function main(args) {
     utimesSync(join(folder, path), day, day);
   }
   execFileSync('zip', ['-q', '-X', '-D', 'haszno.zip', ...pages.keys()], { cwd: folder, env: { ...process.env, TZ: 'UTC' } });
-  console.log(`${join(folder, 'haszno.zip')}: ${pages.size} pages`);
+  console.log(`${zip}: ${pages.size} pages`);
   return 0;
 }
 

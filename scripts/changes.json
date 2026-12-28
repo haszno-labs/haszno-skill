@@ -1,4 +1,8 @@
 {
+  "0.11.1": {
+    "hu": "Biztonságosabb: az elemző ügynökök csak olvasó eszközöket kapnak, az üzenet a megfelelő csatornán megy, és a kosáremlékeztető minden levele leállítható.",
+    "en": "Safer: the advisor agents have reading tools only, a reply goes through the right channel, and stopping the cart reminder stops all of its letters."
+  },
   "0.11.0": {
     "hu": "Új: Haszno Számla, a Haszno saját számlázója. Tesztszámla kiállítása, sztornó és a NAV válasza, mindig előnézettel. Éles számlát még nem készít.",
     "en": "New: Haszno's own invoicing. Test invoices, reversals and the answer of NAV, always previewed. It makes no live invoices yet."

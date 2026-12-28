@@ -21,7 +21,8 @@ Find the weak texts, write better ones from the store's own facts, show old and 
 
 Full recipe: `${CLAUDE_PLUGIN_ROOT}/skills/haszno/references/recipes/32-improve-product-texts.md`.
 
-1. **Pick.** `haszno_store_list_products` with `band: "bad"` and `sort: "score-asc"`. Say how many weak ones there are in all.
+1. **Pick.** `haszno_store_list_products` with `band: "bad"` and `sort: "score-asc"`, then with `band: "none"`: no focus keyword
+   yet, so no score, and often no text either (`descriptionMissing: true` first). Say how many there are of both.
 2. **Read** each with `haszno_store_get_product`. No fact, no claim: list what the owner should add.
 3. **Write,** then preview: `haszno_store_preview_text_batch`, or `haszno_store_update_product_texts` without `confirm` for one.
 4. **Show every old and new text** and ask. One yes covers this preview only.
