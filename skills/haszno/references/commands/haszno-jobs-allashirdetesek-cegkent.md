@@ -1,4 +1,4 @@
-## `haszno jobs` — Álláshirdetések cégként _(READ / WRITE)_
+## `haszno jobs` — álláskeresés, és álláshirdetések cégként _(READ / WRITE)_
 
 ### `haszno jobs search [text]`, `best`, `chance <id>` _(read, CLI 0.37.0+)_
 

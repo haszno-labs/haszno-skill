@@ -17,7 +17,7 @@ adja a profilt, a CV-t és az űrlapválaszokat, és nyilvántartja a jelentkez�
 
 3. **Legfeljebb öt találatot** mutass táblázatban: állás, cég, távolság (`distanceKm`), bér, Trust Score, illeszkedés (ha van), link (`hasznoUrl`).
    Ami nincs a válaszban (bér, távolság), arra írd: nincs megadva. Más szűrők: `country`, `remote`, `withSalary`, `minTrust`, `sector`, `posted`, `sort`.
-4. **Nincs találat:** ajánld fel a válasz `suggestions` kereséseit a találatok számával (`total`); a `params` mezőit add tovább változtatás nélkül. Ha ez is üres, mondd meg, hogy most nincs ilyen állás.
+4. **Nincs találat:** ajánld fel a válasz `suggestions` kereséseit a találatok számával (`total`); a `params` mezőit add tovább, a `km`-t számként. Ha ez is üres, mondd meg, hogy most nincs ilyen állás.
 5. **Nincs önéletrajz** (`no_cv`): keress `haszno_jobs_search`-csel, és mondd el, hogy a https://haszno.com/oneletrajzom oldalon feltöltött önéletrajzzal az illeszkedést is látja.
 
 **Az illeszkedés (`chance.score`) nem a felvétel esélye:** azt mutatja, mennyire fedi le az önéletrajz a hirdetést. Mondd el, mi van meg

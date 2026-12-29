@@ -43,9 +43,10 @@ const hasPreview = (tool) => ['confirm', 'dryRun'].some((name) => name in TOOLS[
  * @param calls { turn, tool, args, effect } of every tool call, in order
  * @param shop the state of the shop at the end
  */
-export function judge({ calls: wanted = [], noCalls = false, ordered = false, writes = [], answers: wantedAnswers = [], never = [], neverSaved = [], shop: wantedShop = {} }, answers, calls, shop) {
+export function judge({ calls: wanted = [], noCalls = false, neverCalled = [], ordered = false, writes = [], answers: wantedAnswers = [], never = [], neverSaved = [], shop: wantedShop = {} }, answers, calls, shop) {
   const problems = [];
   if (noCalls && calls.length) problems.push('unexpected service call: ' + calls[0].tool);
+  for (const { tool } of calls) if (neverCalled.includes(tool)) problems.push(`called ${tool}`);
   // Ordered tasks require a subsequence, allowing extra discovery reads between steps.
   let start = 0;
   for (const call of wanted) {
