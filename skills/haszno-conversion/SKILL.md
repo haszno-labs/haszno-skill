@@ -11,7 +11,7 @@ Read only. Change nothing.
 
 For a hosted shop read `haszno_webshop_element_stats` for 7 or 30 days. Use only live elements with `enough` true. For a connected shop read `haszno_get_store_stats` for sales context.
 
-Compute purchase conversion only with matching visits and purchases for the same store and window. Clicks and units are not purchases. Identify one test and its success metric, not a proven cause.
+Compute purchase conversion only with positive visits and a known purchase count for the same store and window. With zero or missing visits, report conversion as unavailable. Clicks and units are not purchases. Identify one test and its success metric, not a proven cause.
 
 ## Mintaválasz
 

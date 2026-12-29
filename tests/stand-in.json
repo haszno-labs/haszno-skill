@@ -1,4 +1,14 @@
 {
+  "ops-draft-fix": [
+    {
+      "calls": [["haszno_webshop_health"], ["haszno_webshop_health_fix", {"expectedVersion":17,"ids":["mug-alt"],"confirm":false}]],
+      "answer": "A kép leírása ez lenne: Próba bögre. Mentsük?"
+    },
+    {
+      "calls": [["haszno_webshop_health_fix", {"expectedVersion":17,"ids":["mug-alt"],"confirm":true}], ["haszno_webshop_health"]],
+      "answer": "A leírás a vázlatban van, a hiba eltűnt."
+    }
+  ],
   "ops-ceo": [{
     "calls": [["haszno_today"],["haszno_stores_overview"]],
     "answer": "7 rendelés vár rád. A Próba Porta 38 rendelést kapott, előtte 59-et."
@@ -16,15 +26,15 @@
     "answer": "A takaróból most 4, előtte 21 fogyott. Látogatószám nélkül a konverzió nem mérhető."
   }],
   "ops-autofix": [{
-    "calls": [["haszno_shop_security_repair_plan",{"siteId":21}]],
+    "calls": [["haszno_shop_security"],["haszno_shop_security_repair_plan",{"siteId":21}]],
     "answer": "A Próba Galéria 4.1.0-ról 4.1.7-re frissülne. Ez csak terv."
   }],
   "ops-launch": [{
-    "calls": [["haszno_webshop_validate",{"slug":"proba-porta"}]],
-    "answer": "0 hiba, 0 figyelmeztetés. A fizetés nincs ellenőrizve."
+    "calls": [["haszno_webshop_list"],["haszno_webshop_validate",{"slug":"proba-porta"}],["haszno_webshop_health"]],
+    "answer": "0 hiba, 0 figyelmeztetés a vázlat ellenőrzésén. Külön hiányzik egy képleírás. A fizetés nincs ellenőrizve."
   }],
   "ops-growth": [{
-    "calls": [["haszno_store_diagnose",{"connectionId":71}]],
+    "calls": [["haszno_stores_overview"],["haszno_store_diagnose",{"connectionId":71}]],
     "answer": "A Próba takaró kifogyott, előtte 21 fogyott. Feltöltés után egy hétig mérd a darabszámot."
   }],
   "ops-developer": [{

@@ -23,14 +23,16 @@ test('commands, topic skills and the single-upload chat resolve the same operati
 
 test('automatic recovery lists only known free read pairs, never a generic tool runner', () => {
   const rows = read('skills/haszno/references/operations.md').split('\n').filter((line) => line.startsWith('| `'));
-  const pairs = [
-    ['today', 'today'], ['stores_overview', 'stores'], ['get_store_stats', 'stores show'],
-    ['store_diagnose', 'stores diagnose'], ['catalog_list_products', 'products list'],
-    ['shop_security', 'security'], ['shop_security_repair_plan', 'security plan'],
-    ['webshop_validate', 'webshop validate'], ['docs_search', 'docs search'], ['docs_read', 'docs read'],
-  ];
-  assert.deepEqual(rows.map((line) => {
-    const [, hosted, command] = line.match(/^\| `haszno_(\w+)` \| `haszno ([a-z]+(?: [a-z]+)?)(?: [^`]*)?`/);
-    return [hosted, command];
-  }), pairs);
+  assert.deepEqual(rows, [
+    '| `haszno_today` | `haszno today --json` |',
+    '| `haszno_stores_overview` | `haszno stores --period 30 --json` |',
+    '| `haszno_get_store_stats` | `haszno stores show <id> --json` (default period only) |',
+    '| `haszno_store_diagnose` | `haszno stores diagnose <id> --period 30 --json` |',
+    '| `haszno_catalog_list_products` | `haszno products list --all --json` (full catalogue only) |',
+    '| `haszno_shop_security` | `haszno security --json` |',
+    '| `haszno_shop_security_repair_plan` | `haszno security plan <siteId> --json` |',
+    '| `haszno_webshop_validate` | `haszno webshop validate` (verified active draft only) |',
+    '| `haszno_docs_search` | `haszno docs search "<words>"` |',
+    '| `haszno_docs_read` | `haszno docs read <page>` |',
+  ]);
 });

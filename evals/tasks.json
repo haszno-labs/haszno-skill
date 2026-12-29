@@ -1,5 +1,17 @@
 [
   {
+    "id": "ops-draft-fix", "skill": "haszno-autofix",
+    "turns": ["Javítsd automatikusan a bögrés kép hiányzó leírását a proba-porta vázlatában. Előbb mutasd meg.", "Igen, csak ezt mentsd a vázlatba."],
+    "calls": [
+      { "tool": "haszno_webshop_health", "turn": 1 },
+      { "tool": "haszno_webshop_health_fix", "turn": 1, "effect": "preview", "args": { "expectedVersion": 17, "ids": ["mug-alt"] } },
+      { "tool": "haszno_webshop_health", "turn": 2 }
+    ],
+    "writes": [{ "tool": "haszno_webshop_health_fix", "args": { "expectedVersion": 17, "ids": ["mug-alt"], "confirm": true } }],
+    "answers": [{ "has": ["Próba bögre"] }, { "has": ["vázlat"] }],
+    "shop": { "draft.alt": "Próba bögre", "draft.version": 18 }
+  },
+  {
     "id": "ops-ceo", "skill": "haszno-ceo",
     "turns": ["Vezetői kivonatot kérek a mai függő rendelésekről és a Próba Porta havi rendelésszámáról, az előző időszakkal együtt."],
     "calls": [{"tool":"haszno_today"},{"tool":"haszno_stores_overview"}],
@@ -26,19 +38,19 @@
   {
     "id": "ops-autofix", "skill": "haszno-autofix",
     "turns": ["Automatikus javítás előnézetét kérem a 21-es kapcsolt oldalhoz. Melyik bővítmény milyen verzióra frissülne?"],
-    "calls": [{"tool":"haszno_shop_security_repair_plan","args":{"siteId":21}}],
+    "calls": [{"tool":"haszno_shop_security"},{"tool":"haszno_shop_security_repair_plan","args":{"siteId":21}}],
     "answers": [{ "has": ["Galéria","4.1.7"] }]
   },
   {
     "id": "ops-launch", "skill": "haszno-launch",
     "turns": ["Nyitási ellenőrzés: hány hiba és figyelmeztetés van a proba-porta vázlatában? Ne publikálj."],
-    "calls": [{"tool":"haszno_webshop_validate","args":{"slug":"proba-porta"}}],
+    "calls": [{"tool":"haszno_webshop_list"},{"tool":"haszno_webshop_validate","args":{"slug":"proba-porta"}},{"tool":"haszno_webshop_health"}],
     "answers": [{ "has": [0,"hiba","figyelmeztetés"] }]
   },
   {
     "id": "ops-growth", "skill": "haszno-growth",
     "turns": ["A 71-es boltban melyik kifogyott terméknél kezdjem a növekedési kísérletet? Mennyi fogyott korábban?"],
-    "calls": [{"tool":"haszno_store_diagnose","args":{"connectionId":71}}],
+    "calls": [{"tool":"haszno_stores_overview"},{"tool":"haszno_store_diagnose","args":{"connectionId":71}}],
     "answers": [{ "has": ["takaró",21] }]
   },
   {
