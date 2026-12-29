@@ -9,7 +9,8 @@
   @media (prefers-color-scheme: dark) { :root { --bg: #111615; --card: #1a2120; --text: #e8eeed; --muted: #a3b1af; --line: #34403e; } }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
-  body { background: var(--bg); color: var(--text); font: 16px/1.5 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-wrap: anywhere; }
+  html { min-height: 100%; }
+  body { min-height: 100vh; background: var(--bg); color: var(--text); font: 16px/1.5 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-wrap: anywhere; }
   main { max-width: 960px; margin: 0 auto; padding: 24px 16px 48px; }
   h1 { font-size: 1.6rem; line-height: 1.25; margin: 0 0 8px; }
   h2 { font-size: 1.05rem; margin: 24px 0 8px; }
@@ -235,11 +236,11 @@ labels (optional): replaces the words of the page, for example in the owner's la
   });
 
   var start = null;
-  app.addEventListener("touchstart", function (event) {
+  document.addEventListener("touchstart", function (event) {
     var touch = event.touches[0];
     start = event.touches.length === 1 && !event.target.closest(".scroll") ? { x: touch.clientX, y: touch.clientY } : null;
   }, { passive: true });
-  app.addEventListener("touchend", function (event) {
+  document.addEventListener("touchend", function (event) {
     if (!start) return;
     var x = event.changedTouches[0].clientX - start.x;
     var y = event.changedTouches[0].clientY - start.y;
