@@ -20,6 +20,8 @@ A plugin that makes your coding agent know Haszno, like the Vercel plugin does f
 | `haszno` skill | The whole platform: how your shops are doing, orders, stock, product texts, marketplace. One page of safety rules and step-by-step recipes |
 | Topic skills | `haszno-api`, `haszno-pricing`, `haszno-market-data`, `haszno-webshop`, `haszno-connect-shop`, `haszno-booking`, `haszno-orders`, `haszno-packing`, `haszno-shop-health`, `haszno-marketing`, `haszno-restaurant-gym`, `haszno-supplier`, `haszno-szamlazo`, `haszno-szamlazzhu`, `haszno-watchers`: the agent loads only what the task needs |
 | Commands | `/haszno:setup`, `/haszno:status`, `/haszno:prices`, `/haszno:google`, `/haszno:webshop`, `/haszno:orders`, `/haszno:texts`, `/haszno:restock`, `/haszno:pack`, `/haszno:security`, `/haszno:feedback` |
+| Operations | `haszno-ceo`, `haszno-profit`, `haszno-competitors`, `haszno-conversion`, `haszno-autofix`, `haszno-launch`, `haszno-growth`, `haszno-developer`, `haszno-learn` |
+| Shortcuts | `/haszno:ceo`, `/haszno:profit`, `/haszno:competitors`, `/haszno:conversion`, `/haszno:autofix`, `/haszno:launch`, `/haszno:growth`, `/haszno:developer`, `/haszno:learn` |
 | Specialist agents | `pricing-advisor`, `order-advisor`, `google-advisor`, `webshop-builder`, `integration-engineer` |
 | Session start | A few lines of context, only in a folder that uses Haszno |
 
@@ -242,7 +244,7 @@ A change that people install needs a new `version` in `package.json` (and in `.c
 `scripts/changes.json`; `node scripts/release.mjs check` tells you, and `node scripts/release.mjs accepted` whether the copies of the last
 release would take it. They never take a new allowance in `scripts/scan-allow.json` for a page of the skill: if the scan stops a page, change the page. After the merge the release workflow makes the tag and the release.
 
-Does an agent finish everyday tasks with this skill? `node scripts/eval-tasks.mjs <model>` gives it 47 tasks in Hungarian
+Does an agent finish everyday tasks with this skill? `node scripts/eval-tasks.mjs <model>` gives it 56 tasks in Hungarian
 in a made-up shop behind a pretend server, never in a real one, and checks facts: the tools called, nothing written before
 the owner's yes, the right figures. It uses your signed-in `claude` command and spends its quota. For a few tasks only, add
 their names from `evals/tasks.json`.

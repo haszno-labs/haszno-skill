@@ -1,4 +1,8 @@
 {
+  "0.13.0": {
+    "hu": "Kilenc új parancs a vezetői összefoglalótól a nyitási ellenőrzésig. Beállítások mentése csak külön hozzájárulással, biztonságos átadás másik kliensnek.",
+    "en": "Nine new commands from owner briefings to launch checks, with opt-in reporting preferences and safe handoff between clients."
+  },
   "0.12.1": {
     "hu": "Az ügynök egy térképen látja, mit tud a Haszno: a te szavaidtól a jó skillig, az eszközig és a leírásig. A hosszabb kéréseknél is hamarabb a jó helyen kezdi.",
     "en": "The agent has a map of what Haszno can do: from your words to the right skill, tool and guide, so it starts in the right place sooner."
