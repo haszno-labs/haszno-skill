@@ -15,7 +15,9 @@ For a hosted draft, read `haszno_webshop_health`. Preview only selected fixable 
 
 If the schema does not guarantee a preview or the selection is empty, stop with a plan. Otherwise show the diff and remaining risks.
 
-Only on fresh explicit consent for that exact preview, with unchanged version and authorized hosted access, confirm once for the draft, then recheck health. On conflict preview again. Never publish.
+Only on fresh explicit consent for that exact preview, with unchanged version and authorized hosted access, confirm once for the draft, then recheck health. Never publish.
+
+On a version conflict discard consent, refresh health and rebuild the selection from unresolved findings only. Stop if none remain. Otherwise show a new preview and obtain new consent. On an uncertain save, read health to reconcile; never replay it.
 
 ## Mintaválasz
 

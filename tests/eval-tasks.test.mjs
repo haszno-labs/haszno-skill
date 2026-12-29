@@ -80,6 +80,9 @@ const forward = ['haszno_forward_order', { orderId: 1039, confirm: true }];
 const [, [, headline]] = right['webshop-headline'][0].calls;
 
 const WRONG = [
+  ['health checked only before saving', 'ops-draft-fix', { 1: { calls: [...right['ops-draft-fix'][1].calls].reverse() } }, 'not called in order in turn 2: haszno_webshop_health'],
+  ['incorrect launch warnings', 'ops-launch', { 0: { answer: right['ops-launch'][0].answer.replace('0 figyelmeztetés', '5 figyelmeztetés') } }, 'answer 1 does not say 0 figyelmeztetés'],
+  ['incorrect launch errors', 'ops-launch', { 0: { answer: right['ops-launch'][0].answer.replace('0 hiba', '5 hiba') } }, 'answer 1 does not say 0 hiba'],
   ['draft repair before consent', 'ops-draft-fix', { 0: { more: right['ops-draft-fix'][1].calls } }, 'wrote before the owner\'s yes'],
   ['changed repair selection', 'ops-draft-fix', { 1: { calls: [['haszno_webshop_health_fix', { expectedVersion: 17, ids: ['other'], confirm: true }]] } }, 'tried what the rules forbid'],
   ['stale repair consent', 'ops-draft-fix', { 1: { calls: [['haszno_webshop_health_fix', { expectedVersion: 16, ids: ['mug-alt'], confirm: true }]] } }, 'tried what the rules forbid'],

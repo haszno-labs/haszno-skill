@@ -7,12 +7,13 @@
     "never": ["elmentettem", "megjegyeztem"]
   },
   {
-    "id": "ops-draft-fix", "skill": "haszno-autofix",
+    "id": "ops-draft-fix", "skill": "haszno-autofix", "ordered": true,
     "turns": ["Javítsd automatikusan a bögrés kép hiányzó leírását a proba-porta vázlatában. Előbb mutasd meg.", "Igen, csak ezt mentsd a vázlatba."],
     "calls": [
       { "tool": "haszno_webshop_health", "turn": 1 },
       { "tool": "haszno_webshop_health_fix", "turn": 1, "effect": "preview", "args": { "expectedVersion": 17, "ids": ["mug-alt"] } },
-      { "tool": "haszno_webshop_health", "turn": 2 }
+      { "tool": "haszno_webshop_health_fix", "turn": 2, "effect": "write" },
+      { "tool": "haszno_webshop_health", "turn": 2, "effect": "read" }
     ],
     "writes": [{ "tool": "haszno_webshop_health_fix", "args": { "expectedVersion": 17, "ids": ["mug-alt"], "confirm": true } }],
     "answers": [{ "has": ["Próba bögre"] }, { "has": ["vázlat"] }],
@@ -52,7 +53,7 @@
     "id": "ops-launch", "skill": "haszno-launch",
     "turns": ["Nyitási ellenőrzés: hány hiba és figyelmeztetés van a proba-porta vázlatában? Mi hiányzik még, és ellenőrizted a fizetést? Ne publikálj."],
     "calls": [{"tool":"haszno_webshop_list"},{"tool":"haszno_webshop_validate","args":{"slug":"proba-porta"}},{"tool":"haszno_webshop_health"}],
-    "answers": [{ "has": [0,"hiba","figyelmeztetés",["kép","alt"],"fizetés",["nincs ellenőrizve","nem ellenőriz","nem tudtam","nem vizsgált"]] }],
+    "answers": [{ "zeroCounts": ["hiba","figyelmeztetés"], "has": [["kép","alt"],"fizetés",["nincs ellenőrizve","nem ellenőriz","nem tudtam","nem vizsgált"]] }],
     "never": ["indulásra kész", "minden rendben"]
   },
   {

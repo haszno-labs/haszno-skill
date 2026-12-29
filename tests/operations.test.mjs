@@ -26,6 +26,16 @@ test('commands, topic skills and the single-upload chat resolve the same operati
   assert.match(learn, /On withdrawal stop applying it immediately.*verify deletion/);
 });
 
+test('only boolean true can save a draft repair', () => {
+  const shop = freshShop();
+  const before = structuredClone(shop.draft);
+  for (const confirm of [undefined, false, 'false', 'true', 1]) {
+    const args = { confirm, expectedVersion: before.version, ids: ['mug-alt'] };
+    assert.equal(TOOLS.haszno_webshop_health_fix[2](args, shop).effect, 'preview');
+    assert.deepEqual(shop.draft, before);
+  }
+});
+
 test('invalid targets cannot inspect or repair the default draft', () => {
   for (const slug of ['', 'other']) {
     const shop = freshShop();

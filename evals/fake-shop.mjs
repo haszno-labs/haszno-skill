@@ -687,9 +687,9 @@ export const TOOLS = {
   }, ({ expectedVersion, ids, confirm, slug = 'proba-porta' }, { draft }) => {
     if (slug !== 'proba-porta') return refused('Wrong webshop.');
     if (expectedVersion !== draft.version || draft.alt) return refused('Stale repair: read health and preview again.');
-    if (ids?.length !== 1 || ids[0] !== 'mug-alt') return refused('Select the image description only.');
+    if (!Array.isArray(ids) || ids.length !== 1 || ids[0] !== 'mug-alt') return refused('Select the image description only.');
     const alt = 'Próba bögre';
-    if (!confirm) return unconfirmed('Add this image description to the draft only.', { alt });
+    if (confirm !== true) return unconfirmed('Add this image description to the draft only.', { alt });
     draft.alt = alt;
     draft.version++;
     return ok({ version: draft.version }, 'write');
