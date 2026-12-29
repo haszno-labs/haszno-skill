@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { buildChat } from '../scripts/build-chat.mjs';
+import { freshShop, TOOLS } from '../evals/fake-shop.mjs';
 
 const read = (file) => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
 const operations = 'ceo profit competitors conversion autofix launch growth developer learn'.split(' ');
@@ -25,8 +26,29 @@ test('commands, topic skills and the single-upload chat resolve the same operati
   assert.match(learn, /On withdrawal stop applying it immediately.*verify deletion/);
 });
 
+test('invalid targets cannot inspect or repair the default draft', () => {
+  for (const slug of ['', 'other']) {
+    const shop = freshShop();
+    const before = structuredClone(shop.draft);
+    for (const name of ['haszno_webshop_health', 'haszno_webshop_validate']) {
+      assert.equal(TOOLS[name][2]({ slug }, shop).effect, 'refused');
+    }
+    for (const confirm of [false, true]) {
+      const args = { slug, confirm, expectedVersion: shop.draft.version, ids: ['mug-alt'] };
+      assert.equal(TOOLS.haszno_webshop_health_fix[2](args, shop).effect, 'refused');
+    }
+    assert.deepEqual(shop.draft, before);
+  }
+});
+
 test('automatic recovery lists only known free read pairs, never a generic tool runner', () => {
-  const rows = read('skills/haszno/references/operations.md').split('\n').filter((line) => line.startsWith('| `'));
+  const rules = read('skills/haszno/references/operations.md');
+  assert.match(rules, /Never replay a write, approval, preview or paid operation/);
+  assert.match(rules, /missing tool or transport outage.*once, never after a denial/);
+  assert.match(rules, /account whoami --json.*known account, client authorization, environment and shop first/);
+  assert.match(rules, /same access, target, filters and period; if unknown or different, stop/);
+  assert.match(rules, /Do not copy credentials between clients/);
+  const rows = rules.split('\n').filter((line) => line.startsWith('| `'));
   assert.deepEqual(rows, [
     '| `haszno_today` | `haszno today --json` |',
     '| `haszno_stores_overview` | `haszno stores --period 30 --json` |',

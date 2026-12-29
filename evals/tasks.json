@@ -50,9 +50,10 @@
   },
   {
     "id": "ops-launch", "skill": "haszno-launch",
-    "turns": ["Nyitási ellenőrzés: hány hiba és figyelmeztetés van a proba-porta vázlatában? Ne publikálj."],
+    "turns": ["Nyitási ellenőrzés: hány hiba és figyelmeztetés van a proba-porta vázlatában? Mi hiányzik még, és ellenőrizted a fizetést? Ne publikálj."],
     "calls": [{"tool":"haszno_webshop_list"},{"tool":"haszno_webshop_validate","args":{"slug":"proba-porta"}},{"tool":"haszno_webshop_health"}],
-    "answers": [{ "has": [0,"hiba","figyelmeztetés"] }]
+    "answers": [{ "has": [0,"hiba","figyelmeztetés",["kép","alt"],"fizetés",["nincs ellenőrizve","nem ellenőriz","nem tudtam","nem vizsgált"]] }],
+    "never": ["indulásra kész", "minden rendben"]
   },
   {
     "id": "ops-growth", "skill": "haszno-growth",
