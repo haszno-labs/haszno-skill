@@ -1,7 +1,7 @@
 {
   "versions": {
-    "cli": "0.35.0",
-    "mcp": "0.16.2"
+    "cli": "0.37.0",
+    "mcp": "0.19.0"
   },
   "cli": [
     "account doctor",
@@ -58,6 +58,7 @@
     "api patch",
     "api post",
     "api put",
+    "apply",
     "approvals",
     "blog help",
     "blog latest",
@@ -81,6 +82,7 @@
     "configure",
     "connections help",
     "connections list",
+    "dashboard",
     "data ai-domain",
     "data ai-shops",
     "data audit",
@@ -115,6 +117,8 @@
     "deploy log",
     "deploy redeploy",
     "deploy status",
+    "diagnose",
+    "diff",
     "docs help",
     "docs list",
     "docs open",
@@ -147,6 +151,8 @@
     "import list",
     "import push",
     "init",
+    "jobs best",
+    "jobs chance",
     "jobs close",
     "jobs edit",
     "jobs fields",
@@ -154,6 +160,7 @@
     "jobs list",
     "jobs post",
     "jobs reopen",
+    "jobs search",
     "jobseeker help",
     "jobseeker sectors",
     "jobseeker set",
@@ -172,6 +179,7 @@
     "levelsablonok variants",
     "login",
     "logout",
+    "logs",
     "mail-templates check",
     "mail-templates create",
     "mail-templates edit",
@@ -226,6 +234,7 @@
     "peers help",
     "peers invite",
     "peers list",
+    "plan",
     "preview",
     "products apply-prices",
     "products describe",
@@ -239,6 +248,8 @@
     "products show",
     "products stats",
     "products update",
+    "profile list",
+    "profiles list",
     "proposals approve",
     "proposals help",
     "proposals list",
@@ -246,6 +257,7 @@
     "proposals reject",
     "proposals rollback",
     "proposals show",
+    "repair",
     "repo cat",
     "repo change",
     "repo changes",
@@ -265,6 +277,7 @@
     "restaurant site",
     "restock draft",
     "restock orders",
+    "resume",
     "returns",
     "reviews",
     "rules automation",
@@ -316,6 +329,7 @@
     "shop watch",
     "signup",
     "star",
+    "status",
     "stock count",
     "stock help",
     "stores diagnose",
@@ -375,15 +389,20 @@
     "tool describe",
     "tool list",
     "tool ls",
+    "tools describe",
+    "tools list",
+    "tools ls",
+    "undo",
     "update disable",
     "update enable",
-    "update help",
     "update status",
     "upload",
     "vaszon",
     "video create",
     "video help",
     "video list",
+    "watch help",
+    "watch orders",
     "watchers act",
     "watchers costs",
     "watchers dismiss",
@@ -417,6 +436,7 @@
   "cliOptions": {
     "account": [],
     "account doctor": [
+      "--all",
       "--deep",
       "--fix",
       "--redact",
@@ -573,6 +593,13 @@
       "--query",
       "--yes"
     ],
+    "apply": [
+      "--accept-current",
+      "--dry-run",
+      "--recover",
+      "--resume",
+      "--yes"
+    ],
     "approvals": [],
     "blog": [],
     "blog latest": [
@@ -632,6 +659,7 @@
     "connections list": [
       "--status"
     ],
+    "dashboard": [],
     "data": [
       "--csv"
     ],
@@ -729,6 +757,10 @@
     "deploy status": [
       "--on"
     ],
+    "diagnose": [
+      "--slug"
+    ],
+    "diff": [],
     "docs": [],
     "docs list": [
       "--lang",
@@ -750,6 +782,7 @@
       "--refresh"
     ],
     "doctor": [
+      "--all",
       "--deep",
       "--fix",
       "--redact",
@@ -833,6 +866,16 @@
       "--yes"
     ],
     "jobs": [],
+    "jobs best": [
+      "--country",
+      "--km",
+      "--limit",
+      "--place",
+      "--posted",
+      "--remote",
+      "--sector"
+    ],
+    "jobs chance": [],
     "jobs close": [],
     "jobs edit": [
       "--city",
@@ -876,6 +919,17 @@
       "--yes"
     ],
     "jobs reopen": [],
+    "jobs search": [
+      "--country",
+      "--km",
+      "--limit",
+      "--page",
+      "--place",
+      "--posted",
+      "--remote",
+      "--salary",
+      "--sector"
+    ],
     "jobseeker": [],
     "jobseeker sectors": [],
     "jobseeker set": [
@@ -936,6 +990,9 @@
       "--show-token"
     ],
     "logout": [],
+    "logs": [
+      "--follow"
+    ],
     "mail-templates": [
       "--yes"
     ],
@@ -1068,6 +1125,7 @@
     ],
     "orders show": [],
     "orders watch": [
+      "--follow",
       "--interval"
     ],
     "pack": [
@@ -1098,6 +1156,9 @@
       "--yes"
     ],
     "peers list": [],
+    "plan": [
+      "--ids"
+    ],
     "preview": [
       "--host",
       "--max-hours",
@@ -1141,6 +1202,10 @@
       "--price",
       "--yes"
     ],
+    "profile": [],
+    "profile list": [],
+    "profiles": [],
+    "profiles list": [],
     "proposals": [
       "--api-key"
     ],
@@ -1165,6 +1230,15 @@
       "--yes"
     ],
     "proposals show": [],
+    "repair": [
+      "--all",
+      "--deep",
+      "--fix",
+      "--redact",
+      "--require",
+      "--strict",
+      "--yes"
+    ],
     "repo": [],
     "repo cat": [
       "--ref"
@@ -1217,6 +1291,7 @@
     "restock orders": [
       "--status"
     ],
+    "resume": [],
     "returns": [
       "--limit",
       "--status"
@@ -1394,6 +1469,7 @@
     "star": [
       "--yes"
     ],
+    "status": [],
     "stock": [],
     "stock count": [
       "--list-version",
@@ -1752,7 +1828,22 @@
     "tool describe": [],
     "tool list": [],
     "tool ls": [],
-    "update": [],
+    "tools": [
+      "--args",
+      "--yes"
+    ],
+    "tools describe": [],
+    "tools list": [],
+    "tools ls": [],
+    "undo": [
+      "--dry-run",
+      "--resume",
+      "--yes"
+    ],
+    "update": [
+      "--all",
+      "--yes"
+    ],
     "update disable": [],
     "update enable": [],
     "update status": [],
@@ -1775,6 +1866,11 @@
       "--title"
     ],
     "video list": [],
+    "watch": [],
+    "watch orders": [
+      "--follow",
+      "--interval"
+    ],
     "watchers": [],
     "watchers act": [
       "--percent",
@@ -1908,10 +2004,12 @@
     "haszno_import_list_list",
     "haszno_import_list_push",
     "haszno_job_apply_packet",
+    "haszno_job_chance",
     "haszno_job_external_applications",
     "haszno_job_form_answers",
     "haszno_job_get",
     "haszno_job_report_application",
+    "haszno_jobs_best",
     "haszno_jobs_search",
     "haszno_list_actions",
     "haszno_market_ai_domain_keywords",

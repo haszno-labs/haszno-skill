@@ -162,5 +162,7 @@
   {"request": "Call the Haszno MCP tool haszno_credits from my shell script", "skill": "haszno-api"},
   {"request": "Van sebezhető csomag ebben a repóban? Futtasd az npm auditot", "skill": null},
   {"request": "Redeploy the staging app on our company Kubernetes cluster", "skill": null},
-  {"request": "Csomagold be ezt a mappát egy zip fájlba", "skill": null}
+  {"request": "Csomagold be ezt a mappát egy zip fájlba", "skill": null},
+  {"request": "Raktáros állást keresek Győrben a Hasznón", "skill": "haszno"},
+  {"request": "Which jobs on Haszno fit my CV?", "skill": "haszno"}
 ]
