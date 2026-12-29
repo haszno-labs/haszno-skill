@@ -20,7 +20,7 @@ Not for a short answer, not for unfinished work, not for a text to edit, not for
 3. **Ask.** Show the title, the one-sentence result and what the page holds, and wait for the owner's clear yes. An owner who said that results of this kind always go to a Haszno page has given it: publish, and send the link. When you update a page, say which one you replace.
 4. **Publish** the first way you have:
    - `haszno page publish result.html --title "Checkout options"`
-   - the tool `haszno_page_publish`, with the arguments its schema lists.
+   - the tool `haszno_page_save`, with the arguments its schema lists.
    - An older client of the command line: put `{"title": "...", "html": "..."}` in `page.json` (the whole file as `html`), then `haszno api put /api/agent/pages/workspace/<slug> --data @page.json`. Slug: lower case letters, digits and hyphens, at most 63.
 5. **Tell the owner** the `url` from the answer and one sentence of result, with what was not checked.
 
