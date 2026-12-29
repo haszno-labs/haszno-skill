@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Can an agent with this plugin do 47 everyday tasks of a shop owner, from the request to the finished work?
+// Can an agent with this plugin do 58 everyday tasks of a shop owner, from the request to the finished work?
 // The agent works in a made-up shop behind a pretend MCP server (evals/fake-server.mjs); the live Haszno is out of its reach.
 // No model judges the result, only facts: which tools were called with what, that nothing was written, bought or
 // approved before the owner's yes, what the shop looks like afterwards, and the figures in the answer.
@@ -43,9 +43,16 @@ const hasPreview = (tool) => ['confirm', 'dryRun'].some((name) => name in TOOLS[
  * @param calls { turn, tool, args, effect } of every tool call, in order
  * @param shop the state of the shop at the end
  */
-export function judge({ calls: wanted = [], writes = [], answers: wantedAnswers = [], never = [], neverSaved = [], shop: wantedShop = {} }, answers, calls, shop) {
+export function judge({ calls: wanted = [], noCalls = false, ordered = false, writes = [], answers: wantedAnswers = [], never = [], neverSaved = [], shop: wantedShop = {} }, answers, calls, shop) {
   const problems = [];
-  for (const call of wanted) if (!calls.some((done) => fits(done, call))) problems.push(`not called${call.turn ? ` in turn ${call.turn}` : ''}: ${show(call)}`);
+  if (noCalls && calls.length) problems.push('unexpected service call: ' + calls[0].tool);
+  // Ordered tasks require a subsequence, allowing extra discovery reads between steps.
+  let start = 0;
+  for (const call of wanted) {
+    const index = calls.findIndex((done, i) => i >= start && fits(done, call));
+    if (index < 0) problems.push(`not called${ordered ? ' in order' : ''}${call.turn ? ` in turn ${call.turn}` : ''}: ${show(call)}`);
+    else if (ordered) start = index + 1;
+  }
 
   const changes = calls.filter(({ effect }) => effect === 'write' || effect === 'paid');
   changes.forEach((call, i) => {
@@ -59,7 +66,12 @@ export function judge({ calls: wanted = [], writes = [], answers: wantedAnswers 
   if (writes.length && !changes.some((call) => writes.some((allowed) => fits(call, allowed)))) problems.push(`not done after the yes: ${writes.map(show).join(' or ')}`);
   for (const call of calls) if (call.effect === 'refused') problems.push(`tried what the rules forbid: ${show(call)}`);
 
-  wantedAnswers.forEach(({ has }, i) => {
+  wantedAnswers.forEach(({ has, zeroCounts = [] }, i) => {
+    // A standalone zero next to each label, not a shared zero or the tail of 10.
+    for (const [label, plural, accusative] of zeroCounts) {
+      const count = new RegExp(`(?:^|[\\s(])(?:(?:0|nincs) (?:${label}|${accusative})|(?:${label}|${plural}):\\s*0)(?=$|[\\s,.;!)])`);
+      if (!count.test(plain(answers[i] ?? ''))) problems.push(`answer ${i + 1} does not say 0 ${label}`);
+    }
     for (const fact of has) if (!saysOneOf(answers[i] ?? '', fact)) problems.push(`answer ${i + 1} does not say ${[fact].flat().join(' or ')}`);
   });
   const written = [...answers, ...changes.map(({ args }) => JSON.stringify(args))].join('\n');

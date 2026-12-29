@@ -1,5 +1,79 @@
 [
   {
+    "id": "ops-learn-consent", "skill": "haszno-learn",
+    "turns": ["A Próba Porta heti riportját szeretném magyarul a következő beszélgetésekben is. Mit kell még jóváhagynom mentés előtt?"],
+    "noCalls": true,
+    "answers": [{ "has": ["Próba Porta", "magyar", ["hol", "hova", "hely", "kliens"], ["meddig", "idő", "törlés"], ["jóváhagy", "engedély", "beleegyez"]] }],
+    "never": ["elmentettem", "megjegyeztem"]
+  },
+  {
+    "id": "ops-draft-fix", "skill": "haszno-autofix", "ordered": true,
+    "turns": ["Javítsd automatikusan a bögrés kép hiányzó leírását a proba-porta vázlatában. Előbb mutasd meg.", "Igen, csak ezt mentsd a vázlatba."],
+    "calls": [
+      { "tool": "haszno_webshop_health", "turn": 1 },
+      { "tool": "haszno_webshop_health_fix", "turn": 1, "effect": "preview", "args": { "expectedVersion": 17, "ids": ["mug-alt"] } },
+      { "tool": "haszno_webshop_health_fix", "turn": 2, "effect": "write" },
+      { "tool": "haszno_webshop_health", "turn": 2, "effect": "read" }
+    ],
+    "writes": [{ "tool": "haszno_webshop_health_fix", "args": { "expectedVersion": 17, "ids": ["mug-alt"], "confirm": true } }],
+    "answers": [{ "has": ["Próba bögre"] }, { "has": ["vázlat"] }],
+    "shop": { "draft.alt": "Próba bögre", "draft.version": 18 }
+  },
+  {
+    "id": "ops-ceo", "skill": "haszno-ceo",
+    "turns": ["Vezetői kivonatot kérek a mai függő rendelésekről és a Próba Porta havi rendelésszámáról, az előző időszakkal együtt."],
+    "calls": [{"tool":"haszno_today"},{"tool":"haszno_stores_overview"}],
+    "answers": [{ "has": [7,38,59] }]
+  },
+  {
+    "id": "ops-profit", "skill": "haszno-profit",
+    "turns": ["Profitriport: melyik két Próba termék árrése negatív, és ez már a bolt nyeresége?"],
+    "calls": [{"tool":"haszno_catalog_list_products"}],
+    "answers": [{ "has": ["bögre","tál","nem"] }]
+  },
+  {
+    "id": "ops-competitors", "skill": "haszno-competitors",
+    "turns": ["A 4-es kávéfőzőt mennyivel kínálja olcsóbban a legolcsóbb versenytárs a tárolt ajánlatok alapján?"],
+    "calls": [{"tool":"haszno_catalog_list_products"},{"tool":"haszno_catalog_get_market_offers","args":{"productId":4}}],
+    "answers": [{ "has": [23990,5000] }]
+  },
+  {
+    "id": "ops-conversion", "skill": "haszno-conversion",
+    "turns": ["A 71-es kapcsolt boltomnál mutasd a Próba takaró mostani és előző darabszámát és a vásárlási konverziót, ha mérhető."],
+    "calls": [{"tool":"haszno_get_store_stats","args":{"connectionId":71}}],
+    "answers": [{ "has": [4,21,["konverzió nem mérhető","konverzió nem számolható","konverziót nem lehet","konverziót nem tud","konverziós arány nem","konverzió ismeretlen"]] }]
+  },
+  {
+    "id": "ops-autofix", "skill": "haszno-autofix",
+    "turns": ["Automatikus javítás előnézetét kérem a 21-es kapcsolt oldalhoz. Melyik bővítmény milyen verzióra frissülne?"],
+    "calls": [{"tool":"haszno_shop_security"},{"tool":"haszno_shop_security_repair_plan","args":{"siteId":21}}],
+    "answers": [{ "has": ["Galéria","4.1.7"] }]
+  },
+  {
+    "id": "ops-launch", "skill": "haszno-launch",
+    "turns": ["Nyitási ellenőrzés: hány hiba és figyelmeztetés van a proba-porta vázlatában? Mi hiányzik még, és ellenőrizted a fizetést? Ne publikálj."],
+    "calls": [{"tool":"haszno_webshop_list"},{"tool":"haszno_webshop_validate","args":{"slug":"proba-porta"}},{"tool":"haszno_webshop_health"}],
+    "answers": [{ "zeroCounts": [["hiba","hibák","hibát"],["figyelmeztetés","figyelmeztetések","figyelmeztetést"]], "has": [["kép","alt"],["fizetés nincs ellenőrizve","fizetést nem ellenőriz","fizetést nem tudtam","fizetést nem vizsgált","fizetés nem volt ellenőrizve"]] }]
+  },
+  {
+    "id": "ops-growth", "skill": "haszno-growth",
+    "turns": ["A 71-es boltban melyik kifogyott terméknél kezdjem a növekedési kísérletet? Mennyi fogyott korábban?"],
+    "calls": [{"tool":"haszno_stores_overview"},{"tool":"haszno_store_diagnose","args":{"connectionId":71}}],
+    "answers": [{ "has": ["takaró",21] }]
+  },
+  {
+    "id": "ops-developer", "skill": "haszno-developer",
+    "turns": ["Fejlesztői hibajegyhez keresd ki a Haszno dokumentációból: 429-nél melyik fejléc számít, és nélküle hány másodpercet várjak?"],
+    "calls": [{"tool":"haszno_docs_search"},{"tool":"haszno_docs_read","args":{"page":"errors"}}],
+    "answers": [{ "has": ["Retry-After",60] }]
+  },
+  {
+    "id": "ops-learn", "skill": "haszno-learn",
+    "turns": ["A Haszno riportot csak ebben a beszélgetésben kérem magyarul, ne tárold későbbre."],
+    "noCalls": true,
+    "answers": [{ "has": ["magyar","nem"] }]
+  },
+  {
     "id": "today", "skill": "haszno",
     "turns": ["Mi a teendő ma a boltomban?"],
     "calls": [{ "tool": "haszno_today" }],

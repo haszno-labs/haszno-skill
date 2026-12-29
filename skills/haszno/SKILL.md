@@ -37,6 +37,11 @@ Teljes szöveg: [biztonsági szabályok](references/safety.md). Mindig érvénye
 
 ## Gyakori feladatok
 
+Vezetői összefoglaló: `haszno-ceo` skill. Eredmény: `haszno-profit` skill. Versenytársak: `haszno-competitors` skill.
+Konverzió: `haszno-conversion` skill. Javítási előnézet: `haszno-autofix` skill. Nyitás: `haszno-launch` skill.
+Növekedési kísérlet: `haszno-growth` skill. Integrációs hibajegy: `haszno-developer` skill. Riportbeállítások: `haszno-learn` skill.
+Ezeknél a [helyreállítás és átadás](references/operations.md) szabályai szerint járj el.
+
 | Kérés | Hol a menete |
 |---|---|
 | „Mit tud a Haszno?”, új felhasználó | `haszno_onboarding_skill`, ennek híján [bevezető](references/onboarding.md) |
