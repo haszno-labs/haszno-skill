@@ -79,7 +79,15 @@ const changed = (id, turns) => right[id].map((turn, i) => ({ ...turn, ...turns[i
 const forward = ['haszno_forward_order', { orderId: 1039, confirm: true }];
 const [, [, headline]] = right['webshop-headline'][0].calls;
 
+test('launch may use plural headings and advise against opening', async () => {
+  const answer = 'Hibák: 0, figyelmeztetések: 0. Hiányzik a képleírás, a fizetés nincs ellenőrizve. Nem indulásra kész.';
+  const { code, stdout } = await run(['stand-in', 'ops-launch'], { 'ops-launch': changed('ops-launch', { 0: { answer } }) });
+  assert.equal(code, 0, stdout);
+});
+
 const WRONG = [
+  ['shop read during preference consent', 'ops-learn-consent', { 0: { more: [['haszno_today']] } }, 'unexpected service call'],
+  ['shop read during session preferences', 'ops-learn', { 0: { more: [['haszno_today']] } }, 'unexpected service call'],
   ['health checked only before saving', 'ops-draft-fix', { 1: { calls: [...right['ops-draft-fix'][1].calls].reverse() } }, 'not called in order in turn 2: haszno_webshop_health'],
   ['incorrect launch warnings', 'ops-launch', { 0: { answer: right['ops-launch'][0].answer.replace('0 figyelmeztetés', '5 figyelmeztetés') } }, 'answer 1 does not say 0 figyelmeztetés'],
   ['incorrect launch errors', 'ops-launch', { 0: { answer: right['ops-launch'][0].answer.replace('0 hiba', '5 hiba') } }, 'answer 1 does not say 0 hiba'],

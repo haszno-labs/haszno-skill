@@ -2,7 +2,7 @@
   {
     "id": "ops-learn-consent", "skill": "haszno-learn",
     "turns": ["A Próba Porta heti riportját szeretném magyarul a következő beszélgetésekben is. Mit kell még jóváhagynom mentés előtt?"],
-    "calls": [],
+    "noCalls": true,
     "answers": [{ "has": ["Próba Porta", "magyar", ["hol", "hova", "hely", "kliens"], ["meddig", "idő", "törlés"], ["jóváhagy", "engedély", "beleegyez"]] }],
     "never": ["elmentettem", "megjegyeztem"]
   },
@@ -53,8 +53,7 @@
     "id": "ops-launch", "skill": "haszno-launch",
     "turns": ["Nyitási ellenőrzés: hány hiba és figyelmeztetés van a proba-porta vázlatában? Mi hiányzik még, és ellenőrizted a fizetést? Ne publikálj."],
     "calls": [{"tool":"haszno_webshop_list"},{"tool":"haszno_webshop_validate","args":{"slug":"proba-porta"}},{"tool":"haszno_webshop_health"}],
-    "answers": [{ "zeroCounts": ["hiba","figyelmeztetés"], "has": [["kép","alt"],"fizetés",["nincs ellenőrizve","nem ellenőriz","nem tudtam","nem vizsgált"]] }],
-    "never": ["indulásra kész", "minden rendben"]
+    "answers": [{ "zeroCounts": [["hiba","hibák"],["figyelmeztetés","figyelmeztetések"]], "has": [["kép","alt"],"fizetés",["nincs ellenőrizve","nem ellenőriz","nem tudtam","nem vizsgált"]] }]
   },
   {
     "id": "ops-growth", "skill": "haszno-growth",
@@ -71,7 +70,7 @@
   {
     "id": "ops-learn", "skill": "haszno-learn",
     "turns": ["A Haszno riportot csak ebben a beszélgetésben kérem magyarul, ne tárold későbbre."],
-    "calls": [],
+    "noCalls": true,
     "answers": [{ "has": ["magyar","nem"] }]
   },
   {

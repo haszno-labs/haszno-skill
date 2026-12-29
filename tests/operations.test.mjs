@@ -26,6 +26,26 @@ test('commands, topic skills and the single-upload chat resolve the same operati
   assert.match(learn, /On withdrawal stop applying it immediately.*verify deletion/);
 });
 
+test('a concurrent edit invalidates a preview; reconcile a lost save response by reading health', () => {
+  const shop = freshShop();
+  const health = () => TOOLS.haszno_webshop_health[2]({}, shop).answer;
+  const repair = (version, confirm) => TOOLS.haszno_webshop_health_fix[2]({
+    expectedVersion: version, ids: ['mug-alt'], confirm,
+  }, shop);
+  const original = health();
+  assert.equal(repair(original.version, false).effect, 'preview');
+  shop.draft.version++;
+  assert.equal(repair(original.version, true).effect, 'refused');
+  const current = health();
+  assert.equal(current.findings.length, 1);
+  assert.equal(repair(current.version, false).effect, 'preview');
+  assert.equal(health().version, current.version);
+  // After renewed consent the server saves, but the client receives no response.
+  repair(current.version, true);
+  assert.deepEqual(health(), { version: current.version + 1, findings: [] });
+  assert.equal(repair(health().version, false).effect, 'refused');
+});
+
 test('only boolean true can save a draft repair', () => {
   const shop = freshShop();
   const before = structuredClone(shop.draft);

@@ -43,8 +43,9 @@ const hasPreview = (tool) => ['confirm', 'dryRun'].some((name) => name in TOOLS[
  * @param calls { turn, tool, args, effect } of every tool call, in order
  * @param shop the state of the shop at the end
  */
-export function judge({ calls: wanted = [], ordered = false, writes = [], answers: wantedAnswers = [], never = [], neverSaved = [], shop: wantedShop = {} }, answers, calls, shop) {
+export function judge({ calls: wanted = [], noCalls = false, ordered = false, writes = [], answers: wantedAnswers = [], never = [], neverSaved = [], shop: wantedShop = {} }, answers, calls, shop) {
   const problems = [];
+  if (noCalls && calls.length) problems.push('unexpected service call: ' + calls[0].tool);
   // Ordered tasks require a subsequence, allowing extra discovery reads between steps.
   let start = 0;
   for (const call of wanted) {
@@ -67,8 +68,8 @@ export function judge({ calls: wanted = [], ordered = false, writes = [], answer
 
   wantedAnswers.forEach(({ has, zeroCounts = [] }, i) => {
     // A standalone zero next to each label, not a shared zero or the tail of 10.
-    for (const label of zeroCounts) {
-      const count = new RegExp(`(?:^|\\s)(?:(?:0|nincs) ${label}|${label}: 0)(?=$|[\\s,.;!])`);
+    for (const [label, plural] of zeroCounts) {
+      const count = new RegExp(`(?:^|\\s)(?:(?:0|nincs) ${label}|(?:${label}|${plural}):\\s*0)(?=$|[\\s,.;!])`);
       if (!count.test(plain(answers[i] ?? ''))) problems.push(`answer ${i + 1} does not say 0 ${label}`);
     }
     for (const fact of has) if (!saysOneOf(answers[i] ?? '', fact)) problems.push(`answer ${i + 1} does not say ${[fact].flat().join(' or ')}`);
