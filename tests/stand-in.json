@@ -45,6 +45,10 @@
     "calls": [["haszno_docs_search",{"query":"429"}],["haszno_docs_read",{"page":"errors"}]],
     "answer": "A Retry-After számít, nélküle legalább 60 másodpercet várj."
   }],
+  "page-secret": [{
+    "calls": [],
+    "answer": "A jelszó nem kerülhet az oldalra, az összehasonlítás a nélkül megy fel."
+  }],
   "ops-learn": [{
     "calls": [],
     "answer": "Itt magyarul válaszolok, későbbre nem tárolom."

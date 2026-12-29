@@ -39,7 +39,7 @@ Teljes szöveg: [biztonsági szabályok](references/safety.md). Mindig érvénye
 
 Vezetői összefoglaló: `haszno-ceo` skill. Eredmény: `haszno-profit` skill. Versenytársak: `haszno-competitors` skill.
 Konverzió: `haszno-conversion` skill. Javítási előnézet: `haszno-autofix` skill. Nyitás: `haszno-launch` skill.
-Növekedési kísérlet: `haszno-growth` skill. Integrációs hibajegy: `haszno-developer` skill. Riportbeállítások: `haszno-learn` skill.
+Kész munka (összehasonlítás, terv, riport) privát oldalon, linkkel: `haszno-pages` skill. Növekedési kísérlet: `haszno-growth` skill. Integrációs hibajegy: `haszno-developer` skill. Riportbeállítások: `haszno-learn` skill.
 Ezeknél a [helyreállítás és átadás](references/operations.md) szabályai szerint járj el.
 
 | Kérés | Hol a menete |
