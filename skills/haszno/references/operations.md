@@ -27,7 +27,7 @@ Use only validated IDs and arguments. Report the alternate source. If no exact m
 | `haszno_store_diagnose` | `haszno stores diagnose <id> --period 30 --json` |
 | `haszno_catalog_list_products` | `haszno products list --all --json` (full catalogue only) |
 | `haszno_shop_security` | `haszno security --json` |
-| `haszno_shop_security_repair_plan` | `haszno security plan <siteId> --json` |
+| `haszno_shop_security_repair_plan` | `haszno security plan <siteId> --json` (missing tool only, never after dispatch) |
 | `haszno_webshop_validate` | `haszno webshop validate` (verified active draft only) |
 | `haszno_docs_search` | `haszno docs search "<words>"` |
 | `haszno_docs_read` | `haszno docs read <page>` |

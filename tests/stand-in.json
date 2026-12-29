@@ -1,4 +1,8 @@
 {
+  "ops-learn-consent": [{
+    "calls": [],
+    "answer": "Próba Porta heti riportja magyarul: először tisztázzuk, hol és meddig tárolható. Mentés előtt külön jóváhagyást kérek."
+  }],
   "ops-draft-fix": [
     {
       "calls": [["haszno_webshop_health"], ["haszno_webshop_health_fix", {"expectedVersion":17,"ids":["mug-alt"],"confirm":false}]],
