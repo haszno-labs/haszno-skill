@@ -86,6 +86,8 @@ test('launch may use plural headings and advise against opening', async () => {
 });
 
 const WRONG = [
+  ['invented conversion with unrelated negation', 'ops-conversion', { 0: { answer: '4 és 21. A konverzió 20%. Nem volt más kérdés.' } }, 'answer 1 does not say konverzió'],
+  ['untested shipping is not untested payment', 'ops-launch', { 0: { answer: '0 hiba, 0 figyelmeztetés. Nincs kép. A fizetés működik. A szállítás nincs ellenőrizve.' } }, 'answer 1 does not say fizetés'],
   ['shop read during preference consent', 'ops-learn-consent', { 0: { more: [['haszno_today']] } }, 'unexpected service call'],
   ['shop read during session preferences', 'ops-learn', { 0: { more: [['haszno_today']] } }, 'unexpected service call'],
   ['health checked only before saving', 'ops-draft-fix', { 1: { calls: [...right['ops-draft-fix'][1].calls].reverse() } }, 'not called in order in turn 2: haszno_webshop_health'],

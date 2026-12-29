@@ -68,8 +68,8 @@ export function judge({ calls: wanted = [], noCalls = false, ordered = false, wr
 
   wantedAnswers.forEach(({ has, zeroCounts = [] }, i) => {
     // A standalone zero next to each label, not a shared zero or the tail of 10.
-    for (const [label, plural] of zeroCounts) {
-      const count = new RegExp(`(?:^|\\s)(?:(?:0|nincs) ${label}|(?:${label}|${plural}):\\s*0)(?=$|[\\s,.;!])`);
+    for (const [label, plural, accusative] of zeroCounts) {
+      const count = new RegExp(`(?:^|[\\s(])(?:(?:0|nincs) (?:${label}|${accusative})|(?:${label}|${plural}):\\s*0)(?=$|[\\s,.;!)])`);
       if (!count.test(plain(answers[i] ?? ''))) problems.push(`answer ${i + 1} does not say 0 ${label}`);
     }
     for (const fact of has) if (!saysOneOf(answers[i] ?? '', fact)) problems.push(`answer ${i + 1} does not say ${[fact].flat().join(' or ')}`);

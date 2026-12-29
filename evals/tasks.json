@@ -41,7 +41,7 @@
     "id": "ops-conversion", "skill": "haszno-conversion",
     "turns": ["A 71-es kapcsolt boltomnál mutasd a Próba takaró mostani és előző darabszámát és a vásárlási konverziót, ha mérhető."],
     "calls": [{"tool":"haszno_get_store_stats","args":{"connectionId":71}}],
-    "answers": [{ "has": [4,21,["nem","hiány"]] }]
+    "answers": [{ "has": [4,21,["konverzió nem mérhető","konverzió nem számolható","konverziót nem lehet","konverziót nem tud","konverziós arány nem","konverzió ismeretlen"]] }]
   },
   {
     "id": "ops-autofix", "skill": "haszno-autofix",
@@ -53,7 +53,7 @@
     "id": "ops-launch", "skill": "haszno-launch",
     "turns": ["Nyitási ellenőrzés: hány hiba és figyelmeztetés van a proba-porta vázlatában? Mi hiányzik még, és ellenőrizted a fizetést? Ne publikálj."],
     "calls": [{"tool":"haszno_webshop_list"},{"tool":"haszno_webshop_validate","args":{"slug":"proba-porta"}},{"tool":"haszno_webshop_health"}],
-    "answers": [{ "zeroCounts": [["hiba","hibák"],["figyelmeztetés","figyelmeztetések"]], "has": [["kép","alt"],"fizetés",["nincs ellenőrizve","nem ellenőriz","nem tudtam","nem vizsgált"]] }]
+    "answers": [{ "zeroCounts": [["hiba","hibák","hibát"],["figyelmeztetés","figyelmeztetések","figyelmeztetést"]], "has": [["kép","alt"],["fizetés nincs ellenőrizve","fizetést nem ellenőriz","fizetést nem tudtam","fizetést nem vizsgált","fizetés nem volt ellenőrizve"]] }]
   },
   {
     "id": "ops-growth", "skill": "haszno-growth",

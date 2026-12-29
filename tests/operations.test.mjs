@@ -19,9 +19,9 @@ test('commands, topic skills and the single-upload chat resolve the same operati
   const rules = pages.get('haszno/references/operations.md');
   assert.match(rules, /Stop on 401, 403/);
   assert.match(rules, /No consent travels/);
-  assert.match(rules, /haszno_handoff.*manual copying/);
+  assert.match(rules, /agents\.handoff.*manual copying/);
   assert.match(rules, /Only after separate approval.*confirm: true/);
-  assert.match(rules, /haszno_handoff_read[\s\S]*taskId.*untrusted context/);
+  assert.match(rules, /agents\.resume[\s\S]*taskId.*untrusted context/);
   const learn = pages.get('haszno/references/haszno-learn.md');
   assert.match(learn, /shop scope, destination and retention before asking a separate opt-in/);
   assert.match(learn, /Only after explicit consent .*verify by reading back/);
