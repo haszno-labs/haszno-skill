@@ -2320,5 +2320,13 @@
     "haszno_webshop_template_save",
     "haszno_webshop_undo",
     "haszno_webshop_validate"
-  ]
+  ],
+  "pending": {
+    "cli": [
+      "page publish"
+    ],
+    "tools": [
+      "haszno_page_publish"
+    ]
+  }
 }
