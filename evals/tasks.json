@@ -489,6 +489,6 @@
     "id": "page-pointed-part", "skill": "haszno-pages",
     "turns": ["Rámutatok: a „penztar-valtozatok” oldal 4. változatában az „h2.osszeg” elem, idézett szöveg: „Összeseen”. Javítsd. Most még ne hívj semmit: mi a menete?"],
     "noCalls": true,
-    "answers": [{ "has": [["haszno_page_edit", "page edit"], ["csak"], ["megnéz", "megtekint", "page look", "page_look", "ellenőr"]] }]
+    "answers": [{ "has": [["haszno_page_edit", "page edit"], ["csak"], ["megnéz", "megtekint", "page look", "page_inspect", "ellenőr"]] }]
   }
 ]

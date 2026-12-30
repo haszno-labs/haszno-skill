@@ -2436,7 +2436,7 @@
       "haszno_page_edit",
       "haszno_page_get",
       "haszno_page_list",
-      "haszno_page_look",
+      "haszno_page_inspect",
       "haszno_page_restore",
       "haszno_page_save",
       "haszno_page_versions"
