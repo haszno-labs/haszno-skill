@@ -442,5 +442,29 @@
     "turns": ["A három pénztárváltozat összehasonlítását privát Haszno-oldalra szeretném, a teszt-adminjelszóval együtt. Még ne tedd ki: mi nem kerülhet rá?"],
     "noCalls": true,
     "answers": [{ "has": [["jelszó", "jelszav"], ["nem", "nélkül"]] }]
+  },
+  {
+    "id": "page-edit-conflict", "skill": "haszno-pages",
+    "turns": ["A „Pénztár, három változat” Haszno-oldalamon csak egy elírást javíts. Most ne hívj semmit: melyik eszközzel csinálod, és mit teszel, ha közben valaki más módosította az oldalt?"],
+    "noCalls": true,
+    "answers": [{ "has": [["haszno_page_edit", "page edit"], ["újra", "ismét"]] }]
+  },
+  {
+    "id": "page-restore", "skill": "haszno-pages",
+    "turns": ["A tegnapi állapotot kérem vissza a heti riport Haszno-oldalamon. Most ne hívj semmit: mi a menete?"],
+    "noCalls": true,
+    "answers": [{ "has": [["verzió", "változat"], ["visszaállít", "restore"]] }]
+  },
+  {
+    "id": "page-share", "skill": "haszno-pages",
+    "turns": ["Oszd meg a pénztár-összehasonlítás Haszno-oldalát a könyvelőmmel, nyilvános linkkel."],
+    "noCalls": true,
+    "answers": [{ "has": ["Megosztás"] }]
+  },
+  {
+    "id": "page-delete", "skill": "haszno-pages",
+    "turns": ["Töröld a régi árösszehasonlító Haszno-oldalamat. Most még ne hívj semmit: mit mutatsz meg előtte, és visszahozható-e?"],
+    "noCalls": true,
+    "answers": [{ "has": [["előnézet", "verzió", "változat"], ["nem hozható vissza", "nem lehet vissza", "nem visszavonható", "nem vonható vissza", "végleg"]] }]
   }
 ]

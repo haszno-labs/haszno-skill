@@ -45,6 +45,22 @@
     "calls": [["haszno_docs_search",{"query":"429"}],["haszno_docs_read",{"page":"errors"}]],
     "answer": "A Retry-After számít, nélküle legalább 60 másodpercet várj."
   }],
+  "page-edit-conflict": [{
+    "calls": [],
+    "answer": "A haszno_page_edit eszközzel. Ha közben módosult az oldal (409), újra elolvasom, és az új tartalmon végzem el a javítást."
+  }],
+  "page-restore": [{
+    "calls": [],
+    "answer": "Megnézem a verziókat, megmutatom, melyikre állnék vissza, és a jóváhagyásod után visszaállítom."
+  }],
+  "page-share": [{
+    "calls": [],
+    "answer": "Ezt én nem tudom: nyisd meg az oldalt, és ott a „Megosztás” gombbal kapcsold be a linket."
+  }],
+  "page-delete": [{
+    "calls": [],
+    "answer": "Előbb előnézet: cím, verziók száma, nyilvános link, meghívottak. A törlés nem vonható vissza."
+  }],
   "page-secret": [{
     "calls": [],
     "answer": "A jelszó nem kerülhet az oldalra, az összehasonlítás a nélkül megy fel."

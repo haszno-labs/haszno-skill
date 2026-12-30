@@ -1,7 +1,7 @@
 {
-  "0.14.0": {
-    "hu": "Az ügynök a kész munkát (összehasonlítás, terv, riport) kérésre privát, lapozható Haszno-oldalra teszi, és megadja a linkjét.",
-    "en": "The agent can put finished work (a comparison, a plan, a report) on a private interactive page in Haszno and give you its link."
+  "0.15.0": {
+    "hu": "Az ügynök a kész munkát privát Haszno-oldalra teszi, és megadja a linkjét; kérésre javítja, korábbi változatra visszaállítja vagy törli. Megosztani csak te tudod.",
+    "en": "The agent puts finished work on a private page in Haszno and gives you the link; on request it edits, restores or deletes it. Only you can share it."
   },
   "0.13.0": {
     "hu": "Kilenc új parancs a vezetői összefoglalótól a nyitási ellenőrzésig. Beállítások mentése csak külön hozzájárulással, biztonságos átadás másik kliensnek.",
