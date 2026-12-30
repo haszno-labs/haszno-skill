@@ -39,11 +39,11 @@ Never make a second page for the same thing. Find it (`haszno_page_list`), read 
 See `haszno page <command> --help` for the arguments.
 
 - **Show the change and wait for a yes** before edit, save or restore. If `shareUrl` is set or `invited` is above 0, say that others see the change too.
-- **`task`, `note`, `agent`:** pass them wherever the schema has them (also on a new page), so that the owner sees what they asked for, what changed and who did it. Always pass `task` and `note`.
+- **`task`, `note`, `agent`:** pass `task` and `note` with every save and edit, new pages too, and `agent` (your name), so that the owner sees what they asked for, what changed and who did it.
 - **Edit:** 1–50 `{old_text, new_text}`, applied in order. Each `old_text` must stand exactly once at its turn. If one fails (400 names it), nothing is saved: read the page and correct it.
 - **409:** the page changed meanwhile. Read it again and redo your change on the new content. Never just send the new `revision` with the old content.
 - **Versions:** the newest 20 are kept.
-- **Delete:** it removes all versions, the public link and all invitations. No undo. First call `haszno_page_delete` without `confirm`: show the preview (title, versions, public link, invited) ask the owner, and only after their yes call it with `confirm: true`. With the command line, show the same from `haszno page get` and wait for the yes before `haszno page delete`.
+- **Delete:** it removes all versions, the public link and all invitations. No undo. First call `haszno_page_delete` without `confirm`: show the preview (title, versions, public link, invited), ask the owner, and only after their yes call it with `confirm: true`. With the command line, show the same from `haszno page get` and wait for the yes before `haszno page delete`.
 - **Sharing:** only the signed-in owner can switch on a public link or invite people. No tool, command or key can, so do not try another way. Tell them: open the page, then „Megosztás”. You may report `shareUrl` and `invited`.
 
 ## Limits
