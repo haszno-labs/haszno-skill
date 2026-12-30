@@ -1,4 +1,8 @@
 {
+  "0.15.0": {
+    "hu": "Az ügynök a kész munkát privát Haszno-oldalra teszi, telefonos és gépes nézetben kipróbálja, és javítja azt is, amire rámutatsz. Visszaállít vagy töröl kérésre. Megosztani csak te tudod.",
+    "en": "The agent puts finished work on a private Haszno page, tries it at phone and computer size, and fixes the part you point at. It restores or deletes on request. Only you can share it."
+  },
   "0.14.0": {
     "hu": "Álláskeresés településre is, a hozzád illő állásokkal: látod, mi van meg és mi hiányzik az önéletrajzodból. Tömegesen továbbra sem jelentkezik.",
     "en": "Job search by town and by your own CV: what it shows and what it does not mention for each job. It still never mass-applies."

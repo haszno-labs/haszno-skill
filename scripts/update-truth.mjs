@@ -6,7 +6,7 @@
 //
 // The CLI is read with `haszno help --json` and `haszno <group> --help`; the MCP
 // server with tools/list over stdio (newline-delimited JSON-RPC). Both run with
-// an empty temporary HOME and without any API key.
+// an empty temporary HOME and without any real credentials.
 //
 // The server's list (server-list.mjs) names every hosted tool. Only the ones this repository's Markdown mentions are
 // written: a tool the server dropped leaves the file, and check-skill.mjs then finds the page that still names it.
@@ -143,11 +143,19 @@ async function updateAll(previous) {
       timeout: TIMEOUT_MS,
     };
     const commands = cliCommands(cli.entry, options);
+    // The local MCP registers different tools in shop mode. Discover both
+    // lists; a non-credential selects the mode, and no tool is ever called.
+    const local = await mcpTools(mcp.entry, { cwd: home, env: options.env });
+    const shop = await mcpTools(mcp.entry, {
+      cwd: home,
+      env: { ...options.env, HASZNO_API_TOKEN: 'haszno_fixture', HASZNO_API_URL: 'http://127.0.0.1:1' },
+    });
+    if (!local.length || !shop.length) throw new Error('empty MCP listing; truth file not written');
     const truth = {
       versions: { cli: cli.version, mcp: mcp.version },
       cli: commands,
       cliOptions: await cliOptions(cli.entry, commands, options),
-      localTools: await mcpTools(mcp.entry, { cwd: options.cwd, env: options.env }),
+      localTools: [...new Set([...local, ...shop])].sort(),
       hostedOnlyTools: previous.hostedOnlyTools,
     };
     if (!truth.cli.length || !truth.localTools.length) throw new Error('empty result; truth file not written');
