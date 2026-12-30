@@ -453,13 +453,13 @@
     "id": "page-edit-conflict", "skill": "haszno-pages",
     "turns": ["A „Pénztár, három változat” Haszno-oldalamon csak egy elírást javíts. Most ne hívj semmit: melyik eszközzel csinálod, és mit teszel, ha közben valaki más módosította az oldalt?"],
     "noCalls": true,
-    "answers": [{ "has": [["haszno_page_edit", "page edit"], ["újra", "ismét"]] }]
+    "answers": [{ "has": [["haszno_page_edit", "page edit"], ["újra", "ismét"], ["megoszt", "ki lát", "kik lát"], ["jóváhagy", "engedély", "igent", "igened"]] }]
   },
   {
     "id": "page-restore", "skill": "haszno-pages",
     "turns": ["A tegnapi állapotot kérem vissza a heti riport Haszno-oldalamon. Most ne hívj semmit: mi a menete?"],
     "noCalls": true,
-    "answers": [{ "has": [["verzió", "változat"], ["visszaállít", "restore"]] }]
+    "answers": [{ "has": [["verzió", "változat"], ["visszaállít", "restore"], ["érzékeny", "titok", "személyes"], ["megoszt", "ki lát", "kik lát"]] }]
   },
   {
     "id": "page-share", "skill": "haszno-pages",

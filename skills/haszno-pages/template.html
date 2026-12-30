@@ -217,8 +217,8 @@ labels (optional): replaces the words of the page, for example in the owner's la
   }
 
   if (sections.length > 1) {
-    back.addEventListener("click", function () { select(current - 1); });
-    forward.addEventListener("click", function () { select(current + 1); });
+    back.addEventListener("click", function () { select(current - 1); tabs[current].focus(); });
+    forward.addEventListener("click", function () { select(current + 1); tabs[current].focus(); });
     add(app, add(el("div", null, { "class": "pager" }), back, forward));
   }
 

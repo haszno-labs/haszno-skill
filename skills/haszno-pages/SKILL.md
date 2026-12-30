@@ -41,7 +41,7 @@ Never make a second page for the same thing. Find it (`haszno_page_list`), read 
 
 See `haszno page <command> --help` for the arguments.
 
-- **Show the change and wait for a yes** before edit, save or restore. If `shareUrl` is set or `invited` is above 0, say that others see the change too.
+- **Before every save, edit or restore**, read the entire proposed content, including the historical version for a restore. Reject secrets or personal data, even in old revisions. For replacements and edits too, encode every `<` in embedded JSON as `\u003c`; never interpolate untrusted text into code or HTML. Show the change and the current audience, including any public link or invitations, then wait for a yes. If you cannot verify content or sharing, stop.
 - **`task`, `note`, `agent`:** pass `task` on save, and `note` and `agent` (your name) on save and edit when supported. The owner sees what they asked for, what changed and who did it.
 - **Edit:** `haszno_page_edit` takes 1–50 `{old, new}` pairs. The HTTP API uses `{old_text, new_text}`. In order, each old text must stand exactly once at its turn. If one fails, nothing is saved: read the page and correct it.
 - **409:** read the page and its sharing state again. Redo the change on the new content, show the revised preview and audience, and wait for fresh approval. Never just send the new `revision` with the old content.

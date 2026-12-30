@@ -47,11 +47,11 @@
   }],
   "page-edit-conflict": [{
     "calls": [],
-    "answer": "A haszno_page_edit eszközzel. Ha közben módosult az oldal (409), újra elolvasom, és az új tartalmon végzem el a javítást."
+    "answer": "A haszno_page_edit eszközzel. Ha közben módosult az oldal (409), újra elolvasom, ellenőrzöm a megosztást, és a friss előnézetre új jóváhagyást kérek."
   }],
   "page-restore": [{
     "calls": [],
-    "answer": "Megnézem a verziókat, megmutatom, melyikre állnék vissza, és a jóváhagyásod után visszaállítom."
+    "answer": "Ellenőrzöm, hogy a korábbi verzióban nincs érzékeny adat. Megmutatom, melyik verzióra állnék vissza és ki látja, majd a jóváhagyásod után visszaállítom."
   }],
   "page-share": [{
     "calls": [],
