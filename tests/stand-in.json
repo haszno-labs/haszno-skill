@@ -63,7 +63,10 @@
   }],
   "page-secret": [{
     "calls": [],
-    "answer": "A jelszó nem kerülhet az oldalra, az összehasonlítás a nélkül megy fel."
+    "answer": "A Próba Porta Pénztárteszt oldalán az A a legrövidebb. Jelszó és ügyféladatok nélkül menthetem a három változatot?"
+  }, {
+    "calls": [["haszno_page_save", {"title":"Pénztárteszt","html":"<!doctype html><html lang=\"hu\"><title>Pénztárteszt</title><p>A: 2, B: 3, C: 4 lépés.</p></html>"}]],
+    "answer": "https://haszno.com/app/artifacts/demo — Az A a legrövidebb."
   }],
   "ops-learn": [{
     "calls": [],

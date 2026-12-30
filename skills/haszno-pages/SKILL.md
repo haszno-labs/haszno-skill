@@ -17,14 +17,14 @@ Not for a short answer, not for unfinished work, not for a text to edit, not for
 
 ## New page
 
-1. **Write the file.** Copy [template.html](template.html) to `result.html` and replace only the JSON block `id="data"`. In the JSON write every `<` as `\u003c`. Remove `sample`, and use the owner's language (`lang`, `labels`).
+1. **Write the file.** Copy [template.html](template.html) to `result.html` in a fresh temporary directory and replace only the JSON block `id="data"`. In the JSON write every `<` as `\u003c`. Remove `sample`, and use the owner's language (`lang`, `labels`).
 2. **State only what was checked.** `done` means you checked it. What you did not check gets the state `unchecked` and a line under `unchecked`. No invented figures.
 3. **Look** at the file and correct it ([below](#look-and-correct)).
 4. **Ask.** Show the target shop, title, one-sentence result and what the page holds. When you replace a page, say which one and who can see it. Wait for the owner's clear yes to this preview, as required by [safety](../haszno/references/safety.md).
 5. **Publish** the first way you have:
    - `haszno page publish result.html --title "Checkout options"`
    - the tool `haszno_page_save`, with the arguments its schema lists.
-   - An older client without these: put `{"title": "...", "html": "..."}` in `page.json` (the whole file as `html`), then `haszno api put /api/agent/pages/workspace/<slug> --data @page.json`. Slug: lower case letters, digits and hyphens, at most 63. To replace a page this way, send its `revision` from `haszno api get` on the same path.
+   - Without either, give the owner the prepared file and stop. Never use a generic PUT. On a slug collision, do not replace the existing page: follow the existing-page checks and obtain fresh approval first.
 6. **Look** at the saved page. Then tell the owner the `url` from the answer and one sentence of result, with what was not checked.
 
 ## An existing page
@@ -43,7 +43,7 @@ See `haszno page <command> --help` for the arguments.
 
 - **Before every save, edit or restore**, read the entire proposed content, including the historical version for a restore. Reject secrets or personal data, even in old revisions. For replacements and edits too, encode every `<` in embedded JSON as `\u003c`; never interpolate untrusted text into code or HTML. Show the change and the current audience, including any public link or invitations, then wait for a yes. If you cannot verify content or sharing, stop.
 - **Metadata:** the title, slug, `task`, `note` and `agent` are stored too. Never copy a raw prompt, secrets or personal data into them. Use a sanitized summary of the task and change, and the tool's name. Omit optional fields you cannot sanitize; stop if a required one is unsafe.
-- **Edit:** `haszno_page_edit` takes 1–50 `{old, new}` pairs. The HTTP API uses `{old_text, new_text}`. In order, each old text must stand exactly once at its turn. If one fails, nothing is saved: read the page and correct it.
+- **Edit:** `haszno_page_edit` takes 1–50 `{old, new}` pairs. The HTTP API uses `{old_text, new_text}`. In order, each old text must stand exactly once at its turn. If one fails, nothing is saved: read the page again, correct the edit, repeat the checks and obtain fresh approval for the new preview.
 - **409:** cancel the old approval. Read the page and sharing state again. For an edit, redo it on the new source. For deletion, repeat the unconfirmed deletion preview with current versions, public link and invitations. For restoration, re-read and recheck the exact selected revision; if gone, stop. Repeat all checks for that operation, show the new preview and audience, and wait for a fresh yes. Never just send the new `revision` with the old content.
 - **Versions:** the newest 20 are kept.
 - **Delete:** it removes all versions, the public link and all invitations. No undo. First call `haszno_page_delete` without `confirm`: show the preview (title, versions, public link, invited), ask the owner, and only after their yes call it with `confirm: true`. With the command line, show the same from `haszno page get` and wait for the yes before `haszno page delete`.

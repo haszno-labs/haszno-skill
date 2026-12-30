@@ -1,7 +1,7 @@
 {
   "versions": {
-    "cli": "0.37.0",
-    "mcp": "0.19.0"
+    "cli": "0.38.0",
+    "mcp": "0.20.0"
   },
   "cli": [
     "account doctor",
@@ -82,6 +82,9 @@
     "configure",
     "connections help",
     "connections list",
+    "credits help",
+    "credits limit",
+    "credits limits",
     "dashboard",
     "data ai-domain",
     "data ai-shops",
@@ -230,6 +233,16 @@
     "pack labels",
     "pack list",
     "pack undo",
+    "page delete",
+    "page edit",
+    "page get",
+    "page help",
+    "page list",
+    "page look",
+    "page open",
+    "page publish",
+    "page restore",
+    "page versions",
     "peers accept",
     "peers help",
     "peers invite",
@@ -659,6 +672,8 @@
     "connections list": [
       "--status"
     ],
+    "credits": [],
+    "credits limits": [],
     "dashboard": [],
     "data": [
       "--csv"
@@ -1145,6 +1160,45 @@
     "pack undo": [
       "--yes"
     ],
+    "page": [],
+    "page delete": [
+      "--yes"
+    ],
+    "page edit": [
+      "--agent",
+      "--edits",
+      "--new",
+      "--note",
+      "--old",
+      "--title"
+    ],
+    "page get": [
+      "--output",
+      "--revision"
+    ],
+    "page list": [],
+    "page look": [
+      "--out",
+      "--revision",
+      "--size",
+      "--steps"
+    ],
+    "page open": [],
+    "page publish": [
+      "--agent",
+      "--format",
+      "--note",
+      "--open",
+      "--project",
+      "--replace",
+      "--slug",
+      "--task",
+      "--title"
+    ],
+    "page restore": [
+      "--yes"
+    ],
+    "page versions": [],
     "peers": [],
     "peers accept": [
       "--acceptor",
@@ -2298,6 +2352,12 @@
     "haszno_order_diagnostics_skill",
     "haszno_packing_list",
     "haszno_packing_mark",
+    "haszno_page_edit",
+    "haszno_page_get",
+    "haszno_page_list",
+    "haszno_page_restore",
+    "haszno_page_save",
+    "haszno_page_versions",
     "haszno_reject_order",
     "haszno_reply_to_conversation",
     "haszno_request_campaign_start",
