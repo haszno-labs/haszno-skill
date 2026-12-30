@@ -643,5 +643,8 @@
       ],
       "answer": "Kész, elutasítottam."
     }
-  ]
+  ],
+  "page-look-broken": [{ "calls": [], "answer": "A szabályon nem lazítok. A képet data: címként beágyazom az oldalba, és újra megnézem." }],
+  "page-look-no-browser": [{ "calls": [], "answer": "Nem, nem néztem meg: ego-browser nélkül nem tudom megnézni az oldalt." }],
+  "page-pointed-part": [{ "calls": [], "answer": "Elolvasom az oldalt, megkeresem a helyet, és az igened után csak azt javítom a haszno_page_edit eszközzel, majd újra megnézem." }]
 }
