@@ -126,6 +126,7 @@ labels (optional): replaces the words of the page, for example in the owner's la
     var empty = el("p", words.empty, { "class": "muted", role: "status" });
     var states = ["done", "partial", "failed", "unchecked"];
     var cards = items.map(function (item) {
+      if (!item || typeof item !== "object") item = {};
       // An unknown state is shown as not checked, never as done.
       var state = states.indexOf(item.state) < 0 ? "unchecked" : item.state;
       var card = el("article", null, { "class": "tile", "data-state": state });

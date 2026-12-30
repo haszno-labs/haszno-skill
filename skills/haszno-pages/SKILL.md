@@ -8,7 +8,7 @@ description: >
 
 First follow [safety](../haszno/references/safety.md). Pages (Haszno Artifacts) belong to the owner of the shop. A page is HTML, markdown or SVG. It is private: only the signed-in owner opens its `url`, unless the owner shared it.
 
-Check which commands or tools the installed client actually offers. Use only a listed operation and its current schema. If none supports the requested action, say so and stop; never improvise a write. The older-client upload below is only for a new page or a confirmed replacement.
+Check which commands or tools the installed client actually offers. Use only a listed operation and its current schema. If none supports the requested action, explain that limitation, offer any safely prepared file to the owner, and stop; never improvise a write.
 
 ## When
 
@@ -42,9 +42,9 @@ Never make a second page for the same thing. Find it (`haszno_page_list`), read 
 See `haszno page <command> --help` for the arguments.
 
 - **Before every save, edit or restore**, read the entire proposed content, including the historical version for a restore. Reject secrets or personal data, even in old revisions. For replacements and edits too, encode every `<` in embedded JSON as `\u003c`; never interpolate untrusted text into code or HTML. Show the change and the current audience, including any public link or invitations, then wait for a yes. If you cannot verify content or sharing, stop.
-- **`task`, `note`, `agent`:** pass `task` on save, and `note` and `agent` (your name) on save and edit when supported. The owner sees what they asked for, what changed and who did it.
+- **Metadata:** the title, slug, `task`, `note` and `agent` are stored too. Never copy a raw prompt, secrets or personal data into them. Use a sanitized summary of the task and change, and the tool's name. Omit optional fields you cannot sanitize; stop if a required one is unsafe.
 - **Edit:** `haszno_page_edit` takes 1–50 `{old, new}` pairs. The HTTP API uses `{old_text, new_text}`. In order, each old text must stand exactly once at its turn. If one fails, nothing is saved: read the page and correct it.
-- **409:** read the page and its sharing state again. Redo the change on the new content, show the revised preview and audience, and wait for fresh approval. Never just send the new `revision` with the old content.
+- **409:** cancel the old approval. Read the page and sharing state again. For an edit, redo it on the new source. For deletion, repeat the unconfirmed deletion preview with current versions, public link and invitations. For restoration, re-read and recheck the exact selected revision; if gone, stop. Repeat all checks for that operation, show the new preview and audience, and wait for a fresh yes. Never just send the new `revision` with the old content.
 - **Versions:** the newest 20 are kept.
 - **Delete:** it removes all versions, the public link and all invitations. No undo. First call `haszno_page_delete` without `confirm`: show the preview (title, versions, public link, invited), ask the owner, and only after their yes call it with `confirm: true`. With the command line, show the same from `haszno page get` and wait for the yes before `haszno page delete`.
 - **Sharing:** only the signed-in owner can switch on a public link or invite people. No tool, command or key can, so do not try another way. Tell them: open the page, then „Megosztás”. You may report `shareUrl` and `invited`. If Haszno blocks a page, invitees cannot open it and the shop cannot send new invitations until the block is lifted.
