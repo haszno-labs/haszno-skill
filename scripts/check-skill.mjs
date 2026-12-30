@@ -137,15 +137,13 @@ function missingLinks(line, file) {
 }
 
 export function checkSkill(root, truth) {
-  // "pending": names that the skill already uses and no published package has yet. Kept by hand, removed once released.
-  const cli = [...truth.cli, ...(truth.pending?.cli ?? [])];
-  const commands = new Set(cli.filter((entry) => !entry.includes(' ')));
+  const commands = new Set(truth.cli.filter((entry) => !entry.includes(' ')));
   const groups = new Map();
-  for (const entry of cli) {
+  for (const entry of truth.cli) {
     const [group, sub] = entry.split(' ');
     if (sub) groups.set(group, (groups.get(group) ?? new Set()).add(sub));
   }
-  const tools = new Set([...truth.localTools, ...truth.hostedOnlyTools, ...(truth.pending?.tools ?? [])]);
+  const tools = new Set([...truth.localTools, ...truth.hostedOnlyTools]);
   const findings = [];
   const recipes = new Map(); // recipe number → where it is, over every file of references/recipes
 

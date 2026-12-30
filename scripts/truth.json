@@ -2418,28 +2418,5 @@
     "haszno_webshop_template_save",
     "haszno_webshop_undo",
     "haszno_webshop_validate"
-  ],
-  "pending": {
-    "cli": [
-      "page delete",
-      "page edit",
-      "page get",
-      "page list",
-      "page look",
-      "page open",
-      "page publish",
-      "page restore",
-      "page versions"
-    ],
-    "tools": [
-      "haszno_page_delete",
-      "haszno_page_edit",
-      "haszno_page_get",
-      "haszno_page_list",
-      "haszno_page_inspect",
-      "haszno_page_restore",
-      "haszno_page_save",
-      "haszno_page_versions"
-    ]
-  }
+  ]
 }

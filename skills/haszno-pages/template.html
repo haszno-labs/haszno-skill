@@ -222,17 +222,15 @@ labels (optional): replaces the words of the page, for example in the owner's la
     add(app, add(el("div", null, { "class": "pager" }), back, forward));
   }
 
-  document.addEventListener("keydown", function (event) {
+  tablist.addEventListener("keydown", function (event) {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.defaultPrevented) return;
-    // Inside the table the arrows scroll it.
-    if (event.target.closest && event.target.closest(".scroll")) return;
-    var onTab = tabs.indexOf(event.target) >= 0;
+    if (tabs.indexOf(event.target) < 0 || sections.length < 2) return;
     var next = event.key === "ArrowRight" ? current + 1 : event.key === "ArrowLeft" ? current - 1
-      : onTab && event.key === "Home" ? 0 : onTab && event.key === "End" ? sections.length - 1 : null;
+      : event.key === "Home" ? 0 : event.key === "End" ? sections.length - 1 : null;
     if (next === null) return;
     event.preventDefault();
     select(next);
-    if (onTab) tabs[current].focus();
+    tabs[current].focus();
   });
 
   var start = null;

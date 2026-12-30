@@ -8,6 +8,8 @@ description: >
 
 First follow [safety](../haszno/references/safety.md). Pages (Haszno Artifacts) belong to the owner of the shop. A page is HTML, markdown or SVG. It is private: only the signed-in owner opens its `url`, unless the owner shared it.
 
+Check which commands or tools the installed client actually offers. Use only a listed operation and its current schema. If none supports the requested action, say so and stop; never improvise a write. The older-client upload below is only for a new page or a confirmed replacement.
+
 ## When
 
 Use it for finished work that is easier to look through than to read in the chat: results of several workers, options side by side, a plan, a report.
@@ -42,7 +44,7 @@ See `haszno page <command> --help` for the arguments.
 - **Show the change and wait for a yes** before edit, save or restore. If `shareUrl` is set or `invited` is above 0, say that others see the change too.
 - **`task`, `note`, `agent`:** pass `task` on save, and `note` and `agent` (your name) on save and edit when supported. The owner sees what they asked for, what changed and who did it.
 - **Edit:** `haszno_page_edit` takes 1–50 `{old, new}` pairs. The HTTP API uses `{old_text, new_text}`. In order, each old text must stand exactly once at its turn. If one fails, nothing is saved: read the page and correct it.
-- **409:** the page changed meanwhile. Read it again and redo your change on the new content. Never just send the new `revision` with the old content.
+- **409:** read the page and its sharing state again. Redo the change on the new content, show the revised preview and audience, and wait for fresh approval. Never just send the new `revision` with the old content.
 - **Versions:** the newest 20 are kept.
 - **Delete:** it removes all versions, the public link and all invitations. No undo. First call `haszno_page_delete` without `confirm`: show the preview (title, versions, public link, invited), ask the owner, and only after their yes call it with `confirm: true`. With the command line, show the same from `haszno page get` and wait for the yes before `haszno page delete`.
 - **Sharing:** only the signed-in owner can switch on a public link or invite people. No tool, command or key can, so do not try another way. Tell them: open the page, then „Megosztás”. You may report `shareUrl` and `invited`. If Haszno blocks a page, invitees cannot open it and the shop cannot send new invitations until the block is lifted.
@@ -70,7 +72,7 @@ The request names the project, the page's slug, its revision, a quoted selector 
 - An HTML page is one file: CSS and JavaScript inside it, images only as `data:` addresses. No external files, no `fetch`, no forms, no `localStorage` (a script that touches it breaks the page).
 - At most 900 KB a page (413) and 100 pages.
 - Only the owner's own key with write access may write: staff, team and test keys get 403. After a 403 stop.
-- Page storage may be missing (503), and a server without this feature answers 404. Then give the owner the file and say that it was not published.
+- **404 or 503:** report which step failed. For a confirmed unsuccessful new upload, give the owner the prepared file. Keep any confirmed save and its `url` even if later inspection fails. If a write's outcome is uncertain, check the page before retrying.
 
 ## Mintaválasz
 

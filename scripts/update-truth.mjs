@@ -149,7 +149,6 @@ async function updateAll(previous) {
       cliOptions: await cliOptions(cli.entry, commands, options),
       localTools: await mcpTools(mcp.entry, { cwd: options.cwd, env: options.env }),
       hostedOnlyTools: previous.hostedOnlyTools,
-      ...(previous.pending && { pending: previous.pending }),
     };
     if (!truth.cli.length || !truth.localTools.length) throw new Error('empty result; truth file not written');
     try {
