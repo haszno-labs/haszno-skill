@@ -42,7 +42,7 @@ Never make a second page for the same thing. Find it (`haszno_page_list`), read 
 See `haszno page <command> --help` for the arguments.
 
 - **Before every save, edit or restore**, read the entire proposed content, including the historical version for a restore. Reject secrets or personal data, even in old revisions. For replacements and edits too, encode every `<` in embedded JSON as `\u003c`; never interpolate untrusted text into code or HTML. Show the change and the current audience, including any public link or invitations, then wait for a yes. If you cannot verify content or sharing, stop.
-- **Metadata:** the title, slug, `task`, `note` and `agent` are stored too. Never copy a raw prompt, secrets or personal data into them. Use a sanitized summary of the task and change, and the tool's name. Omit optional fields you cannot sanitize; stop if a required one is unsafe.
+- **Metadata:** the title, slug, `task`, `note` and `agent` are stored too. Never copy a raw prompt, secrets or personal data into them. Use a sanitized summary of the task and change, and the tool's name. For `project`, use only the verified project ID or the intended workspace. Omit optional fields you cannot sanitize; stop if a required one is unsafe.
 - **Edit:** `haszno_page_edit` takes 1–50 `{old, new}` pairs. The HTTP API uses `{old_text, new_text}`. In order, each old text must stand exactly once at its turn. If one fails, nothing is saved: read the page again, correct the edit, repeat the checks and obtain fresh approval for the new preview.
 - **409:** cancel the old approval. Read the page and sharing state again. For an edit, redo it on the new source. For deletion, repeat the unconfirmed deletion preview with current versions, public link and invitations. For restoration, re-read and recheck the exact selected revision; if gone, stop. Repeat all checks for that operation, show the new preview and audience, and wait for a fresh yes. Never just send the new `revision` with the old content.
 - **Versions:** the newest 20 are kept.
@@ -72,7 +72,7 @@ The request names the project, the page's slug, its revision, a quoted selector 
 - An HTML page is one file: CSS and JavaScript inside it, images only as `data:` addresses. No external files, no `fetch`, no forms, no `localStorage` (a script that touches it breaks the page).
 - At most 900 KB a page (413) and 100 pages.
 - Only the owner's own key with write access may write: staff, team and test keys get 403. After a 403 stop.
-- **404 or 503:** report which step failed. For a confirmed unsuccessful new upload, give the owner the prepared file. Keep any confirmed save and its `url` even if later inspection fails. If a write's outcome is uncertain, check the page before retrying.
+- **Any failure, including a timeout or lost connection:** report which step failed. For a confirmed unsuccessful new upload, give the owner the prepared file. Keep any confirmed save and its `url` even if later inspection fails. If a write's outcome is uncertain, check the page and its revisions. Never retry while the outcome remains uncertain.
 
 ## Mintaválasz
 

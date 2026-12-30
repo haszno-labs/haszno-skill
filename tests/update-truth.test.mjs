@@ -27,7 +27,7 @@ function update(t, apiHelp, { list, args = [] } = {}) {
   const mcp = stub('mcp', '4.5.6', `require('node:readline').createInterface({ input: process.stdin }).on('line', (line) => {
     const { id, method, params } = JSON.parse(line);
     const result = method === 'initialize' ? {} : params?.cursor ? { tools: [{ name: 'haszno_a' }] }
-      : { tools: [{ name: 'haszno_b' }], nextCursor: 'next' };
+      : { tools: [{ name: process.env.HASZNO_API_TOKEN === 'haszno_fixture' ? 'haszno_shop_only' : 'haszno_b' }], nextCursor: 'next' };
     if (id) console.log(JSON.stringify({ jsonrpc: '2.0', id, result }));
   })`);
   const file = join(root, 'truth.json');
@@ -48,7 +48,7 @@ test('reads aliases, wrapped descriptions and every page of tools', (t) => {
     cli: ['api get', 'api ls', 'canvas', 'draw', 'login', 'raw get', 'raw ls'],
     // "api" prints the same help for its subcommands: a page with a "Commands:" block is not judged below group level.
     cliOptions: { api: ['--all', '--q'], canvas: ['--all', '--q'], draw: ['--all', '--q'], login: ['--all', '--q'], raw: ['--all', '--q'] },
-    localTools: ['haszno_a', 'haszno_b'],
+    localTools: ['haszno_a', 'haszno_b', 'haszno_shop_only'],
     hostedOnlyTools: ['haszno_hosted'],
   });
 });

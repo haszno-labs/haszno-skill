@@ -9,7 +9,7 @@ haszno page look checkout-options --steps steps.json --json
 
 Give it a local `.html`, `.md` or `.svg` file before you save, or a saved page (named as for `haszno page get`). `--revision` picks a saved revision, `--size phone|desktop|both` the sizes. The local tool `haszno_page_inspect` takes the same arguments and gives the same answer.
 
-Exit 0: looked, nothing wrong. Exit 1: it could not look, or it found problems or a step failed. Exit 2: wrong usage. Without `views` in the answer nothing was looked at.
+Exit 0: looked, nothing wrong. Exit 1: it could not look, or it found problems or a step failed. Exit 2: wrong usage. Without `views` in the answer nothing was looked at. Check each requested size: if either phone or desktop is missing, report that size as unchecked.
 
 ## The answer
 
