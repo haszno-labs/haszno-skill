@@ -165,5 +165,6 @@
   {"request": "Csomagold be ezt a mappát egy zip fájlba", "skill": null},
   {"request": "Show these results on a Haszno page and send me the link", "skill": "haszno-pages"},
   {"request": "Tedd ki az összehasonlítást egy Haszno-oldalra", "skill": "haszno-pages"},
-  {"request": "A heti riportot lapozható privát oldalon kérem a Hasznóban", "skill": "haszno-pages"}
+  {"request": "A heti riportot lapozható privát oldalon kérem a Hasznóban", "skill": "haszno-pages"},
+  {"request": "Rámutatok a Haszno-oldalamon erre a gombra: telefonon kilóg, javítsd", "skill": "haszno-pages"}
 ]
