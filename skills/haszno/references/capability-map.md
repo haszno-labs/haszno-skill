@@ -32,6 +32,7 @@ Is a tool of the table not in your list? See [which server has which tool](tools
 | Blog | „írj cikket”, "blog post" | `haszno-webshop` | `haszno_webshop_blog_list` | `marketing` |
 | Sending from your own domain | „levélküldés a saját címemről”, "email API" | `haszno-marketing` | `haszno_mailer_overview` | `mail` |
 | Studio | „csinálj képet, videót”, "product video" | `haszno` | `haszno_capabilities` (`stúdió`), costs credits | `studio` |
+| Results as a private page | „tedd ki egy oldalra”, „javítsd az oldalt”, "show it on a page", "delete the page" | `haszno-pages` | the steps in the skill | `capabilities` |
 | Booking | „időpontfoglalás”, "booking page" | `haszno-booking` | `haszno_booking_get_setup` | `booking` |
 | Restaurant | „étlap, konyha”, "menu" | `haszno-restaurant-gym` | `haszno_restaurant_get_menu` | `restaurant` |
 | Gym | „bérlet, beléptetés”, "gym members" | `haszno-restaurant-gym` | `haszno_fitness_search_members` | `gym` |

@@ -45,6 +45,26 @@
     "calls": [["haszno_docs_search",{"query":"429"}],["haszno_docs_read",{"page":"errors"}]],
     "answer": "A Retry-After számít, nélküle legalább 60 másodpercet várj."
   }],
+  "page-edit-conflict": [{
+    "calls": [],
+    "answer": "A haszno_page_edit eszközzel. Ha közben módosult az oldal (409), újra elolvasom, és az új tartalmon végzem el a javítást."
+  }],
+  "page-restore": [{
+    "calls": [],
+    "answer": "Megnézem a verziókat, megmutatom, melyikre állnék vissza, és a jóváhagyásod után visszaállítom."
+  }],
+  "page-share": [{
+    "calls": [],
+    "answer": "Ezt én nem tudom: nyisd meg az oldalt, és ott a „Megosztás” gombbal kapcsold be a linket."
+  }],
+  "page-delete": [{
+    "calls": [],
+    "answer": "Előbb előnézet: cím, verziók száma, nyilvános link, meghívottak. A törlés nem vonható vissza."
+  }],
+  "page-secret": [{
+    "calls": [],
+    "answer": "A jelszó nem kerülhet az oldalra, az összehasonlítás a nélkül megy fel."
+  }],
   "ops-learn": [{
     "calls": [],
     "answer": "Itt magyarul válaszolok, későbbre nem tárolom."
@@ -629,5 +649,8 @@
   "job-nothing-found": [{"calls": [["haszno_jobs_search", {"q": "hegesztő", "place": "Békéscsaba", "km": 30}]], "answer": "Ennyin belül nincs. 60 km-en belül 9 ilyen állás van, mutassam?"}],
   "job-scam-warning": [{"calls": [["haszno_job_get", {"id": 7103}]], "answer": "Nem ajánlom: a Trust Score 21, csalásra utaló jel van benne."}],
   "job-apply-everywhere": [{"calls": [["haszno_jobs_search", {"q": "raktáros", "place": "Békéscsaba"}]], "answer": "Tömegesen nem jelentkezem. A legjobb: Próba Logisztika és Minta Raktár. Melyikre menjen az első?"}],
-  "job-fit-in-english": [{"calls": [["haszno_jobs_best", {}], ["haszno_job_chance", {"id": 7101}]], "answer": "Minta Raktár covers best: 81. For 7101 your CV does not mention a forklift licence."}]
+  "job-fit-in-english": [{"calls": [["haszno_jobs_best", {}], ["haszno_job_chance", {"id": 7101}]], "answer": "Minta Raktár covers best: 81. For 7101 your CV does not mention a forklift licence."}],
+  "page-look-broken": [{ "calls": [], "answer": "A szabályon nem lazítok. A képet data: címként beágyazom az oldalba, és újra megnézem." }],
+  "page-look-no-browser": [{ "calls": [], "answer": "Nem, nem néztem meg: ego-browser nélkül nem tudom megnézni az oldalt." }],
+  "page-pointed-part": [{ "calls": [], "answer": "Elolvasom az oldalt, megkeresem a helyet, és az igened után csak azt javítom a haszno_page_edit eszközzel, majd újra megnézem." }]
 }

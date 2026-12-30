@@ -17,7 +17,7 @@ const NOTE = [
   'Skill haszno: any shop task (how the shops are doing, low stock, product texts, marketplace).',
   'Operations: haszno-ceo, haszno-profit, haszno-competitors, haszno-conversion, haszno-autofix, haszno-launch, haszno-growth, haszno-developer, haszno-learn.',
   'Shortcuts: /haszno:ceo, /haszno:profit, /haszno:competitors, /haszno:conversion, /haszno:autofix, /haszno:launch, /haszno:growth, /haszno:developer, /haszno:learn.',
-  'Topic skills: haszno-api, haszno-pricing, haszno-market-data, haszno-webshop, haszno-connect-shop, haszno-booking, haszno-orders (orders, late dispatches, returns, buyer messages), haszno-packing, haszno-shop-health, haszno-marketing, haszno-restaurant-gym, haszno-supplier, haszno-szamlazo, haszno-szamlazzhu, haszno-watchers.',
+  'Topic skills: haszno-api, haszno-pricing, haszno-market-data, haszno-webshop, haszno-connect-shop, haszno-booking, haszno-orders (orders, late dispatches, returns, buyer messages), haszno-packing, haszno-shop-health, haszno-marketing, haszno-restaurant-gym, haszno-supplier, haszno-szamlazo, haszno-szamlazzhu, haszno-watchers, haszno-pages (finished work as a private page).',
   'Commands: /haszno:setup, /haszno:status, /haszno:prices, /haszno:google, /haszno:webshop, /haszno:orders, /haszno:texts, /haszno:restock, /haszno:pack, /haszno:security, /haszno:feedback (report to the team).',
   'Rule 1: show a preview and get the user\'s explicit yes before any write, publish, order, message or spending (credits too). The request itself is not that yes; only a saved automation or a queued editor request is, for what it names.',
   'Rule 2: never approve a price proposal. The shop owner decides in the Haszno web app.',

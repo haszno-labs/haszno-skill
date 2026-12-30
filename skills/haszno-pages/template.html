@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Result</title>
+<style>
+  :root { --bg: #ffffff; --card: #f6f7f7; --text: #17201f; --muted: #52605e; --line: #d5dcdb; --accent: #0f766e; color-scheme: light dark; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #111615; --card: #1a2120; --text: #e8eeed; --muted: #a3b1af; --line: #34403e; } }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  html { min-height: 100%; }
+  body { min-height: 100vh; background: var(--bg); color: var(--text); font: 16px/1.5 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-wrap: anywhere; }
+  main { max-width: 960px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 1.6rem; line-height: 1.25; margin: 0 0 8px; }
+  h2 { font-size: 1.05rem; margin: 24px 0 8px; }
+  p { margin: 0 0 8px; }
+  .muted { color: var(--muted); font-size: .9rem; }
+  .sample { border: 2px dashed var(--accent); border-radius: 8px; padding: 8px 12px; margin: 0 0 16px; font-weight: 600; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+  button, summary { font: inherit; color: inherit; min-height: 44px; min-width: 44px; cursor: pointer; }
+  button { background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; }
+  button[aria-selected="true"], button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button:disabled { opacity: .4; cursor: default; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  [hidden] { display: none !important; }
+  [role="tabpanel"] { touch-action: pan-y pinch-zoom; animation: in .2s ease; }
+  @keyframes in { from { opacity: 0; transform: translateY(4px); } }
+  @media (prefers-reduced-motion: reduce) { [role="tabpanel"] { animation: none; } }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 12px; align-items: start; }
+  .tile { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .tile h3 { font-size: 1rem; margin: 6px 0 4px; }
+  .state { display: inline-block; font-size: .8rem; font-weight: 600; border: 1px solid var(--accent); border-radius: 99px; padding: 0 10px; }
+  .state[data-state="done"] { background: var(--accent); color: #fff; }
+  .state[data-state="failed"] { border: 2px solid currentColor; }
+  .state[data-state="unchecked"] { border: 1px dashed currentColor; }
+  summary { display: flex; align-items: center; gap: 6px; }
+  summary::before { content: "+"; font-weight: 600; }
+  details[open] summary::before { content: "\2212"; }
+  details p { white-space: pre-wrap; }
+  .scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; touch-action: auto; }
+  table { border-collapse: collapse; width: 100%; min-width: 540px; }
+  caption { text-align: left; padding: 8px 12px; color: var(--muted); }
+  th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-top: 1px solid var(--line); }
+  ul { padding-left: 20px; }
+  li { margin: 0 0 8px; }
+  .pager { display: flex; justify-content: space-between; gap: 8px; margin-top: 24px; }
+</style>
+</head>
+<body>
+<main id="app"><noscript>This page needs JavaScript.</noscript></main>
+
+<!--
+Replace only the JSON below. Inside it write every "<" as \u003c, so that no text can close the script element.
+sample: remove it (or false) for real data.  state: done | partial | failed | unchecked
+labels (optional): replaces the words of the page, for example in the owner's language.
+-->
+<script type="application/json" id="data">
+{
+  "sample": true,
+  "lang": "en",
+  "title": "SAMPLE: three ways to shorten checkout",
+  "summary": "SAMPLE: option B removes two steps and passed the checks that were run.",
+  "updated": "SAMPLE DATA, not a real result",
+  "items": [
+    { "name": "SAMPLE option A", "state": "partial", "result": "One step fewer, address form unchanged.", "details": "Invented example.\nTried on the cart page only." },
+    { "name": "SAMPLE option B", "state": "done", "result": "Two steps fewer.", "details": "Invented example. Checked with a test order." },
+    { "name": "SAMPLE option C", "state": "failed", "result": "Payment button disappeared.", "details": "Invented example." },
+    { "name": "SAMPLE option D", "state": "unchecked", "result": "Idea only, not tried.", "details": "Invented example." }
+  ],
+  "comparison": {
+    "caption": "SAMPLE: before and after",
+    "columns": ["What", "Before", "After"],
+    "rows": [
+      ["Checkout steps", "5", "3"],
+      ["Fields to fill in", "12", "9"],
+      ["Guest order", "No", "Yes"]
+    ]
+  },
+  "checked": ["SAMPLE: a test order went through on a phone-sized screen."],
+  "unchecked": ["SAMPLE: real payment was not tried."]
+}
+</script>
+
+<script>
+(function () {
+  "use strict";
+  var app = document.getElementById("app");
+
+  function el(tag, text, attrs) {
+    var node = document.createElement(tag);
+    if (text !== undefined && text !== null) node.textContent = String(text);
+    for (var name in attrs || {}) node.setAttribute(name, attrs[name]);
+    return node;
+  }
+  function add(parent) {
+    for (var i = 1; i < arguments.length; i++) if (arguments[i]) parent.appendChild(arguments[i]);
+    return parent;
+  }
+  function list(value) { return Array.isArray(value) ? value : []; }
+
+  var data;
+  try { data = JSON.parse(document.getElementById("data").textContent); if (!data || typeof data !== "object") throw new Error("not an object"); }
+  catch (error) { add(app, el("p", "The data block of this page is not valid JSON: " + error.message)); return; }
+
+  var words = {
+    sample: "Sample data: nothing on this page is a real result.",
+    items: "Results", comparison: "Comparison", checks: "Checks",
+    all: "All", done: "Done", partial: "Partly done", failed: "Failed", unchecked: "Not checked",
+    checked: "Checked", notChecked: "Not checked", details: "Details", filter: "Filter by state",
+    previous: "Previous", next: "Next", empty: "Nothing here.", sections: "Sections"
+  };
+  for (var key in data.labels || {}) words[key] = String(data.labels[key]);
+
+  document.documentElement.lang = data.lang || "en";
+  document.title = data.title || "Result";
+  if (data.sample) add(app, el("p", words.sample, { "class": "sample" }));
+  add(app, el("h1", data.title), el("p", data.summary), data.updated && el("p", data.updated, { "class": "muted" }));
+
+  var sections = [];
+
+  function itemsPanel(items) {
+    var panel = el("div");
+    var bar = el("div", null, { "class": "bar", role: "group", "aria-label": words.filter });
+    var tiles = el("div", null, { "class": "tiles" });
+    var empty = el("p", words.empty, { "class": "muted", role: "status" });
+    var states = ["done", "partial", "failed", "unchecked"];
+    var cards = items.map(function (item) {
+      // An unknown state is shown as not checked, never as done.
+      var state = states.indexOf(item.state) < 0 ? "unchecked" : item.state;
+      var card = el("article", null, { "class": "tile", "data-state": state });
+      add(card, el("span", words[state], { "class": "state", "data-state": state }), el("h3", item.name), el("p", item.result));
+      if (item.details) add(card, add(el("details"), el("summary", words.details), el("p", item.details)));
+      add(tiles, card);
+      return card;
+    });
+    function show(filter) {
+      var shown = 0;
+      cards.forEach(function (card) {
+        card.hidden = filter !== "all" && card.getAttribute("data-state") !== filter;
+        if (!card.hidden) shown++;
+      });
+      empty.hidden = shown > 0;
+      Array.prototype.forEach.call(bar.children, function (button) {
+        button.setAttribute("aria-pressed", String(button.getAttribute("data-filter") === filter));
+      });
+    }
+    ["all"].concat(states).forEach(function (state) {
+      var count = state === "all" ? cards.length : cards.filter(function (card) { return card.getAttribute("data-state") === state; }).length;
+      if (!count && state !== "all") return;
+      var button = el("button", words[state] + " (" + count + ")", { type: "button", "data-filter": state });
+      button.addEventListener("click", function () { show(state); });
+      add(bar, button);
+    });
+    add(panel, bar, tiles, empty);
+    show("all");
+    return panel;
+  }
+
+  function comparisonPanel(comparison) {
+    var table = el("table");
+    var head = el("tr");
+    list(comparison.columns).forEach(function (column) { add(head, el("th", column, { scope: "col" })); });
+    var body = el("tbody");
+    list(comparison.rows).forEach(function (row) {
+      var line = el("tr");
+      list(row).forEach(function (cell, i) { add(line, el(i ? "td" : "th", cell, i ? {} : { scope: "row" })); });
+      add(body, line);
+    });
+    add(table, comparison.caption && el("caption", comparison.caption), add(el("thead"), head), body);
+    // Focusable, so that the keyboard can scroll it too.
+    return add(el("div"), add(el("div", null, { "class": "scroll", tabindex: "0", role: "region", "aria-label": comparison.caption || words.comparison }), table));
+  }
+
+  function checksPanel(checked, unchecked) {
+    var panel = el("div");
+    [[words.checked, checked], [words.notChecked, unchecked]].forEach(function (group) {
+      var ul = el("ul");
+      group[1].forEach(function (line) { add(ul, el("li", line)); });
+      add(panel, el("h2", group[0]), group[1].length ? ul : el("p", words.empty, { "class": "muted" }));
+    });
+    return panel;
+  }
+
+  if (list(data.items).length) sections.push([words.items, itemsPanel(data.items)]);
+  if (data.comparison) sections.push([words.comparison, comparisonPanel(data.comparison)]);
+  if (list(data.checked).length || list(data.unchecked).length) sections.push([words.checks, checksPanel(list(data.checked), list(data.unchecked))]);
+  if (!sections.length) return;
+
+  var tablist = el("div", null, { "class": "bar", role: "tablist", "aria-label": words.sections });
+  var back = el("button", words.previous, { type: "button" });
+  var forward = el("button", words.next, { type: "button" });
+  var current = 0;
+  var tabs = [];
+  add(app, tablist);
+  sections.forEach(function (section, i) {
+    var tab = el("button", section[0], { type: "button", role: "tab", id: "tab" + i, "aria-controls": "panel" + i });
+    tab.addEventListener("click", function () { select(i); });
+    tabs.push(tab);
+    add(tablist, tab);
+    section[1].id = "panel" + i;
+    section[1].setAttribute("role", "tabpanel");
+    section[1].setAttribute("aria-labelledby", "tab" + i);
+    add(app, section[1]);
+  });
+
+  function select(index) {
+    current = Math.max(0, Math.min(sections.length - 1, index));
+    sections.forEach(function (section, i) {
+      var on = i === current;
+      section[1].hidden = !on;
+      tabs[i].setAttribute("aria-selected", String(on));
+      tabs[i].tabIndex = on ? 0 : -1;
+    });
+    back.disabled = current === 0;
+    forward.disabled = current === sections.length - 1;
+  }
+
+  if (sections.length > 1) {
+    back.addEventListener("click", function () { select(current - 1); });
+    forward.addEventListener("click", function () { select(current + 1); });
+    add(app, add(el("div", null, { "class": "pager" }), back, forward));
+  }
+
+  document.addEventListener("keydown", function (event) {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.defaultPrevented) return;
+    // Inside the table the arrows scroll it.
+    if (event.target.closest && event.target.closest(".scroll")) return;
+    var onTab = tabs.indexOf(event.target) >= 0;
+    var next = event.key === "ArrowRight" ? current + 1 : event.key === "ArrowLeft" ? current - 1
+      : onTab && event.key === "Home" ? 0 : onTab && event.key === "End" ? sections.length - 1 : null;
+    if (next === null) return;
+    event.preventDefault();
+    select(next);
+    if (onTab) tabs[current].focus();
+  });
+
+  var start = null;
+  document.addEventListener("touchstart", function (event) {
+    var touch = event.touches[0];
+    start = event.touches.length === 1 && !event.target.closest(".scroll") ? { x: touch.clientX, y: touch.clientY } : null;
+  }, { passive: true });
+  document.addEventListener("touchend", function (event) {
+    if (!start) return;
+    var x = event.changedTouches[0].clientX - start.x;
+    var y = event.changedTouches[0].clientY - start.y;
+    start = null;
+    if (Math.abs(x) > 60 && Math.abs(x) > 2 * Math.abs(y)) select(current + (x < 0 ? 1 : -1));
+  }, { passive: true });
+
+  select(0);
+})();
+</script>
+</body>
+</html>

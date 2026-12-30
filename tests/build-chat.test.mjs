@@ -43,7 +43,7 @@ test('the safety rules are all there', () => {
 
 test('the wording for the chat names existing tools', () => {
   const named = readFileSync(path('../scripts/chat.json'), 'utf8').match(/haszno_[a-z_]*[a-z]\b/g);
-  const known = new Set([...truth.localTools, ...truth.hostedOnlyTools, 'haszno_market']); // `haszno_market_*`
+  const known = new Set([...truth.localTools, ...truth.hostedOnlyTools, ...(truth.pending?.tools ?? []), 'haszno_market']); // `haszno_market_*`
   assert.deepEqual(named.filter((tool) => !known.has(tool)), []);
 });
 
