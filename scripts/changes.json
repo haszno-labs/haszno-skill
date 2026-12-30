@@ -1,4 +1,8 @@
 {
+  "0.14.0": {
+    "hu": "Álláskeresés településre is, a hozzád illő állásokkal: látod, mi van meg és mi hiányzik az önéletrajzodból. Tömegesen továbbra sem jelentkezik.",
+    "en": "Job search by town and by your own CV: what it shows and what it does not mention for each job. It still never mass-applies."
+  },
   "0.13.0": {
     "hu": "Kilenc új parancs a vezetői összefoglalótól a nyitási ellenőrzésig. Beállítások mentése csak külön hozzájárulással, biztonságos átadás másik kliensnek.",
     "en": "Nine new commands from owner briefings to launch checks, with opt-in reporting preferences and safe handoff between clients."

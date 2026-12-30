@@ -1,6 +1,18 @@
-## `haszno jobs` — Álláshirdetések cégként _(READ / WRITE)_
+## `haszno jobs` — álláskeresés, és álláshirdetések cégként _(READ / WRITE)_
 
-> **Requires a company seller profile** (kereskedő). Otherwise run `haszno signup --company`
+### `haszno jobs search [text]`, `best`, `chance <id>` _(read, CLI 0.37.0+)_
+
+For somebody **looking** for a job; no company profile needed. Steps: [Recipe 25](../recipes/25-allas-keresese-es-jelentkezes.md).
+
+```bash
+haszno jobs search raktáros --place Békéscsaba --km 30 --json
+haszno jobs best --place Békéscsaba --limit 5 --json    # needs a CV or skills on Haszno
+haszno jobs chance <id> --json
+```
+
+Filters: `--place`, `--km` (0–200), `--country`, `--remote`, `--sector`, `--posted 24h|3d|7d|30d`, `--limit`; `search` also `--salary`, `--page`.
+
+> The commands below post job ads. **Requires a company seller profile** (kereskedő). Otherwise run `haszno signup --company`
 > or `haszno shop profile seller-type kereskedo …`. Posting **publishes publicly** —
 > always `--dry-run` first, show the preview to the user, and only then re-run with `--yes`.
 

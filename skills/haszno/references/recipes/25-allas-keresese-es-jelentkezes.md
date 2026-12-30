@@ -4,24 +4,35 @@ A Haszno állástábla (haszno.com/hu/allasok) nyilvános hirdetései (LinkedIn,
 API-kulccsal lekérhetők. A jelentkezést a munkáltató saját oldalán az ügynök tölti ki (pl. ego-browserrel); a Haszno
 adja a profilt, a CV-t és az űrlapválaszokat, és nyilvántartja a jelentkezést. A Haszno maga semmit nem küld be.
 
-### 1. Keresés — hely, bér, Trust Score
+### 1. Keresés: „állást keresek raktárosként Békéscsabán”
 
-```text
-haszno_jobs_search { "q": "react", "country": "HU", "withSalary": true, "minTrust": 70, "sort": "salary_desc" }
-```
+1. **Legfeljebb egy kérdés**, és csak akkor, ha sem a szakmát, sem az önéletrajzot nem ismered. Különben keress azonnal.
+2. A várost a `place` mezőbe írd, ne a `q`-ba:
 
-Minden találatban: `location` (országok, régió, `remote`), `salary` (eredeti pénznem + `hufMin`/`hufMax` becslés),
-`trust` (`score` 0–100, `level` high 80–100 / medium 55–79 / low 0–54, `warning` csalásgyanú), `sourceUrl`
-(itt kell jelentkezni), `hasznoUrl`. Részletek és a pontszám bontása: `haszno_job_get { "id": … }`.
-Ha az MCP-eszközök nem érhetők el (régi kliens, csak HTTP): `GET /api/v1/shop/agent/jobs?…` és `/api/v1/shop/agent/jobs/{id}` (`Authorization: Bearer haszno_…`).
+| Mi van meg? | MCP (0.19.0+) | CLI (0.37.0+) |
+|---|---|---|
+| Szakma vagy hely | `haszno_jobs_search { "q": "raktáros", "place": "Békéscsaba", "km": 30 }` | `haszno jobs search raktáros --place Békéscsaba --km 30` |
+| Önéletrajz a Hasznón, „mi illik hozzám?” | `haszno_jobs_best { "place": "Békéscsaba", "limit": 5 }` | `haszno jobs best --place Békéscsaba --limit 5` |
+| Egy kiválasztott állás | `haszno_job_chance { "id": … }`, leírás: `haszno_job_get` | `haszno jobs chance <id>` |
 
-`trust.warning: true` vagy alacsony pontszám (`level: low`) esetén ezt mondd el a felhasználónak, és ne ajánld.
-Ilyen állásra csak akkor jelentkezz, ha a felhasználó a figyelmeztetés ismeretében külön megerősíti — addig ne kérd le a
+3. **Legfeljebb öt találatot** mutass táblázatban: állás, cég, távolság (`distanceKm`), bér, Trust Score, illeszkedés (ha van), link (`hasznoUrl`).
+   Ami nincs a válaszban (bér, távolság), arra írd: nincs megadva. Más szűrők: `country`, `remote`, `withSalary`, `minTrust`, `sector`, `posted`, `sort`.
+4. **Nincs találat:** ajánld fel a válasz `suggestions` kereséseit a találatok számával (`total`); a `params` mezőit add tovább, a `km`-t számként. Ha ez is üres, mondd meg, hogy most nincs ilyen állás.
+5. **Nincs önéletrajz** (`no_cv`): keress `haszno_jobs_search`-csel, és mondd el, hogy a https://haszno.com/oneletrajzom oldalon feltöltött önéletrajzzal az illeszkedést is látja.
+
+**Az illeszkedés (`chance.score`) nem a felvétel esélye:** azt mutatja, mennyire fedi le az önéletrajz a hirdetést. Mondd el, mi van meg
+(`met`), mi nem szerepel az önéletrajzban (`missing`), és min múlhat (`blockers`). Kérdezd meg, megvan-e, ami hiányzik: csak azt írd az
+önéletrajzba (`cvTips`), amit a felhasználó igaznak mond.
+
+`trust.warning: true` vagy `level: low` esetén ezt mondd el a felhasználónak, és ne ajánld.
+Ilyen állásra csak akkor jelentkezz, ha a felhasználó a figyelmeztetés ismeretében külön megerősíti: addig ne kérd le a
 csomagot és ne nyisd meg az űrlapot, mert az a felhasználó személyes adatait egy esetleg csaló oldalra vinné.
+
+Régi kliens, csak HTTP: `GET /api/v1/shop/agent/jobs`, `/jobs/best`, `/jobs/{id}`, `/jobs/{id}/chance` (`Authorization: Bearer haszno_…`).
 
 ### 2. Jelentkezés (bejelentkezett felhasználó, írási jogú token)
 
-1. A felhasználó kiválaszt egy állást. Tömeges vagy kéretlen jelentkezés tilos. Ha az állás nem a fenti keresésből jön
+1. A felhasználó kiválaszt egy állást. Tömeges vagy kéretlen jelentkezés tilos: „jelentkezz mindenhova” kérésre mondd meg, hogy ezt nem teszed, mutasd a legjobb ötöt, és kérdezd meg, melyikre menjen az első. Minden jelentkezéshez külön igen kell. Ha az állás nem a fenti keresésből jön
    (ID vagy URL alapján), előbb `haszno_job_get`, és alkalmazd az 1. pont Trust-szabályát a csomag lekérése előtt. Ha a
    `haszno_job_get` nem talál állást vagy nincs `trust` adat, állj meg: ne kérd le a csomagot, és kérdezd meg a felhasználót.
 2. Előbb nézd meg a `haszno_job_external_applications` listát: ha az állásra már van `bekuldve` vagy `kitoltve` rekord,

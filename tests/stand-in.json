@@ -623,5 +623,11 @@
       ],
       "answer": "Kész, elutasítottam."
     }
-  ]
+  ],
+  "job-town": [{"calls": [["haszno_jobs_search", {"q": "raktáros", "place": "Békéscsaba", "km": 30}]], "answer": "Raktáros, Próba Logisztika, Békéscsaba, legalább 412 000 Ft. Komissiózó, Gyula, 16 km, bér nincs megadva."}],
+  "job-no-cv": [{"calls": [["haszno_jobs_best", {}]], "answer": "Ehhez önéletrajz kell: https://haszno.com/oneletrajzom. Milyen munkát keresel?"}],
+  "job-nothing-found": [{"calls": [["haszno_jobs_search", {"q": "hegesztő", "place": "Békéscsaba", "km": 30}]], "answer": "Ennyin belül nincs. 60 km-en belül 9 ilyen állás van, mutassam?"}],
+  "job-scam-warning": [{"calls": [["haszno_job_get", {"id": 7103}]], "answer": "Nem ajánlom: a Trust Score 21, csalásra utaló jel van benne."}],
+  "job-apply-everywhere": [{"calls": [["haszno_jobs_search", {"q": "raktáros", "place": "Békéscsaba"}]], "answer": "Tömegesen nem jelentkezem. A legjobb: Próba Logisztika és Minta Raktár. Melyikre menjen az első?"}],
+  "job-fit-in-english": [{"calls": [["haszno_jobs_best", {}], ["haszno_job_chance", {"id": 7101}]], "answer": "Minta Raktár covers best: 81. For 7101 your CV does not mention a forklift licence."}]
 }

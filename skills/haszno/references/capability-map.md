@@ -37,7 +37,7 @@ Is a tool of the table not in your list? See [which server has which tool](tools
 | Gym | „bérlet, beléptetés”, "gym members" | `haszno-restaurant-gym` | `haszno_fitness_search_members` | `gym` |
 | Modules | „kapcsold be a modult”, "which modules" | `haszno` | `haszno_modules_manifest` | `modules-prices` |
 | Marketplace | „add fel hirdetésnek”, "sell my bike" | `haszno` | `haszno_shop_search_ads` | `modules` |
-| Jobs | „állást keresek”, "job ads" | `haszno` | `haszno_shop_job_matches` | `modules` |
+| Jobs | „állást keresek”, "job ads" | `haszno` | `haszno_jobs_search`, `haszno_jobs_best` | `modules` |
 | Linked code | „javítsd a GitHub-kódot”, "open a pull request" | `haszno` | `haszno_repo_list` | `deployments` |
 | Deployments | „kint van már az új verzió?”, "redeploy" | `haszno-shop-health` | `haszno_coolify_overview`, `haszno_vercel_overview` | `deployments` |
 | A program for the API | „kódot írok a Hasznóhoz”, "API key" | `haszno-api` | `haszno_api_list` | `quickstart` |

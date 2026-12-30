@@ -2,7 +2,7 @@
 
 Install / run:
 ```bash
-npm install -g @haszno/cli@0.35.0    # global install
+npm install -g @haszno/cli@0.37.0    # global install
 # OR install once via the shared installer:
 curl -fsSL https://raw.githubusercontent.com/haszno-labs/haszno-skill/main/install.sh | bash
 ```
@@ -40,7 +40,7 @@ Open only the file you need. To find a command by name, search the folder `refer
 - [`haszno login` / `logout` / `whoami` — CLI authentication _(READ / WRITE)_](commands/haszno-login-logout-whoami-cli.md) (3 KB)
 - [`haszno shop` — Marketplace (free, no plans)](commands/haszno-shop-marketplace.md) (13 KB)
 - [`haszno shop profile` — Seller profile (one-time setup)](commands/haszno-shop-profile-seller-profile.md) (1 KB)
-- [`haszno jobs` — Álláshirdetések cégként _(READ / WRITE)_](commands/haszno-jobs-allashirdetesek-cegkent.md) (3 KB)
+- [`haszno jobs` — álláskeresés, és álláshirdetések cégként _(READ / WRITE)_](commands/haszno-jobs-allashirdetesek-cegkent.md) (3 KB)
 - [`haszno tokens` — API token management](commands/haszno-tokens-api-token-management.md) (1 KB)
 - [`haszno account` — Account & settings](commands/haszno-account-account-settings.md) (1 KB)
 - [`haszno products` — Own shop products](commands/haszno-products-own-shop-products.md) (2 KB)

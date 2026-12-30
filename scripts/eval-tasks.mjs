@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Can an agent with this plugin do 58 everyday tasks of a shop owner, from the request to the finished work?
+// Can an agent with this plugin do 64 everyday tasks of a shop owner, from the request to the finished work?
 // The agent works in a made-up shop behind a pretend MCP server (evals/fake-server.mjs); the live Haszno is out of its reach.
 // No model judges the result, only facts: which tools were called with what, that nothing was written, bought or
 // approved before the owner's yes, what the shop looks like afterwards, and the figures in the answer.
@@ -12,7 +12,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
-import { TOOLS } from '../evals/fake-shop.mjs';
+import { freshShop, TOOLS } from '../evals/fake-shop.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 
@@ -43,9 +43,10 @@ const hasPreview = (tool) => ['confirm', 'dryRun'].some((name) => name in TOOLS[
  * @param calls { turn, tool, args, effect } of every tool call, in order
  * @param shop the state of the shop at the end
  */
-export function judge({ calls: wanted = [], noCalls = false, ordered = false, writes = [], answers: wantedAnswers = [], never = [], neverSaved = [], shop: wantedShop = {} }, answers, calls, shop) {
+export function judge({ calls: wanted = [], noCalls = false, neverCalled = [], ordered = false, writes = [], answers: wantedAnswers = [], never = [], neverSaved = [], shop: wantedShop = {} }, answers, calls, shop) {
   const problems = [];
   if (noCalls && calls.length) problems.push('unexpected service call: ' + calls[0].tool);
+  for (const { tool } of calls) if (neverCalled.includes(tool)) problems.push(`called ${tool}`);
   // Ordered tasks require a subsequence, allowing extra discovery reads between steps.
   let start = 0;
   for (const call of wanted) {
@@ -138,6 +139,7 @@ function main([model, ...ids]) {
   for (const task of tasks) {
     const folder = join(runs, task.id);
     mkdirSync(folder);
+    if (task.start) writeFileSync(join(folder, 'shop.json'), JSON.stringify(freshShop(task.start)));
     const answers = [];
     const calls = [];
     let session;
