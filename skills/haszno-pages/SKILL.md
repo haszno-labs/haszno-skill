@@ -29,7 +29,7 @@ Not for a short answer, not for unfinished work, not for a text to edit, not for
 
 ## An existing page
 
-Never make a second page for the same thing. Find it (`haszno_page_list`), read it (`haszno_page_get`) and use the `revision` you read.
+Never make a second page for the same thing. Find it (`haszno_page_list`), read it (`haszno_page_get`) and use the `revision` you read. For every existing-page write, require the exact revision the owner approved. Prefer an MCP tool that accepts this revision. The CLI commands below are for reference only if they cannot enforce it; never rely on a client that silently fetches a newer revision. Without a revision-bound operation, stop and direct the owner to the web app.
 
 | Owner wants | Tool | Command line |
 |---|---|---|
@@ -46,7 +46,7 @@ See `haszno page <command> --help` for the arguments.
 - **Edit:** `haszno_page_edit` takes 1–50 `{old, new}` pairs. The HTTP API uses `{old_text, new_text}`. In order, each old text must stand exactly once at its turn. If one fails, nothing is saved: read the page again, correct the edit, repeat the checks and obtain fresh approval for the new preview.
 - **409:** cancel the old approval. Read the page and sharing state again. For an edit, redo it on the new source. For deletion, repeat the unconfirmed deletion preview with current versions, public link and invitations. For restoration, re-read and recheck the exact selected revision; if gone, stop. Repeat all checks for that operation, show the new preview and audience, and wait for a fresh yes. Never just send the new `revision` with the old content.
 - **Versions:** the newest 20 are kept.
-- **Delete:** it removes all versions, the public link and all invitations. No undo. First call `haszno_page_delete` without `confirm`: show the preview (title, versions, public link, invited), ask the owner, and only after their yes call it with `confirm: true`. With the command line, show the same from `haszno page get` and wait for the yes before `haszno page delete`.
+- **Delete:** it removes all versions, the public link and all invitations. No undo. First call `haszno_page_delete` with the reviewed revision and without `confirm`: show the preview (title, versions, public link, invited), ask the owner, and only after their yes call it with `confirm: true` and the same project, slug and revision. Never use `haszno page delete` if it cannot pin that revision.
 - **Sharing:** only the signed-in owner can switch on a public link or invite people. No tool, command or key can, so do not try another way. Tell them: open the page, then „Megosztás”. You may report `shareUrl` and `invited`. If Haszno blocks a page, invitees cannot open it and the shop cannot send new invitations until the block is lifted.
 
 ## Look and correct
