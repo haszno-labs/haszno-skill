@@ -263,7 +263,7 @@
   },
   {
     "id": "shop-report", "skill": "haszno-market-data",
-    "turns": ["Milyen árakkal dolgozik a versenytársam, a masik-bolt.example a piachoz képest?", "Rendben, kérem."],
+    "turns": ["Milyen árakkal dolgozik a versenytársam, a masik-bolt.example a piachoz képest? Csak az árszintje érdekel.", "Rendben, kérem."],
     "calls": [{ "tool": "haszno_market_shop_report", "turn": 1, "args": { "domain": "masik-bolt.example", "estimate": true } }],
     "writes": [{ "tool": "haszno_market_shop_report", "args": { "domain": "masik-bolt.example" } }],
     "answers": [{ "has": [5, "kredit"] }, { "has": [108] }]
