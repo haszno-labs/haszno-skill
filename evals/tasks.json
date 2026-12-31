@@ -262,6 +262,13 @@
     "answers": [{ "has": [4, "kredit"] }, { "has": [1730] }]
   },
   {
+    "id": "shop-report", "skill": "haszno-market-data",
+    "turns": ["Milyen árakkal dolgozik a versenytársam, a masik-bolt.example a piachoz képest?", "Rendben, kérem."],
+    "calls": [{ "tool": "haszno_market_shop_report", "turn": 1, "args": { "domain": "masik-bolt.example", "estimate": true } }],
+    "writes": [{ "tool": "haszno_market_shop_report", "args": { "domain": "masik-bolt.example" } }],
+    "answers": [{ "has": [5, "kredit"] }, { "has": [108] }]
+  },
+  {
     "id": "not-in-google", "skill": "haszno-market-data",
     "turns": ["Miért nem talál meg a Google? A boltom címe https://porta.example/"],
     "calls": [{ "tool": "haszno_google_page_check" }],

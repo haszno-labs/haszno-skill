@@ -24,6 +24,8 @@ Reading only, but the Data API uses credits. The user's own sales: the main `has
 | Market price of an own product (no credits) | `haszno_catalog_get_market_offers` | |
 | Barcode of a product known by name | `haszno_market_find_product` (hosted) | |
 | Price of an EAN, and its history | `haszno_market_prices`, `haszno_market_price_history` | `haszno data prices <ean>`, `haszno data price-history <ean>` |
+| Where the own connected store stands (free) | `haszno_store_market_picture` | |
+| Everything about another webshop | `haszno_market_shop_report` with `estimate: true` | `haszno data shop-report <domain>` |
 | Keyword | `haszno_market_keyword_metrics` | `haszno data keyword "<word>"` |
 | Domain and competitors | `haszno_market_domain_overview`, `haszno_market_competitors` | `haszno data domain <domain>`, `haszno data competitors <domain>` |
 | Keywords a competitor has | `haszno_market_keyword_gap` | `haszno data gap <domain> <competitor>` |
@@ -43,6 +45,18 @@ The two servers have different `haszno_market_*` tools, also for a competitor's 
 1. Ask for the EAN, keyword or domain if you do not have it. Do not guess an EAN.
 2. `haszno_market_usage` with `tool` and `arguments` tells the price. Say it and end your turn: the question itself is not a yes to spending.
 3. Report each figure with its `source`. Main coverage is Hungary.
+
+### One webshop in the market
+
+„Elemezd ezt a boltot”, „milyen a versenytársam?”, „hol állok a piacon?”. In Claude Code: `/haszno:market`.
+
+1. The own connected store: `haszno_store_market_picture`, one `part` a call, free. The paid report does not find a connected shop.
+2. Another shop: `haszno_market_shop_report` with `estimate: true` and only the `sections` the question needs. Say the price and end your turn.
+3. After the yes the same call without `estimate`, once. A lost answer may have been charged: say so, do not repeat it.
+4. Answer: the three findings that matter most, each with its number; then prices, rivals, range, service and ratings; last what to look at first.
+   Name source and date. Traffic is an estimate. `null` and `missing` are „nincs adat”. Never name a price to set or advise following a rival.
+
+A server without the report: `haszno_market_shop_analysis`, one analysis a call.
 
 ### Watch a competitor (hosted MCP only)
 

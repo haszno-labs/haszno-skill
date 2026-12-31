@@ -13,6 +13,8 @@ rankings**. The answer is `{ source, cost, data }`: name the source with every f
 | `haszno_market_domain_overview`, `haszno_market_domain_keywords`, `haszno_market_competitors` | `domain` |
 | `haszno_market_keyword_gap` | `domain`, `competitor` |
 | `haszno_market_shops_by_technology` | `technology` |
+| `haszno_market_shop_report` (stdio 0.21.0+): one webshop in one call | `domain`, `sections?`, `estimate?` (free) |
+| `haszno_store_market_picture` (free, stdio 0.21.0+): the own store | `part`, `connectionId?` |
 
 | Hosted only | For |
 |---|---|
@@ -20,6 +22,7 @@ rankings**. The answer is `{ source, cost, data }`: name the source with every f
 | `haszno_market_offers`, `haszno_market_offers_bulk` | Every known offer by `ean` or `url`; up to 100 `eans` |
 | `haszno_market_shop_products`, `haszno_market_changes`, `haszno_market_sold_out` | What a competitor sells, changed, ran out of |
 | `haszno_market_price_gaps`, `haszno_market_price_index`, `haszno_market_brand` | Price differences, a category's index, a brand |
+| `haszno_market_shop_analysis` | One analysis of another shop: price standing, pricing habit, rivals, range, openings |
 | `haszno_market_deal_check` | Whether a discount is real. Not a legal assessment |
 | `haszno_market_domain_traffic` | Visits, always an estimate |
 | `haszno_market_price_watch` | Watch list. `add` and `remove` are writes |

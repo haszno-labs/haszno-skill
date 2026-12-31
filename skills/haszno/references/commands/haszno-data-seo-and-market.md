@@ -14,6 +14,7 @@ haszno data domain-keywords|backlinks|competitors|audit bolt.hu [--limit <1-100>
 haszno data gap bolt.hu versenytars.hu          # keywords the competitor has and the domain lacks
 haszno data prices|price-history|seen-prices 5901234123457
 haszno data shops-by-technology WooCommerce [--limit <n>] [--offset <n>]
+haszno data shop-report bolt.hu [--sections prices,rivals]   # only its price; --yes runs it (CLI 0.39.0+)
 haszno data places "pékség" [--city Győr]
 ```
 

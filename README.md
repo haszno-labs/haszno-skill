@@ -19,7 +19,7 @@ A plugin that makes your coding agent know Haszno, like the Vercel plugin does f
 | Hosted MCP server | Your products, prices, orders, market data and webshop as tools. You sign in in the browser, no key to copy |
 | `haszno` skill | The whole platform: how your shops are doing, orders, stock, product texts, marketplace. One page of safety rules and step-by-step recipes |
 | Topic skills | `haszno-api`, `haszno-pricing`, `haszno-market-data`, `haszno-webshop`, `haszno-connect-shop`, `haszno-booking`, `haszno-orders`, `haszno-packing`, `haszno-shop-health`, `haszno-marketing`, `haszno-restaurant-gym`, `haszno-supplier`, `haszno-szamlazo`, `haszno-szamlazzhu`, `haszno-watchers`: the agent loads only what the task needs |
-| Commands | `/haszno:setup`, `/haszno:status`, `/haszno:prices`, `/haszno:google`, `/haszno:webshop`, `/haszno:orders`, `/haszno:texts`, `/haszno:restock`, `/haszno:pack`, `/haszno:security`, `/haszno:feedback` |
+| Commands | `/haszno:setup`, `/haszno:status`, `/haszno:prices`, `/haszno:market`, `/haszno:google`, `/haszno:webshop`, `/haszno:orders`, `/haszno:texts`, `/haszno:restock`, `/haszno:pack`, `/haszno:security`, `/haszno:feedback` |
 | Operations | `haszno-ceo`, `haszno-profit`, `haszno-competitors`, `haszno-conversion`, `haszno-autofix`, `haszno-launch`, `haszno-growth`, `haszno-developer`, `haszno-learn` |
 | Shortcuts | `/haszno:ceo`, `/haszno:profit`, `/haszno:competitors`, `/haszno:conversion`, `/haszno:autofix`, `/haszno:launch`, `/haszno:growth`, `/haszno:developer`, `/haszno:learn` |
 | Specialist agents | `pricing-advisor`, `order-advisor`, `google-advisor`, `webshop-builder`, `integration-engineer` |

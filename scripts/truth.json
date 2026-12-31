@@ -108,6 +108,7 @@
     "data results",
     "data seasonality",
     "data seen-prices",
+    "data shop-report",
     "data shops-by-technology",
     "data task",
     "data trend",
@@ -735,6 +736,10 @@
     ],
     "data seasonality": [],
     "data seen-prices": [],
+    "data shop-report": [
+      "--sections",
+      "--yes"
+    ],
     "data shops-by-technology": [
       "--country",
       "--limit",
@@ -2031,6 +2036,7 @@
     "haszno_market_price_history",
     "haszno_market_prices",
     "haszno_market_related_keywords",
+    "haszno_market_shop_report",
     "haszno_market_shops_by_technology",
     "haszno_market_site_audit",
     "haszno_modules_activate",
@@ -2143,6 +2149,7 @@
     "haszno_shop_update_ad",
     "haszno_shop_upload_image",
     "haszno_shop_watch_price",
+    "haszno_store_market_picture",
     "haszno_withdraw_action"
   ],
   "hostedOnlyTools": [
@@ -2287,6 +2294,7 @@
     "haszno_market_price_gaps",
     "haszno_market_price_index",
     "haszno_market_price_watch",
+    "haszno_market_shop_analysis",
     "haszno_market_shop_products",
     "haszno_market_sold_out",
     "haszno_market_usage",
