@@ -1,4 +1,8 @@
 {
+  "0.16.0": {
+    "hu": "Új: /haszno:market. Megmutatja, hol áll a boltod a piacon, vagy milyen egy másik webshop: árak, versenytársak, kínálat, értékelések. Az árát előre megmondja.",
+    "en": "New: /haszno:market shows where your shop stands in the market, or what another webshop is like: prices, rivals, range, ratings. It tells the price first."
+  },
   "0.14.0": {
     "hu": "Álláskeresés településre is, a hozzád illő állásokkal: látod, mi van meg és mi hiányzik az önéletrajzodból. Tömegesen továbbra sem jelentkezik.",
     "en": "Job search by town and by your own CV: what it shows and what it does not mention for each job. It still never mass-applies."

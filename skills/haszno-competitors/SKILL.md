@@ -11,7 +11,7 @@ Read only. Change nothing.
 
 Resolve the own product in `haszno_catalog_list_products`. Read `haszno_catalog_get_market_offers` with its productId.
 
-Compare like variants, currency, tax and pack size. Show source, observation date, confidence and gross price gap; flag unknown shipping or stale matches. No paid refresh, tracking subscription or repricing.
+Compare like variants, currency, tax and pack size. Show source, observation date, confidence and gross price gap; flag unknown shipping or stale matches. No paid refresh, tracking subscription or repricing. A whole rival shop instead of one product: the `haszno-market-data` skill, „One webshop in the market”.
 
 ## Mintaválasz
 

@@ -23,6 +23,7 @@ Is a tool of the table not in your list? See [which server has which tool](tools
 | Supplier catalogue | „mit áruljak?”, "find products to sell" | `haszno` | `haszno_catalog_search_catalogue` | `suppliers` |
 | Selling to other shops | „beszállító vagyok”, "I am a wholesaler" | `haszno-supplier` | the steps in the skill | `suppliers` |
 | Market prices, competitors | „mennyiért adják mások?”, "market price" | `haszno-market-data` | `haszno_market_prices` (credits) | `data-api` |
+| A webshop in the market | „elemezd ezt a boltot”, „hol állok a piacon?” | `haszno-market-data` | `haszno_store_market_picture`, `haszno_market_shop_report` (credits) | `market-picture` |
 | Google | „miért nem talál meg a Google?”, "SEO" | `haszno-market-data` | `haszno_google_growth_skill` | `shop-analysis` |
 | Webshop editor | „írd át a főoldalt”, "edit my webshop" | `haszno-webshop` | `haszno_site_builder_skill` | `webshop` |
 | Connecting a shop | „kösd be a boltomat”, "connect Shopify" | `haszno-connect-shop` | `haszno_list_shop_connections` | `connect-store` |

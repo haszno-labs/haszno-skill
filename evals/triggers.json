@@ -163,6 +163,8 @@
   {"request": "Van sebezhető csomag ebben a repóban? Futtasd az npm auditot", "skill": null},
   {"request": "Redeploy the staging app on our company Kubernetes cluster", "skill": null},
   {"request": "Csomagold be ezt a mappát egy zip fájlba", "skill": null},
+  {"request": "Elemezd a peldabolt.hu webshopot: hol áll a piacon?", "skill": "haszno-market-data"},
+  {"request": "How does this rival webshop compare with the market on Haszno?", "skill": "haszno-market-data"},
   {"request": "Raktáros állást keresek Győrben a Hasznón", "skill": "haszno"},
   {"request": "Which jobs on Haszno fit my CV?", "skill": "haszno"}
 ]

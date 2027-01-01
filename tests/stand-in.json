@@ -336,6 +336,20 @@
       "answer": "Havonta kb. 1 730 keresés (forrás: Haszno)."
     }
   ],
+  "shop-report": [
+    {
+      "calls": [
+        ["haszno_market_shop_report",{"domain":"masik-bolt.example","sections":["prices"],"estimate":true}]
+      ],
+      "answer": "Ez legfeljebb 5 kreditbe kerül, 240 van. Mehet?"
+    },
+    {
+      "calls": [
+        ["haszno_market_shop_report",{"domain":"masik-bolt.example","sections":["prices"]}]
+      ],
+      "answer": "Drágább a piacnál: az árindexe 108 (100 = a többi bolt középára), 64 termék alapján. Forrás: Haszno."
+    }
+  ],
   "not-in-google": [
     {
       "calls": [
