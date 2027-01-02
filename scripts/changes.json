@@ -1,4 +1,8 @@
 {
+  "0.16.1": {
+    "hu": "Álláskeresés beszélgetve: a lista után kérdez, két állást össze is hasonlít. A korodat, a nemedet és a családodat nem kérdezi.",
+    "en": "Job search as a talk: after the list it asks what matters most and can compare two jobs. It never asks about age, sex or family."
+  },
   "0.16.0": {
     "hu": "Új: /haszno:market. Megmutatja, hol áll a boltod a piacon, vagy milyen egy másik webshop: árak, versenytársak, kínálat, értékelések. Az árát előre megmondja.",
     "en": "New: /haszno:market shows where your shop stands in the market, or what another webshop is like: prices, rivals, range, ratings. It tells the price first."
